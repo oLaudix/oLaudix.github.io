@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3329 — Hunter | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3318" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3328_Guarded_Territory.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3329_Hunter.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3329_Hunter.html">3329 · Hunter</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3330_Expenditure.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3329">
+<div class="chapter-num">Chapter 3329</div><h2 class="chapter-title">Hunter</h2>
+<p class="source-identity">From Chinese Chapter 3330 · 猎杀者</p>
+<article class="prose"><p data-reading-anchor="" id="ch3329-p001">After another hour or so, Fang Heng arrived before an S-rank temple.</p><p data-reading-anchor="" id="ch3329-p002">“Those are…”</p><p data-reading-anchor="" id="ch3329-p003">He raised his head and studied the dozen or so enormous Netherworld creatures gathered outside.</p><p data-reading-anchor="" id="ch3329-p004">Stitched Corpse Abominations.</p><p data-reading-anchor="" id="ch3329-p005">These giant Netherworld creatures stood three meters tall. They had bloated heads, swollen ears, and huge bodies covered in stitched-together facial features. Each one's right arm had fused with a black chain-and-flesh scythe, making it look hideous.</p><p data-reading-anchor="" id="ch3329-p006">They were slow-moving tank creatures that staggered as they walked. Black death energy continuously seeped from their stitched organs, giving them a terrifying presence.</p><p data-reading-anchor="" id="ch3329-p007">Fang Heng raised one hand, and magic arrays appeared around him.</p><p data-reading-anchor="" id="ch3329-p008">Death Knights swiftly condensed from the arrays and formed three units behind him.</p><p data-reading-anchor="" id="ch3329-p009">“Charge!”</p><p data-reading-anchor="" id="ch3329-p010">Their warhorses neighed as the three units charged the Stitched Corpse Abominations from three directions!</p><p data-reading-anchor="" id="ch3329-p011">Sensing danger, the abominations whipped their black chains forward with tremendous force!</p><p data-reading-anchor="" id="ch3329-p012">A death-wreathed chain scythe wrapped tightly around a charging Death Knight, immobilizing him. The abomination swung him violently into the ground and dragged him backward.</p><p data-reading-anchor="" id="ch3329-p013">Fang Heng narrowed his eyes and observed.</p><p data-reading-anchor="" id="ch3329-p014">The stitched monsters appeared no weaker than Death Knights. One strike was enough to subdue a knight.</p><p data-reading-anchor="" id="ch3329-p015">Unfortunately for them, their attack could target only one enemy at a time, while Fang Heng had more Death Knights!</p><p data-reading-anchor="" id="ch3329-p016">The knights on either flank charged into the monsters, swinging runic swords and carving deep wounds into their bodies.</p><p class="sound" data-reading-anchor="" id="ch3329-p017">“Hiss! Hiss-hiss!!!”</p><p data-reading-anchor="" id="ch3329-p018">Thick black death energy and foul-smelling pus spilled from the wounds, but the flesh rapidly healed.</p><p data-reading-anchor="" id="ch3329-p019">These were tank creatures, and within the Netherworld's special environment, that little damage wasn't enough to kill them.</p><p data-reading-anchor="" id="ch3329-p020">Death Knights, however, could possess souls, so the abominations couldn't kill them easily either.</p><p data-reading-anchor="" id="ch3329-p021">Another war of attrition.</p><p data-reading-anchor="" id="ch3329-p022">After watching for a moment, Fang Heng decided not to waste time. He shifted into soul form, slipped past the battlefield, and rushed into the temple.</p><p data-reading-anchor="" id="ch3329-p023">The S-rank temple was twice the size of an ordinary one, but its interior design was unchanged. In the center of the vast hall stood a stone tablet wrapped tightly in black chains.</p><p data-reading-anchor="" id="ch3329-p024">Fang Heng raised his hand toward the tablet.</p><p class="sound" data-reading-anchor="" id="ch3329-p025">“Hiss! Hiss-hiss-hiss!!!”</p><p data-reading-anchor="" id="ch3329-p026">Dense black death energy surged toward the tablet. The sacred sealing chains hissed as they visibly aged and corroded.</p><p data-reading-anchor="" id="ch3329-p027">It took five full minutes for the chains to lose their power and fall to the ground.</p><p data-reading-anchor="" id="ch3329-p028">Fang Heng pressed his hand to the tablet and infused it with psychic power.</p><p class="sound" data-reading-anchor="" id="ch3329-p029">“Bzz…”</p><p data-reading-anchor="" id="ch3329-p030">Dark light appeared on the stone tablet, and a point of psychic light formed within Fang Heng's Sea of Consciousness.</p><p class="game" data-reading-anchor="" id="ch3329-p031">[Hint: You have bound a Netherworld Temple.]</p><p class="game" data-reading-anchor="" id="ch3329-p032">[Hint: You have obtained a Netherworld-modified creature—Nether Hunter.]</p><p data-reading-anchor="" id="ch3329-p033">Done!</p><p data-reading-anchor="" id="ch3329-p034">Fang Heng looked at his game log.</p><p data-reading-anchor="" id="ch3329-p035">Nether Hunter? What kind of creature was that?</p><p data-reading-anchor="" id="ch3329-p036">He had never seen one before.</p><p data-reading-anchor="" id="ch3329-p037">Without any Game Black Mist Pillars nearby, he couldn't obtain more useful information.</p><p data-reading-anchor="" id="ch3329-p038">Never mind for now.</p><p data-reading-anchor="" id="ch3329-p039">It was an S-rank temple, after all. The creature couldn't be too bad.</p><p data-reading-anchor="" id="ch3329-p040">The Eye of God appeared in Fang Heng's right pupil.</p><p data-reading-anchor="" id="ch3329-p041">As it operated, the outlines of magic-array inscriptions gradually appeared around the tablet.</p><p data-reading-anchor="" id="ch3329-p042">The God Clan had tampered with the Netherworld temples, installing a system to monitor their condition.</p><p data-reading-anchor="" id="ch3329-p043">After identifying the God Clan's sensing method, Fang Heng modified the tablet accordingly, creating a false reading to mislead them.</p><p data-reading-anchor="" id="ch3329-p044">It wasn't particularly difficult.</p><p data-reading-anchor="" id="ch3329-p045">It simply took a little time.</p><p data-reading-anchor="" id="ch3329-p046">Three minutes later, the light on the tablet faded.</p><p data-reading-anchor="" id="ch3329-p047">The modification was complete.</p><p data-reading-anchor="" id="ch3329-p048">Fang Heng checked the time again.</p><p data-reading-anchor="" id="ch3329-p049">There was still a little time. He could return to consult the Undead Council instructors and coordinate matters at the psychic fusion passage.</p><p class="scene" data-reading-anchor="" id="ch3329-p050">…</p><p data-reading-anchor="" id="ch3329-p051">A full twelve hours later, Adam returned to the temple control room carrying a sack on his back.</p><p data-reading-anchor="" id="ch3329-p052">It was stuffed with Heroic Spirit Orbs containing captured Psychic Constructs.</p><p data-reading-anchor="" id="ch3329-p053">Adam had never felt so exhausted in his life.</p><p data-reading-anchor="" id="ch3329-p054">For twelve hours straight, he'd captured Psychic Constructs without a break. By the end, he was mechanically swinging his psychic sword and absorbing targets into orbs.</p><p data-reading-anchor="" id="ch3329-p055">Yet the God of Shadows wouldn't let him off or allow him to rest.</p><p data-reading-anchor="" id="ch3329-p056">All Adam wanted was a proper night's sleep.</p><p data-reading-anchor="" id="ch3329-p057">But the instant he opened the control-room door, he jerked awake.</p><p data-reading-anchor="" id="ch3329-p058">What the hell?!</p><p data-reading-anchor="" id="ch3329-p059">The Netherworld magic array on the ceiling glowed bright red, bathing the entire room in crimson.</p><p data-reading-anchor="" id="ch3329-p060">“Why are you standing there? Shut the door!”</p><p data-reading-anchor="" id="ch3329-p061">“Oh…”</p><p data-reading-anchor="" id="ch3329-p062">Adam hurried inside, closed the door, and looked warily at the ceiling array.</p><p data-reading-anchor="" id="ch3329-p063">Fang Heng's soul form hovered behind him.</p><p data-reading-anchor="" id="ch3329-p064">Eye of God!</p><p class="sound" data-reading-anchor="" id="ch3329-p065">Whoosh!</p><p data-reading-anchor="" id="ch3329-p066">Dark golden light erupted from the ceiling array. It slowly began to turn, and under the Eye of God's alterations, the red lights gradually turned pale green.</p><p data-reading-anchor="" id="ch3329-p067">Zane marveled at Fang Heng's work and asked quietly, “Brother Fang Heng, the Church won't detect anything wrong here, will it?”</p><p data-reading-anchor="" id="ch3329-p068">“No. I've modified the temples in the Netherworld to simulate their normal sensing signals. Unless someone goes there to inspect them personally, they won't detect a thing.”</p><p data-reading-anchor="" id="ch3329-p069">Zane realized he was worrying unnecessarily. Fang Heng was clearly an expert at this.</p><p data-reading-anchor="" id="ch3329-p070">Adam couldn't understand what was happening and didn't dare ask.</p><p data-reading-anchor="" id="ch3329-p071">He both revered and feared the God of Shadows.</p><p data-reading-anchor="" id="ch3329-p072">“Come on, Adam. I need you to improve your strength as soon as possible. Understand?”</p><p data-reading-anchor="" id="ch3329-p073">“Yes.”</p><p data-reading-anchor="" id="ch3329-p074">“Then it isn't time to rest. Return to the academy. We need to rent an inscription room.”</p><p data-reading-anchor="" id="ch3329-p075">“A-all right.”</p><p data-reading-anchor="" id="ch3329-p076">More work again…?</p><p data-reading-anchor="" id="ch3329-p077">Adam rubbed his bleary eyes, forced himself to stay awake, and hurried toward the academy inscription room with his heavy sack of Heroic Spirit Orbs.</p><p data-reading-anchor="" id="ch3329-p078">More than seven hours passed.</p><p data-reading-anchor="" id="ch3329-p079">By the time Adam emerged from the inscription room, it was two in the morning.</p><p data-reading-anchor="" id="ch3329-p080">He had barely reached the academy gates when a carriage stopped in front of him.</p><p data-reading-anchor="" id="ch3329-p081">Still dazed, Adam wanted nothing more than to get home and sleep.</p><p data-reading-anchor="" id="ch3329-p082">Then a high-ranking knight stepped out, bowed, and said, “Mr. Adam, forgive us for disturbing you so late. My young master would like to invite you to the city lord's residence.”</p><p data-reading-anchor="" id="ch3329-p083">“Young master?” Adam paused, then noticed the triangular sword emblem engraved on the knight's chest. He woke up a little. “Young Master Augustine?”</p><p data-reading-anchor="" id="ch3329-p084">“Yes.”</p><p data-reading-anchor="" id="ch3329-p085">Adam hesitated briefly, then obeyed the God of Shadows's will in his mind, adjusting the sack on his back.</p><p data-reading-anchor="" id="ch3329-p086">“All right. Lead the way.”</p></article>
+<p class="end" data-reading-anchor="" id="ch3329-end">— End of Chapter 3329 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3330: 猎杀者. English Chapter 3329: Hunter. Narrative paragraphs: 86/86 (source/English).</li><li>S-rank Netherworld temple unlocks Nether Hunter. The Death Knight/abomination battle is a stalemate; the hunters are a separate temple-conversion reward.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3328_Guarded_Territory.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3330_Expenditure.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3321 — Assistance | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3318" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3320_Upper_Floors.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3321_Assistance.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3321_Assistance.html">3321 · Assistance</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3322_Rental.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3321">
+<div class="chapter-num">Chapter 3321</div><h2 class="chapter-title">Assistance</h2>
+<p class="source-identity">From Chinese Chapter 3322 · 帮助</p>
+<article class="prose"><p data-reading-anchor="" id="ch3321-p001">The expressions of the people present changed slightly.</p><p data-reading-anchor="" id="ch3321-p002">This kid certainly was strong, but wasn't he being far too arrogant?</p><p data-reading-anchor="" id="ch3321-p003">Although they resented his words, nobody wanted to be the first to challenge him. They merely looked increasingly unfriendly.</p><p data-reading-anchor="" id="ch3321-p004">“How about this? Three hundred thousand.”</p><p data-reading-anchor="" id="ch3321-p005">Hm?</p><p data-reading-anchor="" id="ch3321-p006">The others stared at Adam in confusion, unsure what he meant.</p><p data-reading-anchor="" id="ch3321-p007">“I'll help you subdue Psychic Constructs. Three hundred thousand for each one. How does that sound?”</p><p data-reading-anchor="" id="ch3321-p008">Huh?!</p><p data-reading-anchor="" id="ch3321-p009">Everyone in the hall turned to stare at Adam as though trying to see right through him.</p><p data-reading-anchor="" id="ch3321-p010">Was he really that arrogant?</p><p data-reading-anchor="" id="ch3321-p011">He could help them complete their psychic constructs?</p><p data-reading-anchor="" id="ch3321-p012">If he was capable of that, why would he need such a small amount of money?</p><p data-reading-anchor="" id="ch3321-p013">“Not interested? Then forget it.”</p><p data-reading-anchor="" id="ch3321-p014">Adam was a little uneasy himself. He gripped his rune, preparing to flee.</p><p data-reading-anchor="" id="ch3321-p015">“Wait!”</p><p data-reading-anchor="" id="ch3321-p016">A Tier Four Oracle stopped him. “Three hundred thousand! I'll pay!”</p><p data-reading-anchor="" id="ch3321-p017">Tier Four and Tier Five Oracles were among the strongest people in this little city, and most came from prosperous families.</p><p data-reading-anchor="" id="ch3321-p018">If Adam could genuinely help them, three hundred thousand would be cheap.</p><p data-reading-anchor="" id="ch3321-p019">After all, entry to the seventh floor alone cost 150,000. Even after paying that fee more than ten times, they might still fail to capture a single Psychic Construct.</p><p data-reading-anchor="" id="ch3321-p020">Adam slowly turned toward the Oracle, his expression stiffening.</p><p data-reading-anchor="" id="ch3321-p021">I'm finished!</p><p data-reading-anchor="" id="ch3321-p022">Why did it have to be him?</p><p data-reading-anchor="" id="ch3321-p023">Augustine!</p><p data-reading-anchor="" id="ch3321-p024">The city lord's nephew!</p><p data-reading-anchor="" id="ch3321-p025">He had displayed exceptional psychic-control talent from childhood and was a famous young genius throughout the city.</p><p data-reading-anchor="" id="ch3321-p026">The two men beside Augustine were probably his bodyguards.</p><p data-reading-anchor="" id="ch3321-p027">Offending him could mean serious trouble!</p><p data-reading-anchor="" id="ch3321-p028">“I don't have the money on me. I'll pay you once we're outside.”</p><p data-reading-anchor="" id="ch3321-p029">“So it's Mr. Augustine.” Adam forced himself to remain calm and gave a slight bow. “Very well. Let's begin.”</p><p data-reading-anchor="" id="ch3321-p030">Augustine regarded Adam with some skepticism.</p><p data-reading-anchor="" id="ch3321-p031">Three hundred thousand was nothing to him.</p><p data-reading-anchor="" id="ch3321-p032">It was practically free.</p><p data-reading-anchor="" id="ch3321-p033">If it worked, he would willingly pay a hundred times more.</p><p data-reading-anchor="" id="ch3321-p034">He had been stuck at the threshold of advancing to a Tier Five Oracle for more than three months.</p><p data-reading-anchor="" id="ch3321-p035">It was agony.</p><p data-reading-anchor="" id="ch3321-p036">If he could recruit a Tier Seven Heroic Spirit, his strength would soar. He would have no trouble with the Church's advancement ceremony at the end of the month and could rightfully become the city lord's heir, participating in the household's affairs.</p><p data-reading-anchor="" id="ch3321-p037">Augustine frowned at Adam. “What do I need to do?”</p><p data-reading-anchor="" id="ch3321-p038">“Just do what you normally would. Leave everything else to me.”</p><p data-reading-anchor="" id="ch3321-p039">Augustine looked Adam up and down.</p><p data-reading-anchor="" id="ch3321-p040">“Fine!”</p><p data-reading-anchor="" id="ch3321-p041">He acted decisively, forming a blue sword of psychic energy in his hand and flying straight toward the nearest Psychic Construct.</p><p data-reading-anchor="" id="ch3321-p042">His two guards immediately focused their attention, ready to intervene at any moment.</p><p data-reading-anchor="" id="ch3321-p043">They could tell Augustine still lacked a little strength to complete the psychic imprinting of a Tier Seven Psychic Construct.</p><p data-reading-anchor="" id="ch3321-p044">Normally, all he could do was gradually improve through repeated failures and hope that one day he got lucky enough to succeed.</p><p class="sound" data-reading-anchor="" id="ch3321-p045">Whoosh!</p><p data-reading-anchor="" id="ch3321-p046">Augustine fixed his eyes on the Tier Seven Psychic Construct and rushed toward it.</p><p data-reading-anchor="" id="ch3321-p047">Huh?!</p><p data-reading-anchor="" id="ch3321-p048">Fine sealing chains suddenly appeared all over the construct!</p><p data-reading-anchor="" id="ch3321-p049">The chains bound the Heroic Spirit so tightly that it couldn't move an inch.</p><p class="sound" data-reading-anchor="" id="ch3321-p050">“Hiss!!!”</p><p data-reading-anchor="" id="ch3321-p051">Augustine slashed forward with all his strength!</p><p class="sound" data-reading-anchor="" id="ch3321-p052">“Hiss!!”</p><p data-reading-anchor="" id="ch3321-p053">A deep mark appeared on the construct's body, then healed in the blink of an eye. Its figure dimmed slightly, but the dark sealing chains still held it immobile.</p><p data-reading-anchor="" id="ch3321-p054">It worked!</p><p data-reading-anchor="" id="ch3321-p055">It couldn't dodge or fight back!</p><p data-reading-anchor="" id="ch3321-p056">Delighted, Augustine glanced at Adam behind him and brought his sword down on the construct again and again.</p><p data-reading-anchor="" id="ch3321-p057">He had no idea how Adam was doing it, but one thing was certain: Adam had helped him exploit a bug!</p><p data-reading-anchor="" id="ch3321-p058">The construct could neither move nor call for assistance. Bound by the chains, it could only be worn down by Augustine's repeated attacks.</p><p data-reading-anchor="" id="ch3321-p059">No pressure at all!</p><p data-reading-anchor="" id="ch3321-p060">After more than twenty strenuous slashes, the spirit's figure faded almost to nothing. Augustine suddenly raised a pale-purple Heroic Spirit Orb and pressed it against the construct.</p><p class="sound" data-reading-anchor="" id="ch3321-p061">Whoosh!</p><p data-reading-anchor="" id="ch3321-p062">The spirit was absorbed into the soul orb.</p><p data-reading-anchor="" id="ch3321-p063">Done!</p><p data-reading-anchor="" id="ch3321-p064">The entire process had taken less than five minutes!</p><p data-reading-anchor="" id="ch3321-p065">Augustine floated back to the ground, overjoyed. He turned the Heroic Spirit Orb over in his hand, inspecting it with unconcealed delight.</p><p data-reading-anchor="" id="ch3321-p066">“Impressive!” Augustine looked up at Adam. “Give me two more afterward. I need to rest and recover my psychic power first.”</p><p data-reading-anchor="" id="ch3321-p067">Without waiting for a reply, Augustine sat down under the protection of his guards and concentrated on recovering his strength.</p><p data-reading-anchor="" id="ch3321-p068">The other Oracles, having watched him succeed, looked at Adam with eager eyes.</p><p data-reading-anchor="" id="ch3321-p069">There was a trick like this?</p><p data-reading-anchor="" id="ch3321-p070">Had they stumbled into a stroke of extraordinary luck?</p><p data-reading-anchor="" id="ch3321-p071">Only three hundred thousand! Anyone who got a turn would be getting a bargain!</p><p data-reading-anchor="" id="ch3321-p072">Almost everyone in the hall hurried toward Adam.</p><p data-reading-anchor="" id="ch3321-p073">Even Augustine's two guards stared at him in confusion.</p><p data-reading-anchor="" id="ch3321-p074">Who was this kid, really?</p><p data-reading-anchor="" id="ch3321-p075">Despite being Tier Seven Oracles, they couldn't see through him. The aura he displayed was ordinary, that of a Tier Two Oracle at most.</p><p data-reading-anchor="" id="ch3321-p076">How was he doing this?</p><p class="scene" data-reading-anchor="" id="ch3321-p077">…</p><p data-reading-anchor="" id="ch3321-p078">An hour later.</p><p data-reading-anchor="" id="ch3321-p079">Adam's consciousness returned to his body in the seventh-floor magic array of the Holy Spirit Temple.</p><p data-reading-anchor="" id="ch3321-p080">Then came the matter of payment.</p><p data-reading-anchor="" id="ch3321-p081">Adam swallowed and did a quick calculation. In a single visit to the seventh-floor portal, he had earned over four million!</p><p data-reading-anchor="" id="ch3321-p082">That much money?!</p><p data-reading-anchor="" id="ch3321-p083">His heart pounded wildly at the speed with which he was earning it.</p><p data-reading-anchor="" id="ch3321-p084">Wasn't this faster than outright robbery?</p><p data-reading-anchor="" id="ch3321-p085">The priests maintaining order in the array kept casting puzzled glances his way. Why had this group all left the array at the same time? And why were they privately discussing money?</p><p data-reading-anchor="" id="ch3321-p086">The Holy Spirit Temple did not interfere with such trades, so the priests merely wondered about it.</p><p data-reading-anchor="" id="ch3321-p087">Soon Adam, carrying a bulging bag of gold coins, hurried to the trading company at Fang Heng's urging.</p><p data-reading-anchor="" id="ch3321-p088">The highest-grade Holy Spirit Gem.</p><p data-reading-anchor="" id="ch3321-p089">One cost a full hundred million and could theoretically hold ten thousand Tier Seven Battle Soul Heroic Spirits. The entire trading company had only one for sale, and buyers had to reserve it.</p><p data-reading-anchor="" id="ch3321-p090">They couldn't afford that for now.</p><p data-reading-anchor="" id="ch3321-p091">They would have to make do with the inferior version at one million apiece.</p><p data-reading-anchor="" id="ch3321-p092">Between those gems, the various materials required to refine Battle Soul Heroic Spirits, and high-grade Heroic Spirit Orbs, the four million they had just earned was soon gone.</p><p data-reading-anchor="" id="ch3321-p093">Adam was now beside himself with excitement.</p><p data-reading-anchor="" id="ch3321-p094">Tier Seven Heroic Spirits!</p><p data-reading-anchor="" id="ch3321-p095">Two days ago, he wouldn't have dared even dream about such a thing!</p><p data-reading-anchor="" id="ch3321-p096">Yet now, with the God of Shadows's help, he was about to gain control over Tier Seven Heroic Spirits!</p><p data-reading-anchor="" id="ch3321-p097">Although he had been busy all day, Adam felt no fatigue at all. Almost delirious with excitement, he jogged toward the academy.</p><p data-reading-anchor="" id="ch3321-p098">Zane and Fang Heng remained attached to Adam, communicating secretly through psychic power.</p><p data-reading-anchor="" id="ch3321-p099">“Brother Fang Heng, that tail is still following us. Is that all right?”</p><p data-reading-anchor="" id="ch3321-p100">“Mm. Augustine sent him. I haven't seen any hostility so far, and Adam's background is clean. It shouldn't be a problem. Let's observe for now.”</p></article>
+<p class="end" data-reading-anchor="" id="ch3321-end">— End of Chapter 3321 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3322: 帮助. English Chapter 3321: Assistance. Narrative paragraphs: 100/100 (source/English).</li><li>Augustine is the city lord’s nephew. The mission takes place within the Tier Seven zone and the money amounts (300,000 each, over 4,000,000 total, 100,000,000 top-grade gem) match the source.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3320_Upper_Floors.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3322_Rental.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

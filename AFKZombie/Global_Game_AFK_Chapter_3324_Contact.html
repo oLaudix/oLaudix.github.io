@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3324 — Contact | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3318" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3323_Crystal.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3324_Contact.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3324_Contact.html">3324 · Contact</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3325_Star_Temple.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3324">
+<div class="chapter-num">Chapter 3324</div><h2 class="chapter-title">Contact</h2>
+<p class="source-identity">From Chinese Chapter 3325 · 接触</p>
+<article class="prose"><p data-reading-anchor="" id="ch3324-p001">Zane curled his lip as he helped Adam restrain the Heroic Spirit creatures surging in from every direction, binding them firmly in place. What the hell was this supposed to be?</p><p data-reading-anchor="" id="ch3324-p002">An Evil God working as hired help for his own believer?</p><p data-reading-anchor="" id="ch3324-p003">If he'd known, he wouldn't have started this game.</p><p data-reading-anchor="" id="ch3324-p004">Huh?!</p><p data-reading-anchor="" id="ch3324-p005">While silently complaining, Zane suddenly sensed something and turned sharply toward Fang Heng.</p><p data-reading-anchor="" id="ch3324-p006">A terrifying wave of psychic power had erupted in the previously tranquil Psychic Realm.</p><p data-reading-anchor="" id="ch3324-p007">Looking closely, he saw a pale-white vortex forming among the dozen or so Game Black Mist Pillars, expanding rapidly outward!</p><p data-reading-anchor="" id="ch3324-p008">Another game notification appeared on Fang Heng's retina.</p><p class="game" data-reading-anchor="" id="ch3324-p009">[Hint: The player has completed the current-stage mission and obtained Psychic Crystal ×2 and 500,000 Main God Points.]</p><p class="game" data-reading-anchor="" id="ch3324-p010">[Hint: The player has triggered the next-stage mission—Merge Spaces.]</p><p data-reading-anchor="" id="ch3324-p011">Mission objective: Protect the psychic fusion space until its formation and expansion are complete.</p><p data-reading-anchor="" id="ch3324-p012">Mission reward: Psychic Crystal ×2; 500,000 Main God Points.</p><p data-reading-anchor="" id="ch3324-p013">There it was!</p><p data-reading-anchor="" id="ch3324-p014">Fang Heng's heart stirred as he read the notification and stared at the widening point of the vortex.</p><p data-reading-anchor="" id="ch3324-p015">A faint shadow gradually appeared around its outer edge.</p><p data-reading-anchor="" id="ch3324-p016">Two world spaces were slowly merging.</p><p data-reading-anchor="" id="ch3324-p017">Just like the fusion passage into the Netherworld before!</p><p data-reading-anchor="" id="ch3324-p018">In the space of a few breaths, the expanding vortex had grown into a circle more than a meter across.</p><p data-reading-anchor="" id="ch3324-p019">Through it, Fang Heng could clearly see the hall of a temple.</p><p data-reading-anchor="" id="ch3324-p020">It was the Psychic Altar Hall he'd built not long ago to store the Psychic Jewel!</p><p data-reading-anchor="" id="ch3324-p021">Having already expanded a Netherworld passage once, Fang Heng opened his personal interface and frantically clicked the highest-tier Game Black Mist Pillar building.</p><p data-reading-anchor="" id="ch3324-p022">Thousands of magic arrays appeared densely packed around the spatial fusion passage!</p><p class="sound" data-reading-anchor="" id="ch3324-p023">“Hiss! Hiss-hiss-hiss!!!!”</p><p data-reading-anchor="" id="ch3324-p024">As black mist surged out of the arrays, enormous Game Black Mist Pillars rose all around the passage!</p><p data-reading-anchor="" id="ch3324-p025">In a blink, the area surrounding the fusion vortex became a forest of giant black spires!</p><p data-reading-anchor="" id="ch3324-p026">That should do it!</p><p data-reading-anchor="" id="ch3324-p027">Fang Heng nodded to himself and raised his hand toward the Psychic Jewel visible through the fusion passage.</p><p class="sound" data-reading-anchor="" id="ch3324-p028">Whoosh!</p><p data-reading-anchor="" id="ch3324-p029">Using psychic manipulation, he swept away the dark golden barrier surrounding the jewel, sending it crashing beside the altar.</p><p data-reading-anchor="" id="ch3324-p030">Freed of its barrier, the Psychic Jewel released violent waves of psychic power in every direction!</p><p data-reading-anchor="" id="ch3324-p031">What?!</p><p data-reading-anchor="" id="ch3324-p032">In the Vampire World, the vampires guarding the Psychic Jewel's temple suddenly sensed a terrifying burst of psychic energy. They retreated, staring at the temple in astonishment.</p><p data-reading-anchor="" id="ch3324-p033">Wave after wave of psychic force poured out from within.</p><p data-reading-anchor="" id="ch3324-p034">Although the temple absorbed much of the energy, its vampire guards were forced to withdraw several hundred more meters.</p><p data-reading-anchor="" id="ch3324-p035">What had happened to the temple?</p><p data-reading-anchor="" id="ch3324-p036">They exchanged bewildered glances.</p><p data-reading-anchor="" id="ch3324-p037">“There's an abnormality with the Psychic Jewel,” a vampire elder responsible for guarding it said gravely. “Notify the Council of Elders and Prince Jia'er.”</p><p data-reading-anchor="" id="ch3324-p038">Almost simultaneously, some of the violent psychic fluctuations rushed through the fusion passage and entered the Psychic Realm.</p><p class="sound" data-reading-anchor="" id="ch3324-p039">“BOOM!!!”</p><p data-reading-anchor="" id="ch3324-p040">“Get back!”</p><p data-reading-anchor="" id="ch3324-p041">The force startled Zane too. He shouted inside Adam's mind and wrapped Adam in psychic energy, pulling him backward.</p><p data-reading-anchor="" id="ch3324-p042">A tangible shock wave of psychic force surged outward!</p><p data-reading-anchor="" id="ch3324-p043">Inside the Psychic Realm, the power released by the Psychic Jewel was amplified dozens of times!</p><p data-reading-anchor="" id="ch3324-p044">The violent psychic impact shattered large numbers of surrounding Psychic Constructs.</p><p data-reading-anchor="" id="ch3324-p045">Even though Adam had fled at once, the shock wave still caught him at its edge. Dazed, he looked toward the fusion passage with fear in his eyes.</p><p data-reading-anchor="" id="ch3324-p046">What kind of terrifying power was this?</p><p data-reading-anchor="" id="ch3324-p047">Could its mere shock wave annihilate every Psychic Construct nearby?!</p><p class="sound" data-reading-anchor="" id="ch3324-p048">“Whoosh! Whoosh-whoosh!”</p><p data-reading-anchor="" id="ch3324-p049">With more high-tier Game Black Mist Pillars rising nearby, dense black mist gathered around the fusion passage, and its rate of expansion increased dramatically.</p><p data-reading-anchor="" id="ch3324-p050">Meanwhile, Prince Jia'er arrived in the Vampire World with his people.</p><p data-reading-anchor="" id="ch3324-p051">Jia'er approached behind a protective barrier, but when he saw the little vortex in the temple, he suddenly realized what it was and looked astonished.</p><p data-reading-anchor="" id="ch3324-p052">Wasn't that a spatial fusion passage?</p><p data-reading-anchor="" id="ch3324-p053">He'd seen one in the Death Realm before!</p><p data-reading-anchor="" id="ch3324-p054">Could it be His Majesty?</p><p data-reading-anchor="" id="ch3324-p055">Jia'er fell into thought.</p><p data-reading-anchor="" id="ch3324-p056">The passage was too close to the Psychic Jewel for even Jia'er to approach safely. He ordered everyone to retreat and guard the area, then said, “Invite the instructors from the Undead Council and Lady Xia Xi to discuss this.”</p><p data-reading-anchor="" id="ch3324-p057">“Yes.”</p><p class="scene" data-reading-anchor="" id="ch3324-p058">…</p><p data-reading-anchor="" id="ch3324-p059">“Oh? He's just an ordinary person? And still an academy student?”</p><p data-reading-anchor="" id="ch3324-p060">Augustine was in an excellent mood.</p><p data-reading-anchor="" id="ch3324-p061">He had recently left an inscription room after completing the construction of his Tier Seven Battle Soul Heroic Spirit with help from several instructors.</p><p data-reading-anchor="" id="ch3324-p062">His strength had increased enormously.</p><p data-reading-anchor="" id="ch3324-p063">Now he had received his subordinates' investigation report on Adam and found it very strange.</p><p data-reading-anchor="" id="ch3324-p064">An ordinary second-year academy student shouldn't be capable of subduing Tier Seven Psychic Constructs, let alone helping someone else capture them. He couldn't even defeat one alone!</p><p data-reading-anchor="" id="ch3324-p065">“We're puzzled too. We've investigated him. Adam's academic results are fairly ordinary, but something must have happened recently: his strength has risen dramatically.”</p><p data-reading-anchor="" id="ch3324-p066">Augustine frowned.</p><p data-reading-anchor="" id="ch3324-p067">A poor student from an ordinary family, suddenly becoming much stronger?</p><p data-reading-anchor="" id="ch3324-p068">However he looked at it, something was wrong.</p><p data-reading-anchor="" id="ch3324-p069">Augustine looked up at his guard. “Did the surveillance reveal anything?”</p><p data-reading-anchor="" id="ch3324-p070">“Young master, his movements are fairly routine. After leaving the Holy Spirit Temple, he went to the trading company to buy Holy Spirit Gems and materials for constructing high-tier Battle Soul Heroic Spirits. A few hours ago, he returned to the temple's seventh floor and hasn't left yet.”</p><p data-reading-anchor="" id="ch3324-p071">Augustine's frown deepened.</p><p data-reading-anchor="" id="ch3324-p072">He'd gone back to the Psychic Realm?</p><p data-reading-anchor="" id="ch3324-p073">What for?</p><p data-reading-anchor="" id="ch3324-p074">It made no sense at all.</p><p data-reading-anchor="" id="ch3324-p075">He needed to contact Adam and find out how he'd made such a breakthrough in so little time.</p><p data-reading-anchor="" id="ch3324-p076">If Augustine could improve just as quickly…</p><p data-reading-anchor="" id="ch3324-p077">His heart burned with anticipation.</p><p data-reading-anchor="" id="ch3324-p078">“Understood. Keep someone watching him around the clock, but don't provoke him. And keep this confidential, including the fact that I successfully recruited a Tier Seven Battle Soul Heroic Spirit. Nobody is to leak a word!”</p><p data-reading-anchor="" id="ch3324-p079">“Yes, young master!”</p><p class="scene" data-reading-anchor="" id="ch3324-p080">…</p><p class="game" data-reading-anchor="" id="ch3324-p081">[Hint: The player has completed the current-stage mission (Spatial Fusion) and obtained Psychic Crystal ×2 and 500,000 Main God Points.]</p><p data-reading-anchor="" id="ch3324-p082">Mission: Expand the Spatial Fusion Passage (Final Part).</p><p data-reading-anchor="" id="ch3324-p083">Mission objective: You have opened a fusion passage to the Psychic Realm. Continue expanding it.</p><p data-reading-anchor="" id="ch3324-p084">Mission completion: 0.02%.</p><p data-reading-anchor="" id="ch3324-p085">Mission reward: Psychic Crystal ×5; 500,000 Main God Points.</p></article>
+<p class="end" data-reading-anchor="" id="ch3324-end">— End of Chapter 3324 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3325: 接触. English Chapter 3324: Contact. Narrative paragraphs: 85/85 (source/English).</li><li>Jia’er remains the established vampire prince. The 0.02% completion is the original value. The source has a malformed phrase 狂暴的力精神冲击; the prose renders the apparent violent psychic shock.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3323_Crystal.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3325_Star_Temple.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

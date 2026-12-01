@@ -1420,3 +1420,38 @@ The entire V34 cumulative glossary above remains unchanged and authoritative. Ne
 **Editing and source notes:** Chinese 3301 has garbled 修斯挥拳的权益顺, interpreted from clear surrounding action without inventing a new event. Chinese 3305 has a damaged upgrade alert that reads 乌洛波洛斯之种遗忘得到提升; it refers to the established Ouroboros Seed skill, not a new Oblivion skill. Chinese 3312 ends with Adam leaving 'school' while the scene is at home; translation makes his direction toward the academy clear. Chinese 3313 mistakenly gives the moneylender Duke a sentence describing Adam's desperation and has a self-addressed line 抱歉啊，杜克, corrected to context. Chinese 3317 describes Fang Heng's intervention as addressed to Zane's consciousness yet includes words apparently directed at Adam; no new actor is invented. Chinese 3317 also calls the bag 'gold coins' after Chinese 3314 identified its contents as silver coins. Chinese 3315 gives Heroic Spirit Orb capacity as five, but Zane tells Adam to capture four; Chinese 3316 then says he captured five. These contradictions are documented, not silently reconciled.
 
 **Release:** V64 contains English chapters 3299–3318, patched chapter 3298 Next, cumulative `index.html`, `chapters.js`, and `AFK_Translation_Glossary.md`; cumulative index English 2000–3318 (1,319 chapters). Source and English paragraph totals **1,714/1,714**.
+
+
+## V65 — Chinese 3320–3340 / English 3319–3339 (2 December 2026)
+
+**Catch-up release and restored boundary:** Earlier V62 contained only 19 new chapters. V63 and V64 continued without skipping or duplicating any chapter, but ended on English 3298 and 3318. This release intentionally contains **21 consecutive chapters**, Chinese 3320–3340 mapped to English 3319–3339. The next 20-chapter release can start at English 3340 and end in 3359. No previous chapter number has been altered.
+
+| Locked English | Chinese | Context |
+|---|---|---|
+| **God of Shadows / Zane** | 暗影之神 / 赞恩 | Existing Zane pseudonym used when addressing his believers; same Zane, not a new deity. |
+| **Augustine** | 奥古斯丁 | City lord Roderick’s ambitious nephew, later acting city lord; male. |
+| **Roderick** | 罗德里克 | Healthy city lord, Augustine's uncle, influenced by psychic suggestion. |
+| **Olivia** | 奥莉薇 / 艾莉薇 | Female elite classmate and Church No. 177 trainee. Two Chinese forms for the same person. |
+| **Watson** | 沃森 | Male academy student, fellow S-rank trainee. |
+| **Evan** | 艾文 | Male fourth-year S-rank examiner who surrenders to Adam. |
+| **Instructor Arnos** | 阿诺斯导师 | Male senior instructor responsible for Church No. 177. |
+| **Instructor Caleb** | 凯莱布 / 凯莱特 | Male instructor and leader of a neighboring church; inconsistent Chinese form once. |
+| **Brin** | 布林 | Caleb's apprentice who checks territory maps. |
+| **Seth** | 赛斯 | Male squad leader and Caleb's student. |
+| **Hel** | 赫尔 | Male Tier Ten Oracle leading a city Church team. |
+| **Psychic Crystal** | 精神结晶 | Highest-tier crystal used to raise a character below level 70 by one level; distinct from Psychic Jewel and Holy Spirit Gem. |
+| **Star Temple / Psychic Temple** | 星辰神殿 / 精神神殿 | Same structure in the Psychic Realm, grants greater Sea of Consciousness and psychic recovery. |
+| **Nether Hunter** | 幽冥猎杀者 / 幽冥暗杀者 / 暗影猎杀者 | Agile stealth-assassin Netherworld unit obtained through S-rank temple faith conversion, separate from Death Knight. |
+| **Stitched Corpse Abomination** | 腐尸缝合怪 / 腐尸融合怪 | Giant stitched Netherworld tank with a flesh-chain scythe; two Chinese references in scene. |
+| **Netherworld Corpse Witch** | 冥界尸巫 / 尸巫 | Undead unit around the second sabotaged B-rank temple. |
+| **Psychic Suggestion** | 心灵暗示 | Mind-influencing technique enhanced by Eye of God. |
+| **God-Level Necromancy** | 神级亡灵学 | Source reaches level 68. |
+| **Game Black Mist Pillar** | 游戏黑雾之柱 | Existing black-mist emitting game structure; its expansion affects both Netherworld and Psychic Realm. |
+| **Faith Conversion** | 信仰转化 | Temple faith power transforms Undead Clone into Nether Hunter. |
+| **Slip into Death** | 遁入死亡 | Nether Hunter stealth ability, different from normal soul form. |
+
+**Number fidelity:** Psychic Crystal mission rewards include **500,000 Main God Points** per 50W source prompt. Top-grade Holy Spirit Gem costs 100,000,000 and holds theoretically 10,000 Tier Seven spirits; inferior gem 1,000,000. Adam first constructs 32 Tier Seven spirits, later can command hundreds of Tier Eight/Nine; the group builds tens of thousands. The Church No. 177 monthly quota is 2,000,000 points; bonus is over 30,000,000, while Arnos gives Adam 100,000. Fixing an Undead Clone into Nether Hunter permanently costs **100,000 Main God Points** beyond its basic **5,000-point** form conversion. He converts **28 hunters** in a week. God-Level Necromancy reaches **LV 68**. A fully enveloped Netherworld temple generates faith **100 times** as fast (multiplicative ×100). Augustine gathers **150** trusted soldiers.
+
+**Chinese idiom and error audit:** Chinese 3327 扮猪吃老虎 retains its pig/tiger imagery. Chinese 3339 一朝被蛇咬 retains its bitten-snake metaphor. Chinese 3334 会生金蛋的公鸡 deliberately remains a *rooster* laying golden eggs, as written. Source alternates 奥莉薇 / 艾莉薇 for Olivia. Chinese 3335 calls the overperforming church **No. 128** although context says **No. 177**. Chinese 3337 changes 凯莱布 to 凯莱特 once and calls his church **No. 182** after prior **No. 181**. Chinese 3327 calls Adam’s duel spirit Tier Eight, later Tier Seven. Chinese 3340 says 圣庭神殿 after identifying the site as 圣灵神殿. These appear to be source-side slips; preserve printed plot values or normalize unmistakable identity errors while documenting them.
+
+**Release:** V65 includes **21 new HTML chapters 3319–3339**, patched English ch3318 Next, cumulative `index.html`, `chapters.js`, and `AFK_Translation_Glossary.md`; cumulative index English 2000–3339 (**1,340 chapters**). Source/English paragraph total **1,854/1,854**. Reader dark CSS and JavaScript are unchanged.

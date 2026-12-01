@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3333 — Authority | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3318" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3332_Letter_of_Commendation.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3333_Authority.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3333_Authority.html">3333 · Authority</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3334_Making_Use.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3333">
+<div class="chapter-num">Chapter 3333</div><h2 class="chapter-title">Authority</h2>
+<p class="source-identity">From Chinese Chapter 3334 · 权限</p>
+<article class="prose"><p data-reading-anchor="" id="ch3333-p001">That week, Church No. 177 had doubled its Netherworld territory while successfully reducing the density of Netherworld creatures to a safe level. The regional Church headquarters commended it for the achievement.</p><p data-reading-anchor="" id="ch3333-p002">Arnos flipped through the rest of the report, looking doubtful.</p><p data-reading-anchor="" id="ch3333-p003">Strange. They'd taken over twice as much territory and still managed to keep their creature-density index below the assessment threshold?</p><p data-reading-anchor="" id="ch3333-p004">How had that kid done it?</p><p data-reading-anchor="" id="ch3333-p005">“Where's Adam?”</p><p data-reading-anchor="" id="ch3333-p006">“Adam is still training in the Netherworld.”</p><p data-reading-anchor="" id="ch3333-p007">“Hmm…”</p><p data-reading-anchor="" id="ch3333-p008">Arnos pondered until he reached the commendation from headquarters at the end of the report. Then his lips curved upward, and he could barely contain his grin.</p><p data-reading-anchor="" id="ch3333-p009">A reward of more than thirty million points!</p><p data-reading-anchor="" id="ch3333-p010">Very well!</p><p data-reading-anchor="" id="ch3333-p011">Who cared how Adam had done it? With these points, Arnos could finally conduct several experiments he'd been planning for ages!</p><p data-reading-anchor="" id="ch3333-p012">It was exactly the money he urgently needed!</p><p data-reading-anchor="" id="ch3333-p013">“Mm. Adam has done well. Since he's so capable, leave everything to him from now on. Olivia, just keep an eye on him and report anything important to me.”</p><p data-reading-anchor="" id="ch3333-p014">With that, Arnos made a quick mark on the report. “Tell Adam this is his extra reward.”</p><p data-reading-anchor="" id="ch3333-p015">“Yes.”</p><p data-reading-anchor="" id="ch3333-p016">Olivia accepted the document respectfully, glanced at the number, and shook her head inwardly.</p><p data-reading-anchor="" id="ch3333-p017">Arnos had received more than thirty million bonus points from the Church, yet he was awarding Adam only one hundred thousand.</p><p data-reading-anchor="" id="ch3333-p018">She wondered what expression Adam would wear when he heard.</p><p data-reading-anchor="" id="ch3333-p019">“Anything else?”</p><p data-reading-anchor="" id="ch3333-p020">“Yes, there's one more matter to report.”</p><p data-reading-anchor="" id="ch3333-p021">Olivia had considered telling Arnos about Adam's recent contacts with the city lord's residence, but suspected he wouldn't care. She shook her head inwardly and said, “Adam wishes to apply for permission to trade the Church's temple territories.”</p><p data-reading-anchor="" id="ch3333-p022">“Such a trivial matter? Just authorize him,” Arnos said, waving dismissively. “Don't bother me about things like this again. Whatever permissions he needs, grant them. I need to seclude myself for research experiments, so don't disturb me unless necessary.”</p><p data-reading-anchor="" id="ch3333-p023">Olivia sighed inwardly and nodded. “Yes, Instructor.”</p><p class="scene" data-reading-anchor="" id="ch3333-p024">…</p><p data-reading-anchor="" id="ch3333-p025">The Netherworld.</p><p data-reading-anchor="" id="ch3333-p026">Vast numbers of Battle Soul Heroic Spirits fought Netherworld creatures, steadily thinning their ranks.</p><p data-reading-anchor="" id="ch3333-p027">Olivia entered through a descent passage and appeared near Adam.</p><p data-reading-anchor="" id="ch3333-p028">She had visited him several times in recent days, and every time he'd been in the Netherworld.</p><p data-reading-anchor="" id="ch3333-p029">He was clearing Netherworld creatures almost around the clock, barely stopping to sleep.</p><p data-reading-anchor="" id="ch3333-p030">Even Olivia had to admire that determination and ruthlessness.</p><p data-reading-anchor="" id="ch3333-p031">But this time, the sight before her astonished her again.</p><p data-reading-anchor="" id="ch3333-p032">A legion of Death Knights!</p><p data-reading-anchor="" id="ch3333-p033">Several hundred Netherworld Death Knights gathered into a formation in the distance and charged straight toward the Battle Soul Heroic Spirits!</p><p class="sound" data-reading-anchor="" id="ch3333-p034">“BOOM! BOOM-BOOM-BOOM!!”</p><p data-reading-anchor="" id="ch3333-p035">The knights formed a compact unit and unleashed a coordinated charge, throwing spirits aside all along their path!</p><p data-reading-anchor="" id="ch3333-p036">More Battle Soul Heroic Spirits fearlessly swarmed toward the knights, using their bodies to halt the charge and pin them down.</p><p data-reading-anchor="" id="ch3333-p037">Then spirits converged from all directions, surrounding the Death Knights and dragging both sides into a war of attrition.</p><p data-reading-anchor="" id="ch3333-p038">Olivia could clearly see bursts of golden light as Battle Soul Heroic Spirits shattered under the knights' attacks.</p><p data-reading-anchor="" id="ch3333-p039">The Death Knights were suffering too. Under the spirits' assault, black death energy poured from their bodies, and one after another began to be completely purified by sacred power.</p><p data-reading-anchor="" id="ch3333-p040">What appalling losses!</p><p data-reading-anchor="" id="ch3333-p041">Olivia was utterly stunned.</p><p data-reading-anchor="" id="ch3333-p042">For an ordinary group of Oracles, recruiting even one Battle Soul Heroic Spirit was difficult. Who would willingly expend them like this?</p><p data-reading-anchor="" id="ch3333-p043">Yet Adam stood as though nothing unusual was happening, concentrating on the battle alongside men from the city lord's residence.</p><p data-reading-anchor="" id="ch3333-p044">Adam noticed Olivia behind him and turned. “What is it?”</p><p data-reading-anchor="" id="ch3333-p045">Olivia took a deep breath. “The instructor has reviewed this week's Church report.”</p><p data-reading-anchor="" id="ch3333-p046">“Has he? What did he say?”</p><p data-reading-anchor="" id="ch3333-p047">“He said you did very well and should keep it up.” Olivia nodded and handed him the report. “He's also given you an additional one hundred thousand points. You'll continue to manage Church affairs.”</p><p data-reading-anchor="" id="ch3333-p048">Adam didn't even glance at the report. After a pause, he said, “Understood. Please thank the instructor for me.”</p><p data-reading-anchor="" id="ch3333-p049">Olivia stood motionless, unable to tell whether his flat response was sarcastic.</p><p data-reading-anchor="" id="ch3333-p050">Adam frowned when she didn't leave. “Anything else?”</p><p data-reading-anchor="" id="ch3333-p051">“Don't you care? The Church gave the instructor thirty million points and publicly praised his achievements. He might gain the Church's favor because of it. All of that should rightfully have been yours.”</p><p data-reading-anchor="" id="ch3333-p052">“I don't care.”</p><p data-reading-anchor="" id="ch3333-p053">Adam truly didn't care. He continued farming Netherworld creatures with his spirits.</p><p data-reading-anchor="" id="ch3333-p054">He could now command hundreds of Tier Eight and Tier Nine Battle Soul Heroic Spirits at once.</p><p data-reading-anchor="" id="ch3333-p055">Compared with that, Instructor Arnos was merely an ordinary Tier Seven Oracle.</p><p data-reading-anchor="" id="ch3333-p056">What was there to care about?</p><p data-reading-anchor="" id="ch3333-p057">“You…”</p><p data-reading-anchor="" id="ch3333-p058">Olivia was finding Adam harder and harder to understand. “You're doing this for advancement, aren't you? You're being naive. Becoming a full Oracle requires your instructor's recommendation. Arnos is shortsighted. To him, you're a rooster that lays golden eggs. He'll never let you leave.”</p><p data-reading-anchor="" id="ch3333-p059">“A recommendation letter?”</p><p data-reading-anchor="" id="ch3333-p060">Adam frowned slightly, then shook his head.</p><p data-reading-anchor="" id="ch3333-p061">Now that he served the God of Shadows, he could do without a recommendation letter.</p><p data-reading-anchor="" id="ch3333-p062">Olivia felt she'd said enough. Seeing that Adam remained stubbornly unmoved, she became inexplicably angry and turned to leave.</p><p data-reading-anchor="" id="ch3333-p063">“Wait.”</p><p data-reading-anchor="" id="ch3333-p064">“What?”</p><p data-reading-anchor="" id="ch3333-p065">“Territory trading. Has the instructor granted me that permission?”</p><p data-reading-anchor="" id="ch3333-p066">Olivia stared at Adam. She wanted to crack open his skull and see what was inside.</p><p data-reading-anchor="" id="ch3333-p067">Territory trading?</p><p data-reading-anchor="" id="ch3333-p068">To hell with your territory trading!</p><p data-reading-anchor="" id="ch3333-p069">Olivia took a deep breath to suppress her anger. “Why?”</p><p data-reading-anchor="" id="ch3333-p070">Adam answered earnestly, “Trading territory will let me administer the Netherworld regions more effectively and lower the overall creature density.”</p><p data-reading-anchor="" id="ch3333-p071">“You know that's not what I'm asking!”</p><p data-reading-anchor="" id="ch3333-p072">Olivia was about to lose her mind.</p><p data-reading-anchor="" id="ch3333-p073">Was Adam incapable of understanding ordinary speech?</p><p data-reading-anchor="" id="ch3333-p074">“The instructor has granted you permission. As long as the other church agrees, you can adjust the territorial boundaries yourselves. Whether they'll agree is another matter. In extreme cases, you can request arbitration from the regional Church.”</p><p data-reading-anchor="" id="ch3333-p075">“And another thing: you're drawing far too much attention. The city's other affiliated churches may turn hostile toward you. Be careful.”</p></article>
+<p class="end" data-reading-anchor="" id="ch3333-end">— End of Chapter 3333 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3334: 权限. English Chapter 3333: Authority. Narrative paragraphs: 75/75 (source/English).</li><li>Arnos receives a Church bonus of more than 30,000,000 points and gives Adam only 100,000. Olivia’s “rooster that lays golden eggs” metaphor preserves 公鸡 in the original rather than silently making it a goose.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3332_Letter_of_Commendation.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3334_Making_Use.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

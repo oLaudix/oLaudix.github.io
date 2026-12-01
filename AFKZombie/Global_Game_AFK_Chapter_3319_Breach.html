@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3319 — Breach | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3318" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3318_Church_Missions.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3319_Breach.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3319_Breach.html">3319 · Breach</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3320_Upper_Floors.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3319">
+<div class="chapter-num">Chapter 3319</div><h2 class="chapter-title">Breach</h2>
+<p class="source-identity">From Chinese Chapter 3320 · 缺口</p>
+<article class="prose"><p data-reading-anchor="" id="ch3319-p001">Adam's scalp prickled as he gazed at the gap in the seal overhead.</p><p data-reading-anchor="" id="ch3319-p002">He had considerable talent in sealing arts, but repairing a seal of this level was well beyond his abilities.</p><p data-reading-anchor="" id="ch3319-p003">Even in a safe area where he could work in peace, it would take him an entire week to finish the repairs, if he could manage them at all.</p><p data-reading-anchor="" id="ch3319-p004">And this was the Netherworld!</p><p data-reading-anchor="" id="ch3319-p005">Adam took a deep breath and forced himself to rally.</p><p data-reading-anchor="" id="ch3319-p006">What was there to fear?</p><p data-reading-anchor="" id="ch3319-p007">The God of Shadows was all-powerful!</p><p data-reading-anchor="" id="ch3319-p008">Adam stationed his Battle Soul Heroic Spirits nearby as guards and was about to take the repair materials out of his backpack.</p><p data-reading-anchor="" id="ch3319-p009">Huh?!</p><p data-reading-anchor="" id="ch3319-p010">But the materials he had just taken out floated into the air of their own accord. They separated themselves into the necessary components and rose toward the damaged part of the seal high above.</p><p class="sound" data-reading-anchor="" id="ch3319-p011">“Bzz!”</p><p data-reading-anchor="" id="ch3319-p012">What?!</p><p data-reading-anchor="" id="ch3319-p013">Adam stared upward in astonishment.</p><p data-reading-anchor="" id="ch3319-p014">Dark golden light flickered across the sky as the once-corroded, broken Sacred Chain Seal began repairing itself at a speed visible to the naked eye!</p><p data-reading-anchor="" id="ch3319-p015">What incredible speed!</p><p data-reading-anchor="" id="ch3319-p016">Even the academy dean couldn't accomplish something like this, could he?</p><p data-reading-anchor="" id="ch3319-p017">Oh no!</p><p data-reading-anchor="" id="ch3319-p018">Adam suddenly realized something and looked around.</p><p data-reading-anchor="" id="ch3319-p019">The sacred energy released during the repairs was attracting great numbers of wandering Netherworld creatures.</p><p data-reading-anchor="" id="ch3319-p020">Groups of Evil Spirit Skeletons that had been roaming the outskirts immediately began converging on them.</p><p data-reading-anchor="" id="ch3319-p021">A chill ran down Adam's spine. He raised a hand.</p><p data-reading-anchor="" id="ch3319-p022">“Go!”</p><p data-reading-anchor="" id="ch3319-p023">Six Battle Soul Heroic Spirits charged toward the surrounding Evil Spirit Skeletons.</p><p data-reading-anchor="" id="ch3319-p024">All six spirits were Tier Two, more than strong enough to crush the skeletons. They should be able to hold out for a while.</p><p data-reading-anchor="" id="ch3319-p025">Adam reassured himself silently.</p><p data-reading-anchor="" id="ch3319-p026">Huh?!</p><p data-reading-anchor="" id="ch3319-p027">But a moment later, he noticed something else was wrong.</p><p data-reading-anchor="" id="ch3319-p028">As soon as an Evil Spirit Skeleton entered a three-hundred-meter radius around him, layers of shadow chains appeared over its body.</p><p data-reading-anchor="" id="ch3319-p029">The chains held the skeletons firmly in place, preventing them from advancing another inch.</p><p data-reading-anchor="" id="ch3319-p030">Adam's heart skipped a beat.</p><p data-reading-anchor="" id="ch3319-p031">Shadow chains?</p><p data-reading-anchor="" id="ch3319-p032">Wasn't this almost exactly what had happened when he captured Heroic Spirits in the Psychic Realm?</p><p class="sound" data-reading-anchor="" id="ch3319-p033">Whoosh!</p><p data-reading-anchor="" id="ch3319-p034">The six Battle Soul Heroic Spirits rushed forward, swinging dark golden sacred swords and smashing the immobilized skeletons one after another.</p><p class="sound" data-reading-anchor="" id="ch3319-p035">“Bang! Bang, bang!!”</p><p data-reading-anchor="" id="ch3319-p036">Skeletons burst apart everywhere.</p><p data-reading-anchor="" id="ch3319-p037">The Netherworld's power brought their bones back to life, but the shadow chains still bound them in place, leaving them helpless.</p><p data-reading-anchor="" id="ch3319-p038">“Believer, stop staring. You can go back now.”</p><p data-reading-anchor="" id="ch3319-p039">Huh?</p><p data-reading-anchor="" id="ch3319-p040">Hearing a voice in his mind, Adam came to his senses and looked up again.</p><p data-reading-anchor="" id="ch3319-p041">In less than half a minute, the damaged seal overhead had been completely restored!</p><p data-reading-anchor="" id="ch3319-p042">Finished?!</p><p data-reading-anchor="" id="ch3319-p043">A seal-repair mission that normally required an entire team had been completed so easily in his hands?!</p><p data-reading-anchor="" id="ch3319-p044">Had it really taken less than five minutes from start to finish?</p><p data-reading-anchor="" id="ch3319-p045">Go!</p><p data-reading-anchor="" id="ch3319-p046">Hurry back to the temple and report!</p><p data-reading-anchor="" id="ch3319-p047">Joy surged through Adam. He hurried back toward the arrival area.</p><p data-reading-anchor="" id="ch3319-p048">Reverse Descent!</p><p data-reading-anchor="" id="ch3319-p049">The dark mist covering the sky churned again, and a beam of descent light fell from above, enveloping Adam.</p><p data-reading-anchor="" id="ch3319-p050">A moment later, Adam opened his eyes again.</p><p data-reading-anchor="" id="ch3319-p051">He was back at the center of the magic array.</p><p data-reading-anchor="" id="ch3319-p052">“Back so soon?”</p><p data-reading-anchor="" id="ch3319-p053">Not even five minutes had passed in total.</p><p data-reading-anchor="" id="ch3319-p054">The priest operating the transport passage frowned at Adam and tossed the rune back to him. “I told you not to push yourself. Go back. The array can only be opened once a day. Come again when you've gathered enough people.”</p><p data-reading-anchor="" id="ch3319-p055">Adam was too overjoyed at completing the mission to hear much of what the priest said. He took the rune and rushed to the second-floor hall to turn in his mission.</p><p data-reading-anchor="" id="ch3319-p056">He returned to the same counter to complete the formalities.</p><p data-reading-anchor="" id="ch3319-p057">Seeing Adam back so soon, the Church attendant assumed there had been a problem. She frowned. “Canceling a mission will cost you points. Are you sure you don't want to try again?”</p><p data-reading-anchor="" id="ch3319-p058">“No, that's not it. I've already completed the mission.”</p><p data-reading-anchor="" id="ch3319-p059">“Huh?!”</p><p data-reading-anchor="" id="ch3319-p060">The attendant froze.</p><p data-reading-anchor="" id="ch3319-p061">A small-team mission rated at second-stage difficulty, finished this quickly?</p><p data-reading-anchor="" id="ch3319-p062">Could that be true?</p><p data-reading-anchor="" id="ch3319-p063">She immediately activated the magic array to check conditions in the relevant Netherworld area.</p><p data-reading-anchor="" id="ch3319-p064">Huh?</p><p data-reading-anchor="" id="ch3319-p065">It really was true?</p><p data-reading-anchor="" id="ch3319-p066">The array showed that the damaged seal at the target location had been repaired. She hesitated, looked Adam up and down, and gave him a strange look.</p><p data-reading-anchor="" id="ch3319-p067">How odd.</p><p data-reading-anchor="" id="ch3319-p068">How could he have finished so fast?</p><p data-reading-anchor="" id="ch3319-p069">Had he hired someone else to complete the mission?</p><p data-reading-anchor="" id="ch3319-p070">There had been cases like that before.</p><p data-reading-anchor="" id="ch3319-p071">A young master from a wealthy family would accept a Church-issued team mission, hire a group to do it for him, and then collect the reward alone.</p><p data-reading-anchor="" id="ch3319-p072">But Adam's clothes were so ordinary that he hardly looked the type.</p><p data-reading-anchor="" id="ch3319-p073">“Mission completion confirmed. Your mission rune has been collected, and the contribution points have been credited to your personal account. You may check the balance at any time.”</p><p data-reading-anchor="" id="ch3319-p074">“Thank you!”</p><p data-reading-anchor="" id="ch3319-p075">Suppressing his excitement, Adam hurried to a self-service terminal, verified his identity, and checked his points balance in one smooth sequence.</p><p data-reading-anchor="" id="ch3319-p076">“Your current points balance is: 30,033.”</p><p data-reading-anchor="" id="ch3319-p077">Seeing more than thirty thousand contribution points on the screen, Adam clenched his sweat-soaked fist.</p><p data-reading-anchor="" id="ch3319-p078">When he woke up that morning, he had still been worrying about the examination in two days.</p><p data-reading-anchor="" id="ch3319-p079">But now?</p><p data-reading-anchor="" id="ch3319-p080">Thirty thousand contribution points had practically fallen into his lap!</p><p data-reading-anchor="" id="ch3319-p081">Compared with that, the examination in two days was nothing!</p><p data-reading-anchor="" id="ch3319-p082">With six Battle Soul Heroic Spirits, even a complete idiot could easily place in the top three!</p><p data-reading-anchor="" id="ch3319-p083">Thrilled, Adam exchanged his contribution-point balance for Divine Imprint Runes and rushed out of the temple, intending to exchange the runes for gold coins at the trading company.</p><p data-reading-anchor="" id="ch3319-p084">Zane noticed Fang Heng lost in thought and asked, “Brother Fang Heng, what's on your mind?”</p><p data-reading-anchor="" id="ch3319-p085">“Nothing much.” Fang Heng glanced at Adam. “The Battle Soul Heroic Spirits this kid controls are only Tier Two. They can't really affect Netherworld creatures. I wonder whether higher-tier spirits could destroy those creatures permanently.”</p><p data-reading-anchor="" id="ch3319-p086">“No idea. But the God Clan's power counters the Netherworld quite effectively. They probably have some way to deal with its creatures.”</p><p data-reading-anchor="" id="ch3319-p087">“Zane, I've got a pretty good idea.”</p><p data-reading-anchor="" id="ch3319-p088">Zane paused.</p><p data-reading-anchor="" id="ch3319-p089">“Huh?”</p><p class="scene" data-reading-anchor="" id="ch3319-p090">…</p><p data-reading-anchor="" id="ch3319-p091">Adam hurried back into the trading company, found a black-market merchant, and exchanged all his Divine Imprint Runes for cash. At roughly ten to one, he received three hundred thousand in total.</p><p data-reading-anchor="" id="ch3319-p092">A fortune!</p><p data-reading-anchor="" id="ch3319-p093">If an ordinary team had taken the mission, they would likely have needed three or four trips to repair the seal. After expenses, each member might have received only twenty or thirty thousand.</p><p data-reading-anchor="" id="ch3319-p094">But him?</p><p data-reading-anchor="" id="ch3319-p095">He had made three hundred thousand in barely ten minutes!</p><p data-reading-anchor="" id="ch3319-p096">Adam trembled with excitement as he received the money.</p><p data-reading-anchor="" id="ch3319-p097">Three hundred thousand was enough to pay off all his debts and still leave money to spare!</p><p data-reading-anchor="" id="ch3319-p098">His family could finally live comfortably!</p><p data-reading-anchor="" id="ch3319-p099">While Adam's thoughts ran wild, the God of Shadows's displeased voice sounded in his mind again.</p><p data-reading-anchor="" id="ch3319-p100">“Hmph! Such a country bumpkin! What's a little money like that worth?” Zane said disdainfully. “Come on. First buy some Heroic Spirit Orbs and Holy Spirit Gems, then we'll go back to the Holy Spirit Temple. We've still got plenty to do.”</p></article>
+<p class="end" data-reading-anchor="" id="ch3319-end">— End of Chapter 3319 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3320: 缺口. English Chapter 3319: Breach. Narrative paragraphs: 100/100 (source/English).</li><li>Adam’s repaired overhead seal is in the Netherworld; the sealed environment and the Psychic Realm remain separate. The 30,033 account balance and 300,000 cash exchange are retained exactly as printed.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3318_Church_Missions.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3320_Upper_Floors.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>
