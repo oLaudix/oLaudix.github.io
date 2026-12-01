@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3145 — Tactical Squads | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3145">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3144_Frontal_Assault.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3145_Tactical_Squads.html"><option value="Global_Game_AFK_Chapter_3145_Tactical_Squads.html" selected>3145 · Tactical Squads</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3146_Freezing.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3145" data-reading-anchor>
+<div class="chapter-num">Chapter 3145</div><h2 class="chapter-title">Tactical Squads</h2>
+<p class="source-identity">From Chinese Chapter 3146 · 战术小队</p>
+<article class="prose">
+<p data-reading-anchor id="ch3145-p001">The tactical squads&#x27; injection weapons could drastically weaken the Zerg&#x27;s attributes for a short time and even severely suppress their ability to revive!</p>
+<p data-reading-anchor id="ch3145-p002">&quot;Pfft! Pfft, pfft!&quot;</p>
+<p data-reading-anchor id="ch3145-p003">Needles fired from the injection guns pierced the front-row Lickers, delivering their drugs. The creatures&#x27; movement speed visibly plummeted.</p>
+<p data-reading-anchor id="ch3145-p004">Excellent! The drugs were working beautifully!</p>
+<p data-reading-anchor id="ch3145-p005">Granville had only just begun to feel excited when a crew member beside him spoke quietly. &quot;Captain, we&#x27;re detecting unusual biological signatures. They&#x27;re coming from above!&quot;</p>
+<p data-reading-anchor id="ch3145-p006">&quot;Look! What are those?&quot;</p>
+<p data-reading-anchor id="ch3145-p007">Everyone instinctively turned toward the distant sky beyond the windows. Enormous brown creatures were emerging into view and rapidly approaching the ships.</p>
+<p data-reading-anchor id="ch3145-p008">Hmm? Those were...</p>
+<p data-reading-anchor id="ch3145-p009">Surprise flashed across Granville&#x27;s face.</p>
+<p data-reading-anchor id="ch3145-p010">What?</p>
+<p data-reading-anchor id="ch3145-p011">He&#x27;d never seen creatures like these before.</p>
+<p data-reading-anchor id="ch3145-p012">The large flying beasts were bulky and constantly emitted black mist. Through binoculars, he could see that their enormous frames were made of bone—and what looked like skin covering those bones was actually a dense layer of deployed Zerg!</p>
+<p data-reading-anchor id="ch3145-p013">&quot;Whoosh! Whoosh!&quot;</p>
+<p data-reading-anchor id="ch3145-p014">The bone dragons roared overhead with countless Lickers attached to them, forming enormous airborne combat platforms. They unleashed a concentrated bombardment on the troops below.</p>
+<p data-reading-anchor id="ch3145-p015">Granville frowned deeply at the sight of these bizarre flying creatures.</p>
+<p data-reading-anchor id="ch3145-p016">&quot;Those must be the vampires mentioned in the briefing.&quot;</p>
+<p data-reading-anchor id="ch3145-p017">Bat-shaped vampires circled the bone dragons overhead. From time to time, they shifted into human form to hurl volleys of blood-red explosive projectiles at the tactical squads, then transformed back into bats and resumed flying alongside the dragons.</p>
+<p data-reading-anchor id="ch3145-p018">Blood-red bombs, corrosive dragon breath, and volleys of biological artillery rained down on the allied tactical squads.</p>
+<p data-reading-anchor id="ch3145-p019">After several rounds of aerial bombardment, the energy reserves of the combat suits worn by several weaker squads dropped sharply, and casualties soon followed.</p>
+<p data-reading-anchor id="ch3145-p020">Meanwhile, an apparently endless horde of Lickers kept surging toward the ships from the front.</p>
+<p data-reading-anchor id="ch3145-p021">&quot;This is bad! Fall back!&quot;</p>
+<p data-reading-anchor id="ch3145-p022">Nilant, the captain of a tactical squad on the outer edge, had just ordered his people to retreat when he noticed something wrong. Something seemed to have wrapped around his feet.</p>
+<p data-reading-anchor id="ch3145-p023">Huh? What now?</p>
+<p data-reading-anchor id="ch3145-p024">&quot;Hiss, hisssss...&quot;</p>
+<p data-reading-anchor id="ch3145-p025">The vines beneath their boots suddenly came alive, coiling madly around the tactical squad&#x27;s legs!</p>
+<p data-reading-anchor id="ch3145-p026">&quot;Fuck! There&#x27;s something wrong with these vines!&quot;</p>
+<p data-reading-anchor id="ch3145-p027">&quot;Everyone, watch out! Don&#x27;t let them near you!&quot;</p>
+<p data-reading-anchor id="ch3145-p028">Nilant shouted a warning immediately, but it was already too late. The vines that had seemed harmless against the ground revealed their terrifying nature, racing in from all directions until there was nowhere left for the squad to dodge!</p>
+<p data-reading-anchor id="ch3145-p029">&quot;Damn it! Use the enhanced focused flamethrowers!&quot;</p>
+<p data-reading-anchor id="ch3145-p030">The squad members switched weapons and sprayed flames into the advancing vines.</p>
+<p data-reading-anchor id="ch3145-p031">Fire was Abe Akaya&#x27;s weakness. Threatened by the flamethrowers, the vines finally shrank back and stopped advancing.</p>
+<p data-reading-anchor id="ch3145-p032">Nilant held the trigger down without letting go, cold sweat beading on his forehead.</p>
+<p data-reading-anchor id="ch3145-p033">They were finished.</p>
+<p data-reading-anchor id="ch3145-p034">The vines clearly feared fire and couldn&#x27;t advance for the moment, but they surrounded the squad on every side. There was no way out.</p>
+<p data-reading-anchor id="ch3145-p035">Whenever the focused flames weakened even slightly, the vines surged toward them like things gone mad.</p>
+<p data-reading-anchor id="ch3145-p036">What could they do!?</p>
+<p data-reading-anchor id="ch3145-p037">The focused flamethrowers didn&#x27;t carry enough energy to sustain this kind of full-power firing.</p>
+<p data-reading-anchor id="ch3145-p038">The other squad members had realized it too. Sweat covered their foreheads as they anxiously looked toward Nilant.</p>
+<p data-reading-anchor id="ch3145-p039">Nilant glanced desperately at the ships behind them, wondering whether reinforcements might come. Just then, his electronic defense system sounded a warning in his ear.</p>
+<p data-reading-anchor id="ch3145-p040">Lines of text appeared on his visor display.</p>
+<p data-reading-anchor id="ch3145-p041">&quot;Warning! Your protective suit has been breached at the right ankle. The current environment presents a potential risk of Ouroboros Seed viral infection. Return to your ship immediately for a safety inspection and replace your protective suit.&quot;</p>
+<p data-reading-anchor id="ch3145-p042">&quot;Huh?&quot;</p>
+<p data-reading-anchor id="ch3145-p043">Nilant&#x27;s heart lurched. He immediately looked down at his right leg.</p>
+<p data-reading-anchor id="ch3145-p044">Not good!</p>
+<p data-reading-anchor id="ch3145-p045">At some point, slender vines had wrapped around his right foot.</p>
+<p data-reading-anchor id="ch3145-p046">&quot;Die!&quot;</p>
+<p data-reading-anchor id="ch3145-p047">Cursing, Nilant drew his high-frequency energy beam sword and slashed viciously at the vines around his foot!</p>
+<p data-reading-anchor id="ch3145-p048">&quot;Sss!&quot;</p>
+<p data-reading-anchor id="ch3145-p049">The energy blade cut through the vines as easily as chopping vegetables.</p>
+<p data-reading-anchor id="ch3145-p050">His foot came free, but Nilant suddenly found that his leg had lost its strength. He stumbled forward.</p>
+<p data-reading-anchor id="ch3145-p051">What!?</p>
+<p data-reading-anchor id="ch3145-p052">He looked down again.</p>
+<p data-reading-anchor id="ch3145-p053">He had cut the vines, but pieces of them were still wound around his foot.</p>
+<p data-reading-anchor id="ch3145-p054">When Nilant examined them more closely, a chill shot down his spine.</p>
+<p data-reading-anchor id="ch3145-p055">What the hell!</p>
+<p data-reading-anchor id="ch3145-p056">The vines were covered with countless tiny thorns. They had pierced his protective suit and buried themselves deep in his leg, clinging to his foot.</p>
+<p data-reading-anchor id="ch3145-p057">The vines were greedily sucking his blood!</p>
+<p data-reading-anchor id="ch3145-p058">The thorns must have had some kind of numbing effect, because he hadn&#x27;t felt any pain at all!</p>
+<p data-reading-anchor id="ch3145-p059">He looked up again. In that brief moment, the vines had tightly ensnared all his teammates as well.</p>
+<p data-reading-anchor id="ch3145-p060">Once caught, the squad members rapidly lost the ability to move and toppled over. More vines surged forward, wrapping around them one by one until they disappeared beneath layers of growth and became nourishment for the plants!</p>
+<p data-reading-anchor id="ch3145-p061">&quot;Get away! All of you, get away!&quot;</p>
+<p data-reading-anchor id="ch3145-p062">Overwhelmed by terror, Nilant lost all reason. He screamed and held down his flamethrower&#x27;s trigger, sweeping it wildly around himself.</p>
+<p data-reading-anchor id="ch3145-p063">&quot;Hiss! Hisssss!&quot;</p>
+<p data-reading-anchor id="ch3145-p064">The vines quickly found a gap in the flames, slipped around behind him, and climbed over his body. Layers of vines swallowed him and drained him dry.</p>
+<p data-reading-anchor id="ch3145-p065">A tense silence fell over the crews of the nearby starships.</p>
+<p data-reading-anchor id="ch3145-p066">Who could have imagined that the unremarkable vines on the ice could be so deadly!?</p>
+<p data-reading-anchor id="ch3145-p067">In less than two minutes, the tactical squads had suffered heavy casualties.</p>
+<p data-reading-anchor id="ch3145-p068">&quot;Quick! All squads, retreat immediately! Use your flamethrowers to destroy the vines! Don&#x27;t let them entangle you!&quot;</p>
+<p data-reading-anchor id="ch3145-p069">Almost simultaneously, the vines within the ships&#x27; defensive barriers began to mutate too. Dense roots twisted into spiral spikes and struck furiously at the energy shields around the vessels!</p>
+<p data-reading-anchor id="ch3145-p070">The vines that had previously lain motionless across the ground also spread rapidly toward the starships, climbing over their defensive barriers.</p>
+<p data-reading-anchor id="ch3145-p071">&quot;Report! The ships are under attack! Shield energy is dropping!&quot;</p>
+<p data-reading-anchor id="ch3145-p072">A chill crept down Granville&#x27;s back.</p>
+<p data-reading-anchor id="ch3145-p073">He&#x27;d prepared for the Ouroboros swarm and the vampires, but not enormous flying creatures or vines covering an entire planet!</p>
+<p data-reading-anchor id="ch3145-p074">Together, those three forces attacked from every direction and at every altitude. The fleet had never encountered a battlefield like this, and the crews were thrown into confusion.</p>
+<p data-reading-anchor id="ch3145-p075">&quot;Report! The vines possess a special ability! They can cling to energy shields and absorb their power! This is bad—the energy reserves are dropping fast!&quot;</p>
+<p data-reading-anchor id="ch3145-p076">The ship&#x27;s operator was drenched in sweat.</p>
+<p data-reading-anchor id="ch3145-p077">The roots&#x27; piercing attacks were powerful, but still within tolerable limits. The strange vines were far worse. Once they latched onto a barrier, the ship&#x27;s energy plummeted in enormous chunks.</p>
+<p data-reading-anchor id="ch3145-p078">&quot;Hmph. Time to act.&quot;</p>
+<p data-reading-anchor id="ch3145-p079">The Blue Lizard Clan elder gave a slight nod to several of his clansmen.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3145-end">— End of Chapter 3145 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3146: 战术小队. English Chapter 3145: Tactical Squads. Narrative paragraphs: 79/79 (source/English).</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3144_Frontal_Assault.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3146_Freezing.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

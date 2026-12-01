@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3244 — The Next Step | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3244">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3243_Dismantle.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3244_The_Next_Step.html"><option value="Global_Game_AFK_Chapter_3244_The_Next_Step.html" selected>3244 · The Next Step</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3245_An_Unpleasant_Turn.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3244" data-reading-anchor>
+<div class="chapter-num">Chapter 3244</div><h2 class="chapter-title">The Next Step</h2>
+<p class="source-identity">From Chinese Chapter 3245 · 下一步</p>
+<article class="prose">
+<p data-reading-anchor id="ch3244-p001">“Well? What do you think?”</p>
+<p data-reading-anchor id="ch3244-p002">“It's similar to the prismatic attack arrays we dismantled earlier. Essentially, it's a spatial-jump security system with teleportation functions. This is a basic model, missing several specialized components, so its transmission efficiency is quite poor.”</p>
+<p data-reading-anchor id="ch3244-p003">Fang Heng wasn't interested in how it worked. “Can you improve that efficiency?”</p>
+<p data-reading-anchor id="ch3244-p004">“No.” Qiu Yaokang shook his head. “We lack the technology to manufacture the components. We could substitute parts from the advanced attack arrays we obtained earlier to improve individual units.”</p>
+<p data-reading-anchor id="ch3244-p005">“Of course, if your goal is to farm monsters...”</p>
+<p data-reading-anchor id="ch3244-p006">Qiu Yaokang paused and rubbed his chin. “The biggest limitation is its power supply. I can modify the power input so we provide the energy ourselves. Then we can remove the prism's defensive mechanisms and self-diagnostic systems, reducing consumption and directing all available power toward teleporting more machines here.”</p>
+<p data-reading-anchor id="ch3244-p007">“But given enough time, the remote control center might notice the abnormal signals.”</p>
+<p data-reading-anchor id="ch3244-p008">“To take it further, if we can decode the Kinsfolk's remote-control parameters, we might block transmissions of certain unit models and feed false signals to headquarters, making them misjudge the battlefield...”</p>
+<p data-reading-anchor id="ch3244-p009">Kappa and the surrounding Vampires listened with strange expressions.</p>
+<p data-reading-anchor id="ch3244-p010">Good grief. As expected of Boss Fang's companion! They didn't understand half of Qiu Yaokang's explanation, but it sounded like he was about to make complete fools of the Kinsfolk.</p>
+<p data-reading-anchor id="ch3244-p011">Fang Heng's eyes shone brighter and brighter. As expected of Boss Qiu!</p>
+<p data-reading-anchor id="ch3244-p012">“Can you actually do it?”</p>
+<p data-reading-anchor id="ch3244-p013">“It's not difficult. Give me some time to test it.” Qiu Yaokang shrugged. “And if you want to farm efficiently, you'll need to dismantle more intact prismatic defense arrays for me.”</p>
+<p data-reading-anchor id="ch3244-p014">“No problem!”</p>
+<p data-reading-anchor id="ch3244-p015">...</p>
+<p data-reading-anchor id="ch3244-p016">The following day.</p>
+<p data-reading-anchor id="ch3244-p017">After a full night of Qiu Yaokang's modifications, the Kinsfolk's prismatic defense teleportation device lit up again.</p>
+<p data-reading-anchor id="ch3244-p018">He'd worked through the night, changing the system to operate entirely on demand, connecting it to an external power supply, and even adding a small remote control.</p>
+<p data-reading-anchor id="ch3244-p019">“Let's begin.”</p>
+<p data-reading-anchor id="ch3244-p020">Qiu Yaokang pressed the switch.</p>
+<p data-reading-anchor id="ch3244-p021">“Click.”</p>
+<p data-reading-anchor id="ch3244-p022">The array activated. Specks of spatial light appeared outside the defensive perimeter, and dense ranks of Kinsfolk mechanical creatures almost instantly began jumping through the portal!</p>
+<p data-reading-anchor id="ch3244-p023">Its transport efficiency had increased by more than tenfold!</p>
+<p data-reading-anchor id="ch3244-p024">The Lickers gathered around the tower immediately pounced on the arriving machines and tore them apart.</p>
+<p data-reading-anchor id="ch3244-p025">“Gulp...”</p>
+<p data-reading-anchor id="ch3244-p026">Aboard a nearby ship, the Noel Clan observers swallowed nervously as they watched.</p>
+<p data-reading-anchor id="ch3244-p027">These Vampires were terrifying.</p>
+<p data-reading-anchor id="ch3244-p028">Who would even think of doing something like this?</p>
+<p data-reading-anchor id="ch3244-p029">“God Qiu! You really are a genius!”</p>
+<p data-reading-anchor id="ch3244-p030">Fang Heng excitedly patted Qiu Yaokang's shoulder, reminded of their early days fighting alongside one another in the game.</p>
+<p data-reading-anchor id="ch3244-p031">“It's very simple.”</p>
+<p data-reading-anchor id="ch3244-p032">Qiu Yaokang shrugged.</p>
+<p data-reading-anchor id="ch3244-p033">He still couldn't understand why such a trivial modification excited them so much.</p>
+<p data-reading-anchor id="ch3244-p034">“Next, I'll adjust the auxiliary prismatic systems to make it harder for the central controller to detect abnormalities. Naturally, if it has self-diagnostics and someone examines the data carefully, they'll still notice discrepancies. I can't say how long this will last.”</p>
+<p data-reading-anchor id="ch3244-p035">“That's fine.”</p>
+<p data-reading-anchor id="ch3244-p036">Fang Heng waved it off.</p>
+<p data-reading-anchor id="ch3244-p037">The Kinsfolk were busy fighting the Ouroboros Seed. They had no time for detailed data inspections.</p>
+<p data-reading-anchor id="ch3244-p038">Farm first!</p>
+<p data-reading-anchor id="ch3244-p039">While the Kinsfolk were rushing around putting out fires, he'd farm as many points as possible.</p>
+<p data-reading-anchor id="ch3244-p040">Next he needed to find and modify more of their prismatic defense arrays!</p>
+<p data-reading-anchor id="ch3244-p041">A wrench appeared in his hand, and Fang Heng sped toward another nearby prismatic tower.</p>
+<p data-reading-anchor id="ch3244-p042">He worked relentlessly for more than ten hours.</p>
+<p data-reading-anchor id="ch3244-p043">More than 120 Kinsfolk defense teleportation towers across the planet were dismantled and then rebuilt together in a large open area.</p>
+<p data-reading-anchor id="ch3244-p044">Countless Lickers surrounded the towers. Whenever new Kinsfolk machines appeared, they immediately attacked, farming Main God Points in an endless cycle.</p>
+<p data-reading-anchor id="ch3244-p045">After several more hours of Qiu Yaokang's fine-tuning, the automated AFK Main God Points farm was a success.</p>
+<p data-reading-anchor id="ch3244-p046">With points flowing in continuously, Fang Heng's depleted reserves began recovering. He spent them on additional Black Mist Pillars, traveling between planets to accelerate the quest's completion.</p>
+<p data-reading-anchor id="ch3244-p047">...</p>
+<p data-reading-anchor id="ch3244-p048">Two days later.</p>
+<p data-reading-anchor id="ch3244-p049">Fang Heng finished another round of converting Nature energy.</p>
+<p data-reading-anchor id="ch3244-p050">Game notifications flooded his vision.</p>
+<p data-reading-anchor id="ch3244-p051">[Hint: Tutorial quest completed—Black Mist Expansion (Death Realm), Stage Three. Rewards: Highest-grade Dimensional Crystal Cores ×5; Main God Points ×5,000,000.]</p>
+<p data-reading-anchor id="ch3244-p052">[Hint: Tutorial quest triggered—Black Mist Expansion (Death Realm), Stage Four.]</p>
+<p data-reading-anchor id="ch3244-p053">Current objective: Select a world completely infected by Black Mist and absorb all its dimensional power.</p>
+<p data-reading-anchor id="ch3244-p054">Stage reward: Highest-grade Dimensional Crystal Cores ×5; Uncondensed Netherworld Stone ×1.</p>
+<p data-reading-anchor id="ch3244-p055">Quest completed.</p>
+<p data-reading-anchor id="ch3244-p056">Five more Dimensional Crystal Cores appeared in his backpack.</p>
+<p data-reading-anchor id="ch3244-p057">Excellent stuff!</p>
+<p data-reading-anchor id="ch3244-p058">These near-perfect cores were superior to every core he'd found in the Tree Domain. In his estimation, they could completely drain the dimensional energy of at least five large worlds!</p>
+<p data-reading-anchor id="ch3244-p059">Huh?</p>
+<p data-reading-anchor id="ch3244-p060">Fang Heng looked at the new quest again, puzzled.</p>
+<p data-reading-anchor id="ch3244-p061">What was a Netherworld Stone?</p>
+<p data-reading-anchor id="ch3244-p062">And the next task actually required him to drain an entire planet dry?</p>
+<p data-reading-anchor id="ch3244-p063">He frowned.</p>
+<p data-reading-anchor id="ch3244-p064">Just what was this so-called tutorial trying to lead him toward?</p>
+<p data-reading-anchor id="ch3244-p065">Whatever.</p>
+<p data-reading-anchor id="ch3244-p066">The region was enormous. Absorbing a few planets wouldn't make much difference.</p>
+<p data-reading-anchor id="ch3244-p067">And the quest offered another five highest-grade Dimensional Crystal Cores.</p>
+<p data-reading-anchor id="ch3244-p068">He had no reason to pass that up.</p>
+<p data-reading-anchor id="ch3244-p069">Of course, the planets were also intermediate nodes in his wormhole network. He would have to choose some near the outskirts to absorb.</p>
+<p data-reading-anchor id="ch3244-p070">After considering his options, Fang Heng summoned Alec.</p>
+<p data-reading-anchor id="ch3244-p071">“Alec, gather the Elders' Council. I need to set up a dimensional absorption array.”</p>
+<p data-reading-anchor id="ch3244-p072">“Yes!”</p>
+<p data-reading-anchor id="ch3244-p073">...</p>
+<p data-reading-anchor id="ch3244-p074">Half a month later, at the Noel Clan.</p>
+<p data-reading-anchor id="ch3244-p075">News that the Vampires were absorbing world energy with a special technique—and had already destroyed more than forty planets—caused considerable alarm among the Noel Clan.</p>
+<p data-reading-anchor id="ch3244-p076">The Vampires were stripping the place bare!</p>
+<p data-reading-anchor id="ch3244-p077">As if the ore weren't enough, they could even absorb a world's dimensional power?</p>
+<p data-reading-anchor id="ch3244-p078">And they did it at a terrifying pace.</p>
+<p data-reading-anchor id="ch3244-p079">Rumor had it they could drain a small planet completely in just three hours.</p>
+<p data-reading-anchor id="ch3244-p080">The Noel Clan possessed similar techniques, but using them was enormously costly, and absorbing a planet's power generally took years.</p>
+<p data-reading-anchor id="ch3244-p081">Had things gotten out of hand?</p>
+<p data-reading-anchor id="ch3244-p082">The clan's leaders felt something was wrong and called an internal meeting.</p>
+<p data-reading-anchor id="ch3244-p083">Was it possible they'd helped cultivate a monster?</p>
+<p data-reading-anchor id="ch3244-p084">But on reflection, even if they hadn't cooperated with the Vampires, wouldn't those Vampires have found other planets to absorb anyway?</p>
+<p data-reading-anchor id="ch3244-p085">The leaders were still debating what to do when someone knocked on the council chamber door.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3244-end">— End of Chapter 3244 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3245: 下一步. English Chapter 3244: The Next Step. Narrative paragraphs: 85/85 (source/English).</li><li>The modified prismatic towers transport over 10 times as many machines. More than 120 towers are moved into one farming zone.</li><li>The source writes 半个月天后 (“half a month days later”); English treats this as the intended half-month time skip. Stage Three: 500W = 5,000,000 points.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3243_Dismantle.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3245_An_Unpleasant_Turn.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

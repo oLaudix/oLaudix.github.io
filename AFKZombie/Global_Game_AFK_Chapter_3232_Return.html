@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3232 — Return | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3232">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3231_Withdrawal.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3232_Return.html"><option value="Global_Game_AFK_Chapter_3232_Return.html" selected>3232 · Return</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3233_Training.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3232" data-reading-anchor>
+<div class="chapter-num">Chapter 3232</div><h2 class="chapter-title">Return</h2>
+<p class="source-identity">From Chinese Chapter 3233 · 返回</p>
+<article class="prose">
+<p data-reading-anchor id="ch3232-p001">Fang Heng closed his eyes and assessed the changes in his body.</p>
+<p data-reading-anchor id="ch3232-p002">As the Clan of Evil's medicine wore off, his strength was fading rapidly. He faced a long period of weakened mental power afterward.</p>
+<p data-reading-anchor id="ch3232-p003">His mental strength was currently only one-tenth of its peak.</p>
+<p data-reading-anchor id="ch3232-p004">And it recovered extremely slowly.</p>
+<p data-reading-anchor id="ch3232-p005">These were all side effects of the medicine.</p>
+<p data-reading-anchor id="ch3232-p006">According to Wu Yi, they lingered for a long time. Ordinary people needed one to two months to recover fully.</p>
+<p data-reading-anchor id="ch3232-p007">At least the medicine caused no permanent damage.</p>
+<p data-reading-anchor id="ch3232-p008">Fang Heng turned to Zane and nodded. “Zane, our agreement is fulfilled. You're free to go. I hope we won't become enemies in the future.”</p>
+<p data-reading-anchor id="ch3232-p009">Zane opened his mouth. *I certainly don't want to be your enemy.*</p>
+<p data-reading-anchor id="ch3232-p010">The outer universe was far too dangerous. His original body had died there under mysterious circumstances, and his avatar had been sealed away for years. Now he'd awakened only to encounter a monster like Fang Heng.</p>
+<p data-reading-anchor id="ch3232-p011">He'd better flee back to the Endless Void and hide.</p>
+<p data-reading-anchor id="ch3232-p012">Whoever had talked him into venturing outside to collect faith in the first place had sold him a terrible lie.</p>
+<p data-reading-anchor id="ch3232-p013">“Of course, my friend! Believe me, our interests won't clash. I'm heading back to my Endless Void. If you ever visit, I'll gladly show you around.”</p>
+<p data-reading-anchor id="ch3232-p014">Zane laughed, though he didn't truly expect such a visit. His form dissolved into a hazy shadow and vanished from Fang Heng's sight.</p>
+<p data-reading-anchor id="ch3232-p015">“Abe Akaya.”</p>
+<p data-reading-anchor id="ch3232-p016">Only after Zane had disappeared completely did Fang Heng turn toward the summoning array in the corner.</p>
+<p data-reading-anchor id="ch3232-p017">Through his mental link with Abe Akaya, he could tell that its teleportation gate on the white planet had been destroyed completely.</p>
+<p data-reading-anchor id="ch3232-p018">Abe Akaya hadn't stayed to the very end, so it couldn't tell whether the Kinsfolk had escaped with the divine remains.</p>
+<p data-reading-anchor id="ch3232-p019">But Fang Heng's Vampire mark hadn't been removed.</p>
+<p data-reading-anchor id="ch3232-p020">He sensed the God Clan body moving rapidly toward the outer star region, then stopping after a while. Its new position seemed to match the research institute he'd visited before.</p>
+<p data-reading-anchor id="ch3232-p021">Most likely the Kinsfolk had recovered the remains and taken them back.</p>
+<p data-reading-anchor id="ch3232-p022">What a shame he was so weakened. Otherwise, he'd have turned his horse around and charged right back for another attack.</p>
+<p data-reading-anchor id="ch3232-p023">No hurry!</p>
+<p data-reading-anchor id="ch3232-p024">The body was practically an empty shell now. It was of little use to him, so why not leave it with the Kinsfolk? Once they'd nursed it back to health, he could steal it again!</p>
+<p data-reading-anchor id="ch3232-p025">After considering his options, Fang Heng decided to return to the Seven Realms Martial Capital.</p>
+<p data-reading-anchor id="ch3232-p026">With nothing pressing to do, he might as well resume his training there!</p>
+<p data-reading-anchor id="ch3232-p027">The Seven Realms Martial Capital had unparalleled training resources. Besides, with the entire region in turmoil, the Kinsfolk probably had too much on their hands to track him down.</p>
+<p data-reading-anchor id="ch3232-p028">With that in mind, Fang Heng entered the teleportation passage and returned.</p>
+<p class="scene" data-reading-anchor id="ch3232-p029">...</p>
+<p data-reading-anchor id="ch3232-p030">The Kinsfolk.</p>
+<p data-reading-anchor id="ch3232-p031">Under relentless attacks from innumerable insects, the Kinsfolk's high-level warriors paid a terrible price but eventually carved a bloody path to freedom. After killing several Ouroboros Seed Newborns in desperate combat, they forcibly warped back to the research institute with the divine remains.</p>
+<p data-reading-anchor id="ch3232-p032">The institute immediately began a detailed examination.</p>
+<p data-reading-anchor id="ch3232-p033">The results stunned the Kinsfolk.</p>
+<p data-reading-anchor id="ch3232-p034">All the blood appeared to have been drained from the body, leaving it like a desiccated corpse.</p>
+<p data-reading-anchor id="ch3232-p035">More shocking still, the Eye of God was missing!</p>
+<p data-reading-anchor id="ch3232-p036">What kind of power could accomplish that?</p>
+<p data-reading-anchor id="ch3232-p037">The institute's administrator could scarcely believe the report.</p>
+<p data-reading-anchor id="ch3232-p038">Someone had actually separated the Eye of God from the divine body?</p>
+<p data-reading-anchor id="ch3232-p039">Without the eye, the body's regenerative abilities were drastically reduced. Even with its extraordinary constitution, restoring it to its previous condition would take at least a hundred years. And the missing Eye of God could never grow back!</p>
+<p data-reading-anchor id="ch3232-p040">“The Vampires! It must have been the Vampires!”</p>
+<p data-reading-anchor id="ch3232-p041">Miguel and the other warriors had nearly died recovering the body, losing most of their comrades in brutal fighting. Learning that the most valuable part of the remains had been stolen filled them with rage.</p>
+<p data-reading-anchor id="ch3232-p042">The Ouroboros Seed had never touched the body!</p>
+<p data-reading-anchor id="ch3232-p043">Only the Vampires had!</p>
+<p data-reading-anchor id="ch3232-p044">They'd recovered the remains, but continuing the Heliom research would now be extremely difficult. The Kinsfolk weren't even certain they could extract enough material from the near-dead body to produce the medicine keeping their modified warriors alive.</p>
+<p data-reading-anchor id="ch3232-p045">“You've all worked hard. This matter has been reported to the Kinsfolk leadership. We will spare no effort to investigate the missing Eye of God...”</p>
+<p data-reading-anchor id="ch3232-p046">The administrator nodded to the warriors through a screen. “As for the stabilizing medicine, the body is badly damaged but not completely dead. We should find a solution. Please don't worry unduly...”</p>
+<p data-reading-anchor id="ch3232-p047">At that moment, piercing alarms rang throughout the control room.</p>
+<p data-reading-anchor id="ch3232-p048">The administrator frowned and looked aside.</p>
+<p data-reading-anchor id="ch3232-p049">“It's the Ouroboros Seed!”</p>
+<p data-reading-anchor id="ch3232-p050">Seeing the readings, an operator blanched. “Administrator! We've detected an even higher-level Ouroboros Seed signal. Its intensity has reached the maximum our instruments can measure!”</p>
+<p data-reading-anchor id="ch3232-p051">Sweat poured down the researchers' faces.</p>
+<p data-reading-anchor id="ch3232-p052">They had never seen an Ouroboros Seed signal that exceeded their instruments' limits!</p>
+<p data-reading-anchor id="ch3232-p053">The warriors in the laboratory exchanged worried looks.</p>
+<p data-reading-anchor id="ch3232-p054">The creatures they'd just fought had been powerful enough that they'd needed to risk their lives to recover the divine remains.</p>
+<p data-reading-anchor id="ch3232-p055">And now more were coming?</p>
+<p data-reading-anchor id="ch3232-p056">Even stronger ones?</p>
+<p data-reading-anchor id="ch3232-p057">On the other side of the screen, the administrator said gravely, “It seems they're after the divine body. Protect it. Prepare to evacuate first.”</p>
+<p data-reading-anchor id="ch3232-p058">“Understood!”</p>
+<p class="scene" data-reading-anchor id="ch3232-p059">...</p>
+<p data-reading-anchor id="ch3232-p060">The Seven Realms Martial Capital.</p>
+<p data-reading-anchor id="ch3232-p061">The Noel Clan believed Fang Heng had died when the planet exploded.</p>
+<p data-reading-anchor id="ch3232-p062">But after resting for two days, Fang Heng returned to a basement in the Seven Realms Martial Capital through Abe Akaya's teleportation gate.</p>
+<p data-reading-anchor id="ch3232-p063">Only then did he learn from the news that the Noel Clan and the Kinsfolk had suffered a major falling-out and cut off all communication.</p>
+<p data-reading-anchor id="ch3232-p064">The outside insect threat prevented open conflict, but the two races had entered a cold war.</p>
+<p data-reading-anchor id="ch3232-p065">Information about the divine remains, meanwhile, remained tightly guarded by the Kinsfolk. Not a whisper had leaked out.</p>
+<p data-reading-anchor id="ch3232-p066">In that case...</p>
+<p data-reading-anchor id="ch3232-p067">Onward!</p>
+<p data-reading-anchor id="ch3232-p068">Time to train!</p>
+<p data-reading-anchor id="ch3232-p069">Fang Heng sent Anxi a message saying he'd returned to the Seven Realms Martial Capital. Then he summoned Abe Akaya and settled back into the basement to train.</p>
+<p data-reading-anchor id="ch3232-p070">His mental power had been greatly reduced by the Clan of Evil's medicine, but his Qi ability was unaffected. He could still use Qi to convert energy into mental power.</p>
+<p data-reading-anchor id="ch3232-p071">The moment he began absorbing the surrounding energy, he felt an entirely different sensation.</p>
+<p data-reading-anchor id="ch3232-p072">The laws around him were perfectly clear, and natural energy flowed smoothly into his body before swiftly being converted into Qi.</p>
+<p data-reading-anchor id="ch3232-p073">His training efficiency had increased more than twentyfold!</p>
+</article>
+<p class="end" data-reading-anchor id="ch3232-end">— End of Chapter 3232 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3233: 返回. English Chapter 3232: Return. Narrative paragraphs: 73/73 (source/English).</li><li>Anxi (安茜) retains her locked spelling rather than introducing “An Qian”.</li><li>God Clan body recovery is estimated to take at least one hundred years after the Eye of God is removed; the missing eye cannot regenerate.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3231_Withdrawal.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3233_Training.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

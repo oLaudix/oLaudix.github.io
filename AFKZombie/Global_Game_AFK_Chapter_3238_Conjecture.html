@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3238 — Conjecture | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3238">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3237_The_Expert.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3238_Conjecture.html"><option value="Global_Game_AFK_Chapter_3238_Conjecture.html" selected>3238 · Conjecture</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3239_Comprehension.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3238" data-reading-anchor>
+<div class="chapter-num">Chapter 3238</div><h2 class="chapter-title">Conjecture</h2>
+<p class="source-identity">From Chinese Chapter 3239 · 猜测</p>
+<article class="prose">
+<p data-reading-anchor id="ch3238-p001">In a quiet room, the elder sat cross-legged on a cushion and nodded to Fang Heng, ready to begin the next stage of instruction.</p>
+<p data-reading-anchor id="ch3238-p002">“Fang Heng, before we start, I need to confirm your current academic level.”</p>
+<p data-reading-anchor id="ch3238-p003">“Demigod level.”</p>
+<p data-reading-anchor id="ch3238-p004">“About what I expected.”</p>
+<p data-reading-anchor id="ch3238-p005">Ambrose nodded. “At that level, you must already know something of the God Clan's secrets and the so-called domains of law.”</p>
+<p data-reading-anchor id="ch3238-p006">Fang Heng nodded again. “I've heard a little.”</p>
+<p data-reading-anchor id="ch3238-p007">“Reaching god level in an academic discipline means possessing power comparable to that of a god.”</p>
+<p data-reading-anchor id="ch3238-p008">Ambrose picked up his tea and took a small sip before continuing. “Because the races fear the God Clan, they are very careful about using power of that level.”</p>
+<p data-reading-anchor id="ch3238-p009">“Understandable.” Fang Heng paused. “Elder, I've always wondered whether there's a level beyond god-level academic studies.”</p>
+<p data-reading-anchor id="ch3238-p010">“Why do you ask?” Ambrose looked surprised, then set down his cup and shook his head. “I've never heard of such a thing. A god's power is regarded as boundless. There can be no greater power than a god's.”</p>
+<p data-reading-anchor id="ch3238-p011">“Gods are so powerful because they're born with the ability to perceive laws. We have to endure countless hardships to reach that point. What we spend our entire lives striving toward may be no more than the starting point for the God Clan.”</p>
+<p data-reading-anchor id="ch3238-p012">Fang Heng didn't argue.</p>
+<p data-reading-anchor id="ch3238-p013">God level wasn't the end.</p>
+<p data-reading-anchor id="ch3238-p014">His Necromancy, at least, had a level above godhood: Super-God level.</p>
+<p data-reading-anchor id="ch3238-p015">It seemed the Seven Realms Martial Capital's understanding stopped at god level.</p>
+<p data-reading-anchor id="ch3238-p016">He dropped the subject. “Elder, how does one break through to that level?”</p>
+<p data-reading-anchor id="ch3238-p017">“Domains.”</p>
+<p data-reading-anchor id="ch3238-p018">Ambrose looked at him. “The greatest difference between demigod and god level lies in domains. Many elite warriors begin exploring domain power while still at demigod level, but only those who master it completely have truly entered the god-level stage.”</p>
+<p data-reading-anchor id="ch3238-p019">“There is no single absolute standard. In the Noel Clan's view, a person must fully master the power of laws, influence those around them with every movement, easily shape them into a domain extending at least one kilometer, and maintain that domain for at least thirty minutes. Only by satisfying all three conditions can they be considered god level.”</p>
+<p data-reading-anchor id="ch3238-p020">Fang Heng considered this carefully.</p>
+<p data-reading-anchor id="ch3238-p021">Different academic disciplines employed laws in different ways, but the principles behind reaching god level were broadly similar: strengthen the domain's effects, expand its range and duration, and improve control over it.</p>
+<p data-reading-anchor id="ch3238-p022">The theory made sense. The real question was how to achieve it.</p>
+<p data-reading-anchor id="ch3238-p023">That was the closely guarded secret of every race's god-level scholars.</p>
+<p data-reading-anchor id="ch3238-p024">Fang Heng focused, raised his head, and cupped his hands. “Elder, I've already gained some insight into domains. How can I train to reach that level of mastery?”</p>
+<p data-reading-anchor id="ch3238-p025">“It's simple in principle. Temper your body until you can use the small world within yourself as a fulcrum for the laws. Release the laws of your inner world to influence those of the greater world, and a domain will form.”</p>
+<p data-reading-anchor id="ch3238-p026">“The Noel Clan spends years comprehending and absorbing the power of laws to temper the body. Eventually, a complete system of laws forms within it, allowing the body's inner world to act as a fulcrum that moves the laws outside, until one can command an entire domain.”</p>
+<p data-reading-anchor id="ch3238-p027">“During that process, external power gradually reshapes your body, making it more compatible with laws and domains.”</p>
+<p data-reading-anchor id="ch3238-p028">“This is the unity of heaven and man.”</p>
+<p data-reading-anchor id="ch3238-p029">Ambrose extended a finger toward Fang Heng. “You yourself become the fulcrum through which the entire domain is controlled.”</p>
+<p data-reading-anchor id="ch3238-p030">“The unity of heaven and man...”</p>
+<p data-reading-anchor id="ch3238-p031">Fang Heng murmured the words. It was as though a new landscape had opened before his eyes. He cupped his hands again. “Thank you, Elder. I think I'm beginning to understand.”</p>
+<p data-reading-anchor id="ch3238-p032">“The Noel Clan has long lifespans. Only through prolonged insight and a measure of luck have some of our people managed to reach god level.”</p>
+<p data-reading-anchor id="ch3238-p033">It sounded simple, but putting it into practice was extraordinarily difficult.</p>
+<p data-reading-anchor id="ch3238-p034">Remembering his earlier training, Fang Heng knew that much.</p>
+<p data-reading-anchor id="ch3238-p035">Otherwise, why were there so few people who had truly stepped into the realm of gods?</p>
+<p data-reading-anchor id="ch3238-p036">The idea that everyone held back merely out of fear and reverence for the gods was nothing but an excuse.</p>
+<p data-reading-anchor id="ch3238-p037">They simply couldn't do it!</p>
+<p data-reading-anchor id="ch3238-p038">Ordinary people struggled just to perceive the laws, let alone draw their power into the body, form a circulating inner world, and use that world as a fulcrum to influence the universe outside.</p>
+<p data-reading-anchor id="ch3238-p039">Every step was immensely difficult.</p>
+<p data-reading-anchor id="ch3238-p040">But Fang Heng was intrigued.</p>
+<p data-reading-anchor id="ch3238-p041">“Elder, I'd like to try.”</p>
+<p data-reading-anchor id="ch3238-p042">“By all means.”</p>
+<p data-reading-anchor id="ch3238-p043">Fang Heng nodded, closed his eyes, and concentrated on controlling his internal power.</p>
+<p data-reading-anchor id="ch3238-p044">His academic energies were stable. Under his deliberate control, his Alchemy power quickly formed a vortex like a tiny world inside him.</p>
+<p data-reading-anchor id="ch3238-p045">Then, using that inner world as the fulcrum...</p>
+<p data-reading-anchor id="ch3238-p046">Influence the outer world!</p>
+<p class="sound" data-reading-anchor id="ch3238-p047">Whoosh!</p>
+<p data-reading-anchor id="ch3238-p048">As his mental power surged, his Alchemy Domain spread outward from beneath his feet!</p>
+<p data-reading-anchor id="ch3238-p049">Surprise flashed through Ambrose's eyes.</p>
+<p data-reading-anchor id="ch3238-p050">Hm?!</p>
+<p data-reading-anchor id="ch3238-p051">What was going on with this young man? How could he perceive laws so clearly? He could deploy an academic domain almost on a whim, more smoothly than clan members who had trained for centuries!</p>
+<p data-reading-anchor id="ch3238-p052">Fang Heng began the final step.</p>
+<p data-reading-anchor id="ch3238-p053">Domain tempering! Enhancement!</p>
+<p data-reading-anchor id="ch3238-p054">He was startled too.</p>
+<p data-reading-anchor id="ch3238-p055">Once he consciously controlled the domain outside his body, the surrounding law power converged on him at a terrifying rate, rushing into his domain and strengthening its effects!</p>
+<p data-reading-anchor id="ch3238-p056">At the same time, that power continually struck and tempered his body.</p>
+<p data-reading-anchor id="ch3238-p057">With dimensional amplification and his monstrous attributes, his physical constitution had already reached an extraordinary level. Enduring that degree of tempering was no problem.</p>
+<p data-reading-anchor id="ch3238-p058">It worked!</p>
+<p data-reading-anchor id="ch3238-p059">Just like that!</p>
+<p data-reading-anchor id="ch3238-p060">And the reason he could manipulate external domain laws so easily...</p>
+<p data-reading-anchor id="ch3238-p061">It was the Eye of God and his earlier Divine Blood tempering!</p>
+<p data-reading-anchor id="ch3238-p062">Fang Heng understood at once.</p>
+<p data-reading-anchor id="ch3238-p063">Together, those enhancements had already reshaped most of his body, raising his sensitivity and compatibility with laws to an astonishing degree.</p>
+<p data-reading-anchor id="ch3238-p064">He could clearly feel the external law power tempering and changing his body.</p>
+<p class="game" data-reading-anchor id="ch3238-p065">[Hint: The player is attempting to break through the academic-level restriction...]</p>
+<p class="game" data-reading-anchor id="ch3238-p066">[Hint: The player's current academic level has not reached its maximum. The player cannot receive the advancement quest.]</p>
+<p data-reading-anchor id="ch3238-p067">Unfortunately, his Demigod-level Alchemy EXP wasn't maxed out, so he couldn't trigger the quest or see the game's academic advancement guidance.</p>
+<p data-reading-anchor id="ch3238-p068">No matter! At least this confirmed he was on the right path!</p>
+<p data-reading-anchor id="ch3238-p069">And even without a quest description, he could follow Ambrose's instructions and train on his own. As his body underwent further tempering, his control over the domain would continue to improve.</p>
+<p data-reading-anchor id="ch3238-p070">The main difference was that he couldn't see a progress bar yet.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3238-end">— End of Chapter 3238 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3239: 猜测. English Chapter 3238: Conjecture. Narrative paragraphs: 70/70 (source/English).</li><li>天人合一 is “unity of heaven and man,” preserving the original cultivation concept. The internal small world acts as the fulcrum moving the external laws.</li><li>The Noel clan’s standards for god-level domain mastery require a radius of at least one kilometer and maintenance for at least thirty minutes, along with full control of law powers.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3237_The_Expert.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3239_Comprehension.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

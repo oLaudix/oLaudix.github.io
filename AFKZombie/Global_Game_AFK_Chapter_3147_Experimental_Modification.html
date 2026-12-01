@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3147 — Experimental Modification | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3147">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3146_Freezing.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3147_Experimental_Modification.html"><option value="Global_Game_AFK_Chapter_3147_Experimental_Modification.html" selected>3147 · Experimental Modification</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3148_Ambush.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3147" data-reading-anchor>
+<div class="chapter-num">Chapter 3147</div><h2 class="chapter-title">Experimental Modification</h2>
+<p class="source-identity">From Chinese Chapter 3148 · 实验改造</p>
+<article class="prose">
+<p data-reading-anchor id="ch3147-p001">The Shadow Clan flagship.</p>
+<p data-reading-anchor id="ch3147-p002">Watching the Blue Lizard Clan turn the tide and drive back the Zerg, Captain Granville finally felt the weight lift from his chest.</p>
+<p data-reading-anchor id="ch3147-p003">Thank goodness the Kinsfolk had planned ahead and brought the Blue Lizard experts to the battle.</p>
+<p data-reading-anchor id="ch3147-p004">Granville looked through the ship&#x27;s windows, lingering fear in his eyes.</p>
+<p data-reading-anchor id="ch3147-p005">Vampires who could control both Zerg and plants?</p>
+<p data-reading-anchor id="ch3147-p006">What a terrifying race.</p>
+<p data-reading-anchor id="ch3147-p007">They&#x27;d nearly overturned his entire operation.</p>
+<p data-reading-anchor id="ch3147-p008">But what was truly frightening was the Kinsfolk&#x27;s Heliom research.</p>
+<p data-reading-anchor id="ch3147-p009">The Blue Lizard Clan had previously ranked only somewhat above average among the major races. Yet after the experimental modifications of the Heliom research program, these twenty-odd warriors had suddenly gained such extraordinary strength.</p>
+<p data-reading-anchor id="ch3147-p010">They must have reached the threshold of God-level by now, hadn&#x27;t they?</p>
+<p data-reading-anchor id="ch3147-p011">Terrifying indeed!</p>
+<p data-reading-anchor id="ch3147-p012">&quot;Captain, the flagship has completed its self-check. Parts of the hull are damaged, and the other ships have sustained damage too. We&#x27;ll need some time for repairs.&quot;</p>
+<p data-reading-anchor id="ch3147-p013">&quot;Mm.&quot;</p>
+<p data-reading-anchor id="ch3147-p014">Granville pulled his gaze away from the window and nodded. &quot;Don&#x27;t waste time. Continue assembling the prism platform while the repairs are underway. Expand reconnaissance, and stay alert in case the Zerg return. And this time, pay special attention to those vines on the ground! Report anything unusual immediately!&quot;</p>
+<p data-reading-anchor id="ch3147-p015">&quot;Yes, Captain!&quot;</p>
+<p data-reading-anchor id="ch3147-p016">Granville drew a deep breath, trying to calm himself.</p>
+<p data-reading-anchor id="ch3147-p017">It wasn&#x27;t a major problem.</p>
+<p data-reading-anchor id="ch3147-p018">They&#x27;d weathered the worst of the danger. Now they only needed to finish the prism defensive platform. After that, everything could be left to the Kinsfolk and the Blue Lizard Clan.</p>
+<p data-reading-anchor id="ch3147-p019">The vampires were troublesome opponents. Once the Prism Attack Array was built, he&#x27;d be better off getting out as quickly as possible.</p>
+<p data-reading-anchor id="ch3147-p020">But for all his caution, Granville had no idea that Fang Heng had already slipped into the fleet&#x27;s perimeter in soul form.</p>
+<p data-reading-anchor id="ch3147-p021">Rather than immediately infiltrate a ship to attack it, Fang Heng curiously watched the activity outside.</p>
+<p data-reading-anchor id="ch3147-p022">Alien transport crews were unloading large prism components from the ships, while engineers dismantled, assembled, and erected the modules.</p>
+<p data-reading-anchor id="ch3147-p023">What was all this?</p>
+<p data-reading-anchor id="ch3147-p024">They didn&#x27;t look like the prism positioning devices previously used against the Ouroboros Seed.</p>
+<p data-reading-anchor id="ch3147-p025">They looked more like modular prism defense towers.</p>
+<p data-reading-anchor id="ch3147-p026">After thinking for a moment, Fang Heng remained in soul form and approached a bear-person carrying supplies.</p>
+<p data-reading-anchor id="ch3147-p027">The burly bear-person was hauling a large crate on one shoulder toward an open staging area. After a few steps, his entire body shuddered. He slowed, stopped, and his eyes gradually lost focus.</p>
+<p data-reading-anchor id="ch3147-p028">Half a minute later, his gaze became completely vacant. Then he began walking again.</p>
+<p data-reading-anchor id="ch3147-p029">Soul Parasitism!</p>
+<p data-reading-anchor id="ch3147-p030">The difference between Fang Heng&#x27;s soul strength and the bear-person&#x27;s was enormous. Fang Heng could invade the other&#x27;s sea of consciousness and utterly crush his soul in an extremely short time.</p>
+<p data-reading-anchor id="ch3147-p031">Now the bear-person&#x27;s body moved under Fang Heng&#x27;s soul-form control, staggering forward like a walking corpse.</p>
+<p data-reading-anchor id="ch3147-p032">Not bad.</p>
+<p data-reading-anchor id="ch3147-p033">Fang Heng tested the sensation.</p>
+<p data-reading-anchor id="ch3147-p034">Soul Replacement was a special technique from a necromancy manual taught by his undead-studies teacher. It could only be mastered after reaching Grandmaster-level Necromancy. Its effect was excellent, but the success rate was extremely low, and backlash was a serious risk.</p>
+<p data-reading-anchor id="ch3147-p035">For Fang Heng, however, who had already reached Super-God-level, the success rate against a low-level opponent like this bear-person was one hundred percent.</p>
+<p data-reading-anchor id="ch3147-p036">In truth, the bear-person had already become a walking corpse.</p>
+<p data-reading-anchor id="ch3147-p037">While controlling the body through Soul Replacement, however, Fang Heng could only make it perform simple movements, such as walking. He couldn&#x27;t even make it speak.</p>
+<p data-reading-anchor id="ch3147-p038">Fortunately, the bear-person was naturally large and wore a thick protective suit. Even if his movements were unsteady, others couldn&#x27;t easily tell something was wrong.</p>
+<p data-reading-anchor id="ch3147-p039">Carrying the crate, Fang Heng walked to the machinery where the prism structure was being assembled, his eyes gleaming with interest.</p>
+<p data-reading-anchor id="ch3147-p040">Interesting!</p>
+<p data-reading-anchor id="ch3147-p041">Was this a Kinsfolk prism tower designed for teleportation?</p>
+<p data-reading-anchor id="ch3147-p042">He&#x27;d seen something similar in the game before.</p>
+<p data-reading-anchor id="ch3147-p043">Perhaps once the prism towers were completed, Kinsfolk mechanical units could arrive on the battlefield continuously through them.</p>
+<p data-reading-anchor id="ch3147-p044">&quot;What are you standing around for? Move it! What if the Zerg come back?&quot;</p>
+<p data-reading-anchor id="ch3147-p045">Fang Heng frowned as an engineer&#x27;s shout came through the suit&#x27;s helmet. &quot;You might not be afraid to die, but I am! Unload that crate already!&quot;</p>
+<p data-reading-anchor id="ch3147-p046">&quot;Mm.&quot;</p>
+<p data-reading-anchor id="ch3147-p047">Fang Heng grunted in a muffled voice and set the heavy crate down with a thud, examining the construction engineers nearby.</p>
+<p data-reading-anchor id="ch3147-p048">The Prism Attack Array had been divided into modular components for easier assembly and disassembly, greatly simplifying the construction of the prism structures.</p>
+<p data-reading-anchor id="ch3147-p049">Seeing Fang Heng standing there staring, the engineer waved him away. &quot;Go carry more modules! We&#x27;ve still got thousands of crates! Stop standing around getting in the way.&quot;</p>
+<p data-reading-anchor id="ch3147-p050">Driven off, Fang Heng had little choice but to return to the loading area.</p>
+<p data-reading-anchor id="ch3147-p051">The engineer watched his unsteady retreat and grumbled, &quot;Brainless fool. Even a transport machine would be more useful than that idiot.&quot;</p>
+<p data-reading-anchor id="ch3147-p052">Fang Heng returned to the supply depot.</p>
+<p data-reading-anchor id="ch3147-p053">Thousands of crates were stacked in the warehouse.</p>
+<p data-reading-anchor id="ch3147-p054">While no one was looking, his fingertip flickered with light and a crate of prism components vanished into his backpack.</p>
+<p data-reading-anchor id="ch3147-p055">There was still space for a few more.</p>
+<p data-reading-anchor id="ch3147-p056">Moving forward with exaggerated clumsiness, Fang Heng reached for a crate at the edge of the stack and continued until his backpack was full.</p>
+<p data-reading-anchor id="ch3147-p057">&quot;I&#x27;ll take a few back to study.&quot;</p>
+<p data-reading-anchor id="ch3147-p058">A pity he couldn&#x27;t pack up the whole lot.</p>
+<p data-reading-anchor id="ch3147-p059">No point wasting more time. A third of the zombie clones he&#x27;d deployed to stall the enemy had already died.</p>
+<p data-reading-anchor id="ch3147-p060">Deciding it was time, Fang Heng&#x27;s soul left the possessed body and flashed toward a nearby starship.</p>
+<p data-reading-anchor id="ch3147-p061">&quot;Thud!&quot;</p>
+<p data-reading-anchor id="ch3147-p062">With his soul already destroyed and Fang Heng no longer controlling him, the bear-person collapsed to the ground.</p>
+<p data-reading-anchor id="ch3147-p063">Fang Heng didn&#x27;t know which ship was the command vessel, so he simply picked one that looked particularly large.</p>
+<p data-reading-anchor id="ch3147-p064">The ship had no defenses against souls, making it easy for him to pass through the hull and enter the command room. Only then did he realize he&#x27;d guessed wrong.</p>
+<p data-reading-anchor id="ch3147-p065">This wasn&#x27;t the flagship. It belonged to the Stone Giant race.</p>
+<p data-reading-anchor id="ch3147-p066">Since the Stone Giants were roughly twice the size of ordinary people, their ships were built on a much larger scale.</p>
+<p data-reading-anchor id="ch3147-p067">Well, he&#x27;d already come this far!</p>
+<p data-reading-anchor id="ch3147-p068">Might as well take this one out too!</p>
+<p data-reading-anchor id="ch3147-p069">Fang Heng narrowed his eyes and abruptly materialized from soul form, lunging at two researchers in the control room.</p>
+<p data-reading-anchor id="ch3147-p070">&quot;Bang! Bang!&quot;</p>
+<p data-reading-anchor id="ch3147-p071">The two Stone Giants didn&#x27;t even have time to react before his fists reduced them to shattered rubble.</p>
+<p data-reading-anchor id="ch3147-p072">&quot;Boom! Boom, boom, boom!&quot;</p>
+<p data-reading-anchor id="ch3147-p073">Fragments of rock exploded outward.</p>
+<p data-reading-anchor id="ch3147-p074">Only after hearing the blasts did the guards in the command room react. They stared at Fang Heng in terror.</p>
+<p data-reading-anchor id="ch3147-p075">An intruder!?</p>
+<p data-reading-anchor id="ch3147-p076">How had he gotten aboard!?</p>
+<p data-reading-anchor id="ch3147-p077">The Stone Giants looked clumsy, but they sounded the alarm the instant they spotted him.</p>
+<p data-reading-anchor id="ch3147-p078">&quot;Enemy intrusion!&quot;</p>
+<p data-reading-anchor id="ch3147-p079">Shrill alarms echoed throughout the ship.</p>
+<p data-reading-anchor id="ch3147-p080">&quot;Whoosh!&quot;</p>
+<p data-reading-anchor id="ch3147-p081">Fang Heng ducked low and flashed toward two Stone Giant guards.</p>
+<p data-reading-anchor id="ch3147-p082">One punch!</p>
+<p data-reading-anchor id="ch3147-p083">&quot;Boom!&quot;</p>
+<p data-reading-anchor id="ch3147-p084">A Stone Giant trying to intercept him watched in horror as his enormous fist collided with Fang Heng&#x27;s—and instantly shattered into countless flying fragments of stone!</p>
+<p data-reading-anchor id="ch3147-p085">Their strength wasn&#x27;t even remotely on the same level.</p>
+<p data-reading-anchor id="ch3147-p086">&quot;Rock Explosion!&quot;</p>
+<p data-reading-anchor id="ch3147-p087">&quot;Boom! Boom, boom, boom!&quot;</p>
+</article>
+<p class="end" data-reading-anchor id="ch3147-end">— End of Chapter 3147 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3148: 实验改造. English Chapter 3147: Experimental Modification. Narrative paragraphs: 87/87 (source/English).</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3146_Freezing.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3148_Ambush.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

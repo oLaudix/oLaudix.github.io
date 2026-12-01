@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3233 — Training | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3233">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3232_Return.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3233_Training.html"><option value="Global_Game_AFK_Chapter_3233_Training.html" selected>3233 · Training</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3234_The_Spark.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3233" data-reading-anchor>
+<div class="chapter-num">Chapter 3233</div><h2 class="chapter-title">Training</h2>
+<p class="source-identity">From Chinese Chapter 3234 · 修炼</p>
+<article class="prose">
+<p data-reading-anchor id="ch3233-p001">Excellent!</p>
+<p data-reading-anchor id="ch3233-p002">At this rate, raising his Demigod-level academic skills to their maximum level would take only three or four days.</p>
+<p data-reading-anchor id="ch3233-p003">But Fang Heng abruptly opened his eyes again.</p>
+<p data-reading-anchor id="ch3233-p004">Wait!</p>
+<p data-reading-anchor id="ch3233-p005">Why had the speed suddenly dropped?</p>
+<p data-reading-anchor id="ch3233-p006">Frowning, he soon realized the problem and looked at Abe Akaya.</p>
+<p data-reading-anchor id="ch3233-p007">Even that twentyfold absorption rate wasn't his own limit.</p>
+<p data-reading-anchor id="ch3233-p008">Abe Akaya simply couldn't release natural energy fast enough to keep up.</p>
+<p data-reading-anchor id="ch3233-p009">He absorbed the energy the moment it emerged, without pausing. Even the stray energy floating in the environment was drawn into his body and consumed.</p>
+<p data-reading-anchor id="ch3233-p010">There was nothing inherently wrong with Abe Akaya.</p>
+<p data-reading-anchor id="ch3233-p011">It had just exhausted most of its stored energy in the recent battles against the Kinsfolk. Everything it released now had to be drawn directly from Hell and the Demon Core.</p>
+<p data-reading-anchor id="ch3233-p012">Naturally, the conversion efficiency was lower than before.</p>
+<p data-reading-anchor id="ch3233-p013">And with Fang Heng draining energy like a bottomless pit, Abe Akaya couldn't keep up.</p>
+<p data-reading-anchor id="ch3233-p014">Nothing for it.</p>
+<p data-reading-anchor id="ch3233-p015">He'd have to let it rest.</p>
+<p data-reading-anchor id="ch3233-p016">There was only so much faster he could go.</p>
+<p data-reading-anchor id="ch3233-p017">After finishing the first stage of training, Fang Heng opened his eyes again. His phone showed more than a dozen missed calls.</p>
+<p data-reading-anchor id="ch3233-p018">He picked it up and answered one.</p>
+<p data-reading-anchor id="ch3233-p019">“Fang Heng! You're back? Where are you? How did you survive?!”</p>
+<p data-reading-anchor id="ch3233-p020">Anxi had been stunned when Fang Heng's message arrived.</p>
+<p data-reading-anchor id="ch3233-p021">According to the Noel Clan captain, the Kinsfolk's long-range penetrating beam had shattered the entire planet.</p>
+<p data-reading-anchor id="ch3233-p022">Fang Heng hadn't evacuated in time. No one should have survived an explosion of that magnitude!</p>
+<p data-reading-anchor id="ch3233-p023">Yet she'd received a message from him and confirmed that he was alive and well!</p>
+<p data-reading-anchor id="ch3233-p024">Fang Heng considered his answer. “A special secret technique,” he said vaguely. “But it took a heavy toll on me. My strength will be reduced for a while.”</p>
+<p data-reading-anchor id="ch3233-p025">He could still fight if necessary, but he was far below his peak.</p>
+<p data-reading-anchor id="ch3233-p026">The Eye of God and Divine Blood had both strengthened him enormously. He needed some time to consolidate those gains.</p>
+<p data-reading-anchor id="ch3233-p027">Put simply, he wanted to max out every skill he could grind.</p>
+<p data-reading-anchor id="ch3233-p028">“All right. I understand. I'll report this to the elders, and we'll contact you shortly.”</p>
+<p data-reading-anchor id="ch3233-p029">Anxi took a deep breath, agreed, and hurriedly ended the call.</p>
+<p data-reading-anchor id="ch3233-p030">Fang Heng put the phone aside.</p>
+<p data-reading-anchor id="ch3233-p031">While Abe Akaya rested, he began examining his skills.</p>
+<p data-reading-anchor id="ch3233-p032">He still didn't know how to reach god level, though he suspected it had something to do with domains.</p>
+<p data-reading-anchor id="ch3233-p033">Two of his Demigod-level skills weren't even maxed out, so it was too early to focus on that.</p>
+<p data-reading-anchor id="ch3233-p034">Reaching demigod level was another matter.</p>
+<p data-reading-anchor id="ch3233-p035">Based on his previous breakthroughs in Alchemy and Occult Studies, Fang Heng suspected that once a person could perceive the power of laws, they could advance by learning to influence those laws through various methods.</p>
+<p data-reading-anchor id="ch3233-p036">A few days ago, that had been extremely difficult for him.</p>
+<p data-reading-anchor id="ch3233-p037">But now...</p>
+<p class="sound" data-reading-anchor id="ch3233-p038">Whoosh!</p>
+<p data-reading-anchor id="ch3233-p039">Sacred light flashed from his right eye as the alchemical array within it spun rapidly.</p>
+<p data-reading-anchor id="ch3233-p040">He could directly influence the surrounding laws with the power of his bloodline!</p>
+<p data-reading-anchor id="ch3233-p041">Natural laws responded to his mental power, forming a pale-green vortex in front of him.</p>
+<p class="game" data-reading-anchor id="ch3233-p042">[Hint: The player is attempting to advance Nature Studies (Demigod level)...]</p>
+<p class="game" data-reading-anchor id="ch3233-p043">[Hint: The player has forgotten Nature Studies (Transcendent level) and comprehended Nature Studies (Demigod level).]</p>
+<p data-reading-anchor id="ch3233-p044">It happened as naturally as water flowing along its course. Breaking through the demigod barrier was as easy as poking a finger through tissue paper.</p>
+<p data-reading-anchor id="ch3233-p045">That easy?</p>
+<p data-reading-anchor id="ch3233-p046">Even Fang Heng was astonished.</p>
+<p data-reading-anchor id="ch3233-p047">“Perhaps that's the God Clan's innate talent...”</p>
+<p data-reading-anchor id="ch3233-p048">He murmured to himself, overwhelmed by a powerful intuition.</p>
+<p data-reading-anchor id="ch3233-p049">As long as he accumulated enough EXP, advancing any other academic discipline to demigod level would be just as effortless.</p>
+<p data-reading-anchor id="ch3233-p050">The only thing holding back his progress now was Abe Akaya's energy supply.</p>
+<p data-reading-anchor id="ch3233-p051">It couldn't produce enough natural energy for him to absorb.</p>
+<p data-reading-anchor id="ch3233-p052">Was he being too greedy?</p>
+<p data-reading-anchor id="ch3233-p053">Anyone else would consider his current training speed terrifying.</p>
+<p data-reading-anchor id="ch3233-p054">Fang Heng calmed himself and suppressed his impatience.</p>
+<p data-reading-anchor id="ch3233-p055">There was no need to rush.</p>
+<p data-reading-anchor id="ch3233-p056">He could keep grinding steadily.</p>
+<p data-reading-anchor id="ch3233-p057">While Abe Akaya rested, he could also investigate how to break through to god level.</p>
+<p data-reading-anchor id="ch3233-p058">At demigod level, he could already wield domains proficiently.</p>
+<p data-reading-anchor id="ch3233-p059">So what came next at god level?</p>
+<p data-reading-anchor id="ch3233-p060">Surely it couldn't be that difficult.</p>
+<p data-reading-anchor id="ch3233-p061">As he considered this, his phone rang again.</p>
+<p data-reading-anchor id="ch3233-p062">“Mr. Fang Heng?”</p>
+<p data-reading-anchor id="ch3233-p063">“Yes, speaking.”</p>
+<p data-reading-anchor id="ch3233-p064">Anxi spoke cautiously. “Mr. Fang Heng, I've urgently reported your return to the Elder Council. The elders discussed it. Relations between the Noel Clan and the Kinsfolk are at their lowest point. If you appear in public, the Kinsfolk may target you. We'd therefore prefer you to stay indoors for the time being.”</p>
+<p data-reading-anchor id="ch3233-p065">“Understandable. I'll stay at the villa.”</p>
+<p data-reading-anchor id="ch3233-p066">His ready cooperation caught Anxi off guard. She hardly knew how to respond.</p>
+<p data-reading-anchor id="ch3233-p067">Fang Heng continued, “Anxi, there's something I'd like to ask.”</p>
+<p data-reading-anchor id="ch3233-p068">“What is it?” She recovered. “I can't promise I'll know, but I can ask around.”</p>
+<p data-reading-anchor id="ch3233-p069">“Does the Noel Clan have any warriors who have mastered a god-level academic discipline? I'd like to meet one.”</p>
+<p data-reading-anchor id="ch3233-p070">“Gulp...”</p>
+<p data-reading-anchor id="ch3233-p071">Anxi swallowed.</p>
+<p data-reading-anchor id="ch3233-p072">A god-level scholar.</p>
+<p data-reading-anchor id="ch3233-p073">Yes, they did!</p>
+<p data-reading-anchor id="ch3233-p074">As far as she knew, the clan employed two outsider experts of revered guest status who had reached god level in an academic discipline. Neither had fought in more than a decade, and both remained within clan territory.</p>
+<p data-reading-anchor id="ch3233-p075">There were also god-level scholars within the Noel Clan itself.</p>
+<p data-reading-anchor id="ch3233-p076">But just because Fang Heng wanted to meet them didn't mean they'd agree.</p>
+<p data-reading-anchor id="ch3233-p077">“May I ask what this is about? Scholars who've reached god level might not...”</p>
+<p data-reading-anchor id="ch3233-p078">Fang Heng narrowed his eyes. As expected.</p>
+<p data-reading-anchor id="ch3233-p079">An elite power like the Seven Realms Martial Capital was bound to have god-level experts.</p>
+<p data-reading-anchor id="ch3233-p080">He hadn't specified a discipline. If the requirements for advancing to demigod level were broadly similar, he reasoned, the path to god level probably worked the same way.</p>
+<p data-reading-anchor id="ch3233-p081">“Nothing serious. I'd like to seek their guidance on some academic questions. Please try contacting them for me. I'm willing to pay for their time.”</p>
+<p data-reading-anchor id="ch3233-p082">Anxi was even more surprised.</p>
+<p data-reading-anchor id="ch3233-p083">God-level advancement!</p>
+<p data-reading-anchor id="ch3233-p084">From the demigod stage onward, the methods of advancing in each discipline were regarded as closely guarded secrets.</p>
+<p data-reading-anchor id="ch3233-p085">Major factions in the Seven Realms Martial Capital possessed some of those methods, but few people discussed them as openly as Fang Heng.</p>
+<p data-reading-anchor id="ch3233-p086">“I understand. I'm sorry, but I can't decide this myself. I'll contact the clan elders as quickly as possible.”</p>
+<p data-reading-anchor id="ch3233-p087">“Thank you. I'll await your news and stay at the villa in the meantime.”</p>
+<p data-reading-anchor id="ch3233-p088">Fang Heng ended the call and switched his focus to Occult Studies.</p>
+<p data-reading-anchor id="ch3233-p089">He'd already trained it to Grandmaster level.</p>
+<p data-reading-anchor id="ch3233-p090">If he traced the same gourd to draw the next, could he reach the Transcendent stage...?</p>
+<p data-reading-anchor id="ch3233-p091">Fang Heng extended his senses and perceived the changes in the surrounding domain.</p>
+<p data-reading-anchor id="ch3233-p092">Fine Occult Studies patterns appeared across his skin almost immediately.</p>
+<p class="game" data-reading-anchor id="ch3233-p093">[Hint: The player has forgotten Occult Studies (Grandmaster level) and advanced to Occult Studies (Transcendent level).]</p>
+</article>
+<p class="end" data-reading-anchor id="ch3233-end">— End of Chapter 3233 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3234: 修炼. English Chapter 3233: Training. Narrative paragraphs: 93/93 (source/English).</li><li>Anxi is female in the established glossary although the original Chinese 3234 briefly uses 他 for “as far as he knows” in her point of view; the English retains female identity.</li><li>自然学, 神秘学 and 奥秘学 are separate academic disciplines; the original says he advances Nature Studies to Demigod level and Occult Studies to Transcendent level in this chapter.</li><li>依葫芦画瓢, the gourd-tracing image, is retained in the prose.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3232_Return.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3234_The_Spark.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

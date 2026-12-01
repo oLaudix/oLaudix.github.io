@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3201 — Pursuit | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3201">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3200_Wormhole.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3201_Pursuit.html"><option value="Global_Game_AFK_Chapter_3201_Pursuit.html" selected>3201 · Pursuit</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3202_Hostility.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3201" data-reading-anchor>
+<div class="chapter-num">Chapter 3201</div><h2 class="chapter-title">Pursuit</h2>
+<p class="source-identity">From Chinese Chapter 3202 · 追击</p>
+<article class="prose">
+<p data-reading-anchor id="ch3201-p001">Fumo and several Ouroboros Seed Newborns passed through the transport network and headed straight for Planet V-26, where Fang Heng was waiting.</p>
+<p data-reading-anchor id="ch3201-p002">Within five minutes, they had traversed a succession of wormholes and reached the planet.</p>
+<p data-reading-anchor id="ch3201-p003">Fumo extended his senses and slowly looked into the distance.</p>
+<p data-reading-anchor id="ch3201-p004">There he was!</p>
+<p data-reading-anchor id="ch3201-p005">Fang Heng hovered in midair, studying Fumo just as intently.</p>
+<p data-reading-anchor id="ch3201-p006">Oh?</p>
+<p data-reading-anchor id="ch3201-p007">Having learned that the Kinsfolk planned to destroy the entire planet, Fang Heng had intended to remain as bait, lure a few more high-level Ouroboros Seed Newborns in, and let the Kinsfolk's weapon obliterate them along with the world.</p>
+<p data-reading-anchor id="ch3201-p008">He hadn't expected to hook such a big fish!</p>
+<p data-reading-anchor id="ch3201-p009">He fixed Fumo with a wary stare.</p>
+<p data-reading-anchor id="ch3201-p010">Fumo had completed his mutation. His appearance was indistinguishable from that of an ordinary humanoid, while the Ouroboros Seed aura surrounding him was exceptionally dense.</p>
+<p data-reading-anchor id="ch3201-p011">“Are you Fang Heng?”</p>
+<p data-reading-anchor id="ch3201-p012">Fumo held Fang Heng's gaze and raised a hand, signaling the Newborns behind him to refrain from attacking.</p>
+<p data-reading-anchor id="ch3201-p013">“That's right.” Fang Heng glanced at the time. “Looking for me? Come to avenge those useless underlings of yours?”</p>
+<p data-reading-anchor id="ch3201-p014">“They weren't my underlings. We all serve the Insect King and no one else. If they died, it was because they were too weak. They offended a stronger member of their own kind. Being devoured was exactly what they deserved.”</p>
+<p data-reading-anchor id="ch3201-p015">Fumo remained calm. “I have a question for you.”</p>
+<p data-reading-anchor id="ch3201-p016">“Go on.”</p>
+<p data-reading-anchor id="ch3201-p017">“Some time ago, we sensed a tremendous surge of power from one of our kind. That's why we came searching. I believe he belongs to this star region. Do you know who that power came from?”</p>
+<p data-reading-anchor id="ch3201-p018">Fang Heng spread his hands with a helpless smile.</p>
+<p data-reading-anchor id="ch3201-p019">The same question again.</p>
+<p data-reading-anchor id="ch3201-p020">How was he supposed to know?</p>
+<p data-reading-anchor id="ch3201-p021">But the more he thought about it, the stranger it seemed.</p>
+<p data-reading-anchor id="ch3201-p022">From what Fumo said, they had sensed that Ouroboros Seed power from hundreds of star regions away.</p>
+<p data-reading-anchor id="ch3201-p023">Yet Fang Heng was right here in the same region and hadn't sensed a thing. Why?</p>
+<p data-reading-anchor id="ch3201-p024">“Would you believe me if I said I had no idea?”</p>
+<p data-reading-anchor id="ch3201-p025">“No.” Fumo shook his head. “If you encounter him, pass on a message. We are loyal to the Insect King. His Majesty has performed the ritual, and only the final step remains before it is complete.”</p>
+<p data-reading-anchor id="ch3201-p026">“If this fellow has confidence in his strength, the Insect King is willing to fight him. Should he win, His Majesty will give everything he has to help him become the new Insect King.”</p>
+<p data-reading-anchor id="ch3201-p027">“The strongest becomes the Insect King. That has always been the Ouroboros Seed's tradition.”</p>
+<p data-reading-anchor id="ch3201-p028">“Fine, I'll pass it along,” Fang Heng interrupted. “Can I ask you something?”</p>
+<p data-reading-anchor id="ch3201-p029">“Of course. Ask away.”</p>
+<p data-reading-anchor id="ch3201-p030">“You came all this way, across so many star regions, and stirred up this enormous war in the Seven Realms Martial Capital just to find one guy and challenge him?”</p>
+<p data-reading-anchor id="ch3201-p031">Fang Heng thought the Ouroboros Seeds must have far too much time on their hands.</p>
+<p data-reading-anchor id="ch3201-p032">If he were pursuing the same goal, he'd never choose such a stupid method.</p>
+<p data-reading-anchor id="ch3201-p033">At least for now, the insects weren't overwhelmingly stronger than the Seven Realms Martial Capital's forces.</p>
+<p data-reading-anchor id="ch3201-p034">They had gained the upper hand only because the seven factions had underestimated them and been caught off guard by the initial assault.</p>
+<p data-reading-anchor id="ch3201-p035">Once the capital recovered its footing, the current swarm might not be able to hold out.</p>
+<p data-reading-anchor id="ch3201-p036">“There's more to it than that. His Majesty has yet to complete his final form. We also came here to find something.”</p>
+<p data-reading-anchor id="ch3201-p037">After a moment's hesitation, Fumo continued, “We suspect the Seven Realms Martial Capital is protecting it. While we fight their forces openly, two other insect teams have slipped into their territory to locate the object.”</p>
+<p data-reading-anchor id="ch3201-p038">Hmm?</p>
+<p data-reading-anchor id="ch3201-p039">Was he serious?</p>
+<p data-reading-anchor id="ch3201-p040">Fang Heng paid closer attention.</p>
+<p data-reading-anchor id="ch3201-p041">He'd only asked casually. He hadn't expected Fumo to answer.</p>
+<p data-reading-anchor id="ch3201-p042">And Fumo sounded quite earnest—not at all like someone lying.</p>
+<p data-reading-anchor id="ch3201-p043">“What object?”</p>
+<p data-reading-anchor id="ch3201-p044">“I'm sorry. That I cannot tell you.”</p>
+<p data-reading-anchor id="ch3201-p045">Several possibilities flashed through Fang Heng's mind. Suddenly remembering the time, he looked down, then shook his head. “I have to go. Will you let me leave?”</p>
+<p data-reading-anchor id="ch3201-p046">“Yes, provided we leave something inside you first...”</p>
+<p data-reading-anchor id="ch3201-p047">Fumo extended his hand. His fingers split into tiny, wriggling insects. “We expect you to deliver our message. If you fail, you may pay for it with your life.”</p>
+<p data-reading-anchor id="ch3201-p048">Fang Heng eyed the transformed hand uneasily.</p>
+<p data-reading-anchor id="ch3201-p049">Parasitic insects?</p>
+<p data-reading-anchor id="ch3201-p050">Once those things took hold, Fumo could probably control his host.</p>
+<p data-reading-anchor id="ch3201-p051">Fang Heng had no intention of testing such a sinister ability on himself. “I'll deliver the message. But you can keep that thing...”</p>
+<p data-reading-anchor id="ch3201-p052">Fumo's gaze turned icy. “Is that so? It isn't your decision. As I said, the weak have no right to refuse.”</p>
+<p data-reading-anchor id="ch3201-p053">“Heh!”</p>
+<p data-reading-anchor id="ch3201-p054">Fang Heng sneered, stepped into a secondary spatial projection, and shot toward the distance on his right at top speed.</p>
+<p data-reading-anchor id="ch3201-p055">Huh?</p>
+<p data-reading-anchor id="ch3201-p056">Even Fumo was surprised by the sudden burst of speed. He frowned, paused as though considering something, then launched himself in pursuit.</p>
+<p data-reading-anchor id="ch3201-p057">Run?</p>
+<p data-reading-anchor id="ch3201-p058">The planet was only so big, and Fang Heng's Ouroboros Seed aura was unmistakable. Where could he possibly hide?</p>
+<p data-reading-anchor id="ch3201-p059">The Newborns following Fumo took off after him.</p>
+<p data-reading-anchor id="ch3201-p060">Before long, Fumo followed Fang Heng's aura into an area shrouded in black mist.</p>
+<p data-reading-anchor id="ch3201-p061">The insects grew suspicious.</p>
+<p data-reading-anchor id="ch3201-p062">The power leaking through the mist felt deeply strange.</p>
+<p data-reading-anchor id="ch3201-p063">Looking more closely, they saw an eerie sea of vines and trees stretching through the thick fog.</p>
+<p data-reading-anchor id="ch3201-p064">Was this an Ouroboros Seed aggregate that had merged with trees?</p>
+<p data-reading-anchor id="ch3201-p065">That was an uncommon sight.</p>
+<p data-reading-anchor id="ch3201-p066">Fumo was still pondering it when something drew his attention overhead.</p>
+<p data-reading-anchor id="ch3201-p067">What?!</p>
+<p data-reading-anchor id="ch3201-p068">A crimson pillar of light pierced the clouds and plunged into the mist-covered forest ahead. Red radiance spilled outward, bathing everything nearby in an eerie glow.</p>
+<p data-reading-anchor id="ch3201-p069">That was...</p>
+<p data-reading-anchor id="ch3201-p070">An overwhelming sense of danger rose within Fumo. His pupils contracted. “RUN!!”</p>
+<p class="scene" data-reading-anchor id="ch3201-p071">...</p>
+<p data-reading-anchor id="ch3201-p072">High above.</p>
+<p data-reading-anchor id="ch3201-p073">In orbit over the starry expanse.</p>
+<p data-reading-anchor id="ch3201-p074">Captain Ronnie of the Noel Clan stood in the ship's control room.</p>
+<p data-reading-anchor id="ch3201-p075">Through the window, he watched a thick purplish-red beam punch straight through the planet!</p>
+<p data-reading-anchor id="ch3201-p076">“BOOM!!!!”</p>
+<p data-reading-anchor id="ch3201-p077">The vessel shook violently beneath his feet as the pierced planet exploded.</p>
+<p data-reading-anchor id="ch3201-p078">The shock wave sent the fleet in orbit rocking wildly.</p>
+<p data-reading-anchor id="ch3201-p079">Moments later, nothing remained where Planet V-29 had been but a drifting cloud of dust.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3201-end">— End of Chapter 3201 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3202: 追击. English Chapter 3201: Pursuit. Narrative paragraphs: 79/79 (source/English).</li><li>Original says Planet V-26 when Fumo arrives, but the same confrontation ends with Planet V-29 being destroyed. This is a source-side planet-number mismatch; Fang Heng and the fleet are otherwise on V-29.</li><li>The source says Fumo can sense an unknown powerful fellow Ouroboros Seed from hundreds of star regions away; Fang Heng himself cannot sense the same being.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3200_Wormhole.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3202_Hostility.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

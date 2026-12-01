@@ -184,7 +184,7 @@
 | **Colette** | 柯莱特 | Male Hanu commander with the Corrosion Domain. Occasional source slip 卡莱特. |
 | **Karsa** | 卡尔萨 | Male Hanu commander of an elite force; short-blade vital-point technique. |
 | **Fiana** | 菲亚娜 | Female Hanu summoner commanding a separate invading team. |
-| **Guluo** | 古罗 | Undead council instructor who remains outside the mausoleum to observe the storm. |
+| **Gu Luo** | 古罗 | Undead council instructor who remains outside the mausoleum to observe the storm. |
 | **Mentor Lete** | 勒特 | Ancient undead-language specialist heading the council translation group. |
 | **Corrosion Domain** | 腐蚀领域 | Colette's domain, reducing defenses and healing. |
 | **Sunflare Skeleton Guards** | 日曜骸骨守卫 | Hanu undead front-line skeletal force. |
@@ -540,7 +540,7 @@
 | **Sky Network / Skyline Array** | 天际网络 / 天际阵列 | Western Federation's announced combined offensive/defensive sky barrier protecting against game-world incursions into reality. |
 | **Star Map Project** | 星图计划 | Earlier established Western Federation/Federal project, newly raised by Holy Court leaders as political concern. |
 | **Kinsfolk's Spatial Prism Barrier** | 眷族 / 高阶空间棱镜屏障 | Technology Fang Heng would recognize as similar to the newly unveiled Sky Network, not asserted identical. |
-| **Mentor Guluo** | 古罗 | Undead Council mentor commissioning sabotage; retains his earlier established name. |
+| **Teacher Gu Luo** | 古罗 | Undead Council mentor commissioning sabotage; retains his earlier established name. |
 | **Mentor Heinz Barr** | 海因茨巴尔 | Necromancy instructor in the Vampire Apocalypse observing death-energy and soul-will fluctuations after the jewel arrives. |
 | **Vampire Apocalypse** | 血族末日 | Game world receiving the Death Realm Jewel and relic altar. Distinct from Zombie Apocalypse 丧尸末日. |
 | **Superior Holy Spirit Crystals** | 圣灵结晶（卓越） | Five crystals obtained from Su Ziyue's defeat. |
@@ -1111,8 +1111,8 @@ The entire V34 cumulative glossary above remains unchanged and authoritative. Ne
 | 赫利俄姆 | Heliom | Kinsfolk research world; provisional transliteration |
 | 冰魄之地 | Frozen Soul Land | World with frozen outer surface and hollow interior |
 | 地心炎脉 | Earth's Core Flame Vein | Resource seam beneath Frozen Soul Land |
-| 迦尔 | Garr | Vampire prince in charge of the operation |
-| 布勒 | Bule | Vampire prince tasked with administration |
+| 迦尔 | Jia'er | Vampire prince in charge of the operation; restore established pre-V55 name. |
+| 布勒 | Bulle | Vampire prince tasked with administration; restore established pre-V55 name. |
 | 纯净水晶 | pure crystal | Treasure favored by the Moonling race |
 | 黑雾扩散度 | black-mist spread | World-specific percentage shown by game prompts |
 
@@ -1126,3 +1126,228 @@ The entire V34 cumulative glossary above remains unchanged and authoritative. Ne
 
 
 **V55 source fidelity repair:** The first V55 draft combined multiple consecutive source paragraphs and overlooked several short utterances/sound effects. This corrected V55 release restores the source paragraph boundaries and missing reactions, comparing against all 1,735 story paragraphs (one duplicate website heading in Chinese 3137 excluded). Full original V54 glossary retained.
+
+
+## V56 — English Chapters 3140–3159 (Chinese 3141–3160)
+
+| Locked English | Chinese | Continuity / identification |
+|---|---|---|
+| **Gu Luo / Teacher Gu Luo** | 古罗 / 古罗导师 | Restore the character's established two-word name and title. Prior self-generated "Guluo" and "Mentor Guluo" were erroneous. |
+| **Bulle** | 布勒 | Vampire Prince. Earlier established spelling; a later V55 "Bule" entry was erroneous drift. |
+| **Jia'er** | 迦尔 | Vampire Prince working with Fang Heng. Established spelling restored over V55's "Garr". |
+| **Abe Akaya** | 阿部赤耶 | Fang Heng's summoned vine entity. Never confuse with Chiboreya (奇波雷亚), a separate character/place. |
+| **Uncle Hong** | 洪叔 | Experienced mining engineer and prisoner who supervises refining. |
+| **Blue Lizard Clan** | 蓝蜥蜴一族 | Kinsfolk-enhanced race whose elite warriors wield ice domains. |
+| **Elder Jude** | 裘德 | Blue Lizard clan elder commanding the Heliom-enhanced warriors. |
+| **Kalen** | 卡伦 | Blue Lizard warrior who fights Fang Heng and survives severely injured. |
+| **Jackett** | 杰克特 | Blue Lizard warrior who consumes a Divine Blood Stone and dies unleashing a deadly blizzard. |
+| **Leite** | 莱特 | Blue Lizard warrior ordered to lead ten clan members in combined-domain casting; distinct from any earlier 莱特 without positive identification. |
+| **Raul** | 拉乌尔 | Blue Lizard warrior who attempts to chase Fang Heng. |
+| **Nilant** | 倪兰特 | Allied tactical squad leader ensnared and killed by Abe Akaya's vines. |
+| **Captain Holt** | 霍特 | Kinsfolk allied captain who orders emergency retreat from the first attack. |
+| **Captain Granville** | 格兰维尔 | Shadow Clan allied fleet commander; cautious, withholds the fleet from direct confrontation. |
+| **Kembol Clan** | 肯波尔一族 | Metallic-sensing faction capable of detecting stealth ships. |
+| **Clan of Evil** | 恶之一族 | One of the seven overlord factions; distinct from Shadow Clan and Blue Lizard Clan. |
+| **Wu Yi** | 吴依 | Female envoy sent by an elder of the Clan of Evil to offer Fang Heng cooperation. |
+| **Heliom** | 赫利俄姆 | Kinsfolk research program enhancing the Blue Lizard warriors; retain V55 spelling. |
+| **Divine Blood Stone (Imitation) (Damaged)** | 神血之石（伪）（缺损） | Pseudo-Divine Artifact medicine, a crude imitation made from divine blood and rare beast blood. |
+| **Prism Attack Array** | 棱晶攻击阵列 | Kinsfolk modular war-machine teleportation system. |
+| **Small Energy Prism Tower** | 小型能量棱晶塔 | Provides energy, communications, combat efficiency and short-range warps for nearby machines. |
+| **White Bee** | 白蜂 | Small airborne Kinsfolk war machine (白蜂); not the distinct literal “hummingbird” mentioned once by source slip. |
+| **White Spider** | 白蛛 | Modular small ground machine able to assemble larger formations. |
+| **Fortress** | 堡垒 | Large protective Kinsfolk machine that projects barriers and smashes defenses. |
+| **Punisher** | 惩戒者 | Mass-produced, optimized Kinsfolk ground combat machine. |
+| **Mind Controller legion** | 心灵操控兵团 | Advanced psychic-control faction/device of the Kinsfolk's fighting forces. |
+| **Black Mist Pillar** | 黑雾之柱 | Game-provided structures spreading black mist and raising regional concentration caps. |
+| **Clan of Evil envoy's offer** | 恶之一族的提议 | Wu Yi offers cooperation; terms remain unspecified by the Chinese source. |
+
+**Numerical fidelity:** Chinese W/万 shorthand is expanded into English values (e.g. 20W Main God Points = 200,000); 1,200 planned prism arrays versus 1,168 deployed are both retained, as is 14.5243% dimensional energy extraction and the 0.1-second armor recharge. Preserve the Chinese idioms' cultural imagery where possible without producing ungrammatical English (e.g. “frog at the bottom of a well,” “luring the tiger away from its mountain,” “beating a drowning dog,” and “neither the old nor the young will be cheated”).
+
+**Source errata:** Chinese 3142 一顿 is evidently 一吨 (ton); Chinese 3143 omits a verb in the Grand Administrator's reporting order; Chinese 3151 erroneously attributes Kalen's battlefield account to Fang Heng; Chinese 3154 永久花 is evidently 永久化; Chinese 3156 calls White Bee 蜂鸟 once. The introductory name/title corrections and other editorial decisions are documented in relevant chapter notes.
+
+**V56 release:** Source Chinese 3141–3160 maps to English 3140–3159, 20 chapters with 1,584 source narrative paragraphs and 1,584 English narrative paragraphs. Cumulative `chapters.js` and `index.html` cover English 2000–3159 (1,160 chapters). Chapter 3139 navigation and earlier Bulle/Jia'er drift corrected in the included patched HTML. All new chapters inherit the V55 corrected CSS and reader JavaScript unchanged.
+
+
+## V57 — English Chapters 3160–3179 (Chinese 3161–3180)
+
+**Naming discipline:** The authoritative V56 spellings are retained, with Chinese source expressions cross-checked before applying any new names. In particular **Gu Luo / Teacher Gu Luo** (古罗 / 古罗导师), **Bulle** (布勒), **Jia'er** (迦尔), **Abe Akaya** (阿部赤耶), **Wu Yi** (吴依), **Korkalot** (科尔卡洛特), **Kappa** (卡帕), **Kinsfolk** (眷族), **Clan of Evil** (恶之一族), **Noel Clan** (诺尔一族), **Heliom** (赫利俄姆), and **Everlasting Moon** (永续之月) remain locked. New expressions are not grounds for renaming existing characters.
+
+| Locked English | Chinese | Continuity |
+|---|---|---|
+| **Fumo** | 弗摩 | Humanoid insect servant relaying his master's orders through the insect mirror. New name. |
+| **Insect King** | 虫王 | Authority arranging an incursion into the Seven Realms Martial Capital. Distinct from the cocoon's unnamed Master unless established by the source. |
+| **Insect Mirror** | 虫镜 | Long-distance communication object used by the Ouroboros Seed forces. |
+| **Everdark Insect Domain** | 永黯虫域 | Novel fused domain produced by Everlasting Moon + undead/blood domain + Ouroboros Seed; extraordinary short-lived deadly effect. |
+| **Death (Blood Fusion) Domain** | 死亡（血融合）领域 | Newly comprehended domain whose activation Fang Heng postpones due to the damaged sea of consciousness. |
+| **Divine Blood** | 神之血 | Extremely concentrated law-comprehension substance; not the manufactured Divine Blood Stone. |
+| **Divine Blood Stone** | 神血之石 | Processed experimental product made from Divine Blood and beast blood; has negative effects unless purified. |
+| **Divine Imprint Blood** | 神印之血 | Named potential advanced preparation / rare material; do not silently merge with Divine Blood. |
+| **Artificial God Project** | 人造神计划 | Alternate name of the Heliom research project. |
+| **Puris** | 普利斯 | Kinsfolk administrator reporting on the black-mist attacks and soul-form security. New name. |
+| **Dorian** | 多利安 | Noel Clan Spatial Studies tutor stunned by Fang Heng's rapid breakthrough. New name. |
+| **Kate Clan** | 凯特一族 | Existing Seven Overlord research partner; produces other Divine Blood Stone ingredients. |
+| **Fang Heng** | 方恒 | Protagonist, unchanged. |
+
+**Source idiom handling:** CN 3166's 抽水机 / 开闸泄洪 pump-and-floodgates comparison is retained. CN 3168 and 3172 玉石俱焚 retain “jade and stone” destruction imagery; CN 3168 狮子大开口 retains the lion's maw imagery. Other imagery is translated naturally without arbitrary Western replacements.
+
+**Source-side discrepancies:** CN 3162 says six Blue Lizard warriors die, while CN 3169 says seven died; both counts remain as written with an editorial note. CN 3173 describes one orbital beam as purple, then red and deep purple. CN 3179 lists 30% major gains, 10% extraordinary gains, 20% fatal trials, leaving 40% of subject outcomes unspecified; no outcome is invented. Minor repeated/doubled Chinese characters are not reproduced as English errors.
+
+**Numeric fidelity:** All Chinese figures are given as standard English numerals and units: 2,981 searches, 85.2392% and 88.4451% world black-mist concentrations, 36.2383% absorbable dimensional energy, approximately 3,500,000,000 Main God Points after Frozen Soul Land's destruction, 70:20:10 distribution of Divine Blood Stones, and all 30/10/20% Heliom experiment figures. No Chinese W/万 notation is left untranslated.
+
+**V57 release:** Source Chinese 3161–3180 maps to English 3160–3179, with 20 chapters and exact story paragraph correspondence. Existing HTML reader style, manifest hydration, resume/font/theme behavior and Prev/Next are preserved from V56. Cumulative `index.html` and `chapters.js` cover English chapters 2000–3179 (1,180 chapters).
+
+
+## V58 — English Chapters 3180–3199 (Chinese 3181–3200)
+
+**Continuity discipline:** The authoritative earlier English mappings remain locked. Fang Heng (方恒), Abe Akaya (阿部赤耶), Wu Yi (吴依), Anxi (安茜), Nasir (纳西尔), Klaus (克劳斯 / 克莱斯 / 克劳德), Ronnie (罗尼), Fumo (弗摩), the Noel Clan (诺尔一族), the Kinsfolk (眷族), the Clan of Evil (恶之一族), and Heliom (赫利俄姆) retain their prior identities. Titles and skill names follow established mappings rather than synonyms.
+
+| Locked English | Chinese | Notes |
+|---|---|---|
+| **Nute / Elder Nute** | 努特 / 努特长老 | New Noel Clan escort elder leading young trainees. Source briefly writes 纳努, normalized to Nute. |
+| **Akshi** | 阿克希 | Minor Clan of Evil member assisting with drug evacuation. |
+| **Captain Ronnie** | 罗尼 | Noel Clan captain, already established in current arc; source briefly calls him an elder in Chinese 3192. |
+| **Klaus** | 克劳斯 / 克莱斯 / 克劳德 | Same border-prison youth, not three people. Existing glossary also notes 克莱德 as an earlier drift. |
+| **Kalai** | 卡莱 | New humanoid Ouroboros Seed Newborn, physical specialist and servant of the Insect King. |
+| **Kama** | 卡玛 | Ouroboros Seed Newborn first attacked by Fang Heng near the wormholes; distinguished from Kamu. |
+| **Kamu** | 卡穆 | Stronger, spatially specialized Newborn trusted by the Insect King. Commands the group of seven. |
+| **Fumo** | 弗摩 | Established insect servant/commander, already introduced in V57. |
+| **Hyperploid (Modification)** | 超倍体（改造） | Thousands of individual insects combine into a giant durable mass, losing agility for defenses and regeneration. |
+| **Strong Acid Modification** | 强酸性改造 | Short-range corrosive spit and acid explosion on death. |
+| **Sharp Blade Cutting Modification** | 锋刃切割改造 | Vibrating melee blades that penetrate biological, metal, and energy defenses. |
+| **Cutter Insects** | 切割虫 | Fast, small insect fighters carrying vibrating wrist blades. |
+| **Death Domain** | 死亡领域 / 死之领域 | Fang Heng's aging/blood-flow domain. This is not a new alias for Descent of the Death Realm. |
+| **Descent of the Death Realm** | 死界降临 | Previously established active Death Realm skill; retained. |
+| **Eternal Tree Domain** | 永恒树界 | Previous glossary's established skill name. Not Eternal Tree World. |
+| **Descent of the Tree Realm** | 树界降临 | Separate existing skill mentioned as an available ultimate in Chinese 3196. |
+| **Annual Ring—Acceleration** | 年轮-加速 | Established time-space acceleration technique. |
+| **Attribute Absorption** | 能力汲取 | Existing Licker ability referred to in the ant-and-elephant battle. |
+| **Soul Crystal Tower** | 灵魂晶塔 | Kinsfolk defensive detector effective against soul-form intrusion. |
+| **B-29** | B-29 | Research-drug identifier in Heliom trials; remain literal. |
+| **Planet V-292** | V-292 | Planned destination during emergency warp; distinct from emergency exit Planet V-29. |
+| **Planet V-29 / V-0293 star system** | V-29 / V-0293星系 | Distinct locations in the original; don't conflate. |
+
+**Idiom fidelity:** In CN 3182, 调虎离山 retains “lure the tiger away from its mountain.” CN 3186 凤毛麟角 retains “phoenix feathers and qilin horns.” CN 3195 蚊子再小也是肉 retains “even the smallest mosquito has meat.” CN 3196 蚁多咬死象 retains “enough ants can bite an elephant to death.” Ordinary sentence structure is kept natural English, not Chinese word order.
+
+**Source-side discrepancies / editing notes:** Chinese 3185 alternates 克劳斯 / 克莱斯 / 克劳德 for Klaus; Chinese 3189 briefly prints 纳努 for Elder Nute; Chinese 3190 calls the Noel Clan defensive line 眷族 despite the context; Chinese 3192 calls Captain Ronnie an elder once; Chinese 3198 abruptly truncates one sentence about giant tree trunks. The sources distinguish the two similarly named Newborns 卡玛 (Kama) and 卡穆 (Kamu). No speculative corrections to mechanical figures or story outcomes were introduced.
+
+**Numerical fidelity:** The source has 18 tornadoes at a five-meter radius, 0.4% / 0.65% / 0.1% gene collection, the warp-system damage of 82% and twenty-hour repair estimate, six rescue ships and six surrounding Kinsfolk fleet groups, the Insect King's 80% completed fusion, and Ouroboros Seed LV28 then LV30 plus one mutation slot. All kept as given; Chinese numeric shorthand is translated into ordinary English units.
+
+**V58 release:** Chinese Chapters 3181–3200 correspond to English 3180–3199, with 20 chapters and 1,618 source narrative paragraphs matched by 1,618 English paragraphs. Reader HTML/CSS/JavaScript remain identical in presentation and functionality to V57. Cumulative `index.html` and `chapters.js` cover English chapters 2000–3199 (1,200 chapters).
+
+
+## V59 — English Chapters 3200–3219 (Chinese 3201–3220)
+
+**Naming discipline:** The authoritative legacy glossary and prior English chapter text remain the baseline. Fang Heng (方恒), Abe Akaya (阿部赤耶), Wu Yi (吴依), Fumo (弗摩), Kamu (卡穆), Captain Ronnie (罗尼), Elder Nute (努特), the Noel Clan (诺尔一族), the Kinsfolk (眷族), the Clan of Evil (恶之一族), and Heliom (赫利俄姆) retain their V58 spellings. “Teacher Gu Luo” remains the locked equivalent of 古罗导师; “Mentor Guro” and “Mentor Guluo” remain prohibited.
+
+| Locked English | Chinese | Notes |
+|---|---|---|
+| **Zane / Evil God Zane / God of Shadows Zane** | 赞恩 / 邪神赞恩 / 暗影之神赞恩 | Newly introduced sealed Evil God, male. The captive is a consciousness fragment; main body is elsewhere in the Endless Void. |
+| **Miguel / Captain Miguel** | 米格尔 | High-level warrior commanding research-institute security. Chinese 3216 once misprints 米各位, corrected to Miguel. |
+| **Qita** | 契塔 | Provisional transliteration of a destroyed race that once worshiped Zane. |
+| **White Tower Clan** | 白塔族 / 白塔一族 | Lower-tier Kinsfolk ally controlling more than a dozen planets near G-2934. |
+| **Ancient Rock Clan** | 古岩一族 | New minor tribe worshiping Zane in final chapter of batch. |
+| **Shadow Calamity Beasts** | 暗影厄兽 / 暗雾厄兽 | Dark mist creatures summoned by Zane; source varies first component, not multiple distinct creatures. |
+| **God Clan** | 神之一族 | Racial designation. God Clan bodies bear rings of divinity / divine markings (神之轮 / 神纹). Not interchangeable with Sacred Studies practitioners. |
+| **Tablet of Trials** | 试炼之碑 / 青铜石碑 | Bronze tablet sealing Zane's separate realm. Claimed “trial” is a trap involving sacrifices. |
+| **Sacrificial Yin Wood** | 祭祀的阴之木 | Unique wood dropped after the Evil Embryo fight in the Lanyue Clan area; worshiped/empowered for hundreds of thousands of years. |
+| **Wormhole Gate** | 虫洞之门 | Ouroboros Seed modification: one-way between two gates on fungal carpet, range 5,000 stellar li (星里), consumes 5 mutation slots. |
+| **Insect Pouch** | 虫袋 | Fungal-carpet insect storage modification: 10 × 10 storage space; items can travel through wormholes, consumes 3 mutation slots. |
+| **Fungal-Carpet Insect** | 菌毯虫 | A modified insect form distinct from the living ground carpet; do not rename into a new species in later batches. |
+| **Everdark Insect Domain** | 永黯虫域 | New fused Domain effect of Everlasting Moon with Necromancy/Blood Fusion and Ouroboros Seed in Chinese 3217. |
+| **Divinely Bestowed Artifact** | 神赐之物 | Initial belief about source of suppression; revealed in Chinese 3219 to be a living partial God Clan body, not an ordinary magic artifact. |
+| **Artificial God Project** | 人造神计划 | Heliom-derived implantation using divine genetic fragments; modified warriors require regular stabilizer injections. |
+| **Grand Sage bloodline** | 大贤者血脉 | Fang Heng's sacred bloodline. Keep Grand Sage, not Sage Teacher or another invented title. |
+| **Book of Oaths** | 誓言之书 | Previous locked name. Pages absorb sacred power and deliver it to an alchemical array. |
+| **Omniscient Eye** | 全知之瞳 | Existing ability name. The source also refers to Fang Heng's Eye of Death (死神之眼). |
+| **Eternal Cataclysm** | 永恒天灾 | Familiar Ouroboros Seed calamity term; not a new individual character. |
+
+**Numbers and source QC:** 2.4W = 24,000 Main God Points (CN 3206); +2.7W = +27,000 Grand Sage EXP (CN 3214); +28.22W = +282,200 Grand Sage EXP (CN 3215). Ouroboros Seed rises to LV36 after seven complete cocoons and LV39 after five more. The source specifies a 5,000 星里 wormhole range and a 10 × 10 Insect Pouch capacity without physical volume units: both remain literal.
+
+**Idioms:** 引蛇出洞 (“lure the snake out of its hole,” CN 3204–3205), 竹筒倒豆子 (pouring beans out of a bamboo tube, CN 3211), 杀临时队友祭天 (sacrificing one's temporary ally to heaven, CN 3214), 池鱼 (innocent fish caught in the conflict, CN 3213), and 死马当活马医 (trying to treat a dead horse as though it were alive, CN 3220) preserve their original imagery while still reading naturally in English.
+
+**Editing and source notes:** Chinese 3202 begins on “Planet V-26” although the same scene concludes with destruction of “Planet V-29”; not silently reconciled. Chinese 3207 briefly uses 诺尔一族实验者 for the experimental subject during a Clan of Evil-led infiltration; context doesn't establish this identity shift. Chinese 3209 changes tablet color wording. Chinese 3213 speculates that the remains absorb the intruder's power, an unverified in-story inference; preserve wording. Chinese 3216 prints 米各位 once for Miguel. The Tablet of Trials is not an actual benevolent trial: the narrator corrects the earlier legend, stating Zane devours sacrifices.
+
+**Release:** V59 updates English chapter range to 2000–3219 (1,220 chapters) and contains 20 new chapters 3200–3219. Same dark-mode reader HTML/CSS/JavaScript as V58, with patched ch3199 Next, new chapter files, cumulative `index.html`, `chapters.js` and glossary.
+
+
+## V60 — English Chapters 3220–3239 (Chinese 3221–3240)
+
+**Naming discipline:** The authoritative legacy glossary and prior English chapter text remain the baseline. Fang Heng (方恒), Abe Akaya (阿部赤耶), Wu Yi (吴依, female), Zane (赞恩, male), Miguel (米格尔), Vampire Prince **Bulle** (布勒), Vampire Prince **Jia'er** (迦尔), **Anxi** (安茜, female), **Alec** (亚克力), and **Kappa** (卡帕) retain their established spellings. “Teacher Gu Luo” remains the locked equivalent of 古罗导师; “Mentor Guro,” “Mentor Guluo,” and other variants remain prohibited. The Noel Clan, the Kinsfolk, the Clan of Evil, the Ouroboros Seed and the Seven Realms Martial Capital retain their V59 forms.
+
+| Locked English | Chinese | Notes |
+|---|---|---|
+| **Eye of God** | 神之瞳 / 神之眼 | Same royal God Clan third eye, both variants used in original Chinese. Advanced version of Fang Heng's **Omniscient Eye**. Do not split into distinct skills or items. |
+| **Eye of Creation** | 创世之瞳 | Legendary innate third eye of royal God Clan bloodlines; source describes it as the origin of the Eye of God's power. |
+| **Omniscience** | 全知 | Eye of God Additional Skill 1: all attributes +30; learn observed advanced disciplines; +200% skill EXP. |
+| **Alchemical Control** | 炼金掌控 | Eye of God Additional Skill 2: remotely inscribe, place and operate alchemical arrays using mental power and life force. |
+| **Piercing Insight** | 窥破 | Eye of God Additional Skill 3: see through laws, immune to non-god-level psychic spells and illusions, god-level effects last 1% of their original duration. |
+| **Divine Law** | 神之法则 | Eye of God Additional Skill 4: a maximum of 30 points, restoring 1/min; fuse and enhance applicable skills at point cost. Source later excludes domains and talents from its enhancement effect. |
+| **Divine Radiance** | 神耀 | Name Fang Heng invokes when powering a new fusion spell with the Eye of God. |
+| **Earth Dragon's Roar** | 土龙之啸 | Elemental fusion spell in CN3231, combined with Nature and Necromancy. |
+| **Thousand-Layer Dendrites** | 千层树突 | Nature spell in CN3231, part of the fused attack. |
+| **Shadow Erosion** | 暗影侵蚀 | Necromancy spell in CN3231, part of the fused attack. |
+| **Blood Domain** | 血之领域 / 鲜血领域 | Awakened by Vampire princes after consuming Divine Blood; distinct from Fang Heng's Death Domain. |
+| **Blood Teleportation** | 血之传送 | Blood Domain ability used by Prince Bulle to emerge from a blood spear. |
+| **Blood Calamity** | 鲜血之灾 | Combined Vampire blood spell used by Jia'er and others. |
+| **Ambrose / Grand Elder Ambrose** | 安布鲁斯 / 阿布鲁斯 | Senior Noel Clan elder and god-level academic mentor, short, elderly, male. The original alternates spellings; one identity. |
+| **Fuke / Insect Servant Fuke** | 弗克 | New insect commander arriving to recover the divine remains in CN3232; distinct from previous **Fumo (弗摩)**. |
+| **Anxi** | 安茜 | *Already locked* female Noel Clan liaison, not An Qian. |
+| **Alec** | 亚克力 / 亚力克 | *Already locked* male Vampire Marquis and organizing aide, not Acrylic. |
+| **Kappa** | 卡帕 | *Already locked* Flying Squirrel Clan mineral-prospecting specialist. |
+| **Red Star Cluster / Red Star region** | 赤星星群 / 赤星星域 | Mineral-rich disputed region centered around planet BY-2077, contested by Kinsfolk and Noel Clan. |
+| **Black Mist Expansion (Death Realm)** | 黑雾蔓延（死界） | Tutorial: stage one infect one uninfected world to 100%; stage two infect five uninfected worlds to 100%. |
+| **Large Dimensional Crystal Core** | 次元晶核（大） | Tutorial reward item; do not rename into a dimensional crystal shard. |
+| **Unity of heaven and man** | 天人合一 | Cultivation principle explained by Ambrose: an inner small world becomes the fulcrum for a law domain in the outer world. |
+
+**Numerical and mechanics fidelity:** God Clan eye advancement costs 200,000,000 Main God Points; 90% regional black mist required; at 90% the process takes longer than 10 minutes. Eye of God base effect +30 all attributes and +200% skill EXP; Divine Blood tempering +20 all basic attributes, eligible for dimensional amplification. Eye of God starts with 30 energy points and regenerates 1 per minute; fusion spell reduces 30 to 12. Secret mental medicine lasts temporarily but lowers mental strength to 10% for around a month (ordinary people need 1–2 months to clear side effects). Initial Kinsfolk strike team: 54 warriors, 8 lost in turbulence, 12 unable to fight. Noel Clan takes 20% of resources, Vampires retain 80%; previous Noel–Kinsfolk nominal split 30:70. Tutorial quest reward 20W = **200,000** Main God Points, then 30W = **300,000**; both expanded in English. Stage 1 grants 5 Large Dimensional Crystal Cores, stage 2 grants 10. Black mist reaches 99.89% before 100% in CN3240.
+
+**Chinese imagery and source notes:** CN3223 竭泽而渔 keeps “drain the pond dry to catch all the fish”; CN3227 背水一战 keeps “backs to the river”; CN3234 水到渠成 and 依葫芦画瓢 preserve watercourse and gourd imagery; CN3238 瑕不掩瑜 keeps its jade/flaw imagery; CN3239 天人合一 is left as the traditional “unity of heaven and man,” with natural explanatory context. CN3228 contains “哈哈！的手！” in Bulle’s triumphant ambush line, evidently damaged Chinese text; English “Haha! Got you!” repairs the obvious typo, with this note. CN3234 has a male pronoun when narrating Anxi’s point of view (established female); English keeps her identity. CN3240 briefly labels a Noel Clan messenger 眷族 (Kinsfolk) during internal Noel business; English takes contextual Noel Clan member as an apparent source typo. CN3239/3240 alternate 安布鲁斯 and 阿布鲁斯 for Ambrose, one person. Source includes some differences between Divine Law’s overview and its practical limits; do not infer mechanics beyond what is stated.
+
+**V60 release:** 20 new English chapters 3220–3239 from original Chinese 3221–3240, 1,627 narrative paragraphs. Same dark-mode reader HTML/CSS/JavaScript as V59. Includes patched English ch3219 Next, new chapter HTML, cumulative `index.html`, `chapters.js`, and `AFK_Translation_Glossary.md`; cumulative index English 2000–3239 (1,240 chapters).
+
+
+## V61 — English 3240–3259 (Chinese 3241–3260)
+
+| Locked English | Chinese expression | Identity / consistency note |
+|---|---|---|
+| **Insect King Tantalus** | 坦塔罗 / 虫王坦塔罗 | New humanoid Ouroboros Seed Insect King; a single returning enemy, not interchangeable with other Insect Servants or Newborns. |
+| **Xius / Lord Xius** | 修斯 / 修斯大人 | Newly descended male God Clan representative, tasked with inspecting temples; no established earlier alternate. |
+| **God-Blessed Land** | 神眷之地 | Kinsfolk place of origin and major stronghold, site of the God Clan descent ceremony. |
+| **Land of the Gods / Divine Kingdom** | 神之地 / 神国、神之国 | Home of God Clan; preserve context and distinguish from the Kinsfolk God-Blessed Land. |
+| **Netherworld** | 冥界 | A death-saturated realm separate from Fang Heng's established Death Realm (死界), with layered sky-sealing chains and constantly respawning undead. |
+| **Netherworld Stone** | 冥界之石 | Bound revival/entry item: charged at 100%, protects in the Netherworld for up to 48 hours after death. One tooltip writes 死界之石 instead; this is not a second known object. |
+| **Death Realm Stone (source tooltip variant)** | 死界之石 | Apparent one-off source designation of Netherworld Stone in CN3246; retain notice verbatim without inventing an additional item. |
+| **Death Crystal** | 死之结晶 | High-tier one-level advancement crystal usable below LV 70. One early crystal raises Fang Heng to LV 60. |
+| **Death Realm Jewel** | 死界宝珠 | Established jewel/pearl suppressing the surrounding Death Realm; retains the prior English name *Death Realm Jewel*, not a fresh synonym. |
+| **Netherworld Lake** | 幽冥之湖 | Known location at the edge of the Death Realm near the Death Realm Jewel. |
+| **Battle-Soul Warrior** | 战魂武士 | Stronger Netherworld undead with dual black blades, Ghost Step, and dark-fire attacks; reconstitutes after defeat. |
+| **Possessed Skeleton / Possessed Skeleton Archer** | 邪灵骸骨 / 邪灵骸骨射手 | Undead animated by evil spirits. Archers appear in CN3260 and burn Red Worm Bodies, stopping zombie revival. |
+| **Earth Dragon's Roar** | 土龙啸 | Earth-element spell enhanced by Eye of God. |
+| **Raging Gale Storm** | 烈·阵风风暴 | Wide-area wind spell; strong knockback but comparatively low damage. |
+| **Divine Rings** | 神之轮 | God Clan markings manifested by Tantalus, distinct from royal Eye of God. |
+| **Poison Banelings / Energy-Draining Larvae** | 毒爆虫 / 汲能幼虫 | Two separate anti-barrier Ouroboros Seed tactics. |
+| **Red Worm Body stabilization modification** | 红线虫体固化改造 / 红虫体 | Reuses the established Red Worm Body mechanic. Cost is 500 Main God Points per modified clone in these chapters. |
+
+**Release QA and source notes:** Uploaded Chinese file covers 3240–3259, but CN3240 already appears as English 3239 in V60, so it was skipped; the public CN3260 (建立) was added as English 3259 to complete the 20-chapter release. CN3246 inconsistently says more than three worlds were needed to charge the Netherworld Stone, then says over thirty; English retains both. CN3257 loosely calls the 86,577 × 500 cost “5000W” (50 million), while the exact arithmetic is 43,288,500; explicit game figures are retained. The source also alternates the same Netherworld Stone designation once with 死界之石; the glossary records the ambiguity. Traditional Chinese imagery including 山高皇帝远 and 祸水东引 is retained, with idiomatic surrounding English. All shorthand W / 万 rewards are expanded to English decimal numbers.
+
+**V61 release:** 20 new English chapters 3240–3259, 1,690 narrative paragraphs corresponding to CN3241–3260. Dark-mode reader CSS and JavaScript kept from V60; chapter 3239 navigation patched; cumulative index/manifest span EN2000–3259 (1,260 chapters).
+
+## V62 — Chinese 3261–3279 / English 3260–3278 (1 December 2026)
+
+**Batch boundary:** The uploaded file contained Chinese 3260–3279. Chinese 3260 was already published as English 3259 in V61, so V62 contains 19 genuinely new translated chapters, English 3260–3278; Chinese 3280 was not supplied. The ZIP also contains patched English chapter 3259 navigation, cumulative index and manifest. There are 1,553/1,553 new narrative paragraphs. No overlapping chapter is silently relabeled or repeated as new.
+
+| Locked English term | Chinese | Note |
+|---|---|---|
+| **Death Realm Jewel** | 死界宝珠 | Extraordinary soul-attracting artifact by the River of Netherworld; distinct from the **Netherworld Stone** (冥界之石), the Netherworld-entry item. |
+| **Netherworld Gate** | 冥界之门 | Final guided-quest blueprint, opens a traversable portal lasting up to 24 hours. One Chinese tooltip calls it 死界之门; do not introduce a second separate gate. |
+| **Death Knight / Nightmare warhorse** | 死亡骑士 / 梦魇战马 | Netherworld cavalry, partly skeletal and partly shadow/spirit. Fang Heng can bind them with Soul Brand and issue basic orders. Do not equate them with Empress Persephone's earlier named guardians. |
+| **Skeleton Control / Soul Brand** | 骸骨操控术 / 灵魂烙印 | Fang Heng's zombie clones can inherit and mass-cast this capture skill. The source also refers to 骸骨烙印术 / 骸骨召唤术 in context. |
+| **Soul Suppression** | 灵魂压制 | Strong Necromancy control technique used by Undead Council mentors including Georgi. |
+| **Nether Crystal (Ultimate)** | 幽冥结晶（极） | Extremely concentrated form of the existing Nether Crystal; research/training material obtained inside the Netherworld. |
+| **Renee / Fanni Empire** | 蕾尼（earlier 蕾妮） / 梵尼帝国 | Established female ruler and her Death Realm empire. A spelling difference in Chinese does not make a new character. |
+| **Death God** | 死神 | Scythe-wielding temple guardians in Netherworld, 12 ordinary and an elite in Chinese 3274. Keep distinct from the **God Clan** (神之一族). |
+| **Ancient Fungus Clan** | 古菌族 / 古菌一族 | Fungal inhabitants of planet CU-29 under Kinsfolk protection and worshippers of Zane. |
+| **Blood Mark** | 血之印记 | Fang Heng's tracking technique identifying the divine remains' location, distinct from blood-stat terminology. |
+| **Insect King Tantalus** | 虫王坦塔罗 | Previously established Insect King; a surviving fragment is hidden within the divine remains, not a new character. |
+
+**V62 source cautions:** Chinese 3261 labels the removed metal covering 位置防护网 (unexplained 'Position Protective Mesh'). Chinese 3262 calls the five **Death Crystals** in a quest reward five 死界之石 in the following narration. Chinese 3263 briefly says the researchers enter 死界 while describing their entry into 冥界, a directional slip. Chinese 3267 alternates 冥界之门 / 死界之门 / 死者之门 around one rewarded gate. Chinese 3273 writes 小说 where context clearly calls for 线索 (clues), and Chinese 3278 writes 逆袭 where it means 信息/消息. The 15 cocoons mentioned in Chinese 3279 versus five recovered are an unanswered plot question, not normalized. Chinese imagery was retained for 依葫芦画瓢 (the same gourd pattern), 磕头如捣蒜 (pounding garlic), 油尽灯枯 (the lamp's spent oil), and 三不管地带 (three-way no-man's-land). Numerals and percentages are preserved, with W notation expanded to full decimal values.

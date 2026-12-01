@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3224 — Settling the Score | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3224">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3223_A_New_Advancement.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3224_Settling_the_Score.html"><option value="Global_Game_AFK_Chapter_3224_Settling_the_Score.html" selected>3224 · Settling the Score</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3225_Refining_Once_More.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3224" data-reading-anchor>
+<div class="chapter-num">Chapter 3224</div><h2 class="chapter-title">Settling the Score</h2>
+<p class="source-identity">From Chinese Chapter 3225 · 出口气</p>
+<article class="prose">
+<p data-reading-anchor id="ch3224-p001">“Hiss, hiss, hiss...”</p>
+<p data-reading-anchor id="ch3224-p002">As the black mist spread, Abe Akaya's vines raced outward over the layer of fungal carpet.</p>
+<p data-reading-anchor id="ch3224-p003">“Uh... Fang Heng, are you sure everything's all right?”</p>
+<p data-reading-anchor id="ch3224-p004">Zane regarded him with growing suspicion.</p>
+<p data-reading-anchor id="ch3224-p005">What was going on?</p>
+<p data-reading-anchor id="ch3224-p006">Hadn't he just said they were going to run?</p>
+<p data-reading-anchor id="ch3224-p007">Why did he suddenly look ready to fight to the death?</p>
+<p data-reading-anchor id="ch3224-p008">“Nothing serious.”</p>
+<p data-reading-anchor id="ch3224-p009">Fang Heng slowly tilted his head toward the sky, as though he could see the Kinsfolk fleet rapidly jumping toward them through the depths of space.</p>
+<p data-reading-anchor id="ch3224-p010">Then he smiled. “It just occurred to me that the Kinsfolk went too far. They sealed you away for ages and even used your power to restrain the God Clan remains. Seeing a brother suffer like that... I couldn't help wanting to settle the score with them for you.”</p>
+<p data-reading-anchor id="ch3224-p011">“W-what? Settle the score? For me?”</p>
+<p data-reading-anchor id="ch3224-p012">Zane pointed at his own nose and laughed awkwardly. “It's fine, really! Being sealed inside wasn't so bad. There's no need to go to war on my behalf. If I'd been outside, maybe I'd have been killed just like my original body...”</p>
+<p data-reading-anchor id="ch3224-p013">Fang Heng patted his shoulder. “You don't get to decide whether I avenge you.”</p>
+<p data-reading-anchor id="ch3224-p014">Zane looked miserable. “You're serious? You used a lot of energy just now, and the remains are incredibly important to the Kinsfolk. They'll come ready to die fighting. Can you actually handle them?”</p>
+<p data-reading-anchor id="ch3224-p015">“No rush. We'll give it a try.”</p>
+<p data-reading-anchor id="ch3224-p016">Zane swallowed hard. *Is this really something you can just give a try?*</p>
+<p data-reading-anchor id="ch3224-p017">One mistake could cost them their lives!</p>
+<p class="scene" data-reading-anchor id="ch3224-p018">...</p>
+<p data-reading-anchor id="ch3224-p019">High above the planet, Wu Yi and the other Clan of Evil members were setting up spatial defense traps when they noticed black mist rising from the surface.</p>
+<p data-reading-anchor id="ch3224-p020">Hm?</p>
+<p data-reading-anchor id="ch3224-p021">Hadn't Fang Heng asked them only to delay the Kinsfolk a little?</p>
+<p data-reading-anchor id="ch3224-p022">From above, they could see tall black pillars appearing one after another, releasing thick mist that spread rapidly in every direction.</p>
+<p data-reading-anchor id="ch3224-p023">Layer upon layer of fungal carpet was spreading across the ground as well.</p>
+<p data-reading-anchor id="ch3224-p024">Dark-red vines were spreading over the carpet.</p>
+<p data-reading-anchor id="ch3224-p025">Wu Yi and her companions exchanged puzzled looks.</p>
+<p data-reading-anchor id="ch3224-p026">Had the situation changed?</p>
+<p data-reading-anchor id="ch3224-p027">A Clan of Evil elder said sternly, “Focus. Set up the spatial trap first.”</p>
+<p data-reading-anchor id="ch3224-p028">“Yes!”</p>
+<p data-reading-anchor id="ch3224-p029">The Clan of Evil had inherited exceptional spatial techniques since ancient times. Working together, they laid a trap at the location where the Kinsfolk fleet was expected to emerge.</p>
+<p data-reading-anchor id="ch3224-p030">Hopefully, it would buy Fang Heng a little more time.</p>
+<p data-reading-anchor id="ch3224-p031">That was the limit of what they could do.</p>
+<p data-reading-anchor id="ch3224-p032">The preparations took nearly fifteen minutes. Everyone except the elder was drenched in sweat and breathing heavily from the exertion.</p>
+<p data-reading-anchor id="ch3224-p033">“The job's done. Let's go!”</p>
+<p data-reading-anchor id="ch3224-p034">After one last inspection confirmed the trap was ready, Wu Yi nodded and led the group back.</p>
+<p data-reading-anchor id="ch3224-p035">By then, the area around Fang Heng had disappeared into thick black mist.</p>
+<p data-reading-anchor id="ch3224-p036">A spatial vortex formed, and Wu Yi emerged from it.</p>
+<p data-reading-anchor id="ch3224-p037">Hm?</p>
+<p data-reading-anchor id="ch3224-p038">They'd been gone only twenty minutes. Where had all these people come from?</p>
+<p data-reading-anchor id="ch3224-p039">The Vampire leadership had gathered around Fang Heng: princes, dukes, and even the Elder Council's strongest tier-three elders.</p>
+<p data-reading-anchor id="ch3224-p040">What was going on? Weren't they supposed to avoid a direct conflict, take the spoils, and run?</p>
+<p data-reading-anchor id="ch3224-p041">Wu Yi looked at him. “Fang Heng, has something happened?”</p>
+<p data-reading-anchor id="ch3224-p042">“Nothing much. A slight change of plans. How are things with the Kinsfolk?”</p>
+<p data-reading-anchor id="ch3224-p043">“The spatial trap is in place. It targets their jump systems, so it should delay them for a while. I just heard they'll probably arrive in less than thirty minutes.”</p>
+<p data-reading-anchor id="ch3224-p044">“Thanks.”</p>
+<p data-reading-anchor id="ch3224-p045">Wu Yi looked again at the God Clan remains behind Fang Heng. “Are you finished?”</p>
+<p data-reading-anchor id="ch3224-p046">“Pretty much. You came at the right time. I've drawn almost all the blood, and my people are assembled. We might as well begin.”</p>
+<p data-reading-anchor id="ch3224-p047">The Clan of Evil members behind Wu Yi stiffened.</p>
+<p data-reading-anchor id="ch3224-p048">Begin? Begin what?</p>
+<p data-reading-anchor id="ch3224-p049">Fang Heng held out his hand. “The medicine.”</p>
+<p data-reading-anchor id="ch3224-p050">“I don't know what's happened, but I need to warn you again.”</p>
+<p data-reading-anchor id="ch3224-p051">Wu Yi tossed him a bottle of blue pills. “This secret medicine will temporarily replenish your mental power, even push it beyond its limits, and forcibly remove backlash effects. But once it wears off, your mental strength will fall to one-tenth of normal for the next month. No other mental-enhancement medicine will benefit you during that time.”</p>
+<p data-reading-anchor id="ch3224-p052">“Mm.”</p>
+<p data-reading-anchor id="ch3224-p053">Fang Heng caught the bottle, opened it, and swallowed the pill.</p>
+<p data-reading-anchor id="ch3224-p054">It dissolved inside him, and burning pain instantly swept through his entire body.</p>
+<p data-reading-anchor id="ch3224-p055">His sea of consciousness was stimulated and suddenly filled to the brim, unleashing an enormous surge of mental power.</p>
+<p data-reading-anchor id="ch3224-p056">That surge immediately dispelled the mental backlash left by his previous use of Everlasting Moon.</p>
+<p data-reading-anchor id="ch3224-p057">For a moment, Fang Heng almost felt as if...</p>
+<p data-reading-anchor id="ch3224-p058">...his mental power were inexhaustible, pouring endlessly from his sea of consciousness.</p>
+<p data-reading-anchor id="ch3224-p059">Only the burning pain continued unabated.</p>
+<p data-reading-anchor id="ch3224-p060">Perhaps that pain was part of what activated the medicine's effect.</p>
+<p data-reading-anchor id="ch3224-p061">Fang Heng raised his hand. No fewer than fifty-four Blood Chalices filled with God Clan blood rose slowly out of his inventory and hovered in the air.</p>
+<p data-reading-anchor id="ch3224-p062">“Bang! Bang, bang, bang!”</p>
+<p data-reading-anchor id="ch3224-p063">The chalices shattered simultaneously.</p>
+<p data-reading-anchor id="ch3224-p064">A strong metallic scent of blood and an immense wave of blood energy surged outward.</p>
+<p data-reading-anchor id="ch3224-p065">The Vampires kneeling on one knee before Fang Heng looked up in shock at the blood suspended above them.</p>
+<p data-reading-anchor id="ch3224-p066">As Vampires, they could clearly sense the tremendous power it contained.</p>
+<p data-reading-anchor id="ch3224-p067">The energy was so vast that it even inspired a trace of fear.</p>
+<p data-reading-anchor id="ch3224-p068">“Whoosh!”</p>
+<p data-reading-anchor id="ch3224-p069">Fang Heng abruptly unleashed his mental power!</p>
+<p data-reading-anchor id="ch3224-p070">“Bang! Bang, bang!”</p>
+<p data-reading-anchor id="ch3224-p071">The blood gathered into a single mass, churning violently. Dull explosions sounded from within it, while wisps of bluish-gray smoke rose continuously from the surface.</p>
+<p data-reading-anchor id="ch3224-p072">Purification!</p>
+<p data-reading-anchor id="ch3224-p073">He was using mental power to purge the blood's harmful energies and backlash effects directly.</p>
+<p data-reading-anchor id="ch3224-p074">Wu Yi watched and nodded to herself.</p>
+<p data-reading-anchor id="ch3224-p075">Fang Heng had demonstrated something similar before.</p>
+<p data-reading-anchor id="ch3224-p076">But this time the quantity of blood being purified was thousands of times greater.</p>
+<p data-reading-anchor id="ch3224-p077">Why the rush?</p>
+<p data-reading-anchor id="ch3224-p078">Why risk taking a mental stimulant with such devastating side effects just to purify all this blood immediately?</p>
+<p data-reading-anchor id="ch3224-p079">Another five full minutes passed.</p>
+<p data-reading-anchor id="ch3224-p080">Even under the medicine's influence, Fang Heng began to feel mentally exhausted. His sea of consciousness seemed on the verge of collapse.</p>
+<p data-reading-anchor id="ch3224-p081">That should do it!</p>
+<p data-reading-anchor id="ch3224-p082">The God Clan blood wasn't completely pure, but all its backlash effects had been removed. The remaining impurities weren't much of a problem.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3224-end">— End of Chapter 3224 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3225: 出口气. English Chapter 3224: Settling the Score. Narrative paragraphs: 82/82 (source/English).</li><li>Fang Heng extracts exactly 54 chalices of God Clan blood. Clan of Evil secret medicine suppresses mental-power backlash temporarily but causes a one-month reduction to 10% strength after it wears off.</li><li>The source preserves Fang Heng’s teasing claim that he is avenging Zane, even though he is pursuing his own advancement.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3223_A_New_Advancement.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3225_Refining_Once_More.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

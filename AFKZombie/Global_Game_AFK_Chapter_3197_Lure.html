@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3197 — Lure | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3197">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3196_Surrounded.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3197_Lure.html"><option value="Global_Game_AFK_Chapter_3197_Lure.html" selected>3197 · Lure</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3198_Absorption.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3197" data-reading-anchor>
+<div class="chapter-num">Chapter 3197</div><h2 class="chapter-title">Lure</h2>
+<p class="source-identity">From Chinese Chapter 3198 · 引诱</p>
+<article class="prose">
+<p data-reading-anchor id="ch3197-p001">Planet V-29.</p>
+<p data-reading-anchor id="ch3197-p002">Fang Heng flew swiftly ahead.</p>
+<p data-reading-anchor id="ch3197-p003">Almost there.</p>
+<p data-reading-anchor id="ch3197-p004">Fighting deep in the insects' territory didn't suit him.</p>
+<p data-reading-anchor id="ch3197-p005">He needed to bring the battle back onto his own ground!</p>
+<p data-reading-anchor id="ch3197-p006">Every Ouroboros Seed Newborn had terrifying vitality and was extremely difficult to kill. Working with Abe Akaya was the only way to eliminate them quickly.</p>
+<p data-reading-anchor id="ch3197-p007">They were following him.</p>
+<p data-reading-anchor id="ch3197-p008">Fang Heng gradually slowed. With a flick of his wrist, he summoned his blood-red scythe and swung it forward.</p>
+<p data-reading-anchor id="ch3197-p009">"BOOM!!!"</p>
+<p data-reading-anchor id="ch3197-p010">A vast number of insects ahead were shredded by the crescent-shaped blade wave.</p>
+<p data-reading-anchor id="ch3197-p011">"Whoosh! Whoosh, whoosh!!!"</p>
+<p data-reading-anchor id="ch3197-p012">Seven Ouroboros Seed Newborns rushed after him. When they focused on Fang Heng, surprise appeared in their eyes.</p>
+<p data-reading-anchor id="ch3197-p013">Not weak at all.</p>
+<p data-reading-anchor id="ch3197-p014">Was he a Newborn born and raised locally in the Seven Realms Martial Capital?</p>
+<p data-reading-anchor id="ch3197-p015">Kamu fixed Fang Heng with a stern gaze. "Newborn, stop the slaughter. You and I are of the same kind, fighting for the glory of Ouroboros. There's no need to waste our strength here."</p>
+<p data-reading-anchor id="ch3197-p016">Fang Heng gazed back at Kamu, greed shining in his eyes as he counted them one by one.</p>
+<p data-reading-anchor id="ch3197-p017">One, two, three...</p>
+<p data-reading-anchor id="ch3197-p018">Seven in total.</p>
+<p data-reading-anchor id="ch3197-p019">If he could kill all seven and devour their cocoons, another five levels shouldn't be a problem. That should unlock his next mutation slot.</p>
+<p data-reading-anchor id="ch3197-p020">"Is that so?"</p>
+<p data-reading-anchor id="ch3197-p021">Barely concealing his excitement, Fang Heng looked at Kamu. "The idiot who came looking for me earlier didn't say anything like that."</p>
+<p data-reading-anchor id="ch3197-p022">"Earlier? You mean Kalai?"</p>
+<p data-reading-anchor id="ch3197-p023">"I never learned his name." Fang Heng's eyes held a challenge. "Now it's my turn to ask. Who's the Insect King, and why have you come to the Seven Realms Martial Capital?"</p>
+<p data-reading-anchor id="ch3197-p024">Kamu hesitated before replying. "The Insect King is the Insect King. We believe he is the strongest Ouroboros Seed Newborn of this generation, so we've willingly accepted him as our ruler and are building a new order for our race."</p>
+<p data-reading-anchor id="ch3197-p025">"As for our reason for coming, we sensed a very powerful member of our kind here. We came to investigate that presence, and we're searching for something else as well."</p>
+<p data-reading-anchor id="ch3197-p026">"What is it?"</p>
+<p data-reading-anchor id="ch3197-p027">"You'll understand when you meet the Insect King." Kamu nodded toward him. "Come with us and meet him. I believe you'll want to submit."</p>
+<p data-reading-anchor id="ch3197-p028">"Heh, no thanks. I'm not interested in submitting to anyone."</p>
+<p data-reading-anchor id="ch3197-p029">"Hmm?"</p>
+<p data-reading-anchor id="ch3197-p030">Kamu seemed to sense something. Frowning, he stared at Fang Heng.</p>
+<p data-reading-anchor id="ch3197-p031">"I don't know how things work out there, but here in our Seven Realms Martial Capital, we don't acknowledge some outside Insect King."</p>
+<p data-reading-anchor id="ch3197-p032">"Whoosh!"</p>
+<p data-reading-anchor id="ch3197-p033">As he spoke, Fang Heng flashed forward, closing the distance to Kamu instantly.</p>
+<p data-reading-anchor id="ch3197-p034">"Here, the bigger fist makes the rules!"</p>
+<p data-reading-anchor id="ch3197-p035">Emerging from a spatial projection, Fang Heng hurled a punch at Kamu!</p>
+<p class="sound" data-reading-anchor id="ch3197-p036">Whoosh!</p>
+<p data-reading-anchor id="ch3197-p037">His fist passed through an afterimage.</p>
+<p data-reading-anchor id="ch3197-p038">Spatial power!</p>
+<p data-reading-anchor id="ch3197-p039">Fang Heng sensed an eruption of spatial energy behind him and spun around.</p>
+<p data-reading-anchor id="ch3197-p040">Kamu was just as fast. He appeared at Fang Heng's right rear and thrust out a palm charged with intense spatial fluctuations.</p>
+<p data-reading-anchor id="ch3197-p041">"BANG!!"</p>
+<p data-reading-anchor id="ch3197-p042">Flesh burst from Fang Heng's shoulder.</p>
+<p data-reading-anchor id="ch3197-p043">Interest flashed across his face.</p>
+<p data-reading-anchor id="ch3197-p044">Interesting!</p>
+<p data-reading-anchor id="ch3197-p045">A sudden spatial fluctuation had created a miniature vortex that ripped a chunk of flesh from his right arm.</p>
+<p data-reading-anchor id="ch3197-p046">Fang Heng rapidly retreated, dodging as his ruined arm regrew. Meanwhile, the other Ouroboros Seed Newborns converged on him.</p>
+<p data-reading-anchor id="ch3197-p047">All seven attacked at once, surrounding Fang Heng and battering him relentlessly with spells of different elements.</p>
+<p data-reading-anchor id="ch3197-p048">Kamu frowned slightly.</p>
+<p data-reading-anchor id="ch3197-p049">This opponent had far greater resistance and regeneration than an ordinary Ouroboros Seed.</p>
+<p data-reading-anchor id="ch3197-p050">Hmm?</p>
+<p data-reading-anchor id="ch3197-p051">Suddenly he noticed a cold smile tugging at Fang Heng's lips.</p>
+<p data-reading-anchor id="ch3197-p052">Something was wrong!</p>
+<p data-reading-anchor id="ch3197-p053">"Whoosh!!!"</p>
+<p data-reading-anchor id="ch3197-p054">A rotating magic array appeared beneath Fang Heng, pouring out black mist!</p>
+<p data-reading-anchor id="ch3197-p055">"Eternal Tree Domain!"</p>
+<p data-reading-anchor id="ch3197-p056">Countless vines burst from the spinning array!</p>
+<p data-reading-anchor id="ch3197-p057">At the same time, the Eternal Tree Domain stimulated the Abe Akaya vines already spreading beneath the fungal carpet, filling them with a terrifying surge of vitality!</p>
+<p data-reading-anchor id="ch3197-p058">The vines tore through the fungal carpet, and immense Abe Akaya trunks erupted from the earth, quickly surrounding Fang Heng and the figures nearby.</p>
+<p data-reading-anchor id="ch3197-p059">The combined force of Nature and Hell filled the vibrant life energy with a sense of chaos and madness.</p>
+<p data-reading-anchor id="ch3197-p060">Still not enough!</p>
+<p data-reading-anchor id="ch3197-p061">Fang Heng's pupils contracted, and a deathly light flashed through his eyes.</p>
+<p data-reading-anchor id="ch3197-p062">Descent of the Death Realm!</p>
+<p class="sound" data-reading-anchor id="ch3197-p063">Whoosh!</p>
+<p data-reading-anchor id="ch3197-p064">A second rapidly spinning magic array appeared, overlapping the Nature array.</p>
+<p data-reading-anchor id="ch3197-p065">Dense deathly energy poured out of it!</p>
+<p data-reading-anchor id="ch3197-p066">Silent darkness spread outward, plunging the entire tree domain into shadow.</p>
+<p data-reading-anchor id="ch3197-p067">In an instant, a layer of deathly power fell over everyone, including Kamu, slowing all their movements.</p>
+<p data-reading-anchor id="ch3197-p068">Under the cover of darkness, Abe Akaya's branches and roots looked even more sinister as they lunged at the trapped Ouroboros Seed Newborns!</p>
+<p data-reading-anchor id="ch3197-p069">An altar appeared behind Fang Heng.</p>
+<p data-reading-anchor id="ch3197-p070">The Death Realm Pearl hovered above it, radiating terrifying pressure.</p>
+<p data-reading-anchor id="ch3197-p071">Instead of immediately attacking, Fang Heng closed his eyes to contemplate the shifting powers.</p>
+<p data-reading-anchor id="ch3197-p072">Since comprehending the Death Domain, he'd gained a deeper understanding of domains when using Descent of the Death Realm. Now he tried fusing the two powers into one.</p>
+<p data-reading-anchor id="ch3197-p073">The expansion speed and range of his own domain doubled, while his control over it improved dramatically.</p>
+<p data-reading-anchor id="ch3197-p074">Game notifications appeared on his retina.</p>
+<p class="game" data-reading-anchor id="ch3197-p075">[Hint: You have fused domain skills.]</p>
+<p class="game" data-reading-anchor id="ch3197-p076">[Hint: You have simultaneously activated Eternal Tree Domain and Descent of the Death Realm with a domain amplification effect. Your current skill effects have increased significantly.]</p>
+<p data-reading-anchor id="ch3197-p077">Come on!</p>
+<p data-reading-anchor id="ch3197-p078">"Whoosh!"</p>
+<p data-reading-anchor id="ch3197-p079">Fang Heng's eyes flew open. He accelerated to his limit and shot between the attacks of two Newborns, diving forward!</p>
+<p data-reading-anchor id="ch3197-p080">Annual Ring—Acceleration!</p>
+<p data-reading-anchor id="ch3197-p081">Enhanced by his domain, Annual Ring's time-space acceleration was even stronger. He streaked through the air like lightning and appeared before Kama, who was trying to escape the vines.</p>
+<p data-reading-anchor id="ch3197-p082">What?!</p>
+<p data-reading-anchor id="ch3197-p083">Kama hadn't understood what was happening when a dark figure appeared before him. His pupils contracted.</p>
+<p data-reading-anchor id="ch3197-p084">Oh, no!</p>
+<p data-reading-anchor id="ch3197-p085">He instinctively raised both hands to block the attack.</p>
+<p data-reading-anchor id="ch3197-p086">"BANG!!!"</p>
+<p data-reading-anchor id="ch3197-p087">A savage force crashed into Kama. His defending arms shattered instantly, and the blow sent him flying into a giant tree behind him.</p>
+<p data-reading-anchor id="ch3197-p088">Abe Akaya's vines spread along the trunk and wrapped him in layer after layer of coils, binding him tightly!</p>
+</article>
+<p class="end" data-reading-anchor id="ch3197-end">— End of Chapter 3197 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3198: 引诱. English Chapter 3197: Lure. Narrative paragraphs: 88/88 (source/English).</li><li>永恒树界 remains Eternal Tree Domain, and 年轮-加速 remains Annual Ring—Acceleration (established glossary entries). The Chinese sentence in paragraph 58 ends abruptly after “Fang Heng and the surrounding group”; English supplies the minimal grammatical completion “surrounding” without inventing a new event.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3196_Surrounded.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3198_Absorption.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3190 — Cutting | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3190">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3189_Control.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3190_Cutting.html"><option value="Global_Game_AFK_Chapter_3190_Cutting.html" selected>3190 · Cutting</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3191_Submission.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3190" data-reading-anchor>
+<div class="chapter-num">Chapter 3190</div><h2 class="chapter-title">Cutting</h2>
+<p class="source-identity">From Chinese Chapter 3191 · 切割</p>
+<article class="prose">
+<p data-reading-anchor id="ch3190-p001">The ground battlefield.</p>
+<p data-reading-anchor id="ch3190-p002">The Noel Clan mercenaries were still marveling at the insectlike creatures suddenly surging from underground when Fang Heng burst from the earth as well and charged straight back into the swarm!</p>
+<p data-reading-anchor id="ch3190-p003">"Humm!"</p>
+<p data-reading-anchor id="ch3190-p004">A ring of dark light spread rapidly from beneath his feet.</p>
+<p data-reading-anchor id="ch3190-p005">Death Domain!</p>
+<p data-reading-anchor id="ch3190-p006">Every insect that came near him turned ash-gray and suffered aging, weakness, and other negative effects. The domain's laws also sent the blood inside them into violent turmoil.</p>
+<p data-reading-anchor id="ch3190-p007">"BANG! BANG, BANG, BANG!!!"</p>
+<p data-reading-anchor id="ch3190-p008">Ordinary insects rarely lasted even half a second before bursting apart.</p>
+<p data-reading-anchor id="ch3190-p009">Fang Heng headed straight for a hyperploid carpet insect.</p>
+<p data-reading-anchor id="ch3190-p010">Farm the elites first! Unlock those mutations!</p>
+<p data-reading-anchor id="ch3190-p011">Whoosh!!!</p>
+<p data-reading-anchor id="ch3190-p012">Before he reached it, an elite mutated cutter insect suddenly lunged from his right. Its sharp blades traced a cold glint through the air, vibrating at tremendous frequency.</p>
+<p data-reading-anchor id="ch3190-p013">Fang Heng curled his lip in disdain and punched straight at it.</p>
+<p data-reading-anchor id="ch3190-p014">"BANG!!!"</p>
+<p data-reading-anchor id="ch3190-p015">The elite mutated cutter insect exploded instantly!</p>
+<p data-reading-anchor id="ch3190-p016">His fist reduced it to a cloud of bloody mist!</p>
+<p data-reading-anchor id="ch3190-p017">But when Fang Heng drew back his hand, he saw a long, deep gash across his knuckles, cut all the way to the bone. Surprise flashed through him.</p>
+<p data-reading-anchor id="ch3190-p018">Hmm?</p>
+<p data-reading-anchor id="ch3190-p019">That thing could actually penetrate his defenses?</p>
+<p data-reading-anchor id="ch3190-p020">The bloody wound quickly closed thanks to his Undying Body, but he was still astonished.</p>
+<p data-reading-anchor id="ch3190-p021">With all his bloodlines and Constitution bonuses, his physical durability had reached a terrifying level. Ordinary attacks couldn't even scratch him.</p>
+<p data-reading-anchor id="ch3190-p022">Not even the Kinsfolk's energy-blade weapons could cut him; they could only inflict damage through explosions.</p>
+<p data-reading-anchor id="ch3190-p023">At the same time, a game notification appeared on his retina.</p>
+<p class="game" data-reading-anchor id="ch3190-p024">[Hint: You have killed an insect creature—Sharp Blade Cutting.]</p>
+<p class="game" data-reading-anchor id="ch3190-p025">[Hint: You have unlocked a potential modification—Sharp Blade Cutting Modification.]</p>
+<p class="game" data-reading-anchor id="ch3190-p026">[Hint: Modification gene sample collection progress: 0.1%.]</p>
+<p data-reading-anchor id="ch3190-p027">Modification description: When performing a melee attack with blades, the insect generates high-frequency vibrations that greatly increase cutting power. The attack inflicts massive additional damage to shields, biological armor, and all types of metal armor.</p>
+<p data-reading-anchor id="ch3190-p028">Interesting!</p>
+<p data-reading-anchor id="ch3190-p029">Fang Heng read the description, visibly intrigued.</p>
+<p data-reading-anchor id="ch3190-p030">What a profitable haul! Three different mutation paths in a single battle!</p>
+<p data-reading-anchor id="ch3190-p031">He still didn't know how many modification slots they'd require...</p>
+<p data-reading-anchor id="ch3190-p032">Didn't matter. He'd farm them all and unlock the three options first!</p>
+<p data-reading-anchor id="ch3190-p033">Greed flashed in his eyes as Fang Heng pushed off lightly and darted toward another elite amid the insects.</p>
+<p data-reading-anchor id="ch3190-p034">"Tch. He's gone completely wild again."</p>
+<p data-reading-anchor id="ch3190-p035">From the rear, Nasir watched Fang Heng lead his summons in a counterattack against the swarm. He wiped the sweat from his brow, relaxed slightly, and continued assembling a large alchemy array.</p>
+<p data-reading-anchor id="ch3190-p036">Seeing Fang Heng fight so fiercely and even push the insects back with summoned creatures, the ship's defenders breathed easier and seized the chance to rest.</p>
+<p data-reading-anchor id="ch3190-p037">In the control room, Captain Ronnie watched the swarm retreat, then turned to an operator. "Report on the repairs."</p>
+<p data-reading-anchor id="ch3190-p038">"Yes, sir. The warp system is damaged by 82%. We're repairing the spatial-jump system now. Estimated repair time: twenty hours."</p>
+<p data-reading-anchor id="ch3190-p039">Hearing that figure, the personnel in the control room relaxed somewhat.</p>
+<p data-reading-anchor id="ch3190-p040">Fang Heng's fighting strength was extraordinary, and he could command these strange insect creatures. At this rate, holding out twenty hours didn't seem impossible.</p>
+<p data-reading-anchor id="ch3190-p041">Ronnie thought so too. "Keep repairing. And issue an order: everything witnessed or heard on this planet is a clan secret. Nobody is to disclose any of it."</p>
+<p data-reading-anchor id="ch3190-p042">"Yes, sir!"</p>
+<p data-reading-anchor id="ch3190-p043">"Captain! Another report!"</p>
+<p data-reading-anchor id="ch3190-p044">An operator suddenly noticed the figures appearing on his screen. His face tightened in alarm. "Th-this..."</p>
+<p data-reading-anchor id="ch3190-p045">Ronnie strode over to the large display. "What is it? Speak!"</p>
+<p data-reading-anchor id="ch3190-p046">"Captain, we're detecting massive insect-swarm signals! Large numbers are moving through wormholes toward this planet, and they're approaching extremely fast!"</p>
+<p data-reading-anchor id="ch3190-p047">The control room, which had only just relaxed, tensed again. Everyone turned toward the projected display.</p>
+<p data-reading-anchor id="ch3190-p048">On the radar star chart, countless points of light were converging on their planet.</p>
+<p data-reading-anchor id="ch3190-p049">That many insects?!</p>
+<p data-reading-anchor id="ch3190-p050">For a moment, it looked as though every insect in the surrounding invaded territories had chosen their world as its target.</p>
+<p data-reading-anchor id="ch3190-p051">What did that mean? Could the Kinsfolk actually control the swarm's movements?</p>
+<p data-reading-anchor id="ch3190-p052">A chill ran down everyone's spine. They felt as though death itself was approaching, and all turned toward Captain Ronnie.</p>
+<p data-reading-anchor id="ch3190-p053">Ronnie took a deep breath. "Prepare to fight. If we want to live, we'll have to rely on ourselves."</p>
+<p data-reading-anchor id="ch3190-p054">"Yes, sir!"</p>
+<p data-reading-anchor id="ch3190-p055">Outside the ships, Fang Heng had noticed the same thing.</p>
+<p data-reading-anchor id="ch3190-p056">The seemingly endless tide in front of him was merely an appetizer.</p>
+<p data-reading-anchor id="ch3190-p057">The real crisis was only beginning.</p>
+<p data-reading-anchor id="ch3190-p058">The Ouroboros Seed!</p>
+<p data-reading-anchor id="ch3190-p059">They were undoubtedly coming for him!</p>
+<p data-reading-anchor id="ch3190-p060">Come on, then! Let's kill!</p>
+<p data-reading-anchor id="ch3190-p061">A cold killing intent flashed through Fang Heng's eyes.</p>
+<p data-reading-anchor id="ch3190-p062">Perfect. He had new modifications to unlock, needed more modification slots, and needed more cocoons to raise his Ouroboros Seed level!</p>
+<p class="scene" data-reading-anchor id="ch3190-p063">...</p>
+<p data-reading-anchor id="ch3190-p064">The V-0293 star system.</p>
+<p data-reading-anchor id="ch3190-p065">High above the fungal carpet, Kalai hovered over a swarm, gazing coldly at more than a dozen high-level Clan of Evil warriors surrounding him.</p>
+<p data-reading-anchor id="ch3190-p066">"BOOM! BOOM, BOOM, BOOM!!!"</p>
+<p data-reading-anchor id="ch3190-p067">Violent explosions shook the air, and the dark-element domain the Clan of Evil warriors had created together shattered completely.</p>
+<p data-reading-anchor id="ch3190-p068">The warriors retreated at once.</p>
+<p data-reading-anchor id="ch3190-p069">Their elder stared at Kalai gravely.</p>
+<p data-reading-anchor id="ch3190-p070">Kalai was an elite Ouroboros Seed in a broadly human form.</p>
+<p data-reading-anchor id="ch3190-p071">Was he one of the leaders directing this massive invasion of the Seven Realms Martial Capital?</p>
+<p data-reading-anchor id="ch3190-p072">Ouroboros Seed beings could integrate almost perfectly with humanoid bodies, so those possessing individual consciousness usually appeared in human form.</p>
+<p data-reading-anchor id="ch3190-p073">Yet this one had smashed through the law domain of more than a dozen Clan of Evil warriors using nothing but brute physical power.</p>
+<p data-reading-anchor id="ch3190-p074">To accomplish such a feat...</p>
+<p data-reading-anchor id="ch3190-p075">Could he be a Newborn?</p>
+<p data-reading-anchor id="ch3190-p076">Wu Yi was among the group, studying Kalai cautiously with deep apprehension.</p>
+<p data-reading-anchor id="ch3190-p077">"Let's go. Withdraw for now."</p>
+<p data-reading-anchor id="ch3190-p078">Unwilling to expend too many elite warriors here, the Clan of Evil elder decisively ordered a retreat.</p>
+<p data-reading-anchor id="ch3190-p079">Dark vortices appeared at their foreheads, enveloping them one by one as they vanished.</p>
+<p data-reading-anchor id="ch3190-p080">They were merely an advance reconnaissance team. Their first priority was to assess the enemy's strength, then make targeted preparations.</p>
+<p data-reading-anchor id="ch3190-p081">The combined Seven Realms Martial Capital forces would deal with the insects later.</p>
+<p data-reading-anchor id="ch3190-p082">"Hmph! A bunch of trash."</p>
+<p data-reading-anchor id="ch3190-p083">Watching the Clan of Evil disappear into their spatial vortices, Kalai gave a contemptuous snort.</p>
+<p data-reading-anchor id="ch3190-p084">"At least they can run fast."</p>
+<p data-reading-anchor id="ch3190-p085">He couldn't be bothered chasing them. Closing his eyes, he sensed his surroundings, then opened them and murmured, "Let's hope the next ones are more interesting."</p>
+<p data-reading-anchor id="ch3190-p086">Below him, several carpet insects rapidly twisted together into fleshy cocoons.</p>
+<p data-reading-anchor id="ch3190-p087">The cocoons swelled, then burst apart to form a two-way wormhole on the carpeted ground.</p>
+<p data-reading-anchor id="ch3190-p088">Kalai glanced around and stepped into it.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3190-end">— End of Chapter 3190 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3191: 切割. English Chapter 3190: Cutting. Narrative paragraphs: 88/88 (source/English).</li><li>Chinese 星系 label V-0293 refers to another star system where Kalai meets the Clan of Evil; it is not the V-29 landing world. The odd idiom “as rare as phoenix feathers and qilin horns” appeared in the previous chapter.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3189_Control.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3191_Submission.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

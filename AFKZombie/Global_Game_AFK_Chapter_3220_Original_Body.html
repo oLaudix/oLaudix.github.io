@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3220 — Original Body | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3220">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3219_Sacrifice.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3220_Original_Body.html"><option value="Global_Game_AFK_Chapter_3220_Original_Body.html" selected>3220 · Original Body</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3221_The_Chase.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3220" data-reading-anchor>
+<div class="chapter-num">Chapter 3220</div><h2 class="chapter-title">Original Body</h2>
+<p class="source-identity">From Chinese Chapter 3221 · 本体</p>
+<article class="prose">
+<p data-reading-anchor id="ch3220-p001">“Whoosh...!”</p>
+<p data-reading-anchor id="ch3220-p002">Just as everyone was sinking into despair, the blue ritual flame at the center, which had already gone out, suddenly roared back to life!</p>
+<p data-reading-anchor id="ch3220-p003">The flames shot up more than two meters, startling the worshippers gathered around them.</p>
+<p data-reading-anchor id="ch3220-p004">The clan chief, however, was overjoyed. “The God of Shadows, Zane, has answered us! Quick! Kneel! Continue the ritual!”</p>
+<p data-reading-anchor id="ch3220-p005">The clanspeople hurriedly knelt again, bowing their heads and murmuring prayers to summon their Evil God.</p>
+<p data-reading-anchor id="ch3220-p006">The cold blue fire gradually gathered into the outline of a magic array.</p>
+<p data-reading-anchor id="ch3220-p007">Zane stepped out of the dancing flames alongside Fang Heng, who was supporting the God Clan body with one hand.</p>
+<p data-reading-anchor id="ch3220-p008">“Phew!”</p>
+<p data-reading-anchor id="ch3220-p009">Zane heaved a long sigh, glanced at the worshippers kneeling around the summoning array, and grumbled, “Finally, it's over. Those useless fools made such a mess of the ritual array they nearly got us killed...”</p>
+<p data-reading-anchor id="ch3220-p010">“A summoning ritual array...”</p>
+<p data-reading-anchor id="ch3220-p011">Fang Heng murmured to himself, studying the kneeling aliens with interest.</p>
+<p data-reading-anchor id="ch3220-p012">Apparently, they were no longer on the Kinsfolk's research-institute planet.</p>
+<p data-reading-anchor id="ch3220-p013">He had to admit, Evil Gods really did have a few tricks up their sleeves.</p>
+<p data-reading-anchor id="ch3220-p014">A simple magic array was enough to transport someone across such a vast distance.</p>
+<p data-reading-anchor id="ch3220-p015">Not bad at all when it came to running for their lives.</p>
+<p data-reading-anchor id="ch3220-p016">Zane walked out first and looked down his nose at the kneeling Ancient Rock Clan. “You summoned me from so far away. What do you want?”</p>
+<p data-reading-anchor id="ch3220-p017">“God of Shadows, another race seeks to destroy our people. Our very survival is threatened. Please show us a way to live! We will worship you and offer sacrifices for generations to come!”</p>
+<p data-reading-anchor id="ch3220-p018">Zane curled his lip. *Next time, you'd better take more care setting up the ritual.*</p>
+<p data-reading-anchor id="ch3220-p019">“I have heard your plea. I will help you obtain what you seek. For now, I need some peace and quiet. All of you, get lost. Far away.”</p>
+<p data-reading-anchor id="ch3220-p020">“Thank you, God of Shadows!”</p>
+<p data-reading-anchor id="ch3220-p021">The Ancient Rock Clan chief led his people in several more bows before they hurried away.</p>
+<p data-reading-anchor id="ch3220-p022">Zane remained where he was, his expression growing steadily uglier.</p>
+<p data-reading-anchor id="ch3220-p023">“What's wrong?” Fang Heng asked.</p>
+<p data-reading-anchor id="ch3220-p024">Zane slowly turned toward him, looking so miserable he seemed on the verge of tears.</p>
+<p data-reading-anchor id="ch3220-p025">Fang Heng frowned. “You've escaped the sealed Evil God space. What's with that face?”</p>
+<p data-reading-anchor id="ch3220-p026">“I'm finished...”</p>
+<p data-reading-anchor id="ch3220-p027">Zane sighed and gave a bitter, self-mocking smile. “Fang Heng, I just tried contacting my original body again. I still can't reach it.”</p>
+<p data-reading-anchor id="ch3220-p028">“Hm? What do you mean? Is this world sealed off by the Kinsfolk too?”</p>
+<p data-reading-anchor id="ch3220-p029">“I'm afraid not.” Zane drew a deep breath, grief creeping into his voice. “I think... my original body may already be dead.”</p>
+<p data-reading-anchor id="ch3220-p030">Uh...</p>
+<p data-reading-anchor id="ch3220-p031">His original body was dead?</p>
+<p data-reading-anchor id="ch3220-p032">But its avatar was still alive?</p>
+<p data-reading-anchor id="ch3220-p033">Fang Heng couldn't quite make sense of it, but he gave Zane a sympathetic look and patted him on the shoulder.</p>
+<p data-reading-anchor id="ch3220-p034">Talk about miserable luck. An avatar sent out to gather faith for an Evil God had been sealed away and exploited by the Kinsfolk for who knew how many years. At last it had escaped, ready to draw on its original body's strength and take revenge.</p>
+<p data-reading-anchor id="ch3220-p035">Only to discover that the original body had died while the avatar was imprisoned.</p>
+<p data-reading-anchor id="ch3220-p036">What a tragedy.</p>
+<p data-reading-anchor id="ch3220-p037">Fang Heng quickly composed himself and surveyed their surroundings.</p>
+<p data-reading-anchor id="ch3220-p038">“Come on, don't dwell on it. I don't know how you're still here when your original body is dead, but at least you're alive. You can still take revenge. Anyway, do you know where we are?”</p>
+<p data-reading-anchor id="ch3220-p039">Zane looked at him. *You really have a gift for comforting people.*</p>
+<p data-reading-anchor id="ch3220-p040">“Not exactly. I sensed the summons and descended through the ritual. My power is limited now, so I couldn't respond to a summons from too far away. We should be within three star systems of our previous planet.”</p>
+<p data-reading-anchor id="ch3220-p041">“Understood.”</p>
+<p data-reading-anchor id="ch3220-p042">Fang Heng nodded.</p>
+<p data-reading-anchor id="ch3220-p043">If Zane didn't know where they were, he would ask someone who did.</p>
+<p data-reading-anchor id="ch3220-p044">With a flick of his wrist, Fang Heng produced a dark, swirling crystal.</p>
+<p data-reading-anchor id="ch3220-p045">He poured mental power into it. The crystal glowed faintly, then brighter and brighter, until it shattered with a sharp crack.</p>
+<p data-reading-anchor id="ch3220-p046">“If we're still close to the Kinsfolk research institute, they'll soon locate us using the tracking marks on the God Clan body. We need to move quickly.”</p>
+<p data-reading-anchor id="ch3220-p047">As he spoke, Fang Heng opened his hand and scattered the crystal fragments onto the ground.</p>
+<p data-reading-anchor id="ch3220-p048">“Let's split up. You deal with your worshippers' request and see how we can leave this place. I'll examine the remains and try to remove their tracking marks.”</p>
+<p data-reading-anchor id="ch3220-p049">“All right...”</p>
+<p data-reading-anchor id="ch3220-p050">Still struggling to accept what had happened, Zane answered listlessly, dissolved into dark mist, and drifted away.</p>
+<p data-reading-anchor id="ch3220-p051">Meanwhile...</p>
+<p data-reading-anchor id="ch3220-p052">Within the Kinsfolk's territory.</p>
+<p data-reading-anchor id="ch3220-p053">The moment the Kinsfolk learned that Fang Heng had vanished, they activated their tracking systems.</p>
+<p data-reading-anchor id="ch3220-p054">As Fang Heng had suspected, the precautions surrounding the God Clan body were extraordinary.</p>
+<p data-reading-anchor id="ch3220-p055">They had implanted no fewer than twenty tracking devices and markers of various kinds inside it.</p>
+<p data-reading-anchor id="ch3220-p056">Some used mental power or psychic techniques, others magical marks, alchemical arrays, or even mechanical devices.</p>
+<p data-reading-anchor id="ch3220-p057">Within two minutes, the Kinsfolk pinpointed the missing remains, assembled a response team, and launched ships in pursuit.</p>
+<p data-reading-anchor id="ch3220-p058">Their leaders were far more anxious than even the researchers working on Heliom.</p>
+<p data-reading-anchor id="ch3220-p059">These were the remains of a God Clan member!</p>
+<p data-reading-anchor id="ch3220-p060">Since acquiring the remains by chance, the Kinsfolk had conducted every related experiment in secret. Not even the two major races cooperating with them in the Seven Realms Martial Capital knew about it.</p>
+<p data-reading-anchor id="ch3220-p061">The God Clan remains were, in fact, the true foundation of the Heliom Project!</p>
+<p data-reading-anchor id="ch3220-p062">If word spread that the Kinsfolk had been experimenting on a God Clan body, and the God Clan discovered it...</p>
+<p data-reading-anchor id="ch3220-p063">They would face the full fury of the God Clan.</p>
+<p data-reading-anchor id="ch3220-p064">Most likely, their entire race would be wiped out!</p>
+<p data-reading-anchor id="ch3220-p065">They absolutely had to recover the remains before the secret leaked!</p>
+<p data-reading-anchor id="ch3220-p066">Meanwhile, Wu Yi and her companions, still waiting inside the research institute's main control area, noticed that something was amiss.</p>
+<p data-reading-anchor id="ch3220-p067">Personnel were rushing in and out, reporting to the control room. The entire laboratory's alarm had even sounded for several minutes.</p>
+<p data-reading-anchor id="ch3220-p068">Yet despite their repeated questions, the Kinsfolk offered no explanation. The institute's administrator refused to meet them, saying only that a minor problem had arisen and would soon be resolved.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3220-end">— End of Chapter 3220 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3221: 本体. English Chapter 3220: Original Body. Narrative paragraphs: 68/68 (source/English).</li><li>Zane (赞恩) discovers his original Evil God body may have died while his separate avatar was imprisoned; this is Zane’s inference from losing contact, not a narrated confirmation of its death.</li><li>The Kinsfolk implanted no fewer than twenty tracking measures in the God Clan remains; these include mental, psychic, magical, alchemical, and mechanical means.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3219_Sacrifice.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3221_The_Chase.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

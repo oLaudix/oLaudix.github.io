@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3208 — Stone Tablet | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3208">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3207_Impact.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3208_Stone_Tablet.html"><option value="Global_Game_AFK_Chapter_3208_Stone_Tablet.html" selected>3208 · Stone Tablet</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3209_Trapped.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3208" data-reading-anchor>
+<div class="chapter-num">Chapter 3208</div><h2 class="chapter-title">Stone Tablet</h2>
+<p class="source-identity">From Chinese Chapter 3209 · 石碑</p>
+<article class="prose">
+<p data-reading-anchor id="ch3208-p001">“Fall back!”</p>
+<p data-reading-anchor id="ch3208-p002">Sensing the terrifying energy contained within the blood, the warriors immediately retreated.</p>
+<p data-reading-anchor id="ch3208-p003">“BOOM! BOOM, BOOM!!”</p>
+<p data-reading-anchor id="ch3208-p004">The dense crimson droplets exploded in midair!</p>
+<p data-reading-anchor id="ch3208-p005">“Whoosh!”</p>
+<p data-reading-anchor id="ch3208-p006">Amid the bloody explosions, Fang Heng opened his right hand.</p>
+<p data-reading-anchor id="ch3208-p007">The scattered blood rapidly gathered back into his palm, forming a long crimson scythe.</p>
+<p data-reading-anchor id="ch3208-p008">The high-level warriors surrounding him watched warily.</p>
+<p data-reading-anchor id="ch3208-p009">Who the hell was this man?</p>
+<p data-reading-anchor id="ch3208-p010">More frightening than his raw strength were his incredible defenses and regeneration.</p>
+<p data-reading-anchor id="ch3208-p011">Ice spikes and spatial spikes had clearly pierced his body.</p>
+<p data-reading-anchor id="ch3208-p012">The ice spikes dealt enormous damage and could freeze their victims solid, while the spatial spikes created small spatial explosions after penetrating the flesh.</p>
+<p data-reading-anchor id="ch3208-p013">An ordinary warrior would have been incapacitated long ago.</p>
+<p data-reading-anchor id="ch3208-p014">Yet Fang Heng seemed to have endured both attacks without suffering any significant impairment.</p>
+<p data-reading-anchor id="ch3208-p015">Nearby, Miguel inspected the wound in his chest. His heart sank, and his expression shifted repeatedly.</p>
+<p data-reading-anchor id="ch3208-p016">The damage carried an unusual corrosive power, unlike any academic force he'd encountered before.</p>
+<p data-reading-anchor id="ch3208-p017">Was this a Vampire from Frozen Soul Land?</p>
+<p data-reading-anchor id="ch3208-p018">Miguel quickly tended to his injury and looked up at Fang Heng, still surrounded by enemies. “Take him down! Try to keep him alive!”</p>
+<p data-reading-anchor id="ch3208-p019">“Attack!”</p>
+<p data-reading-anchor id="ch3208-p020">Just as the warriors moved to strike, thick black energy surged from the green and dark magic arrays beneath Fang Heng!</p>
+<p data-reading-anchor id="ch3208-p021">At last!</p>
+<p data-reading-anchor id="ch3208-p022">Descent of the Tree Realm! Descent of the Death Realm!</p>
+<p data-reading-anchor id="ch3208-p023">The two skills merged!</p>
+<p data-reading-anchor id="ch3208-p024">A deathly, lifeless force swept out of the arrays alongside a dense tangle of vines!</p>
+<p data-reading-anchor id="ch3208-p025">Spiked roots and spreading tendrils shot toward the warriors on all sides!</p>
+<p data-reading-anchor id="ch3208-p026">What?!</p>
+<p data-reading-anchor id="ch3208-p027">Two attackers felt the surrounding Domain laws change violently and recoiled in alarm.</p>
+<p data-reading-anchor id="ch3208-p028">This was bad!</p>
+<p data-reading-anchor id="ch3208-p029">Empowered by the Domain, Fang Heng flickered and vanished before the warriors' eyes.</p>
+<p data-reading-anchor id="ch3208-p030">Annual Ring—Acceleration!</p>
+<p class="sound" data-reading-anchor id="ch3208-p031">Whoosh!</p>
+<p data-reading-anchor id="ch3208-p032">An instant later, Fang Heng appeared directly in front of one warrior.</p>
+<p data-reading-anchor id="ch3208-p033">Whoosh!!</p>
+<p data-reading-anchor id="ch3208-p034">His death scythe swept through the air!</p>
+<p data-reading-anchor id="ch3208-p035">The targeted warrior was trying to escape the vines when Fang Heng appeared beside him. Startled, he raised both hands to conjure an ice curtain!</p>
+<p data-reading-anchor id="ch3208-p036">“BOOM!!!”</p>
+<p data-reading-anchor id="ch3208-p037">The ice barrier shattered instantly!</p>
+<p data-reading-anchor id="ch3208-p038">The icy stillness attacking from outside contrasted violently with the blood raging within him. The warrior spat a mouthful of blood and was sent flying!</p>
+<p data-reading-anchor id="ch3208-p039">“Whoosh!!”</p>
+<p data-reading-anchor id="ch3208-p040">With his strike completed, Fang Heng disappeared again!</p>
+<p data-reading-anchor id="ch3208-p041">What a terrifying Domain!</p>
+<p data-reading-anchor id="ch3208-p042">Who was this man?!</p>
+<p data-reading-anchor id="ch3208-p043">“Stop him! Don't let him reach the altar!”</p>
+<p data-reading-anchor id="ch3208-p044">Miguel shouted, rushing to the altar and blocking Fang Heng's path again.</p>
+<p data-reading-anchor id="ch3208-p045">This time Miguel wasn't taking any chances. He raised layer after layer of earthen barriers, sealing off every approach.</p>
+<p data-reading-anchor id="ch3208-p046">Miguel had to admit it.</p>
+<p data-reading-anchor id="ch3208-p047">In a one-on-one fight, he wouldn't stand a chance against this intruder.</p>
+<p data-reading-anchor id="ch3208-p048">But they had numbers on their side!</p>
+<p data-reading-anchor id="ch3208-p049">More warriors were rushing in from the surrounding caverns after hearing the fighting!</p>
+<p data-reading-anchor id="ch3208-p050">The Frozen Soul and Spatial Domains cast by his allies exerted tremendous pressure on Fang Heng, slowing him down and weakening his attacks.</p>
+<p data-reading-anchor id="ch3208-p051">“BANG!!”</p>
+<p data-reading-anchor id="ch3208-p052">Another terrifying surge of energy erupted!</p>
+<p data-reading-anchor id="ch3208-p053">Miguel watched in disbelief as Fang Heng smashed through his carefully layered defenses one after another!</p>
+<p data-reading-anchor id="ch3208-p054">At the same time, several reinforcements came up behind Fang Heng. Braving the Death Domain and entangling vines, they forced their way through and struck him in the back.</p>
+<p data-reading-anchor id="ch3208-p055">“Pfft!!!”</p>
+<p data-reading-anchor id="ch3208-p056">Fang Heng spat blood under the barrage of spells, but he still swung his scythe and sent Miguel crashing away!</p>
+<p data-reading-anchor id="ch3208-p057">“BANG!!!”</p>
+<p data-reading-anchor id="ch3208-p058">An icy power broke through Miguel's defenses and coursed through his body. His blood began to boil uncontrollably. The opposing currents of cold and heat collided inside him, and he coughed up blood.</p>
+<p data-reading-anchor id="ch3208-p059">Despite the agony, Miguel forced himself to stay calm, watching the battle as he flew sideways.</p>
+<p data-reading-anchor id="ch3208-p060">No!</p>
+<p data-reading-anchor id="ch3208-p061">“Stop him!”</p>
+<p data-reading-anchor id="ch3208-p062">Miguel saw Fang Heng rushing for the bronze altar and shouted.</p>
+<p data-reading-anchor id="ch3208-p063">Too late.</p>
+<p data-reading-anchor id="ch3208-p064">Fang Heng vanished again!</p>
+<p data-reading-anchor id="ch3208-p065">Annual Ring—Acceleration!</p>
+<p class="sound" data-reading-anchor id="ch3208-p066">Whoosh!</p>
+<p data-reading-anchor id="ch3208-p067">The pursuing warriors lost his aura for an instant. By the time they spotted him again, he was standing on the bronze altar.</p>
+<p data-reading-anchor id="ch3208-p068">“BANG!!!”</p>
+<p data-reading-anchor id="ch3208-p069">The burst of force lifted the brocade covering the altar, revealing a bronze-colored stone tablet beneath it.</p>
+<p data-reading-anchor id="ch3208-p070">The tablet lay flat upon the altar.</p>
+<p data-reading-anchor id="ch3208-p071">That was...</p>
+<p data-reading-anchor id="ch3208-p072">Fang Heng frowned.</p>
+<p data-reading-anchor id="ch3208-p073">What the hell was it?</p>
+<p data-reading-anchor id="ch3208-p074">It looked like an ancient relic, covered in densely carved inscriptions, but none of the terrifying pressure he'd sensed before was coming from it.</p>
+<p data-reading-anchor id="ch3208-p075">So what the hell was this thing?!</p>
+<p data-reading-anchor id="ch3208-p076">Whatever!</p>
+<p data-reading-anchor id="ch3208-p077">He'd take it first!</p>
+<p data-reading-anchor id="ch3208-p078">With no time to think, Fang Heng made the decision instinctively.</p>
+<p data-reading-anchor id="ch3208-p079">Grab it and worry later!</p>
+<p data-reading-anchor id="ch3208-p080">But the moment his hand touched the black stone tablet, his heart lurched.</p>
+<p data-reading-anchor id="ch3208-p081">What?!</p>
+<p data-reading-anchor id="ch3208-p082">An intense spatial fluctuation burst from the tablet.</p>
+<p data-reading-anchor id="ch3208-p083">Oh no!</p>
+<p data-reading-anchor id="ch3208-p084">In the next instant, the spatial force sucked Fang Heng inside. His Domains and every trace of his aura vanished from the underground cavern.</p>
+<p data-reading-anchor id="ch3208-p085">The warriors attacking him halted, withdrew their Domains, and exchanged troubled looks.</p>
+<p data-reading-anchor id="ch3208-p086">Silence returned to the cavern.</p>
+<p data-reading-anchor id="ch3208-p087">Everyone turned to Captain Miguel.</p>
+<p data-reading-anchor id="ch3208-p088">A warrior skilled in healing examined Miguel's injuries, then looked up uneasily. “It's an unfamiliar form of power. It's eating away at the captain's life force. Natural energy can dispel a little of it, but he'll have to rely mostly on his own strength to purge it.”</p>
+<p data-reading-anchor id="ch3208-p089">The other warriors were astonished.</p>
+<p data-reading-anchor id="ch3208-p090">And the residual power was more dangerous than the healer had said. Even if Miguel eventually expelled it, it had already inflicted permanent damage.</p>
+<p data-reading-anchor id="ch3208-p091">“I'm fine.”</p>
+<p data-reading-anchor id="ch3208-p092">Miguel took a deep breath, braced one hand against a nearby stone wall, and slowly got to his feet.</p>
+<p data-reading-anchor id="ch3208-p093">In fact, the boiling sensation in his blood had eased considerably when Fang Heng disappeared into the tablet. He felt far better than when he had been on the verge of death.</p>
+<p data-reading-anchor id="ch3208-p094">“Report everything that happened here to the Kinsfolk.”</p>
+<p data-reading-anchor id="ch3208-p095">Miguel inhaled deeply and surveyed the others. “The intruder has been sealed inside the tablet. The immediate danger is over, but nobody should lower their guard...”</p>
+</article>
+<p class="end" data-reading-anchor id="ch3208-end">— End of Chapter 3208 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3209: 石碑. English Chapter 3208: Stone Tablet. Narrative paragraphs: 95/95 (source/English).</li><li>The stone tablet is described as bronze-colored and later as black in the Chinese. These changing source descriptions are preserved rather than explained away.</li><li>Fang Heng touches the tablet and vanishes into its separate realm. No game notice confirms capture or death.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3207_Impact.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3209_Trapped.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

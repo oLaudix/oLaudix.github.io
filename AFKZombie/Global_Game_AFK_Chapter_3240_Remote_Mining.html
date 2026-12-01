@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3240 — Remote Mining | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3240">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3239_Comprehension.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3240_Remote_Mining.html"><option value="Global_Game_AFK_Chapter_3240_Remote_Mining.html" selected>3240 · Remote Mining</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3241_Farming.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3240" data-reading-anchor>
+<div class="chapter-num">Chapter 3240</div><h2 class="chapter-title">Remote Mining</h2>
+<p class="source-identity">From Chinese Chapter 3241 · 远程采集</p>
+<article class="prose">
+<p data-reading-anchor id="ch3240-p001">Spaceport.</p>
+<p data-reading-anchor id="ch3240-p002">Fang Heng arrived at the central teleportation hub with Kappa and the others.</p>
+<p data-reading-anchor id="ch3240-p003">Anxi was helping the Kinsfolk staff move supplies through the teleportation passage.</p>
+<p data-reading-anchor id="ch3240-p004">There was simply too much ore.</p>
+<p data-reading-anchor id="ch3240-p005">Even as the Kinsfolk's heavy transport machinery arrived, the heaps of ore in the pit showed no sign of shrinking. Contrary to all expectations, they were growing larger.</p>
+<p data-reading-anchor id="ch3240-p006">Anxi hurried over to greet Fang Heng as soon as she saw him.</p>
+<p data-reading-anchor id="ch3240-p007">“Mr. Fang Heng.”</p>
+<p data-reading-anchor id="ch3240-p008">“Anxi, Kappa says we've mined almost all the valuable ore on this planet.” Fang Heng glanced at the towering spatial hub before explaining, “We'd like to move on to another planet to prospect for and collect more ore.”</p>
+<p data-reading-anchor id="ch3240-p009">“Of course. Let me explain the situation first.”</p>
+<p data-reading-anchor id="ch3240-p010">Leading them toward the dozen or so freighters docked at the spaceport, Anxi continued, “We've completed preliminary surveys of forty-two planets around this one, marked their locations, and established temporary landing sites on all forty-two.”</p>
+<p data-reading-anchor id="ch3240-p011">She had an assistant hand Fang Heng a star chart.</p>
+<p data-reading-anchor id="ch3240-p012">“Before Elder Ambrose left, he instructed us to put these twelve ships at your disposal. We can depart whenever you're ready.”</p>
+<p data-reading-anchor id="ch3240-p013">“We can visit planets beyond those forty-two as well. Just be aware that those marked in red are guarded by the Kinsfolk. Entering without authorization could cause a confrontation.”</p>
+<p data-reading-anchor id="ch3240-p014">Fang Heng unfolded the chart, gave it a cursory look, and pointed at the planet nearest their current base. “That one. Let's get moving.”</p>
+<p data-reading-anchor id="ch3240-p015">“Certainly. How many Vampires and insect creatures should I arrange to transport? I'll make the preparations.”</p>
+<p data-reading-anchor id="ch3240-p016">“No preparations necessary. Only our small group is going.” Fang Heng shook his head. “Let's leave now.”</p>
+<p data-reading-anchor id="ch3240-p017">“Leave now?”</p>
+<p data-reading-anchor id="ch3240-p018">Anxi tilted her head, blinking curiously.</p>
+<p data-reading-anchor id="ch3240-p019">They weren't transporting all those Lickers and Vampires aboard the ships? Was Fang Heng planning to build another teleportation passage on the new planet?</p>
+<p data-reading-anchor id="ch3240-p020">“Very well.”</p>
+<p data-reading-anchor id="ch3240-p021">She put her questions aside and signaled the captain to prepare for a spatial jump.</p>
+<p data-reading-anchor id="ch3240-p022">...</p>
+<p data-reading-anchor id="ch3240-p023">“Jump corridor closing in... three... two... one...”</p>
+<p data-reading-anchor id="ch3240-p024">“Jump complete.”</p>
+<p data-reading-anchor id="ch3240-p025">“Arrived at designated destination.”</p>
+<p data-reading-anchor id="ch3240-p026">Whoosh!!</p>
+<p data-reading-anchor id="ch3240-p027">The destination was close. In barely ten minutes, the jump was complete and the freighter descended from orbit toward a temporary spaceport.</p>
+<p data-reading-anchor id="ch3240-p028">As soon as the ship landed, Kappa, wearing a protective suit, stepped outside first. He surveyed the planet and activated his innate sensing ability to search for concealed high-grade ores.</p>
+<p data-reading-anchor id="ch3240-p029">Not bad.</p>
+<p data-reading-anchor id="ch3240-p030">This planet was about the same size as the small world they'd just left, though its energy level was slightly higher.</p>
+<p data-reading-anchor id="ch3240-p031">Unfortunately, poisonous gas blanketed its surface. Most races couldn't survive here, and mining in protective suits would take considerable time and effort while posing substantial risks.</p>
+<p data-reading-anchor id="ch3240-p032">This was where the zombies' advantages as miners became obvious.</p>
+<p data-reading-anchor id="ch3240-p033">Zombie creatures didn't have to worry about any of that.</p>
+<p data-reading-anchor id="ch3240-p034">Even if they suffered poisoning and other negative effects, their Undying Body abilities could keep them going.</p>
+<p data-reading-anchor id="ch3240-p035">Roughly ninety-five percent of planets in this region were uninhabitable. Toxic atmospheres were among the milder hazards; others had flammable gases, electromagnetic interference, spatial disturbances, corrosive atmospheres, and countless more dangers.</p>
+<p data-reading-anchor id="ch3240-p036">Even the mining machinery developed by the Kinsfolk could operate on only about fifteen percent of these planets.</p>
+<p data-reading-anchor id="ch3240-p037">In sufficiently harsh environments, machines couldn't function properly either.</p>
+<p data-reading-anchor id="ch3240-p038">Anxi stayed inside the ship's control room, observing the outside through the protective windows.</p>
+<p data-reading-anchor id="ch3240-p039">The first planet had an unusually hospitable environment. That was why the Kinsfolk had chosen it as their main base and constructed the central teleportation hub there.</p>
+<p data-reading-anchor id="ch3240-p040">Now the real test began.</p>
+<p data-reading-anchor id="ch3240-p041">Could the Lickers maintain their terrifying ore-gathering efficiency under such hostile conditions?</p>
+<p data-reading-anchor id="ch3240-p042">“Whoosh, whoosh...”</p>
+<p data-reading-anchor id="ch3240-p043">The cargo bay doors opened, and several Lickers emerged to join Fang Heng. Some immediately dispersed to scout, while others formed fleshy cocoons on the ground.</p>
+<p data-reading-anchor id="ch3240-p044">“Hiss... hiss, hiss...”</p>
+<p data-reading-anchor id="ch3240-p045">Moments later, Creep Worms emerged from the cocoons and formed ordinary creep-nest structures on the ground.</p>
+<p data-reading-anchor id="ch3240-p046">As the creep spread rapidly outward, two more Creep Worms burrowed beneath its surface.</p>
+<p data-reading-anchor id="ch3240-p047">“Gurgle... gurgle...”</p>
+<p data-reading-anchor id="ch3240-p048">The creep churned.</p>
+<p data-reading-anchor id="ch3240-p049">Two wormhole portals slowly rose from the ground.</p>
+<p data-reading-anchor id="ch3240-p050">Two minutes later, both wormholes were fully formed!</p>
+<p data-reading-anchor id="ch3240-p051">Fang Heng could clearly sense the spatial connection between them.</p>
+<p data-reading-anchor id="ch3240-p052">This planet was close enough to the original base world to fall within the wormholes' effective transport range!</p>
+<p data-reading-anchor id="ch3240-p053">With that connection established, his zombie clones could shuttle between the planets with ease!</p>
+<p data-reading-anchor id="ch3240-p054">Dark light rippled inside the wormholes.</p>
+<p data-reading-anchor id="ch3240-p055">Whoosh! Whoosh, whoosh!!</p>
+<p data-reading-anchor id="ch3240-p056">The next moment, Lickers began pouring out in an endless single-file stream.</p>
+<p data-reading-anchor id="ch3240-p057">Done!</p>
+<p data-reading-anchor id="ch3240-p058">Fang Heng clenched his fist in satisfaction.</p>
+<p data-reading-anchor id="ch3240-p059">Only Ouroboros Seed-mutated units could pass through the wormholes. Even his real body couldn't use them, and their range was limited. Their great advantage, however, was that travel was virtually instantaneous.</p>
+<p data-reading-anchor id="ch3240-p060">Within minutes, the Lickers reported that they'd found a rare-ore deposit.</p>
+<p data-reading-anchor id="ch3240-p061">And he wasn't finished.</p>
+<p data-reading-anchor id="ch3240-p062">Closing his eyes again, Fang Heng spent Main God Points on Black Mist Pillars and began spreading Black Mist across the planet.</p>
+<p data-reading-anchor id="ch3240-p063">Inside the ship, the captain and the Noel Clan crew stared in astonishment as the insect creatures rushed out of the wormholes.</p>
+<p data-reading-anchor id="ch3240-p064">Interplanetary wormhole travel?!</p>
+<p data-reading-anchor id="ch3240-p065">The Ouroboros Seed's ability to move rapidly between planets had once given every race in the Seven-Realm Martial Capital an enormous headache.</p>
+<p data-reading-anchor id="ch3240-p066">Now Fang Heng's own Ouroboros Seed creatures could do it too?</p>
+<p data-reading-anchor id="ch3240-p067">Before long, Creep Worms began bringing freshly mined ore through the wormhole and immediately carrying it back through another portal to the main planet with the central teleportation hub.</p>
+<p data-reading-anchor id="ch3240-p068">“Gulp...”</p>
+<p data-reading-anchor id="ch3240-p069">A Noel Clan crew member in the control room swallowed nervously.</p>
+<p data-reading-anchor id="ch3240-p070">The insects could even transport mined materials across interplanetary distances?!</p>
+<p data-reading-anchor id="ch3240-p071">Everyone aboard the ship was stunned.</p>
+<p data-reading-anchor id="ch3240-p072">If that was possible, then...</p>
+<p data-reading-anchor id="ch3240-p073">The same thought occurred to them all.</p>
+<p data-reading-anchor id="ch3240-p074">Remote mining?</p>
+<p data-reading-anchor id="ch3240-p075">The captain frowned and immediately opened a communications channel to headquarters on the main planet to confirm what was happening.</p>
+<p data-reading-anchor id="ch3240-p076">His voice rang clearly over the ship's speakers.</p>
+<p data-reading-anchor id="ch3240-p077">“Yes, confirmed. The insect creatures can pass through wormholes. They're continuously transporting ore back and forth through them...”</p>
+</article>
+<p class="end" data-reading-anchor id="ch3240-end">— End of Chapter 3240 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3241: 远程采集. English Chapter 3240: Remote Mining. Narrative paragraphs: 77/77 (source/English).</li><li>The original writes 丧尸分手 once for 丧尸分身 (zombie clone) and 诺而 once for 诺尔 (Noel). These are obvious source typos, corrected without inventing new terms.</li><li>Approximately 95% of the planets are unsuitable for habitation; Kinsfolk machines can mine on around 15%.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3239_Comprehension.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3241_Farming.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3177 — Purification | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3177">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3176_Analysis.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3177_Purification.html"><option value="Global_Game_AFK_Chapter_3177_Purification.html" selected>3177 · Purification</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3178_The_Chasm.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3177" data-reading-anchor>
+<div class="chapter-num">Chapter 3177</div><h2 class="chapter-title">Purification</h2>
+<p class="source-identity">From Chinese Chapter 3178 · 净化</p>
+<article class="prose">
+<p data-reading-anchor id="ch3177-p001">Divine Blood.</p>
+<p data-reading-anchor id="ch3177-p002">The container held an entire small test tube's worth of Divine Blood compound!</p>
+<p data-reading-anchor id="ch3177-p003">An elderly member of the Clan of Evil spoke. "The vampires can control blood. With your cooperation, perhaps we could develop an even more advanced version of the Divine Blood Stone."</p>
+<p data-reading-anchor id="ch3177-p004">"What do you want me to do?"</p>
+<p data-reading-anchor id="ch3177-p005">"You demonstrated your blood-purification ability in the cavern. We'd like you to use it to purify Divine Blood, removing the various irritants and harmful backlash effects so it becomes easier to absorb."</p>
+<p data-reading-anchor id="ch3177-p006">Every researcher in the facility turned to look at Fang Heng.</p>
+<p data-reading-anchor id="ch3177-p007">Removing the impurities from Divine Blood had troubled them for far too long. In the end, they'd barely managed to neutralize some of its toxicity and backlash by manufacturing Divine Blood Stones.</p>
+<p data-reading-anchor id="ch3177-p008">Fang Heng considered the offer, then named his price. "Half."</p>
+<p data-reading-anchor id="ch3177-p009">One of the Clan of Evil elders nodded slightly.</p>
+<p data-reading-anchor id="ch3177-p010">They'd been prepared to give the vampires as much as two-thirds.</p>
+<p data-reading-anchor id="ch3177-p011">After all, converting Divine Blood into stones required an extremely complicated process that consumed vast resources. The final utilization efficiency was less than ten percent.</p>
+<p data-reading-anchor id="ch3177-p012">Worse still, a third of the original Divine Blood was lost during production.</p>
+<p data-reading-anchor id="ch3177-p013">Wu Yi nodded. "Agreed. It's a deal."</p>
+<p data-reading-anchor id="ch3177-p014">"Excellent."</p>
+<p data-reading-anchor id="ch3177-p015">Seeing how readily the Clan of Evil agreed, Fang Heng wasted no more words and quickly formed a hand seal.</p>
+<p data-reading-anchor id="ch3177-p016">"CRASH!!!"</p>
+<p data-reading-anchor id="ch3177-p017">The reinforced glass vessel holding the Divine Blood shattered in the center of the laboratory!</p>
+<p data-reading-anchor id="ch3177-p018">The Divine Blood slowly floated into the air before Fang Heng.</p>
+<p data-reading-anchor id="ch3177-p019">"Hiss... hiss, hiss..."</p>
+<p data-reading-anchor id="ch3177-p020">As the blood stirred, impurities and substances responsible for backlash were rapidly eliminated, emerging as thin trails of smoke, as though burned away.</p>
+<p data-reading-anchor id="ch3177-p021">The researchers watched closely, excitement rising in their eyes.</p>
+<p data-reading-anchor id="ch3177-p022">A full half hour passed.</p>
+<p data-reading-anchor id="ch3177-p023">Fang Heng lowered his hands and released the seal.</p>
+<p data-reading-anchor id="ch3177-p024">The blood floating in midair had become clearer and brighter than before, radiating a strange, almost irresistible attraction.</p>
+<p data-reading-anchor id="ch3177-p025">With a slight movement of his hand, Fang Heng divided the purified Divine Blood into two portions and placed them in separate test tubes.</p>
+<p data-reading-anchor id="ch3177-p026">One tube flew into his palm. The other floated toward the members of the Clan of Evil and stopped in front of Wu Yi.</p>
+<p data-reading-anchor id="ch3177-p027">"The purification is complete. But let me warn you: once its impurities are removed, every trace of Divine Blood contains even more concentrated power than before. Even vampires with our special abilities have trouble absorbing it. Other races will need to be strong enough before attempting it—and shouldn't take too much at once."</p>
+<p data-reading-anchor id="ch3177-p028">The Clan of Evil elder cupped his hands respectfully, accepted the floating test tube, and nodded. "Thank you for the warning."</p>
+<p data-reading-anchor id="ch3177-p029">The Clan of Evil would never simply swallow such precious Divine Blood. They intended to develop it into a complete version of Divine Imprint Blood so they could use it more efficiently.</p>
+<p data-reading-anchor id="ch3177-p030">"Test the blood immediately. Verify the impurity levels and potency."</p>
+<p data-reading-anchor id="ch3177-p031">"Yes!"</p>
+<p data-reading-anchor id="ch3177-p032">The institute's researchers hurried back to work.</p>
+<p data-reading-anchor id="ch3177-p033">Wu Yi nodded. "Mr. Fang Heng, we'll need a little time to run some initial tests on the blood. Shall I show you to a lounge?"</p>
+<p data-reading-anchor id="ch3177-p034">"No need. I'll refine my share of the Divine Blood right here."</p>
+<p data-reading-anchor id="ch3177-p035">Fang Heng walked to one side and swallowed the half test tube of Divine Blood in one gulp.</p>
+<p data-reading-anchor id="ch3177-p036">Immediately, an extremely scorching surge of blood energy coursed through him.</p>
+<p data-reading-anchor id="ch3177-p037">Here it came!</p>
+<p data-reading-anchor id="ch3177-p038">The Divine Blood became a stream of heat and erupted violently inside his body.</p>
+<p data-reading-anchor id="ch3177-p039">Fang Heng's pupils contracted.</p>
+<p data-reading-anchor id="ch3177-p040">This time he'd taken nearly half a tube. The resulting fluctuations were far more intense than those from his previous dose!</p>
+<p data-reading-anchor id="ch3177-p041">As the power flooded him, Fang Heng closed his eyes and focused on refining the energy within the Divine Blood, gradually merging it with his body to temper his flesh and bloodline.</p>
+<p data-reading-anchor id="ch3177-p042">The Clan of Evil researchers were all startled to see him swallow so much Divine Blood outright.</p>
+<p data-reading-anchor id="ch3177-p043">What a terrifying vampire.</p>
+<p data-reading-anchor id="ch3177-p044">At a signal from the elder, the researchers quietly dispersed so they wouldn't disturb Fang Heng's refinement.</p>
+<p data-reading-anchor id="ch3177-p045">Half an hour later, the staff completed their first tests and handed the report to the research team leader.</p>
+<p data-reading-anchor id="ch3177-p046">"How is it?"</p>
+<p data-reading-anchor id="ch3177-p047">"The results are excellent. Here are the full readings."</p>
+<p data-reading-anchor id="ch3177-p048">The team leader studied the figures excitedly and whispered to Wu Yi and the elder, "Concentration, impurity content—almost every measurement is practically perfect. This is Divine Blood in the truest sense..."</p>
+<p data-reading-anchor id="ch3177-p049">"Elder, I request permission to begin the next stage of Divine Imprint Blood development immediately."</p>
+<p data-reading-anchor id="ch3177-p050">The team leader continued, "If all goes well, I'm confident we can eliminate the Divine Blood Stones' negative effects entirely and raise their utilization efficiency by at least tenfold!"</p>
+<p data-reading-anchor id="ch3177-p051">"Very well. Begin."</p>
+<p data-reading-anchor id="ch3177-p052">The elder nodded and patted Wu Yi's shoulder. "Excellent work. I'll report our Divine Blood partnership to the Council of Elders. You'll remain in charge of our cooperation with the vampires."</p>
+<p data-reading-anchor id="ch3177-p053">Delighted, Wu Yi nodded. "Thank you for your trust, Elder."</p>
+<p data-reading-anchor id="ch3177-p054">Three hours later, Fang Heng slowly opened his eyes from his cross-legged meditation.</p>
+<p data-reading-anchor id="ch3177-p055">The effects of Divine Blood were extraordinary.</p>
+<p data-reading-anchor id="ch3177-p056">Even Fang Heng had needed three full hours to refine it completely.</p>
+<p data-reading-anchor id="ch3177-p057">The changes were earth-shaking.</p>
+<p data-reading-anchor id="ch3177-p058">His blood had grown slightly stronger, but the greatest improvement was in his ability to comprehend the laws. If he had to describe it, it was as though he'd been profoundly nearsighted and had suddenly put on glasses. Now he could clearly see the flow of the laws around him.</p>
+<p data-reading-anchor id="ch3177-p059">He also found it easier to guide the power of those laws.</p>
+<p data-reading-anchor id="ch3177-p060">That meant he could activate domain powers more easily, draw on them over a larger area, and maintain them for longer periods.</p>
+<p data-reading-anchor id="ch3177-p061">Still not enough!</p>
+<p data-reading-anchor id="ch3177-p062">Although the world lacked black mist and he couldn't see most of his game notifications, Fang Heng was certain that Divine Blood hadn't yet reached its limit in tempering him.</p>
+<p data-reading-anchor id="ch3177-p063">There was plenty of room for further improvement.</p>
+<p data-reading-anchor id="ch3177-p064">The Kinsfolk should have more Divine Blood in their possession.</p>
+<p data-reading-anchor id="ch3177-p065">If he could somehow get it from them...</p>
+<p data-reading-anchor id="ch3177-p066">"Mr. Fang Heng, thank you very much." Seeing him awaken, Wu Yi nodded. "The preliminary tests on the refined Divine Blood are complete. Every measurement is surprisingly good."</p>
+<p data-reading-anchor id="ch3177-p067">"Mm." Fang Heng acknowledged her, then asked, "Divine Blood is useful to me too. So how does the Clan of Evil plan to cooperate from here? My goal is simple: I want more Divine Blood."</p>
+<p data-reading-anchor id="ch3177-p068">"So do we." Wu Yi smiled faintly. "We've always been sincere about working with you, but obtaining more Divine Blood won't be easy."</p>
+<p data-reading-anchor id="ch3177-p069">"We're already communicating with the Kinsfolk, but it's unlikely we'll secure more through official channels soon. Later, we'll try negotiating a trade: Earth's Core Flame Ore in exchange for Divine Blood."</p>
+<p data-reading-anchor id="ch3177-p070">"For now, the Kinsfolk still have a small reserve of the ore. This isn't the best moment to propose the trade."</p>
+</article>
+<p class="end" data-reading-anchor id="ch3177-end">— End of Chapter 3177 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3178: 净化. English Chapter 3177: Purification. Narrative paragraphs: 70/70 (source/English).</li><li>“Divine Imprint Blood” (神印之血) is a prospective manufactured item; purified Divine Blood is a separate ingredient.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3176_Analysis.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3178_The_Chasm.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

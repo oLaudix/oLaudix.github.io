@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3193 — Subordinates | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3193">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3192_Shockwave.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3193_Subordinates.html"><option value="Global_Game_AFK_Chapter_3193_Subordinates.html" selected>3193 · Subordinates</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3194_Expansion.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3193" data-reading-anchor>
+<div class="chapter-num">Chapter 3193</div><h2 class="chapter-title">Subordinates</h2>
+<p class="source-identity">From Chinese Chapter 3194 · 部下</p>
+<article class="prose">
+<p data-reading-anchor id="ch3193-p001">"The Insect King is the newly chosen successor of the Ouroboros Seed. He's already fused with eighty percent of his original body's power. He only needs to find the remaining fragments and complete the fusion..."</p>
+<p data-reading-anchor id="ch3193-p002">Kalai coughed up another mouthful of blood.</p>
+<p data-reading-anchor id="ch3193-p003">Fang Heng narrowed his eyes, a mocking smile tugging at his lips. "A newly chosen successor? Since when? How come I know nothing about it?"</p>
+<p data-reading-anchor id="ch3193-p004">"If you've stayed in the Seven Realms Martial Capital all this time, it's normal not to know."</p>
+<p data-reading-anchor id="ch3193-p005">Kalai recovered slightly and wiped the blood from his mouth. "The Insect King's power hasn't fully awakened. He's worried about encountering the Race of Gods, so he's avoided conflict with the Seven Realms Martial Capital and operated outside its star region."</p>
+<p data-reading-anchor id="ch3193-p006">"Over tens of thousands of years, he's united the Ouroboros Seed and gathered countless followers willing to serve him."</p>
+<p data-reading-anchor id="ch3193-p007">Several thoughts flashed through Fang Heng's mind as he listened.</p>
+<p data-reading-anchor id="ch3193-p008">He didn't think Kalai had any reason to lie.</p>
+<p data-reading-anchor id="ch3193-p009">So this so-called Insect King had won the support of most Ouroboros Seed Newborns in other star regions.</p>
+<p data-reading-anchor id="ch3193-p010">"I see. So you're one of his subordinates?"</p>
+<p data-reading-anchor id="ch3193-p011">"Yes. Your strength has earned the Insect King's recognition. You should be pleased. Anyone who fails to reach a certain level becomes nothing but nourishment for him..."</p>
+<p data-reading-anchor id="ch3193-p012">"Interesting. If you're afraid of the Race of Gods, why launch such a conspicuous invasion this time?"</p>
+<p data-reading-anchor id="ch3193-p013">"Not long ago, we sensed a powerful member of our kind in a nearby star region. The Insect King is very interested and sent us to find that kinsman. We're also searching for something else."</p>
+<p data-reading-anchor id="ch3193-p014">Kalai coughed up blood again. "I'll take you to the Insect King. Once you've met him, you'll understand everyth—"</p>
+<p data-reading-anchor id="ch3193-p015">Before he could finish, his pupils contracted.</p>
+<p data-reading-anchor id="ch3193-p016">"BANG!!!"</p>
+<p data-reading-anchor id="ch3193-p017">Fang Heng struck with a heavy punch, sending the partially recovered Kalai flying backward again.</p>
+<p data-reading-anchor id="ch3193-p018">"BOOM!!!"</p>
+<p data-reading-anchor id="ch3193-p019">Kalai slammed into the ground, leaving a massive crater. Propping himself up with one hand, he stared at Fang Heng in terror and disbelief.</p>
+<p data-reading-anchor id="ch3193-p020">"You..."</p>
+<p data-reading-anchor id="ch3193-p021">"Whoosh!!!"</p>
+<p data-reading-anchor id="ch3193-p022">Fang Heng flashed through a Secondary Space Projection and appeared before him, then punched again!</p>
+<p data-reading-anchor id="ch3193-p023">"BANG!!!"</p>
+<p data-reading-anchor id="ch3193-p024">The ground collapsed, and half of Kalai's body was smashed apart.</p>
+<p data-reading-anchor id="ch3193-p025">For the first time, genuine fear filled Kalai's eyes. He opened his mouth.</p>
+<p data-reading-anchor id="ch3193-p026">"Why?"</p>
+<p data-reading-anchor id="ch3193-p027">Fang Heng answered coldly, "You chose your Insect King. I never agreed to follow him."</p>
+<p data-reading-anchor id="ch3193-p028">"BANG!!!"</p>
+<p data-reading-anchor id="ch3193-p029">Another punch drove Kalai deep into the earth!</p>
+<p data-reading-anchor id="ch3193-p030">"Crack, crack-crack..."</p>
+<p data-reading-anchor id="ch3193-p031">With each successive blow, deathly energy surged through his wounds, destroying his body from within.</p>
+<p data-reading-anchor id="ch3193-p032">"BANG!"</p>
+<p data-reading-anchor id="ch3193-p033">At last, his ruined flesh could no longer withstand the blood raging through it. Kalai's shattered body exploded into a spray of blood and gore.</p>
+<p class="game" data-reading-anchor id="ch3193-p034">[Hint: You have killed the Ouroboros Seed Newborn—Kalai.]</p>
+<p data-reading-anchor id="ch3193-p035">Done!</p>
+<p data-reading-anchor id="ch3193-p036">Fang Heng raised his head toward the remains and lifted a hand.</p>
+<p data-reading-anchor id="ch3193-p037">The flesh rose into the air, hissing as it was refined into several drops of blood that merged with the short blade on his back.</p>
+<p data-reading-anchor id="ch3193-p038">At the same time, a cocoon left behind by Kalai flew into Fang Heng's palm.</p>
+<p class="game" data-reading-anchor id="ch3193-p039">[Hint: You may absorb this Ouroboros Seed for double Ouroboros Seed skill EXP, or consume it to directly unlock the special Sharp Blade Cutting modification. Choosing the modification will grant no Ouroboros Seed skill EXP.]</p>
+<p data-reading-anchor id="ch3193-p040">Fang Heng scanned the notification.</p>
+<p data-reading-anchor id="ch3193-p041">Sharp Blade Cutting was an offensive enhancement, but among the many available abilities it was only average.</p>
+<p data-reading-anchor id="ch3193-p042">He could eventually farm it from ordinary elite insects.</p>
+<p data-reading-anchor id="ch3193-p043">What he needed more urgently was Ouroboros Seed levels and additional mutation slots.</p>
+<p data-reading-anchor id="ch3193-p044">He immediately chose to devour the cocoon for EXP.</p>
+<p data-reading-anchor id="ch3193-p045">"Crack!"</p>
+<p data-reading-anchor id="ch3193-p046">A black fissure appeared over his wrist and swallowed the cocoon.</p>
+<p class="game" data-reading-anchor id="ch3193-p047">[Hint: You have killed an Ouroboros Seed of the same origin and devoured a highly crystallized cocoon. You have gained Ouroboros Seed EXP. Your current skill level has increased.]</p>
+<p class="game" data-reading-anchor id="ch3193-p048">[Hint: You have absorbed an Ouroboros Seed. Your Ouroboros Seed level has increased to LV28.]</p>
+<p data-reading-anchor id="ch3193-p049">Kalai really was a Newborn.</p>
+<p data-reading-anchor id="ch3193-p050">His personal strength wasn't among the very highest, though. He was probably about half a tier weaker than the one from the Death Realm.</p>
+<p data-reading-anchor id="ch3193-p051">Even so, the enormous energy in his cocoon had raised Fang Heng's Ouroboros Seed level by a full two and a half levels.</p>
+<p data-reading-anchor id="ch3193-p052">Then he'd keep going!</p>
+<p data-reading-anchor id="ch3193-p053">Fang Heng narrowed his eyes.</p>
+<p data-reading-anchor id="ch3193-p054">From what Kalai had said, a so-called Insect King existed and had gathered numerous followers...</p>
+<p data-reading-anchor id="ch3193-p055">There was a good chance more Ouroboros Seed kinsmen would come here to throw away their lives.</p>
+<p data-reading-anchor id="ch3193-p056">Excellent!</p>
+<p data-reading-anchor id="ch3193-p057">For now, Fang Heng stopped using the Death Domain.</p>
+<p data-reading-anchor id="ch3193-p058">Maintaining it for extended periods took a serious toll on his mental power.</p>
+<p data-reading-anchor id="ch3193-p059">Time to change tactics.</p>
+<p data-reading-anchor id="ch3193-p060">With a flick of his wrist, the crimson short blade on his back flew into his palm, expanding into a blood-red Death Scythe wreathed in undead energy.</p>
+<p class="sound" data-reading-anchor id="ch3193-p061">Whoosh!</p>
+<p data-reading-anchor id="ch3193-p062">Fang Heng pushed lightly off the ground and plunged into the sea of insects ahead.</p>
+<p data-reading-anchor id="ch3193-p063">Slash!</p>
+<p data-reading-anchor id="ch3193-p064">The Death Scythe swept a broad circular arc through the air!</p>
+<p data-reading-anchor id="ch3193-p065">"BOOM!!!"</p>
+<p data-reading-anchor id="ch3193-p066">The blade wave exploded, annihilating masses of insects.</p>
+<p data-reading-anchor id="ch3193-p067">Keep going! Farm to his heart's content!</p>
+<p data-reading-anchor id="ch3193-p068">Aboard the distant ship, everyone fell silent as they watched Kalai explode and die.</p>
+<p data-reading-anchor id="ch3193-p069">An Ouroboros Seed Newborn had been killed just like that?</p>
+<p data-reading-anchor id="ch3193-p070">More than a dozen Clan of Evil warriors had failed to overcome him together.</p>
+<p data-reading-anchor id="ch3193-p071">Yet Fang Heng had fought alone.</p>
+<p data-reading-anchor id="ch3193-p072">And he'd made it look almost effortless, as though he still hadn't used his full strength.</p>
+<p data-reading-anchor id="ch3193-p073">Watching him pick up his blood-red scythe and charge back into the swarm after defeating the insect leader, no one aboard spoke for a long moment.</p>
+<p data-reading-anchor id="ch3193-p074">So...</p>
+<p data-reading-anchor id="ch3193-p075">That Fang Heng fellow...</p>
+<p data-reading-anchor id="ch3193-p076">He didn't seem the least bit exhausted.</p>
+<p data-reading-anchor id="ch3193-p077">In the silence, a crew member went pale, looked up, and spoke softly. "Captain, a message just came through. Some insect groups have gone berserk. Large numbers of insects are moving into our star system even faster now."</p>
+<p class="scene" data-reading-anchor id="ch3193-p078">...</p>
+<p data-reading-anchor id="ch3193-p079">Beyond the star region.</p>
+<p data-reading-anchor id="ch3193-p080">An insect-transformed planet raced through space.</p>
+<p data-reading-anchor id="ch3193-p081">"My lord, the pheromonal signals of the insects under Kalai's command are disrupted. They've gone out of control."</p>
+<p data-reading-anchor id="ch3193-p082">"Is that so? Then Kalai must have run into trouble. The Seven Realms Martial Capital is stronger than we expected."</p>
+<p data-reading-anchor id="ch3193-p083">Fumo, the insect servant, initially assumed Kalai had died at the hands of the Seven Realms Martial Capital's forces.</p>
+<p data-reading-anchor id="ch3193-p084">After all, every Ouroboros Seed possessed tremendous vitality and self-healing ability.</p>
+<p data-reading-anchor id="ch3193-p085">In battles between two Ouroboros Seed beings, unless their strengths differed enormously, it was difficult for either to kill the other outright.</p>
+<p data-reading-anchor id="ch3193-p086">That idiot Kalai had always been arrogant. He'd probably acted recklessly, stumbled into a trap set by the Seven Realms Martial Capital, and been overwhelmed.</p>
+<p data-reading-anchor id="ch3193-p087">Whatever. Kalai's death didn't matter.</p>
+<p data-reading-anchor id="ch3193-p088">It would serve nicely to draw the entire capital's attention. Meanwhile, the other two insect-servant teams should already be searching for the lost remains.</p>
+<p data-reading-anchor id="ch3193-p089">But Kalai's cocoon would be valuable. They couldn't let the Seven Realms Martial Capital take it.</p>
+<p data-reading-anchor id="ch3193-p090">After thinking for a moment, Fumo ordered, "Spread the news and identify the star region where Kalai last operated. I'm sure everyone will be interested in claiming his share of power."</p>
+<p data-reading-anchor id="ch3193-p091">"Understood!"</p>
+</article>
+<p class="end" data-reading-anchor id="ch3193-end">— End of Chapter 3193 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3194: 部下. English Chapter 3193: Subordinates. Narrative paragraphs: 91/91 (source/English).</li><li>The source states that Kalai’s cocoon raises Fang Heng’s Ouroboros Seed from his earlier level to LV28, and the narrator says it granted about 2.5 levels. Both details are retained. The source says the King is 80% fused with his original power.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3192_Shockwave.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3194_Expansion.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

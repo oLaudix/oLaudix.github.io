@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3212 — Suppression | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3212">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3211_Captivity.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3212_Suppression.html"><option value="Global_Game_AFK_Chapter_3212_Suppression.html" selected>3212 · Suppression</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3213_Sacrifice_to_Heaven.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3212" data-reading-anchor>
+<div class="chapter-num">Chapter 3212</div><h2 class="chapter-title">Suppression</h2>
+<p class="source-identity">From Chinese Chapter 3213 · 压制</p>
+<article class="prose">
+<p data-reading-anchor id="ch3212-p001">What was going on?!</p>
+<p data-reading-anchor id="ch3212-p002">The bronze altar suddenly began shaking uncontrollably, with necromantic energy seeping from every crack in the tablet.</p>
+<p data-reading-anchor id="ch3212-p003">This was bad!</p>
+<p data-reading-anchor id="ch3212-p004">“Quick! Bring the remains here! Hurry!”</p>
+<p data-reading-anchor id="ch3212-p005">Miguel didn't know what had caused the disturbance, but he reacted immediately.</p>
+<p data-reading-anchor id="ch3212-p006">Something was wrong!</p>
+<p data-reading-anchor id="ch3212-p007">The Kinsfolk had invested tremendous effort in constructing the altar around the bronze tablet, using its Evil God power to influence the remains.</p>
+<p data-reading-anchor id="ch3212-p008">At the same time, the remains continually suppressed the Evil God's strength.</p>
+<p data-reading-anchor id="ch3212-p009">From time to time, the Kinsfolk offered new sacrifices to keep the Evil God's power stable. In this way, the deity and the remains had remained in balance for thousands of years.</p>
+<p data-reading-anchor id="ch3212-p010">The altar's sudden instability was almost certainly connected to the newly imprisoned Fang Heng.</p>
+<p data-reading-anchor id="ch3212-p011">Perhaps the remains had absorbed the intruder's power and grown dramatically stronger.</p>
+<p data-reading-anchor id="ch3212-p012">Whatever the cause, they needed the remains to suppress the tablet at once!</p>
+<p data-reading-anchor id="ch3212-p013">The warriors began using purification spells to disperse the necromantic energy and stabilize the altar, buying as much time as possible.</p>
+<p data-reading-anchor id="ch3212-p014">Five minutes later, several guards escorted half a set of remains into the cavern and placed them back directly over the tablet.</p>
+<p data-reading-anchor id="ch3212-p015">“Hum!”</p>
+<p data-reading-anchor id="ch3212-p016">Stimulated by the necromantic power, the remains instinctively released a wave of dark golden energy.</p>
+<p data-reading-anchor id="ch3212-p017">The sacred aura instantly dispersed the necromantic energy surrounding the altar, then spread over the bronze structure and seeped into its cracks.</p>
+<p data-reading-anchor id="ch3212-p018">Seeing the altar settle, the warriors breathed easier, stopped casting purification spells, and looked to Miguel.</p>
+<p data-reading-anchor id="ch3212-p019">Miguel shook his head. “I don't know what caused it either. From what we've seen, it may be connected to the intruder we sealed earlier.”</p>
+<p data-reading-anchor id="ch3212-p020">The others fell silent.</p>
+<p data-reading-anchor id="ch3212-p021">Thinking back to that man, they had to admit his abilities were terrifying.</p>
+<p data-reading-anchor id="ch3212-p022">It was entirely possible the Evil God had recovered some of its former strength by absorbing him.</p>
+<p data-reading-anchor id="ch3212-p023">“That's enough speculation. Our job is to guard the altar. With the remains suppressing the Evil God, we should be fine.”</p>
+<p data-reading-anchor id="ch3212-p024">“Understood.”</p>
+<p data-reading-anchor id="ch3212-p025">The remains certainly appeared effective. They'd quieted the bronze altar with ease.</p>
+<p data-reading-anchor id="ch3212-p026">The guards split into two shifts. Those exhausted by the battle with Fang Heng went to rest, while the others stayed around the altar on alert.</p>
+<p data-reading-anchor id="ch3212-p027">Meanwhile, inside the altar's sealed space.</p>
+<p data-reading-anchor id="ch3212-p028">Vast golden radiance poured through the surrounding walls, flooding the realm and rapidly dissolving its death energy. Hissing sounds echoed around the outer barrier.</p>
+<p data-reading-anchor id="ch3212-p029">Fang Heng was startled.</p>
+<p data-reading-anchor id="ch3212-p030">Sacred power!</p>
+<p data-reading-anchor id="ch3212-p031">This was the first time since entering the Seven Realms Martial Capital that he'd encountered genuine sacred-attributed energy!</p>
+<p data-reading-anchor id="ch3212-p032">Necromantic and sacred power, opposites by nature, immediately began devouring and canceling each other out.</p>
+<p data-reading-anchor id="ch3212-p033">Interesting!</p>
+<p data-reading-anchor id="ch3212-p034">Fang Heng frowned and poured more mental power into his technique, causing necromantic energy to surge from his body!</p>
+<p data-reading-anchor id="ch3212-p035">“Hiss... hiss, hiss...”</p>
+<p data-reading-anchor id="ch3212-p036">The sacred power streaming in rapidly consumed the necromantic energy he released. Their collision produced constant sizzling sounds.</p>
+<p data-reading-anchor id="ch3212-p037">Gradually, Fang Heng began struggling to maintain his output.</p>
+<p data-reading-anchor id="ch3212-p038">The sacred glow pressed farther inward.</p>
+<p data-reading-anchor id="ch3212-p039">Zane had never seen the external sacred power react so fiercely. Terrified, he huddled in a corner, wrapping himself in layer after layer of dark mist. “Fang Heng! The harder you push back, the stronger the suppression from outside becomes! If you can't withstand it, just stop. That energy will fade away on its own!”</p>
+<p data-reading-anchor id="ch3212-p040">Fang Heng had already exhausted nearly half his mental power. Hearing this, he reluctantly reduced the flow of necromantic energy.</p>
+<p data-reading-anchor id="ch3212-p041">Huh?</p>
+<p data-reading-anchor id="ch3212-p042">He quickly noticed something unusual.</p>
+<p data-reading-anchor id="ch3212-p043">Zane had been right.</p>
+<p data-reading-anchor id="ch3212-p044">As Fang Heng weakened his necromantic output, the sacred energy entering the realm diminished too. When he stopped entirely, most of it dissipated, leaving only a little clinging to the outer barrier.</p>
+<p data-reading-anchor id="ch3212-p045">So the power was triggered automatically?</p>
+<p data-reading-anchor id="ch3212-p046">Zane remained in the corner, watching Fang Heng nervously.</p>
+<p data-reading-anchor id="ch3212-p047">He was genuinely afraid Fang Heng would fight the sacred power to the death. Whether Fang Heng survived was uncertain, but Zane himself would certainly be an innocent fish caught in the struggle.</p>
+<p data-reading-anchor id="ch3212-p048">“Not easy, is it?”</p>
+<p data-reading-anchor id="ch3212-p049">Zane got up and approached him. “There's a reason I've been trapped here so long. Take your time. You're much stronger than I am. If we think it through, surely we'll find a way.”</p>
+<p data-reading-anchor id="ch3212-p050">“Hmm...”</p>
+<p data-reading-anchor id="ch3212-p051">Fang Heng looked upward thoughtfully.</p>
+<p data-reading-anchor id="ch3212-p052">Easy for Zane to say. Fang Heng couldn't think of a better way out either.</p>
+<p data-reading-anchor id="ch3212-p053">They could open the seal from outside.</p>
+<p data-reading-anchor id="ch3212-p054">Or take matters into their own hands and force their way out from within.</p>
+<p data-reading-anchor id="ch3212-p055">But they'd already tested that second option. The sacred seal around the realm would take an enormous amount of energy to break.</p>
+<p data-reading-anchor id="ch3212-p056">Something capable of supplying that much energy...</p>
+<p data-reading-anchor id="ch3212-p057">Abe Akaya!</p>
+<p data-reading-anchor id="ch3212-p058">What if he drew an Abe Akaya summoning array here...?</p>
+<p data-reading-anchor id="ch3212-p059">No. That wouldn't work!</p>
+<p data-reading-anchor id="ch3212-p060">The Evil God's realm was completely isolated from external space, so Abe Akaya's summoning array couldn't function.</p>
+<p data-reading-anchor id="ch3212-p061">If spatial abilities worked here, there would be no need for a complicated plan. He could simply teleport away.</p>
+<p data-reading-anchor id="ch3212-p062">What now?</p>
+<p data-reading-anchor id="ch3212-p063">Fang Heng stared at the traces of sacred energy remaining along the edge of the realm.</p>
+<p data-reading-anchor id="ch3212-p064">Seeing him deep in thought, Zane suggested, “I suspect the force outside isn't being actively controlled. It might come from a divinely bestowed artifact that naturally counters my power.”</p>
+<p data-reading-anchor id="ch3212-p065">“Hmm?”</p>
+<p data-reading-anchor id="ch3212-p066">Fang Heng frowned at Zane. “What do you mean? Explain.”</p>
+<p data-reading-anchor id="ch3212-p067">“I've tried breaking the seal at different times, and the reaction from outside was always identical. That's why I think it isn't controlled by a person. Something is triggering the suppression automatically—possibly a divinely bestowed artifact.”</p>
+<p data-reading-anchor id="ch3212-p068">“And what's that?”</p>
+<p data-reading-anchor id="ch3212-p069">Zane studied Fang Heng from head to toe, wondering whether he was pretending to be ignorant.</p>
+<p data-reading-anchor id="ch3212-p070">The man seemed to have such strong ties to the God Clan.</p>
+<p data-reading-anchor id="ch3212-p071">“Sacred objects bestowed by the God Clan upon other races. They carry the God Clan's power. That's why they're called divinely bestowed artifacts.”</p>
+<p data-reading-anchor id="ch3212-p072">Fang Heng nodded and continued thinking.</p>
+<p data-reading-anchor id="ch3212-p073">The God Clan again.</p>
+<p data-reading-anchor id="ch3212-p074">No wonder the external seal used sacred power.</p>
+<p data-reading-anchor id="ch3212-p075">Perhaps...</p>
+<p data-reading-anchor id="ch3212-p076">If it activated automatically, couldn't he find a way to prevent its activation?</p>
+<p data-reading-anchor id="ch3212-p077">The sacred seal responded to Evil God power and to his own necromantic energy.</p>
+<p data-reading-anchor id="ch3212-p078">What if he tried breaking through with a different kind of power?</p>
+<p data-reading-anchor id="ch3212-p079">Worth a try!</p>
+</article>
+<p class="end" data-reading-anchor id="ch3212-end">— End of Chapter 3212 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3213: 压制. English Chapter 3212: Suppression. Narrative paragraphs: 79/79 (source/English).</li><li>Chinese speculates 遗骸吸收了入侵者的力量 (the remains absorbed intruder power), an apparently confused in-story inference; English preserves the remains rather than replacing them with the Evil God.</li><li>The artifact reflexively produces sacred suppression in response to necromantic and Evil God power.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3211_Captivity.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3213_Sacrifice_to_Heaven.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

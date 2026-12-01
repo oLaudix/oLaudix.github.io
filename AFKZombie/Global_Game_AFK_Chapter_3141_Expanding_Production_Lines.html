@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3141 — Expanding Production Lines | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3141">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3140_Burning.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3141_Expanding_Production_Lines.html"><option value="Global_Game_AFK_Chapter_3141_Expanding_Production_Lines.html" selected>3141 · Expanding Production Lines</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3142_Frantic_Flight.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3141" data-reading-anchor>
+<div class="chapter-num">Chapter 3141</div><h2 class="chapter-title">Expanding Production Lines</h2>
+<p class="source-identity">From Chinese Chapter 3142 · 扩增产线</p>
+<article class="prose">
+<p data-reading-anchor id="ch3141-p001">&quot;Boss Fang.&quot;</p>
+<p data-reading-anchor id="ch3141-p002">Uncle Hong was still reeling. He hurriedly bowed his head respectfully.</p>
+<p data-reading-anchor id="ch3141-p003">&quot;Uncle Hong, I&#x27;m short on time, so I&#x27;ll get straight to the point. I know you understand Frozen Soul Land better than most. I need your help. Take charge of the prisoners and organize the ore refining. If anyone stirs up trouble or refuses to cooperate...&quot;</p>
+<p data-reading-anchor id="ch3141-p004">A cold glint flashed in Fang Heng&#x27;s eyes. &quot;Just tell Kappa. He&#x27;ll deal with it.&quot;</p>
+<p data-reading-anchor id="ch3141-p005">&quot;All right. I understand.&quot;</p>
+<p data-reading-anchor id="ch3141-p006">Fang Heng turned to look at the mining district, where the Lickers were still tearing into the ore veins.</p>
+<p data-reading-anchor id="ch3141-p007">He could leave mining to the zombie clones, but refining was more complicated. The clones could technically do it, yet arranging the production lines would take considerable time and effort, and their efficiency would be nowhere near that of human workers.</p>
+<p data-reading-anchor id="ch3141-p008">Better to hand that part directly to the prisoners.</p>
+<p data-reading-anchor id="ch3141-p009">The zombie clones could concentrate on mining and transporting ore.</p>
+<p data-reading-anchor id="ch3141-p010">&quot;Any questions?&quot;</p>
+<p data-reading-anchor id="ch3141-p011">Uncle Hong opened his mouth, then hesitated. He wanted to ask whether they really needed so many workers for refining.</p>
+<p data-reading-anchor id="ch3141-p012">After all, extracting Earth&#x27;s Core Flame Vein ore was the truly difficult part.</p>
+<p data-reading-anchor id="ch3141-p013">Compared with mining, refining was much easier.</p>
+<p data-reading-anchor id="ch3141-p014">&quot;Kappa, I&#x27;ll leave the prisoners to you. Get the ore refining underway as soon as possible.&quot;</p>
+<p data-reading-anchor id="ch3141-p015">&quot;Heh, got it! Leave everything to me!&quot;</p>
+<p data-reading-anchor id="ch3141-p016">Kappa nodded and thumped his chest confidently before hurrying off with Uncle Hong to expand the refining production lines.</p>
+<p data-reading-anchor id="ch3141-p017">Knowing Boss Fang&#x27;s usual methods, with so many Lickers digging around the clock, enormous quantities of ore would soon be arriving. The mine&#x27;s old refining equipment couldn&#x27;t possibly keep up.</p>
+<p data-reading-anchor id="ch3141-p018">How could they dig up all that ore only to leave it sitting there, unrefined and impossible to transport?</p>
+<p data-reading-anchor id="ch3141-p019">The thought alone was enough to wake him from a nightmare!</p>
+<p data-reading-anchor id="ch3141-p020">With that in mind, Kappa leaped onto Uncle Hong&#x27;s shoulder. &quot;Uncle Hong, I&#x27;ve heard you&#x27;re the best maintenance engineer here. I remember there are plenty of scrapped ore-refining machines around. Could you find a way to repair a batch of them quickly...?&quot;</p>
+<p data-reading-anchor id="ch3141-p021">&quot;Huh? Now? Repair them?&quot;</p>
+<p data-reading-anchor id="ch3141-p022">Uncle Hong was even more bewildered.</p>
+<p data-reading-anchor id="ch3141-p023">They didn&#x27;t have enough already? They needed to expand production further?</p>
+<p class="scene" data-reading-anchor id="ch3141-p024">...</p>
+<p data-reading-anchor id="ch3141-p025">It took nearly an hour for all of Fang Heng&#x27;s zombie clones to finish reviving.</p>
+<p data-reading-anchor id="ch3141-p026">By then, with the Division effect, their numbers had surpassed one million.</p>
+<p data-reading-anchor id="ch3141-p027">The horde had completely filled all ten-plus discovered Earth&#x27;s Core Flame Vein mining areas, saturating them with zombies.</p>
+<p data-reading-anchor id="ch3141-p028">Following Kappa&#x27;s maps, the remaining zombies began digging outward in every direction, searching for new deposits.</p>
+<p data-reading-anchor id="ch3141-p029">Ore was being loaded and transported nonstop, hauled from deep underground to the refining district.</p>
+<p data-reading-anchor id="ch3141-p030">The vampires dispersed throughout Frozen Soul Land&#x27;s underground caverns. Most managed the transportation and distribution of ore, while the rest guarded the prisoners.</p>
+<p class="scene" data-reading-anchor id="ch3141-p031">...</p>
+<p data-reading-anchor id="ch3141-p032">Refining cavern.</p>
+<p data-reading-anchor id="ch3141-p033">Every ore-refining machine was running at full capacity.</p>
+<p data-reading-anchor id="ch3141-p034">The vampires carried in crate after crate of freshly mined Earth&#x27;s Core Flame Vein ore, then hauled away the refined product as it came off the equipment.</p>
+<p data-reading-anchor id="ch3141-p035">&quot;What? Both reserve warehouses are already full?&quot;</p>
+<p data-reading-anchor id="ch3141-p036">Uncle Hong and several prisoner leaders were stunned by the report.</p>
+<p data-reading-anchor id="ch3141-p037">The vampires&#x27; mining efficiency was downright terrifying!</p>
+<p data-reading-anchor id="ch3141-p038">It had only been an hour, yet two enormous caverns were filled to capacity? And judging by the vampires, there was no sign of production slowing. More and more ore just kept arriving.</p>
+<p data-reading-anchor id="ch3141-p039">The refining district had limited capacity. It was already hopelessly behind.</p>
+<p data-reading-anchor id="ch3141-p040">&quot;Pile it up in Warehouse Seven for now.&quot;</p>
+<p data-reading-anchor id="ch3141-p041">One prisoner leader turned to Uncle Hong. &quot;Even if we repair all thirty-odd broken machines in the scrap area, our refining capacity still won&#x27;t keep up...&quot;</p>
+<p data-reading-anchor id="ch3141-p042">Uncle Hong scratched his head helplessly, wearing a bitter expression.</p>
+<p data-reading-anchor id="ch3141-p043">The Zerg&#x27;s mining efficiency was frightening compared with the machines.</p>
+<p data-reading-anchor id="ch3141-p044">In a little over an hour, they&#x27;d extracted more ore than the prisoners used to produce in an entire month.</p>
+<p data-reading-anchor id="ch3141-p045">How was anyone supposed to keep up with that?</p>
+<p data-reading-anchor id="ch3141-p046">Forget thirty more machines—even three hundred wouldn&#x27;t be enough!</p>
+<p data-reading-anchor id="ch3141-p047">&quot;What&#x27;s wrong? Having trouble?&quot;</p>
+<p data-reading-anchor id="ch3141-p048">Kappa had been out surveying several more Earth&#x27;s Core Flame Vein deposits and directing Fang Heng&#x27;s clones toward them. When he returned and saw ore piled everywhere, his expression darkened.</p>
+<p data-reading-anchor id="ch3141-p049">This wouldn&#x27;t do!</p>
+<p data-reading-anchor id="ch3141-p050">Their efficiency was far too low!</p>
+<p data-reading-anchor id="ch3141-p051">Kappa immediately gathered the prisoner leaders and said sternly, &quot;Everyone, our machines aren&#x27;t producing enough. I hear several storage caverns are already full of ore. We can&#x27;t go on like this...&quot;</p>
+<p data-reading-anchor id="ch3141-p052">&quot;Mr. Kappa, as you can see, every machine is running flat out. We don&#x27;t have enough refining equipment. We&#x27;re already at the maximum possible output. There&#x27;s nothing more we can do...&quot;</p>
+<p data-reading-anchor id="ch3141-p053">Kappa looked troubled too.</p>
+<p data-reading-anchor id="ch3141-p054">His Flying Squirrel clan was second to none when it came to finding minerals, but he knew absolutely nothing about refining them...</p>
+<p data-reading-anchor id="ch3141-p055">After a moment&#x27;s thought, Kappa decided to rally the workers the way Boss Fang would, pumping them up as though they&#x27;d been injected with chicken blood. &quot;Boss Fang said it himself: the vampires aren&#x27;t capitalists. The more you work, the more you earn! The higher our output, the more everyone gets paid. One ton of refined ore for one ton of high-purity energy crystal cores. Neither the old nor the young will be cheated!&quot;</p>
+<p data-reading-anchor id="ch3141-p056">&quot;I understand the equipment problem. Put your heads together. Anyone who comes up with a way to increase production will receive an additional reward!&quot;</p>
+<p data-reading-anchor id="ch3141-p057">&quot;Gulp... gulp...&quot;</p>
+<p data-reading-anchor id="ch3141-p058">The sound of people swallowing filled the cavern.</p>
+<p data-reading-anchor id="ch3141-p059">Most prisoners assigned to mining weren&#x27;t hardened killers. They&#x27;d committed relatively minor offenses, such as smuggling or unauthorized mining.</p>
+<p data-reading-anchor id="ch3141-p060">They&#x27;d taken enormous risks to break the law for one reason: money.</p>
+<p data-reading-anchor id="ch3141-p061">Now they&#x27;d suddenly discovered that staying here might earn them money faster than robbing people outside...</p>
+<p data-reading-anchor id="ch3141-p062">&quot;Lord Kappa!&quot; A prisoner couldn&#x27;t hold back any longer and raised his hand. &quot;I have a confession! I secretly memorized the construction blueprints for the refining machines. I was planning to sell them after I got out. I can provide the designs!&quot;</p>
+<p data-reading-anchor id="ch3141-p063">Uncle Hong&#x27;s eyes lit up. &quot;Really? If the blueprints are accurate and we have enough raw materials, we could manufacture all the alchemy equipment we need...&quot;</p>
+<p data-reading-anchor id="ch3141-p064">&quot;Lord Kappa, could we use the transport channels? I have connections. I might be able to smuggle in some complete units...&quot;</p>
+<p data-reading-anchor id="ch3141-p065">Everyone began raising their hands to offer suggestions.</p>
+<p data-reading-anchor id="ch3141-p066">Kappa rubbed his hands together excitedly.</p>
+<p data-reading-anchor id="ch3141-p067">Every one of these prisoners was talented!</p>
+<p data-reading-anchor id="ch3141-p068">Give them a little sweetness to taste, and look at them—already competing to outdo one another!</p>
+<p class="scene" data-reading-anchor id="ch3141-p069">...</p>
+<p class="game" data-reading-anchor id="ch3141-p070">[Hint: The current world&#x27;s black mist concentration has exceeded 1%.]</p>
+<p class="game" data-reading-anchor id="ch3141-p071">[Hint: The concentration in some areas has reached the 10% limit. You can construct Black Crystal Towers to raise the regional concentration cap.]</p>
+<p data-reading-anchor id="ch3141-p072">The cap!</p>
+<p data-reading-anchor id="ch3141-p073">Fang Heng had left mining to Kappa and the vampires. He was now outside the cavern preparing to meet the Kinsfolk&#x27;s first wave of enemies. Seeing the notifications, he frowned slightly.</p>
+<p data-reading-anchor id="ch3141-p074">This could be troublesome.</p>
+<p data-reading-anchor id="ch3141-p075">He opened the interface for a closer look.</p>
+<p data-reading-anchor id="ch3141-p076">So that was it.</p>
+<p data-reading-anchor id="ch3141-p077">To spread the black mist, he needed to exchange for Black Mist Crystals and use them to construct game pillars.</p>
+<p data-reading-anchor id="ch3141-p078">That wasn&#x27;t too difficult.</p>
+<p data-reading-anchor id="ch3141-p079">Fortunately, he still had a fair reserve of Main God Points.</p>
+<p data-reading-anchor id="ch3141-p080">Time to give it a try!</p>
+</article>
+<p class="end" data-reading-anchor id="ch3141-end">— End of Chapter 3141 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3142: 扩增产线. English Chapter 3141: Expanding Production Lines. Narrative paragraphs: 80/80 (source/English).</li><li>Chinese 一顿精炼矿 is an apparent typo for 一吨 (one metric ton), given the immediately following 一吨; the one-to-one barter ratio is rendered in tons.</li><li>Chinese 童叟无欺 preserves its imagery in English as “Neither the old nor the young will be cheated.”</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3140_Burning.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3142_Frantic_Flight.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

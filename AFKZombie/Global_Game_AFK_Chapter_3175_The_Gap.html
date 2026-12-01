@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3175 — The Gap | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3175">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3174_Our_Own_Kind.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3175_The_Gap.html"><option value="Global_Game_AFK_Chapter_3175_The_Gap.html" selected>3175 · The Gap</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3176_Analysis.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3175" data-reading-anchor>
+<div class="chapter-num">Chapter 3175</div><h2 class="chapter-title">The Gap</h2>
+<p class="source-identity">From Chinese Chapter 3176 · 差距</p>
+<article class="prose">
+<p data-reading-anchor id="ch3175-p001">Fang Heng had actually been thinking that since he'd already fallen out completely with the Kinsfolk, he could kill a few pursuers if any crossed his path. He might even loot some Divine Imprint Blood or Law Orbs.</p>
+<p data-reading-anchor id="ch3175-p002">"Fang Heng!"</p>
+<p data-reading-anchor id="ch3175-p003">Mu Shunan happened to be at Noel Clan headquarters. Spotting Fang Heng in a corridor, he hurried over. "Something huge has happened! Have you heard?"</p>
+<p data-reading-anchor id="ch3175-p004">"Mm." Fang Heng nodded slightly. "I've heard a few rumors."</p>
+<p data-reading-anchor id="ch3175-p005">"It's insane! Some vampire race appeared out of nowhere and destroyed Frozen Soul Land outright. The Kinsfolk have gone mad. They're hunting for the vampires all over the universe. I heard even the Seven Realms Martial Capital has issued warrants, and quite a few humanoid races have been dragged into it."</p>
+<p data-reading-anchor id="ch3175-p006">Mu Shunan lowered his voice. "Brother Fang Heng, the Kinsfolk suspect you were connected to those warrior deaths a while back. They're bound to come after you again. Maybe you should find somewhere to lay low?"</p>
+<p data-reading-anchor id="ch3175-p007">"Not necessary for now. I should be fine inside Noel Clan headquarters." Fang Heng waved a hand. "I've booked a private lesson. We'll talk later."</p>
+<p data-reading-anchor id="ch3175-p008">"Oh. All right."</p>
+<p data-reading-anchor id="ch3175-p009">Mu Shunan agreed, then suddenly felt something was odd. He turned and watched Fang Heng disappear down the corridor.</p>
+<p data-reading-anchor id="ch3175-p010">A private lesson?</p>
+<p data-reading-anchor id="ch3175-p011">Wait a minute! Hadn't Fang Heng already reached Demigod-level in both Alchemy and Occultism?</p>
+<p data-reading-anchor id="ch3175-p012">What else could he possibly be studying?</p>
+<p data-reading-anchor id="ch3175-p013">And who was even qualified to teach him?</p>
+<p data-reading-anchor id="ch3175-p014">As Mu Shunan pondered it, a strange suspicion began to grow.</p>
+<p data-reading-anchor id="ch3175-p015">He remembered Fang Heng using techniques from other disciplines back in the martial arena.</p>
+<p data-reading-anchor id="ch3175-p016">That guy...</p>
+<p data-reading-anchor id="ch3175-p017">Wasn't he also studying several other disciplines at the same time?</p>
+<p data-reading-anchor id="ch3175-p018">Mu Shunan walked on, slowing as the thought nagged at him. The more he considered it, the more suspicious he became.</p>
+<p data-reading-anchor id="ch3175-p019">No!</p>
+<p data-reading-anchor id="ch3175-p020">He had to go back and see!</p>
+<p data-reading-anchor id="ch3175-p021">The curiosity made him feel as if ten thousand ants were crawling beneath his skin. Unable to stand it, he turned around and hurried toward the seventh floor, where Fang Heng had gone.</p>
+<p data-reading-anchor id="ch3175-p022">But on reaching the seventh floor, he hesitated, pacing back and forth along the corridor.</p>
+<p data-reading-anchor id="ch3175-p023">Wouldn't it be rude to interrupt someone else's training like this?</p>
+<p data-reading-anchor id="ch3175-p024">Maybe he should wait a while longer.</p>
+<p data-reading-anchor id="ch3175-p025">Before he could decide, a door on the right opened from inside.</p>
+<p data-reading-anchor id="ch3175-p026">Dorian, a Noel Clan warrior, stepped out looking dazed, as though he'd seen a ghost. He walked down the corridor muttering to himself, not noticing Mu Shunan behind him.</p>
+<p data-reading-anchor id="ch3175-p027">A familiar premonition crept over Mu Shunan. He approached and patted Dorian's shoulder. "Hey, Dorian."</p>
+<p data-reading-anchor id="ch3175-p028">Dorian jumped. He turned, recognized Mu Shunan, and relaxed. "Mu Shunan, perfect timing. Do you believe someone can break through a cultivation bottleneck in just five minutes?"</p>
+<p data-reading-anchor id="ch3175-p029">"Uh, well..."</p>
+<p data-reading-anchor id="ch3175-p030">Mu Shunan cautiously glanced back at the door Dorian had just left.</p>
+<p data-reading-anchor id="ch3175-p031">A month ago, he certainly wouldn't have believed it.</p>
+<p data-reading-anchor id="ch3175-p032">But now?</p>
+<p data-reading-anchor id="ch3175-p033">Lowering his voice, Mu Shunan asked, "You don't mean Fang Heng, do you?"</p>
+<p data-reading-anchor id="ch3175-p034">"Yes! Him! That brat's a monster! I'd barely begun explaining my insights into the laws needed to advance Spatial Studies to the Transcendent level when he... he..."</p>
+<p data-reading-anchor id="ch3175-p035">Dorian was practically trembling as he spoke.</p>
+<p data-reading-anchor id="ch3175-p036">The experience had crushed his confidence.</p>
+<p data-reading-anchor id="ch3175-p037">He'd spent almost ten years comprehending the laws of Spatial Studies and had even been hailed as a genius rarely seen in a century.</p>
+<p data-reading-anchor id="ch3175-p038">And today he'd met an outright monster.</p>
+<p data-reading-anchor id="ch3175-p039">Mu Shunan glanced at the classroom, sighed inwardly, and patted Dorian on the shoulder. "Brother, don't let it bother you. He's not like the rest of us."</p>
+<p data-reading-anchor id="ch3175-p040">Inside the nearby room, Fang Heng sat with his eyes closed, deep in concentration.</p>
+<p data-reading-anchor id="ch3175-p041">The Divine Blood had made an extraordinary difference to his comprehension of the laws. He could sense the spatial energy drifting through the air almost effortlessly and, following Dorian's guidance, quickly established its flow within his body.</p>
+<p data-reading-anchor id="ch3175-p042">He'd already encountered laws while advancing Occultism, Alchemy, Nature Studies, and other disciplines. Combined with his terrifying attribute bonuses, this breakthrough had been as natural as water flowing into a ready-made channel.</p>
+<p data-reading-anchor id="ch3175-p043">There was no difficulty at all!</p>
+<p data-reading-anchor id="ch3175-p044">Fang Heng spent a moment sensing the changes within his body.</p>
+<p data-reading-anchor id="ch3175-p045">Having advanced Spatial Studies, the energy vortex inside him had grown considerably, and his ability to make spatial leaps and use other spatial techniques had improved as well.</p>
+<p data-reading-anchor id="ch3175-p046">Besides, if he could merge himself with the laws governing the space around him...</p>
+<p data-reading-anchor id="ch3175-p047">His ability to escape danger would improve significantly, too!</p>
+<p data-reading-anchor id="ch3175-p048">After considering that possibility, Fang Heng opened his eyes again.</p>
+<p data-reading-anchor id="ch3175-p049">Next came the grind.</p>
+<p data-reading-anchor id="ch3175-p050">When he returned, he'd rely on Abe Akaya's absorption abilities to keep leveling Spatial Studies.</p>
+<p data-reading-anchor id="ch3175-p051">Time to go home and grind some more!</p>
+<p class="scene" data-reading-anchor id="ch3175-p052">...</p>
+<p data-reading-anchor id="ch3175-p053">Meanwhile, the Kinsfolk leadership was furious about the total destruction of Frozen Soul Land.</p>
+<p data-reading-anchor id="ch3175-p054">It was more or less as Fang Heng had predicted.</p>
+<p data-reading-anchor id="ch3175-p055">The Kinsfolk hadn't abandoned their plans to deal with him. They simply had so many other problems that they couldn't spare the resources.</p>
+<p data-reading-anchor id="ch3175-p056">Without Earth's Core Flame Ore, the entire Heliom research project risked grinding to a halt.</p>
+<p data-reading-anchor id="ch3175-p057">Worse, news of Frozen Soul Land's destruction had spread across the star regions, making the Kinsfolk nearly the laughingstock of the various races!</p>
+<p data-reading-anchor id="ch3175-p058">They couldn't handle one insignificant vampire race—and they'd lost an entire planet in the process?</p>
+<p data-reading-anchor id="ch3175-p059">Was that really the strength expected of one of the Seven Overlords of the Seven Realms Martial Capital?</p>
+<p data-reading-anchor id="ch3175-p060">The Kinsfolk administrators felt that every kind of misfortune had been piling onto them lately.</p>
+<p data-reading-anchor id="ch3175-p061">The Grand Administrator felt a fire smoldering in his chest and was angrier than ever.</p>
+<p data-reading-anchor id="ch3175-p062">First, the planned cooperation with humanity on the black-mist front had been unilaterally terminated. Then the Kinsfolk headquarters office in the Seven Realms Martial Capital had suffered an attack of unknown origin, and they still hadn't identified the attacker.</p>
+<p data-reading-anchor id="ch3175-p063">Now the vampires had attacked Frozen Soul Land and destroyed the entire world, threatening to cut off the essential material supply for Heliom research.</p>
+<p data-reading-anchor id="ch3175-p064">Why did it feel as though they were edging closer to their own doom?</p>
+<p data-reading-anchor id="ch3175-p065">And what would come next?</p>
+<p data-reading-anchor id="ch3175-p066">Would the Heliom project itself run into some new disaster?</p>
+<p data-reading-anchor id="ch3175-p067">"Grand Administrator, we've investigated and narrowed down the suspects," Puris reported gravely. "After reviewing a large amount of information, I suspect these recent incidents are connected to the spreading black mist."</p>
+<p data-reading-anchor id="ch3175-p068">"We found traces of black mist both in the attack on our Seven Realms Martial Capital office and in the assault on Frozen Soul Land."</p>
+<p data-reading-anchor id="ch3175-p069">Puris paused, then continued, "Our investigation also suggests the culprit controls the power of the Nether Death Domain and can enter places in soul form. That's why our defenses at the Seven Realms Martial Capital detected no outside intruder."</p>
+<p data-reading-anchor id="ch3175-p070">Quiet murmurs immediately spread through the previously silent council chamber.</p>
+<p data-reading-anchor id="ch3175-p071">The Grand Administrator raised a hand to silence the discussion. "Power obtained from Ymir's black-mist world...?"</p>
+</article>
+<p class="end" data-reading-anchor id="ch3175-end">— End of Chapter 3175 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3176: 差距. English Chapter 3175: The Gap. Narrative paragraphs: 71/71 (source/English).</li><li>神印之血 is rendered Divine Imprint Blood, distinct from ordinary Divine Blood (神之血). The source does not establish whether the two have any further technical relationship.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3174_Our_Own_Kind.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3176_Analysis.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3209 — Trapped | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3209">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3208_Stone_Tablet.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3209_Trapped.html"><option value="Global_Game_AFK_Chapter_3209_Trapped.html" selected>3209 · Trapped</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3210_Shadow_Calamity_Beasts.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3209" data-reading-anchor>
+<div class="chapter-num">Chapter 3209</div><h2 class="chapter-title">Trapped</h2>
+<p class="source-identity">From Chinese Chapter 3210 · 受困</p>
+<article class="prose">
+<p data-reading-anchor id="ch3209-p001">The research institute's central laboratory complex.</p>
+<p data-reading-anchor id="ch3209-p002">Wu Yi had waited inside the cabin for more than half an hour without receiving any news. Unable to stand it any longer, she went to find a Kinsfolk security guard and ask what had happened.</p>
+<p data-reading-anchor id="ch3209-p003">The Clan of Evil had secretly bribed this guard, but he worked on the outer perimeter and knew little. He hadn't earned their full trust either, so he was unaware that the infiltration involved the Clan of Evil.</p>
+<p data-reading-anchor id="ch3209-p004">“What's going on?”</p>
+<p data-reading-anchor id="ch3209-p005">The guard led Wu Yi to a deserted spot before whispering, “The Kinsfolk found an intruder. They broke into the underground cavern not long ago.”</p>
+<p data-reading-anchor id="ch3209-p006">“What happened to the intruder? Were they killed or captured?”</p>
+<p data-reading-anchor id="ch3209-p007">“I don't know. The crisis is over, but heightened security will remain in place for another couple of days.”</p>
+<p data-reading-anchor id="ch3209-p008">Wu Yi's expression darkened.</p>
+<p data-reading-anchor id="ch3209-p009">Fang Heng had to be in trouble.</p>
+<p data-reading-anchor id="ch3209-p010">What could she do?</p>
+<p data-reading-anchor id="ch3209-p011">After a moment's thought, she had an idea.</p>
+<p data-reading-anchor id="ch3209-p012">There was no point worrying here. She could approach the Kinsfolk openly as a research partner and ask them directly.</p>
+<p data-reading-anchor id="ch3209-p013">Soon, Wu Yi reached the Kinsfolk's control room, requested an audience with the institute's administrator, and tried to discreetly learn more about the intruder.</p>
+<p data-reading-anchor id="ch3209-p014">“There's no need to worry. Yes, the institute was infiltrated, but the intruder has been isolated and confined. The facility is secure.”</p>
+<p data-reading-anchor id="ch3209-p015">The Kinsfolk administrator avoided specifics. “The intruder thought a spirit form would let them enter our institute at will. They didn't realize we'd already prepared for that possibility.”</p>
+<p data-reading-anchor id="ch3209-p016">“A soul form? No wonder someone could penetrate such tight security.”</p>
+<p data-reading-anchor id="ch3209-p017">Though anxious, Wu Yi feigned calm surprise. “But I'm curious. How did the enemy even learn the institute's location? How much do they know about Heliom? Could our research have been leaked?”</p>
+<p data-reading-anchor id="ch3209-p018">“Those are questions we'd like answered as well.” The administrator considered this and rose. “We'll continue investigating, but not right now.”</p>
+<p data-reading-anchor id="ch3209-p019">“Why not?”</p>
+<p data-reading-anchor id="ch3209-p020">“There was an unexpected complication.”</p>
+<p data-reading-anchor id="ch3209-p021">The administrator continued, “While dealing with the intruder, an accident caused them to be drawn into the Tablet of Trials.”</p>
+<p data-reading-anchor id="ch3209-p022">The Tablet of Trials?</p>
+<p data-reading-anchor id="ch3209-p023">Wu Yi looked genuinely astonished.</p>
+<p data-reading-anchor id="ch3209-p024">Countless mysterious places existed throughout the universe. Even the Seven Realms Martial Capital couldn't claim to have explored one percent of them.</p>
+<p data-reading-anchor id="ch3209-p025">Somewhere beyond the outer star regions lay the Endless Void.</p>
+<p data-reading-anchor id="ch3209-p026">In addition to the Evil Gods dwelling there, many strange artifacts circulating throughout the star regions had originated in that place.</p>
+<p data-reading-anchor id="ch3209-p027">The Tablet of Trials was one such artifact, supposedly a masterpiece created by a powerful Evil God.</p>
+<p data-reading-anchor id="ch3209-p028">Hundreds of similar bronze tablets existed. Once activated, they possessed the power to transport anyone who touched them unwittingly into a special space-time realm.</p>
+<p data-reading-anchor id="ch3209-p029">Inside that realm awaited the trials of an Evil God.</p>
+<p data-reading-anchor id="ch3209-p030">Those who passed the trial and became the god's followers were said to receive power comparable to divinity itself.</p>
+<p data-reading-anchor id="ch3209-p031">Fang Heng had previously told Wu Yi that he'd found something strange on a bronze altar at the bottom of the cavern.</p>
+<p data-reading-anchor id="ch3209-p032">Could it have been one of these tablets?</p>
+<p data-reading-anchor id="ch3209-p033">Was it connected to Heliom research?</p>
+<p data-reading-anchor id="ch3209-p034">“That's all I can tell you. Please leave. We still have matters to attend to.”</p>
+<p data-reading-anchor id="ch3209-p035">Unwilling to explain further, the Kinsfolk administrator gestured toward the exit.</p>
+<p data-reading-anchor id="ch3209-p036">In truth,</p>
+<p data-reading-anchor id="ch3209-p037">the supposed Evil God's trials were a lie.</p>
+<p data-reading-anchor id="ch3209-p038">The Kinsfolk had thoroughly studied the tablet.</p>
+<p data-reading-anchor id="ch3209-p039">It contained an Evil God's private realm, inhabited by an incarnation of the deity's will.</p>
+<p data-reading-anchor id="ch3209-p040">Every creature drawn into it was offered up as a sacrifice to that god.</p>
+<p data-reading-anchor id="ch3209-p041">Obtaining the bronze tablet had cost the Kinsfolk considerable effort, and they'd discovered a second use for it.</p>
+<p data-reading-anchor id="ch3209-p042">Suppression.</p>
+<p data-reading-anchor id="ch3209-p043">The Evil God inside constantly emitted a mind-altering aura that lured people voluntarily into its realm. The bronze tablet itself also released the deity's presence.</p>
+<p data-reading-anchor id="ch3209-p044">When exposed to that presence, the remains the Kinsfolk had obtained automatically produced energy to resist its intrusion.</p>
+<p data-reading-anchor id="ch3209-p045">This kept the remains in a relatively low-energy state, preventing them from running out of control and making it easier to extract their power for research.</p>
+<p data-reading-anchor id="ch3209-p046">Earlier, Miguel and the others had hastily concealed the remains for safety, leaving no time to hide the bronze tablet as well.</p>
+<p data-reading-anchor id="ch3209-p047">Now they had a problem.</p>
+<p data-reading-anchor id="ch3209-p048">By an extraordinary coincidence, the intruder had been drawn into the Evil God's realm.</p>
+<p data-reading-anchor id="ch3209-p049">The Kinsfolk had to consider one question.</p>
+<p data-reading-anchor id="ch3209-p050">Was the information the intruder might possess valuable enough to justify breaking open the bronze tablet?</p>
+<p data-reading-anchor id="ch3209-p051">Forget it.</p>
+<p data-reading-anchor id="ch3209-p052">After much hesitation, the administrator abandoned the idea.</p>
+<p data-reading-anchor id="ch3209-p053">There were plenty of Vampires in the universe.</p>
+<p data-reading-anchor id="ch3209-p054">What if opening the bronze seal freed the Evil God?</p>
+<p data-reading-anchor id="ch3209-p055">No. The risk was too high.</p>
+<p data-reading-anchor id="ch3209-p056">Evil Gods weren't invincible, but the Kinsfolk lacked reliable ways to fight them.</p>
+<p data-reading-anchor id="ch3209-p057">And if the tablet were damaged, they might lose their means of controlling the remains.</p>
+<p data-reading-anchor id="ch3209-p058">The administrator had already written off the intruder as dead. He raised a hand and ordered, “Tell Miguel to leave the intruder alone. The remains must be kept suppressed by the Evil God's aura to prevent accidents. Have him bring them back immediately.”</p>
+<p data-reading-anchor id="ch3209-p059">“Yes, sir.”</p>
+<p class="scene" data-reading-anchor id="ch3209-p060">...</p>
+<p data-reading-anchor id="ch3209-p061">A gray space.</p>
+<p data-reading-anchor id="ch3209-p062">Fang Heng studied its strange structure suspiciously.</p>
+<p data-reading-anchor id="ch3209-p063">He remembered clearly that the bronze tablet and altar had been connected as one. The instant his fingers touched the tablet, he'd been teleported into this damned place.</p>
+<p data-reading-anchor id="ch3209-p064">Gloomy energy filled the surroundings, completely isolating him from the outside world.</p>
+<p data-reading-anchor id="ch3209-p065">“Spatial abilities...?”</p>
+<p data-reading-anchor id="ch3209-p066">Fang Heng muttered.</p>
+<p data-reading-anchor id="ch3209-p067">Suddenly he frowned, realizing that all kinds of negative emotions were rising from deep within him.</p>
+<p data-reading-anchor id="ch3209-p068">Yet in an instant, a powerful surge of greed overwhelmed them and swept them away completely.</p>
+<p data-reading-anchor id="ch3209-p069">“A special space that affects the mind, huh? That bronze altar looks like a treasure. Next time, I'll have to take it with me...”</p>
+<p data-reading-anchor id="ch3209-p070">Fang Heng murmured to himself as he surveyed the figures emerging from the surrounding dark mist.</p>
+<p data-reading-anchor id="ch3209-p071">Hmm?!</p>
+<p data-reading-anchor id="ch3209-p072">His heart suddenly skipped. He turned toward the shadows in the distance.</p>
+<p data-reading-anchor id="ch3209-p073">What was over there?</p>
+<p data-reading-anchor id="ch3209-p074">A pair of dark eyes stared fixedly at Fang Heng from within the mist.</p>
+<p data-reading-anchor id="ch3209-p075">The moment their gazes met, Zane felt a sharp pang of fear. He immediately looked away to avoid Fang Heng's eyes.</p>
+<p data-reading-anchor id="ch3209-p076">What was that?!</p>
+<p data-reading-anchor id="ch3209-p077">Zane was utterly confused.</p>
+<p data-reading-anchor id="ch3209-p078">He was an Evil God. Why would a human's gaze frighten him?</p>
+<p data-reading-anchor id="ch3209-p079">That man's will seemed remarkably strong. He'd actually resisted Zane's inner-demon corruption—and here, inside an Evil God's own realm!</p>
+</article>
+<p class="end" data-reading-anchor id="ch3209-end">— End of Chapter 3209 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3210: 受困. English Chapter 3209: Trapped. Narrative paragraphs: 79/79 (source/English).</li><li>The “Tablet of Trials” origin story is revealed as false by narration: entering the Evil God space makes victims sacrifices, and the Kinsfolk use the tablet to suppress the remains.</li><li>New Evil God 赞恩 is transliterated Zane, a separate consciousness fragment cut off from its original body; gendered pronouns remain he/him as implied by the Chinese.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3208_Stone_Tablet.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3210_Shadow_Calamity_Beasts.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

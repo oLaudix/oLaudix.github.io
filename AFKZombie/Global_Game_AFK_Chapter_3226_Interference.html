@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3226 — Interference | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3226">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3225_Refining_Once_More.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3226_Interference.html"><option value="Global_Game_AFK_Chapter_3226_Interference.html" selected>3226 · Interference</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3227_The_Charge.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3226" data-reading-anchor>
+<div class="chapter-num">Chapter 3226</div><h2 class="chapter-title">Interference</h2>
+<p class="source-identity">From Chinese Chapter 3227 · 干扰</p>
+<article class="prose">
+<p data-reading-anchor id="ch3226-p001">“Warning! Spatial interference detected during jump!”</p>
+<p data-reading-anchor id="ch3226-p002">“Warning!”</p>
+<p data-reading-anchor id="ch3226-p003">“Abnormal spatial fluctuations detected.”</p>
+<p data-reading-anchor id="ch3226-p004">Alarms sounded throughout the bridge as the ship shook violently.</p>
+<p data-reading-anchor id="ch3226-p005">The captain grabbed a metal railing to steady himself. “What's happening?!”</p>
+<p data-reading-anchor id="ch3226-p006">“Something's wrong with the jump! We're detecting violent spatial disturbances...” The operator struggled to stabilize the vessel, frantically checking the readings. “These aren't normal fluctuations. It's a spatial trap, Captain! We've flown into an enemy trap!”</p>
+<p data-reading-anchor id="ch3226-p007">The captain's expression darkened.</p>
+<p data-reading-anchor id="ch3226-p008">Since when could Vampires set spatial traps?</p>
+<p data-reading-anchor id="ch3226-p009">Wasn't that the Clan of Evil's signature technique?</p>
+<p data-reading-anchor id="ch3226-p010">“Can you deal with it?” Miguel demanded.</p>
+<p data-reading-anchor id="ch3226-p011">Sweat beaded on the operator's forehead. “Give me some time. The trap's already triggered. Untangling the distortion will be difficult. We need at least half an hour to stabilize space, and then...”</p>
+<p data-reading-anchor id="ch3226-p012">“No!” Miguel cut him off sharply. “Thirty minutes is too long. We need to jump down to the planet now!”</p>
+<p data-reading-anchor id="ch3226-p013">Those Vampires had bizarre abilities; they'd somehow fled across half a star system in a remarkably short time. The pursuit had already taken nearly an hour. Who knew what would happen to the divine remains if they delayed another half hour?</p>
+<p data-reading-anchor id="ch3226-p014">They couldn't wait!</p>
+<p data-reading-anchor id="ch3226-p015">If anything happened to the remains, every one of these high-level warriors would be finished!</p>
+<p data-reading-anchor id="ch3226-p016">Miguel urged, “It's only a little spatial turbulence. Force the jump!”</p>
+<p data-reading-anchor id="ch3226-p017">The captain was an outsider hired for this emergency mission. Although his orders required him to follow Miguel's commands throughout, he couldn't help protesting. “Are you insane?!”</p>
+<p data-reading-anchor id="ch3226-p018">Miguel looked at him coldly. “That's an order.”</p>
+<p data-reading-anchor id="ch3226-p019">“You madman! A forced jump will probably destroy the ship's jump system completely, possibly even cause the ship to explode on landing! Even in the best case, we'll lose our jump capability for some time...”</p>
+<p data-reading-anchor id="ch3226-p020">The captain broke off mid-sentence.</p>
+<p data-reading-anchor id="ch3226-p021">All the high-level warriors on the bridge had quietly gathered behind Miguel.</p>
+<p data-reading-anchor id="ch3226-p022">They didn't say a word. They simply stared at the captain with cold eyes.</p>
+<p data-reading-anchor id="ch3226-p023">He swallowed nervously and fell silent.</p>
+<p data-reading-anchor id="ch3226-p024">Miguel said in a low voice, “Captain, force the jump. We'll accept full responsibility for the consequences.”</p>
+<p data-reading-anchor id="ch3226-p025">“Ten minutes! Give me ten minutes at least. Otherwise the jump will fail for certain, and a spatial storm will tear you all apart.”</p>
+<p data-reading-anchor id="ch3226-p026">“Damn it! You're all lunatics!” the captain muttered. Then he turned to his deputy. “Ships Three, Four, and Five: prepare for a forced jump. All other ships remain in the flight lane and stand by!”</p>
+<p class="scene" data-reading-anchor id="ch3226-p027">...</p>
+<p data-reading-anchor id="ch3226-p028">Ten minutes later, spatial waves rippled around the ships again. Three vessels forced their way through the unstable turbulence, risking almost certain destruction.</p>
+<p data-reading-anchor id="ch3226-p029">“Whoosh! Whoosh!”</p>
+<p data-reading-anchor id="ch3226-p030">The three ships vanished into the jump corridor.</p>
+<p data-reading-anchor id="ch3226-p031">On the planet's surface.</p>
+<p data-reading-anchor id="ch3226-p032">At the fleet's designated landing point.</p>
+<p data-reading-anchor id="ch3226-p033">Shimmering spatial fluctuations appeared.</p>
+<p data-reading-anchor id="ch3226-p034">Parts of the ships began emerging from the violently shaking passage.</p>
+<p data-reading-anchor id="ch3226-p035">Not far away, Wu Yi and several Clan of Evil members stood hidden in a circle, forming dark-green seals in their palms.</p>
+<p data-reading-anchor id="ch3226-p036">“Hum!”</p>
+<p data-reading-anchor id="ch3226-p037">The already unstable space suffered another violent disturbance. The entire jump corridor shuddered, and cracks spread across the ships' hulls.</p>
+<p data-reading-anchor id="ch3226-p038">“Boom! Boom, boom!”</p>
+<p data-reading-anchor id="ch3226-p039">The three ships struggled to stabilize their jumps, but the violent fluctuations persisted. Explosions tore through them as they emerged from the distorted passage.</p>
+<p data-reading-anchor id="ch3226-p040">Wu Yi ended her spatial technique and looked up at the three battered vessels, her forehead slick with sweat.</p>
+<p data-reading-anchor id="ch3226-p041">After some consideration, she'd decided to help Fang Heng a little more by laying a second trap at the surface landing site.</p>
+<p data-reading-anchor id="ch3226-p042">This was truly the limit of what the Clan of Evil could do.</p>
+<p data-reading-anchor id="ch3226-p043">“Wu Yi, should we withdraw?”</p>
+<p data-reading-anchor id="ch3226-p044">“Let's stay and see what happens.”</p>
+<p data-reading-anchor id="ch3226-p045">With the trap successful, Wu Yi and her companions stepped into dark vortices and disappeared.</p>
+<p data-reading-anchor id="ch3226-p046">“Whoosh! Whoosh!”</p>
+<p data-reading-anchor id="ch3226-p047">A moment later, Miguel and more than fifty others escaped the three exploding ships.</p>
+<p data-reading-anchor id="ch3226-p048">“Boom! Boom, boom!”</p>
+<p data-reading-anchor id="ch3226-p049">Behind them, the fragments of the vessels that had managed to emerge from the passage exploded completely, disappearing into a sea of fire twisted by spatial distortions.</p>
+<p data-reading-anchor id="ch3226-p050">They'd escaped just before everything blew apart!</p>
+<p data-reading-anchor id="ch3226-p051">Miguel and the others landed and looked back at the three ships vanishing into chaotic space, still shaken.</p>
+<p data-reading-anchor id="ch3226-p052">“Everyone all right?”</p>
+<p data-reading-anchor id="ch3226-p053">The warriors answered with silence.</p>
+<p data-reading-anchor id="ch3226-p054">Most had suffered injuries in the spatial turbulence.</p>
+<p data-reading-anchor id="ch3226-p055">Even Miguel was in poor condition. His upper clothing had been torn apart by the spatial vortex, and his mental power had been affected.</p>
+<p data-reading-anchor id="ch3226-p056">He clenched his teeth.</p>
+<p data-reading-anchor id="ch3226-p057">Damn Vampires! They'd been tricked again!</p>
+<p data-reading-anchor id="ch3226-p058">The interference at the end of the jump had clearly been deliberately caused.</p>
+<p data-reading-anchor id="ch3226-p059">And the technique was suspiciously similar to the Clan of Evil's.</p>
+<p data-reading-anchor id="ch3226-p060">Fortunately, three of the pursuing warriors were proficient in spatial studies. They had led the others in concentrating their mental power to stabilize the passage and barely survived.</p>
+<p data-reading-anchor id="ch3226-p061">They hadn't even seen the enemy, yet they'd already taken devastating losses from repeated attacks.</p>
+<p data-reading-anchor id="ch3226-p062">Furious, Miguel clenched his fists and surveyed the survivors. “Count our people.”</p>
+<p data-reading-anchor id="ch3226-p063">The first Kinsfolk pursuit team contained fifty-four high-level warriors capable of using domains. Before the battle even began, eight had vanished into spatial turbulence, while another twelve were so badly torn up they couldn't fight.</p>
+<p data-reading-anchor id="ch3226-p064">The rest had also suffered considerable mental damage.</p>
+<p data-reading-anchor id="ch3226-p065">“We'll settle this debt later. When we return, the Clan of Evil will have some explaining to do!”</p>
+<p data-reading-anchor id="ch3226-p066">No Clan of Evil member had shown themselves, but no other race knew how to use a trick like that.</p>
+<p data-reading-anchor id="ch3226-p067">There was no way the Clan of Evil wasn't involved!</p>
+<p data-reading-anchor id="ch3226-p068">“Anyone who can still fight, come with me! Find the remains immediately. Everyone else stays here and waits for reinforcements.”</p>
+<p data-reading-anchor id="ch3226-p069">Refusing to waste another moment, Miguel led the remaining warriors toward the location of the divine remains.</p>
+<p data-reading-anchor id="ch3226-p070">Their backs were against the water; there was no retreat!</p>
+<p data-reading-anchor id="ch3226-p071">If they failed to recover the God Clan remains, they would be the ones to die!</p>
+<p data-reading-anchor id="ch3226-p072">The landing site was less than eight kilometers from the remains.</p>
+<p data-reading-anchor id="ch3226-p073">At their speed, reaching it within ten minutes would be easy.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3226-end">— End of Chapter 3226 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3227: 干扰. English Chapter 3226: Interference. Narrative paragraphs: 73/73 (source/English).</li><li>The initial Kinsfolk team contains 54 domain-wielding warriors. Eight go missing in spatial turbulence and twelve more are too injured to fight; do not treat these as twenty deaths.</li><li>背水一战, fighting with one’s back to the river, retains its original martial image.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3225_Refining_Once_More.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3227_The_Charge.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

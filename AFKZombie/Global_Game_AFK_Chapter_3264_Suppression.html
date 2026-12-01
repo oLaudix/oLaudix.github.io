@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3264 — Suppression | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3264" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3263_Instruction.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3264_Suppression.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3264_Suppression.html">3264 · Suppression</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3265_Rebirth.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3264">
+<div class="chapter-num">Chapter 3264</div><h2 class="chapter-title">Suppression</h2>
+<p class="source-identity">From Chinese Chapter 3265 · 压制</p>
+<article class="prose"><p data-reading-anchor="" id="ch3264-p001">Hiss, hisssss...</p><p data-reading-anchor="" id="ch3264-p002">While they were talking, Abe Akaya's vines emerged from the fusion passage, crept toward the group, and quickly established a mental link with Fang Heng.</p><p data-reading-anchor="" id="ch3264-p003">With Abe Akaya on the battlefield, Fang Heng felt considerably more secure.</p><p data-reading-anchor="" id="ch3264-p004">Even so, Abe Akaya struggled in the Netherworld's harsh environment. Its vines spread far more slowly than elsewhere.</p><p data-reading-anchor="" id="ch3264-p005">Georgi nodded. “Fang Heng, the Undead Council has assembled its strongest fighters. We're ready whenever you are.”</p><p data-reading-anchor="" id="ch3264-p006">The people standing beside Georgi were all distinguished figures within the Council.</p><p data-reading-anchor="" id="ch3264-p007">Every one of them was a mentor who had attained Grandmaster-Level Necromancy at least a century earlier.</p><p data-reading-anchor="" id="ch3264-p008">There were more than thirty in all. Five younger Council members had also come to broaden their horizons and assist with miscellaneous tasks, but they would not participate in the fighting.</p><p data-reading-anchor="" id="ch3264-p009">Even the senior mentors had needed time to adjust to the Netherworld's aura. Only within a protective necromantic barrier could they move freely.</p><p data-reading-anchor="" id="ch3264-p010">Ahead lay two distinct battle lines: zombies on one side, skeletons on the other. The Lickers were sacrificing themselves to hold back the Netherworld creatures, their numbers dwindling steadily.</p><p data-reading-anchor="" id="ch3264-p011">The undead, by contrast, seemed to possess limitless life. No matter how often they died, they rose again.</p><p data-reading-anchor="" id="ch3264-p012">“Thank you, mentors.”</p><p data-reading-anchor="" id="ch3264-p013">Fang Heng clasped his hands toward them. “I'd like to ask for your help one more time.”</p><p data-reading-anchor="" id="ch3264-p014">“No need to be so formal, Fang Heng. We don't stand on ceremony in the Undead Council. Just tell us what you need.”</p><p data-reading-anchor="" id="ch3264-p015">During his seven-hour wait, Fang Heng had already devised a strategy. He pointed toward the Possessed Skeletons fighting the Lickers. “I need you to temporarily suppress their souls.”</p><p data-reading-anchor="" id="ch3264-p016">An alchemy array could restrain their skeletal bodies, but not the evil spirits actually controlling them.</p><p data-reading-anchor="" id="ch3264-p017">The mentors exchanged baffled glances.</p><p data-reading-anchor="" id="ch3264-p018">Suppress their souls?</p><p data-reading-anchor="" id="ch3264-p019">What would that accomplish?</p><p data-reading-anchor="" id="ch3264-p020">One mentor frowned. “Fang Heng, the souls of Netherworld creatures are extraordinarily strong. Even we can't suppress them for long. And there are too many. Soul suppression alone won't do much good.”</p><p data-reading-anchor="" id="ch3264-p021">“That's all right. I have a plan. Don't exhaust yourselves. Several of you can combine your strength to suppress one skeleton at a time, and we'll deal with them individually.”</p><p data-reading-anchor="" id="ch3264-p022">“Very well.”</p><p data-reading-anchor="" id="ch3264-p023">That reassurance was enough. The mentors stepped closer to the front, exchanging looks with one another.</p><p data-reading-anchor="" id="ch3264-p024">“Let's try it.”</p><p data-reading-anchor="" id="ch3264-p025">Three mentors who knew one another well nodded, selected a skeleton, and simultaneously formed seals with both hands.</p><p data-reading-anchor="" id="ch3264-p026">Soul Suppression!</p><p data-reading-anchor="" id="ch3264-p027">Training the soul was a fundamental part of Necromancy. The mentors had honed their own soul strength through countless years of practice.</p><p data-reading-anchor="" id="ch3264-p028">An invisible force immediately descended on one Possessed Skeleton.</p><p data-reading-anchor="" id="ch3264-p029">The evil spirit struggled furiously against the suppression, and the skeleton it controlled stopped attacking, standing motionless.</p><p data-reading-anchor="" id="ch3264-p030">The mentors frowned.</p><p data-reading-anchor="" id="ch3264-p031">The Netherworld's evil spirits were even stronger than expected!</p><p data-reading-anchor="" id="ch3264-p032">“Please maintain it, mentors!”</p><p data-reading-anchor="" id="ch3264-p033">Fang Heng called out, formed a seal with his own hands, and focused intently on the restrained skeleton.</p><p data-reading-anchor="" id="ch3264-p034">Skeleton Control × Soul Brand!</p><p data-reading-anchor="" id="ch3264-p035">A progress bar appeared above Fang Heng, followed by game notifications.</p><p class="game" data-reading-anchor="" id="ch3264-p036">[Hint: You have used Skeleton Control × Soul Brand on the target.]</p><p class="game" data-reading-anchor="" id="ch3264-p037">[Hint: Soul branding in progress...]</p><p class="game" data-reading-anchor="" id="ch3264-p038">[Hint: Current soul-branding success rate: 6%.]</p><p data-reading-anchor="" id="ch3264-p039">Good!</p><p data-reading-anchor="" id="ch3264-p040">There was a chance!</p><p data-reading-anchor="" id="ch3264-p041">Skeleton Branding!</p><p data-reading-anchor="" id="ch3264-p042">It was a skill he'd learned long ago, back when he was a beginner.</p><p data-reading-anchor="" id="ch3264-p043">It worked only on undead skeleton-type creatures.</p><p data-reading-anchor="" id="ch3264-p044">And a Possessed Skeleton was unquestionably a skeletal undead!</p><p data-reading-anchor="" id="ch3264-p045">The skill should work on it too!</p><p data-reading-anchor="" id="ch3264-p046">Fang Heng's eyes lit up.</p><p data-reading-anchor="" id="ch3264-p047">The restrained skeleton thrashed even harder as a peculiar mental symbol slowly appeared on its forehead.</p><p data-reading-anchor="" id="ch3264-p048">Bang!</p><p data-reading-anchor="" id="ch3264-p049">The symbol had barely formed an outline when it exploded!</p><p class="game" data-reading-anchor="" id="ch3264-p050">[Hint: Skeleton Control × Soul Brand failed.]</p><p data-reading-anchor="" id="ch3264-p051">A failure?</p><p data-reading-anchor="" id="ch3264-p052">Fang Heng grinned.</p><p data-reading-anchor="" id="ch3264-p053">No problem!</p><p data-reading-anchor="" id="ch3264-p054">His zombie clones could inherit this skill too!</p><p data-reading-anchor="" id="ch3264-p055">Almost simultaneously, more than a hundred thousand ordinary zombie clones lined up behind him raised their hands and formed seals, all targeting the skeleton being suppressed by the mentors.</p><p data-reading-anchor="" id="ch3264-p056">Progress bars appeared above tens of thousands of clones.</p><p data-reading-anchor="" id="ch3264-p057">His vision instantly flooded with notifications again.</p><p class="game" data-reading-anchor="" id="ch3264-p058">[Hint: Your zombie clone is applying Soul Brand to a Possessed Skeleton. Current success rate: 0.0001%.]</p><p class="game" data-reading-anchor="" id="ch3264-p059">[Hint: Your zombie clone...]</p><p data-reading-anchor="" id="ch3264-p060">There was a chance of success!</p><p data-reading-anchor="" id="ch3264-p061">That was all he needed!</p><p data-reading-anchor="" id="ch3264-p062">He'd overwhelm the odds with sheer numbers!</p><p data-reading-anchor="" id="ch3264-p063">And now that his Necromancy had reached the Super-Divine Level, and his understanding of arcane and mystical studies had deepened, his casting speed had improved enormously.</p><p data-reading-anchor="" id="ch3264-p064">Each clone needed only 8.9 seconds to finish a cast!</p><p data-reading-anchor="" id="ch3264-p065">So what if the chance was just 0.0001%?</p><p data-reading-anchor="" id="ch3264-p066">Multiply it by a hundred thousand attempts and the theoretical success rate climbed to ten percent!</p><p data-reading-anchor="" id="ch3264-p067">Excitement flashed in his eyes.</p><p data-reading-anchor="" id="ch3264-p068">His own mental power was still severely impaired, making it difficult for him to control the skeleton directly. That was why he needed the mentors to keep its soul suppressed.</p><p data-reading-anchor="" id="ch3264-p069">The mentors quickly realized what Fang Heng was attempting, and astonishment spread across their faces.</p><p data-reading-anchor="" id="ch3264-p070">Skeleton Control!</p><p data-reading-anchor="" id="ch3264-p071">It wasn't a particularly advanced spell. In theory, though, it could indeed control high-level skeletal undead...</p><p data-reading-anchor="" id="ch3264-p072">But still...</p><p data-reading-anchor="" id="ch3264-p073">He wanted to control one of those things?</p><p data-reading-anchor="" id="ch3264-p074">Less than a minute later, the soul fire flickering in the skeleton's eye sockets suddenly changed color.</p><p data-reading-anchor="" id="ch3264-p075">Whoosh!</p><p data-reading-anchor="" id="ch3264-p076">A notification appeared before Fang Heng.</p><p class="game" data-reading-anchor="" id="ch3264-p077">[Hint: Your zombie clone has successfully cast its skill. You have completed a Soul Brand on the Possessed Skeleton.]</p><p data-reading-anchor="" id="ch3264-p078">Success!</p><p data-reading-anchor="" id="ch3264-p079">A tiny point of light appeared in his Sea of Consciousness, signifying a newly established mental connection with the skeleton.</p><p data-reading-anchor="" id="ch3264-p080">The three mentors suppressing it immediately felt the abnormal fluctuation in its soul, and their expressions changed.</p><p data-reading-anchor="" id="ch3264-p081">What the hell?!</p><p data-reading-anchor="" id="ch3264-p082">It had actually worked?</p><p data-reading-anchor="" id="ch3264-p083">Startled, they instinctively eased their suppression.</p><p data-reading-anchor="" id="ch3264-p084">The other mentors turned their attention to the newly controlled skeleton, their eyes filled with anticipation.</p><p data-reading-anchor="" id="ch3264-p085">Netherworld creatures were plainly far stronger than ordinary undead. Could Skeleton Summoning really bring them under a person's control?</p></article>
+<p class="end" data-reading-anchor="" id="ch3264-end">— End of Chapter 3264 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3265: 压制. English Chapter 3264: Suppression. Narrative paragraphs: 85/85 (source/English).</li><li>The Soul Brand notice gives 6% for Fang Heng and 0.0001% per zombie clone. The source multiplies that chance by 100,000 to arrive at 10%; this is the author's rough calculation, not a separately verified independent-trials probability.</li><li>The names for Skeleton Control, Soul Brand, and Possessed Skeletons remain stable within the chapter.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3263_Instruction.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3265_Rebirth.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

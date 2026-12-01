@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3146 — Freezing | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3146">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3145_Tactical_Squads.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3146_Freezing.html"><option value="Global_Game_AFK_Chapter_3146_Freezing.html" selected>3146 · Freezing</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3147_Experimental_Modification.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3146" data-reading-anchor>
+<div class="chapter-num">Chapter 3146</div><h2 class="chapter-title">Freezing</h2>
+<p class="source-identity">From Chinese Chapter 3147 · 冻结</p>
+<article class="prose">
+<p data-reading-anchor id="ch3146-p001">Far from the starships, Fang Heng still hadn&#x27;t entered the fight. He remained hidden at a distance, watching the fleet.</p>
+<p data-reading-anchor id="ch3146-p002">The ships were reasonably powerful. Unfortunately for them, they hadn&#x27;t accounted for Abe Akaya, and that oversight had cost them dearly.</p>
+<p data-reading-anchor id="ch3146-p003">So this Kinsfolk fleet was actually rather weak?</p>
+<p data-reading-anchor id="ch3146-p004">In that case, why not destroy it outright?</p>
+<p data-reading-anchor id="ch3146-p005">Huh?</p>
+<p data-reading-anchor id="ch3146-p006">Suddenly, something caught Fang Heng&#x27;s attention.</p>
+<p data-reading-anchor id="ch3146-p007">Just as the fleet seemed on the verge of collapse under the combined assault of Abe Akaya, the zombies, and the vampires, several powerful energy fluctuations erupted from the ships.</p>
+<p data-reading-anchor id="ch3146-p008">Fang Heng narrowed his eyes toward the fleet.</p>
+<p data-reading-anchor id="ch3146-p009">More than a dozen figures burst out of one vessel and rapidly joined the battlefield.</p>
+<p data-reading-anchor id="ch3146-p010">Domain abilities!</p>
+<p data-reading-anchor id="ch3146-p011">Demigod-level warriors—perhaps some had even reached God-level!</p>
+<p data-reading-anchor id="ch3146-p012">Fang Heng sensed changes in the laws governing the battlefield. His pupils contracted as he fixed his gaze and perception on the twenty-odd figures.</p>
+<p data-reading-anchor id="ch3146-p013">Every one of them was exceptionally strong!</p>
+<p data-reading-anchor id="ch3146-p014">&quot;Extreme Ice Domain!&quot;</p>
+<p data-reading-anchor id="ch3146-p015">The Blue Lizard Clan activated their domains. Ice crystals spread outward from their bodies, quickly coating Abe Akaya&#x27;s vines within a dozen meters and drastically suppressing their vitality.</p>
+<p data-reading-anchor id="ch3146-p016">Kalen, one of the Blue Lizard warriors in the vanguard, was astonished too.</p>
+<p data-reading-anchor id="ch3146-p017">The vitality of these bizarre vines was terrifying.</p>
+<p data-reading-anchor id="ch3146-p018">His domain&#x27;s ice could freeze a low-level warrior within seconds, yet it couldn&#x27;t freeze the vines completely!</p>
+<p data-reading-anchor id="ch3146-p019">&quot;Shatter!&quot;</p>
+<p data-reading-anchor id="ch3146-p020">Kalen gave a low command.</p>
+<p data-reading-anchor id="ch3146-p021">&quot;Crack! Crack, crack!&quot;</p>
+<p data-reading-anchor id="ch3146-p022">The frost-coated vines and the ice surrounding them shattered instantly.</p>
+<p data-reading-anchor id="ch3146-p023">High above, Vampire Prince Bulle had been thoroughly enjoying himself bombarding the enemy alongside the bone dragons and his vampires. Then he sensed more than twenty powerful auras below, and his heart tightened.</p>
+<p data-reading-anchor id="ch3146-p024">&quot;Target them! Fire!&quot;</p>
+<p data-reading-anchor id="ch3146-p025">Bulle focused on a Blue Lizard warrior below, locking onto him with his Blood Mark.</p>
+<p data-reading-anchor id="ch3146-p026">Who cared who the target was? Bombard him first!</p>
+<p data-reading-anchor id="ch3146-p027">A barrage of biological artillery, blood-red bombs, and corrosive dragon breath converged on Kalen.</p>
+<p data-reading-anchor id="ch3146-p028">Hmph!</p>
+<p data-reading-anchor id="ch3146-p029">Kalen realized some special power had locked onto him. He glanced up, a cold glint in his eyes, and formed a hand seal.</p>
+<p data-reading-anchor id="ch3146-p030">&quot;Crack, crack, crack...&quot;</p>
+<p data-reading-anchor id="ch3146-p031">Layer upon layer of ice crystallized above his head.</p>
+<p data-reading-anchor id="ch3146-p032">&quot;Boom! Boom, boom, boom!&quot;</p>
+<p data-reading-anchor id="ch3146-p033">The attacks exploded against the ice.</p>
+<p data-reading-anchor id="ch3146-p034">Clouds of white frost burst across its surface.</p>
+<p data-reading-anchor id="ch3146-p035">Kalen was secretly shaken.</p>
+<p data-reading-anchor id="ch3146-p036">The enemy didn&#x27;t possess a domain or even Demigod-level strength, yet their attacks combined unfamiliar types of academic power that inflicted terrifying corrosion on his ice defenses.</p>
+<p data-reading-anchor id="ch3146-p037">The vampires were nowhere near as easy to deal with as the mission briefing had claimed!</p>
+<p data-reading-anchor id="ch3146-p038">High above, Bulle watched his group&#x27;s attacks bounce off the ice. He spat to the side and cursed, &quot;Fuck! Their shells are harder than those Holy Court bastards&#x27;!&quot;</p>
+<p data-reading-anchor id="ch3146-p039">Nearby, the Blue Lizard elder shattered a mass of vines with his domain and barked, &quot;Kalen, you and one other stay to guard the ships. Leite, take ten people and combine your domains. Everyone else, follow me and hold off the swarm!&quot;</p>
+<p data-reading-anchor id="ch3146-p040">&quot;Yes!&quot;</p>
+<p data-reading-anchor id="ch3146-p041">Kalen and another Blue Lizard warrior blocked the aerial and long-range attacks, while the elder led his followers against the approaching Lickers and Abe Akaya&#x27;s vines.</p>
+<p data-reading-anchor id="ch3146-p042">Under the combined effects of the domains and the ice, the vines that had been thrashing wildly became sluggish and brittle. The Blue Lizard warriors and the ships&#x27; beam cannons could easily blast them apart.</p>
+<p data-reading-anchor id="ch3146-p043">Abe Akaya&#x27;s offensive was temporarily contained.</p>
+<p data-reading-anchor id="ch3146-p044">The vampires&#x27; aerial advantage and the Lickers&#x27; long-range cannon fire were likewise blocked by the crystalline barriers raised by Kalen and his companion.</p>
+<p data-reading-anchor id="ch3146-p045">Fang Heng still hadn&#x27;t joined the battle. He watched quietly from the rear.</p>
+<p data-reading-anchor id="ch3146-p046">Huh?</p>
+<p data-reading-anchor id="ch3146-p047">Was it snowing?</p>
+<p data-reading-anchor id="ch3146-p048">He looked up.</p>
+<p data-reading-anchor id="ch3146-p049">No! This wasn&#x27;t ordinary snow!</p>
+<p data-reading-anchor id="ch3146-p050">His gaze settled on ten Blue Lizard warriors standing together nearby, forming spell seals.</p>
+<p data-reading-anchor id="ch3146-p051">All ten were casting in unison.</p>
+<p data-reading-anchor id="ch3146-p052">Snow and ice fell across the battlefield, immediately coating the vines and Lickers in a thin layer of frost.</p>
+<p data-reading-anchor id="ch3146-p053">Even the bone dragons overhead were covered in ice, making it increasingly difficult for them to flap their wings.</p>
+<p data-reading-anchor id="ch3146-p054">Bulle was affected too, his face turning slightly pale.</p>
+<p data-reading-anchor id="ch3146-p055">&quot;Retreat! Fall back, now!&quot;</p>
+<p data-reading-anchor id="ch3146-p056">The battlefield environment had changed drastically. If they stayed, not only would the bone dragons lose the ability to fly, but the vampires themselves would begin freezing.</p>
+<p data-reading-anchor id="ch3146-p057">Bulle made a swift decision and led his vampires away.</p>
+<p data-reading-anchor id="ch3146-p058">Below, the falling snow froze the Lickers solid, leaving them unable to move. The ship-mounted beams then blasted them to pieces.</p>
+<p class="game" data-reading-anchor id="ch3146-p059">[Hint: Your zombie clone (Licker form) has entered the Frozen Seal state. Your zombie clone has been struck by a beam attack (dead).]</p>
+<p data-reading-anchor id="ch3146-p060">Fang Heng narrowed his eyes as he read the notification.</p>
+<p data-reading-anchor id="ch3146-p061">The Lickers had suffered a special debuff called Frozen Seal. Most of their abilities were sealed, and their maximum health had dropped to one-tenth of normal, allowing only a few beams to destroy them completely.</p>
+<p data-reading-anchor id="ch3146-p062">Interesting!</p>
+<p data-reading-anchor id="ch3146-p063">A large-area law-type spell effect!</p>
+<p data-reading-anchor id="ch3146-p064">Had they achieved it by combining their strength?</p>
+<p data-reading-anchor id="ch3146-p065">Fang Heng watched the dozen or so lizard warriors maintaining their spells in the distance.</p>
+<p data-reading-anchor id="ch3146-p066">In a short while, the Lickers around the ships had been wiped out, and the fleet, moments from destruction, was saved.</p>
+<p data-reading-anchor id="ch3146-p067">Seeing the Zerg and vines withdrawing, the Blue Lizard warriors regrouped and looked to their leader, Elder Jude.</p>
+<p data-reading-anchor id="ch3146-p068">&quot;Elder, should we pursue them?&quot;</p>
+<p data-reading-anchor id="ch3146-p069">&quot;Kalen and Jackett will stay behind. Everyone else comes with me. Let&#x27;s see where they&#x27;re going.&quot;</p>
+<p data-reading-anchor id="ch3146-p070">&quot;Yes!&quot;</p>
+<p data-reading-anchor id="ch3146-p071">Nearby, Bulle transformed back into human form, flew to Fang Heng, and knelt on one knee. &quot;I&#x27;ve failed you again, Your Majesty. Please punish me.&quot;</p>
+<p data-reading-anchor id="ch3146-p072">&quot;Don&#x27;t blame yourself. These people are extremely strong. Even across the entire Seven Realms Martial Capital, they&#x27;d rank among the best.&quot;</p>
+<p data-reading-anchor id="ch3146-p073">&quot;Yes, Your Majesty!&quot;</p>
+<p data-reading-anchor id="ch3146-p074">&quot;Still...&quot; Fang Heng muttered, almost to himself. &quot;The vampires as a whole are a little too weak...&quot;</p>
+<p data-reading-anchor id="ch3146-p075">They were highly effective against lower-level opponents, but lacked the strength to deal with truly powerful enemies.</p>
+<p data-reading-anchor id="ch3146-p076">He&#x27;d have to find another way to improve them.</p>
+<p data-reading-anchor id="ch3146-p077">What was the point of fighting only battles they could win effortlessly?</p>
+<p data-reading-anchor id="ch3146-p078">&quot;I&#x27;ve failed you...&quot;</p>
+<p data-reading-anchor id="ch3146-p079">Bulle&#x27;s old face flushed even redder, though frustration burned inside him.</p>
+<p data-reading-anchor id="ch3146-p080">Since swearing allegiance, he didn&#x27;t believe he&#x27;d slackened off for a single day.</p>
+<p data-reading-anchor id="ch3146-p081">He&#x27;d thought that, apart from Fang Heng, nobody could stand against him. Now he realized he&#x27;d been like a frog sitting at the bottom of a well, looking up and mistaking that sliver of sky for the whole world.</p>
+<p data-reading-anchor id="ch3146-p082">&quot;It&#x27;s fine. I&#x27;ll find a way.&quot; Fang Heng waved a hand. &quot;Retreat for now. Don&#x27;t fight them head-on. Go back into the caverns. They probably won&#x27;t destroy the mines.&quot;</p>
+<p data-reading-anchor id="ch3146-p083">&quot;Yes!&quot;</p>
+<p data-reading-anchor id="ch3146-p084">Bulle bowed slightly and hurried away to carry out the order.</p>
+<p data-reading-anchor id="ch3146-p085">Fang Heng turned his attention to the Blue Lizard squad chasing the Lickers, and a cold smile tugged at his lips.</p>
+<p data-reading-anchor id="ch3146-p086">So they liked chasing things, did they?</p>
+<p data-reading-anchor id="ch3146-p087">Fine! Let them chase!</p>
+<p data-reading-anchor id="ch3146-p088">He ordered the Lickers to flee under the Blue Lizards&#x27; pursuit. Meanwhile, he shifted into soul form and rapidly approached the Shadow Clan&#x27;s allied starships.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3146-end">— End of Chapter 3146 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3147: 冻结. English Chapter 3146: Freezing. Narrative paragraphs: 88/88 (source/English).</li><li>Chinese 坐井观天 preserves the frog-at-the-bottom-of-a-well image. The spelling Bulle follows the older established glossary, correcting V55’s drifting Bule.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3145_Tactical_Squads.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3147_Experimental_Modification.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3230 — Fusion | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3230">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3229_Upgrade.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3230_Fusion.html"><option value="Global_Game_AFK_Chapter_3230_Fusion.html" selected>3230 · Fusion</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3231_Withdrawal.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3230" data-reading-anchor>
+<div class="chapter-num">Chapter 3230</div><h2 class="chapter-title">Fusion</h2>
+<p class="source-identity">From Chinese Chapter 3231 · 融合</p>
+<article class="prose">
+<p data-reading-anchor id="ch3230-p001">As the notifications faded, Fang Heng's eyes regained their clarity.</p>
+<p data-reading-anchor id="ch3230-p002">The Eye of God was effectively an advanced version of the Omniscient Eye, with tremendous improvements to every original ability.</p>
+<p data-reading-anchor id="ch3230-p003">It also granted thirty points to all attributes and a new active effect called Divine Law.</p>
+<p data-reading-anchor id="ch3230-p004">Apparently it could strengthen other skills?</p>
+<p data-reading-anchor id="ch3230-p005">Fang Heng read the details carefully.</p>
+<p data-reading-anchor id="ch3230-p006">It didn't apply to law-based abilities themselves, however; domains and talent abilities couldn't be enhanced that way.</p>
+<p data-reading-anchor id="ch3230-p007">He extended his senses and studied the laws around him.</p>
+<p data-reading-anchor id="ch3230-p008">Their presence was astonishingly clear!</p>
+<p data-reading-anchor id="ch3230-p009">He could almost see the rhythms of different energies moving through space with his naked eyes.</p>
+<p data-reading-anchor id="ch3230-p010">By making slight adjustments to those rhythms and arranging them properly, he could bring the fluctuations of his own power into perfect harmony with the surrounding laws.</p>
+<p data-reading-anchor id="ch3230-p011">And doing so required almost no effort.</p>
+<p data-reading-anchor id="ch3230-p012">It felt as natural as breathing.</p>
+<p data-reading-anchor id="ch3230-p013">Was this the power of the Eye of God?</p>
+<p data-reading-anchor id="ch3230-p014">His command of laws had improved beyond belief!</p>
+<p data-reading-anchor id="ch3230-p015">It was practically cheating!</p>
+<p data-reading-anchor id="ch3230-p016">And the game description hadn't even mentioned this benefit.</p>
+<p data-reading-anchor id="ch3230-p017">Fang Heng lowered his head and studied his clenched fist.</p>
+<p data-reading-anchor id="ch3230-p018">No wonder every race in the Seven Realms Martial Capital feared the God Clan so deeply.</p>
+<p data-reading-anchor id="ch3230-p019">If you were born with the Eye of God, mastering higher academic disciplines would come as naturally as water flowing along a prepared channel.</p>
+<p data-reading-anchor id="ch3230-p020">“Fang Heng?” Seeing him return to normal, Zane floated closer and cautiously examined him. “Are you... finished?”</p>
+<p data-reading-anchor id="ch3230-p021">He swallowed nervously, fear lurking in his eyes.</p>
+<p data-reading-anchor id="ch3230-p022">*Damn, he really absorbed the Eye of God?*</p>
+<p data-reading-anchor id="ch3230-p023">Zane desperately wanted to ask which of them was supposed to be the Evil God.</p>
+<p data-reading-anchor id="ch3230-p024">But this wasn't the time for that. “So... can we leave now?”</p>
+<p data-reading-anchor id="ch3230-p025">“Mm...”</p>
+<p data-reading-anchor id="ch3230-p026">Fang Heng murmured and looked toward the battlefield.</p>
+<p data-reading-anchor id="ch3230-p027">Dozens of Kinsfolk ships had completed their jumps to the planet's surface. Large numbers of high-level warriors poured from the warships into battle, while the fleet itself slowly advanced.</p>
+<p data-reading-anchor id="ch3230-p028">The Vampires were still resisting, but their disadvantage was obvious. They were barely holding on.</p>
+<p data-reading-anchor id="ch3230-p029">Huh?</p>
+<p data-reading-anchor id="ch3230-p030">Fang Heng suddenly sensed something else. His pupils contracted as he turned toward another part of the sky.</p>
+<p data-reading-anchor id="ch3230-p031">The Ouroboros Seed!</p>
+<p data-reading-anchor id="ch3230-p032">An extraordinarily powerful Ouroboros Seed aura!</p>
+<p data-reading-anchor id="ch3230-p033">Two distinct Ouroboros Seed auras were approaching at tremendous speed.</p>
+<p data-reading-anchor id="ch3230-p034">And they weren't coming with friendly intentions!</p>
+<p data-reading-anchor id="ch3230-p035">Both the Kinsfolk reinforcements and the Ouroboros Seed were heading for him. Fang Heng had no desire to fight two forces at once.</p>
+<p data-reading-anchor id="ch3230-p036">Enough. It was time to call it a day.</p>
+<p data-reading-anchor id="ch3230-p037">After all, the Eye of God was more of a support ability than a direct combat enhancement.</p>
+<p data-reading-anchor id="ch3230-p038">And he'd already made extensive use of the divine body.</p>
+<p data-reading-anchor id="ch3230-p039">Fang Heng glanced at the remains lying on the ground.</p>
+<p data-reading-anchor id="ch3230-p040">There was still plenty he could extract from them...</p>
+<p data-reading-anchor id="ch3230-p041">But...</p>
+<p data-reading-anchor id="ch3230-p042">That would have to do for now.</p>
+<p data-reading-anchor id="ch3230-p043">“Pass the order. Withdraw immediately.”</p>
+<p data-reading-anchor id="ch3230-p044">“Yes, Your Majesty!”</p>
+<p data-reading-anchor id="ch3230-p045">The Vampire elders relayed the order, and the fighters began an orderly withdrawal with Abe Akaya's assistance.</p>
+<p data-reading-anchor id="ch3230-p046">At the center of the battlefield, Miguel's group had barely held out until the reinforcements arrived. Before they could fully link up with the newcomers, the Vampires began retreating.</p>
+<p data-reading-anchor id="ch3230-p047">They were running?!</p>
+<p data-reading-anchor id="ch3230-p048">Should he pursue them or not?</p>
+<p data-reading-anchor id="ch3230-p049">After a moment's hesitation, Miguel made his decision!</p>
+<p data-reading-anchor id="ch3230-p050">“After them!”</p>
+<p data-reading-anchor id="ch3230-p051">His warriors were already running on their last reserves of strength, but he knew they couldn't let the Vampires escape so easily, even if it meant heavy losses on both sides!</p>
+<p data-reading-anchor id="ch3230-p052">Without waiting to regroup with the arriving ships, the high-level warriors chased after the retreating Vampires, trying to destroy as many of them as possible.</p>
+<p data-reading-anchor id="ch3230-p053">Watching from the hillside, Fang Heng frowned at the sight of the Kinsfolk warriors harassing his withdrawing troops.</p>
+<p data-reading-anchor id="ch3230-p054">Would these people ever give it a rest?!</p>
+<p data-reading-anchor id="ch3230-p055">“Hmph! Annoying pests!”</p>
+<p data-reading-anchor id="ch3230-p056">He snorted.</p>
+<p data-reading-anchor id="ch3230-p057">Time to try his new ability.</p>
+<p class="sound" data-reading-anchor id="ch3230-p058">Whoosh!</p>
+<p data-reading-anchor id="ch3230-p059">Fang Heng rapidly formed a seal with both hands, and dark-golden light shone from his right pupil.</p>
+<p data-reading-anchor id="ch3230-p060">Eye of God!</p>
+<p data-reading-anchor id="ch3230-p061">Divine Radiance!</p>
+<p data-reading-anchor id="ch3230-p062">Elemental Fusion Spell—Earth Dragon's Roar!</p>
+<p data-reading-anchor id="ch3230-p063">Nature Spell—Thousand-Layer Dendrites!</p>
+<p data-reading-anchor id="ch3230-p064">Necromancy Spell—Shadow Erosion!</p>
+<p data-reading-anchor id="ch3230-p065">The Eye of God's energy instantly dropped from 30 to 12, while another huge portion of mental power vanished from his sea of consciousness!</p>
+<p data-reading-anchor id="ch3230-p066">Fang Heng's heart jolted.</p>
+<p data-reading-anchor id="ch3230-p067">The Clan of Evil's secret medicine was still working. His sea of consciousness now held a lake's worth of mental power, yet a single fusion spell had consumed three-quarters of it!</p>
+<p data-reading-anchor id="ch3230-p068">“Boom! Boom, boom!”</p>
+<p data-reading-anchor id="ch3230-p069">Dark death energy condensed around a roaring surge of earth and rock, sweeping toward the warriors like a tsunami!</p>
+<p data-reading-anchor id="ch3230-p070">Miguel and his team felt a sudden eruption of domain power that seemed to originate from the God Clan itself!</p>
+<p data-reading-anchor id="ch3230-p071">The earth in front of them split apart, and a towering hand of soil and rock, shrouded in necromantic energy, descended to crush them!</p>
+<p data-reading-anchor id="ch3230-p072">Sharp spikes formed from Abe Akaya's vines along the surging stone. Meanwhile, death energy mixed with wind elements to create howling shadow tornadoes around the immense hand.</p>
+<p data-reading-anchor id="ch3230-p073">A massive area-of-effect spell!</p>
+<p data-reading-anchor id="ch3230-p074">Ordinarily, the wider a spell's area, the less dangerous it was to any one target.</p>
+<p data-reading-anchor id="ch3230-p075">But this was completely different!</p>
+<p data-reading-anchor id="ch3230-p076">Miguel's expression changed as he faced the attack head-on.</p>
+<p data-reading-anchor id="ch3230-p077">It was an area spell fusing Elemental Studies, Nature Studies, and an unfamiliar dark power!</p>
+<p data-reading-anchor id="ch3230-p078">All three energies had blended perfectly.</p>
+<p data-reading-anchor id="ch3230-p079">The howling necromantic wind swept two severely injured warriors into the shadow storm. Both vanished beneath the second wave of Earth Dragon's Roar.</p>
+<p data-reading-anchor id="ch3230-p080">“Fall back!”</p>
+<p data-reading-anchor id="ch3230-p081">The fusion spell was far more terrifying than Miguel had expected.</p>
+<p data-reading-anchor id="ch3230-p082">His exhausted warriors couldn't maintain the fight. He hastily raised a wall of stone and shouted, “Retreat! Now!”</p>
+<p data-reading-anchor id="ch3230-p083">“Boom!”</p>
+<p data-reading-anchor id="ch3230-p084">But the first dark tornado, condensed from surging death energy, instantly smashed the stone wall to pieces!</p>
+<p data-reading-anchor id="ch3230-p085">“Stop it!”</p>
+<p data-reading-anchor id="ch3230-p086">The warriors retreated even faster, casting defensive spells to slow the spreading devastation.</p>
+<p data-reading-anchor id="ch3230-p087">“Boom! Boom, boom!”</p>
+<p data-reading-anchor id="ch3230-p088">Dark dragon-breath blasts hammered into their domains as huge surges of earth and rock rose from the ground!</p>
+<p data-reading-anchor id="ch3230-p089">Their defensive domain spells couldn't stop the assault. All they could do was weaken it incrementally as they continued falling back.</p>
+<p data-reading-anchor id="ch3230-p090">The Vampires used the opening Fang Heng had created to withdraw rapidly.</p>
+<p data-reading-anchor id="ch3230-p091">Fang Heng stood at the very rear, a dark-golden array spinning rapidly within his right pupil.</p>
+<p data-reading-anchor id="ch3230-p092">The Eye of God's spell-fusion and power-enhancement effects were far better than he'd imagined!</p>
+<p data-reading-anchor id="ch3230-p093">But sustaining the fused spell consumed enormous amounts of mental power and Eye of God energy.</p>
+<p data-reading-anchor id="ch3230-p094">The Clan of Evil's medicine was helping him keep his mental reserves stable for now, but the Eye of God's energy points were steadily running out.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3230-end">— End of Chapter 3230 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3231: 融合. English Chapter 3230: Fusion. Narrative paragraphs: 94/94 (source/English).</li><li>The new Divine Law fusion combines Earth Dragon’s Roar, Thousand-Layer Dendrites, and Shadow Erosion, consuming 18 of 30 Eye of God energy points.</li><li>The source’s description initially suggests Divine Law enhances laws and domains but later says the strengthening does not apply to domain/talent abilities; both passages are preserved without inventing a mechanic to reconcile them.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3229_Upgrade.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3231_Withdrawal.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3227 — The Charge | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3227">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3226_Interference.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3227_The_Charge.html"><option value="Global_Game_AFK_Chapter_3227_The_Charge.html" selected>3227 · The Charge</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3228_Royal_Bloodline.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3227" data-reading-anchor>
+<div class="chapter-num">Chapter 3227</div><h2 class="chapter-title">The Charge</h2>
+<p class="source-identity">From Chinese Chapter 3228 · 冲刺</p>
+<article class="prose">
+<p data-reading-anchor id="ch3227-p001">There it was!</p>
+<p data-reading-anchor id="ch3227-p002">Miguel narrowed his eyes.</p>
+<p data-reading-anchor id="ch3227-p003">Right on that little hill shrouded in dark mist!</p>
+<p data-reading-anchor id="ch3227-p004">All the black mist spreading across the planet seemed to be coming from the hill as well!</p>
+<p data-reading-anchor id="ch3227-p005">As the slope came into view, countless Fungal-Carpet Insects suddenly erupted from the carpet covering the ground ahead!</p>
+<p data-reading-anchor id="ch3227-p006">“Hiss! Hiss, hiss!”</p>
+<p data-reading-anchor id="ch3227-p007">The swarm spread across the fungal carpet and surged madly toward Miguel and the other high-level warriors!</p>
+<p data-reading-anchor id="ch3227-p008">At the same time, vines concealed beneath the carpet sprang to life, coiling toward their feet, while sharp tree roots burst upward in great numbers!</p>
+<p data-reading-anchor id="ch3227-p009">“Hmph! The same old tricks?”</p>
+<p data-reading-anchor id="ch3227-p010">Miguel snorted and instantly unleashed his domain!</p>
+<p data-reading-anchor id="ch3227-p011">Rock Domain!</p>
+<p data-reading-anchor id="ch3227-p012">“Bang! Bang, bang!”</p>
+<p data-reading-anchor id="ch3227-p013">The ground beneath him shattered inside the domain!</p>
+<p data-reading-anchor id="ch3227-p014">The earth shook and split. Vines exploded apart, clearing an area around his feet.</p>
+<p data-reading-anchor id="ch3227-p015">The other high-level warriors activated their own domains, forcibly breaking free of the Lickers and Abe Akaya's vines before charging up the slope!</p>
+<p data-reading-anchor id="ch3227-p016">The defensive network formed by Abe Akaya and the Lickers ranked among the best in the star regions.</p>
+<p data-reading-anchor id="ch3227-p017">But against Miguel's group—warriors already halfway into the realm of gods—it achieved almost nothing!</p>
+<p data-reading-anchor id="ch3227-p018">Miguel led his team through one defensive line after another.</p>
+<p data-reading-anchor id="ch3227-p019">He appeared to charge ahead without hesitation, but he kept part of his attention on the surroundings.</p>
+<p data-reading-anchor id="ch3227-p020">Where was the Vampire who had infiltrated the institute?</p>
+<p data-reading-anchor id="ch3227-p021">Miguel was certain the intruder couldn't unleash two ultimate abilities in such a short time. Even so, the Vampire's unpredictable methods demanded caution.</p>
+<p data-reading-anchor id="ch3227-p022">He would almost have preferred the man to appear. The longer he stayed hidden, the more uneasy Miguel became.</p>
+<p data-reading-anchor id="ch3227-p023">Not far from the battlefield, Wu Yi and the other Clan of Evil members watched Miguel's group break through the vines and Lickers. Their expressions turned grave.</p>
+<p data-reading-anchor id="ch3227-p024">There was no denying that the Ouroboros Seed creatures controlled by the Vampires, along with those strange vines, were powerful.</p>
+<p data-reading-anchor id="ch3227-p025">But every opponent Fang Heng faced had undergone Heliom modifications and become a high-level warrior!</p>
+<p data-reading-anchor id="ch3227-p026">Any one of them would be considered an elite combatant in the Seven Realms Martial Capital.</p>
+<p data-reading-anchor id="ch3227-p027">And that remained true despite the mental damage they'd suffered during the spatial jump.</p>
+<p data-reading-anchor id="ch3227-p028">Ordinary insect creatures couldn't even get close enough to interfere with them.</p>
+<p data-reading-anchor id="ch3227-p029">Hm!</p>
+<p data-reading-anchor id="ch3227-p030">Suddenly Wu Yi's heart skipped a beat, and she turned toward the distant hill.</p>
+<p data-reading-anchor id="ch3227-p031">Here it came!</p>
+<p data-reading-anchor id="ch3227-p032">A surge of blood energy erupted above the slope!</p>
+<p data-reading-anchor id="ch3227-p033">Powerful waves of blood energy burst forth one after another.</p>
+<p data-reading-anchor id="ch3227-p034">Had they broken through?</p>
+<p data-reading-anchor id="ch3227-p035">Wu Yi frowned, studying the scene intently.</p>
+<p data-reading-anchor id="ch3227-p036">“Whoosh! Whoosh, whoosh!”</p>
+<p data-reading-anchor id="ch3227-p037">More than fifty Vampires joined the battle from above, led by five Vampire princes.</p>
+<p data-reading-anchor id="ch3227-p038">After swallowing an entire drop of Divine Blood, awakening his Blood Domain, and strengthening his bloodline, Jia'er felt more powerful than ever!</p>
+<p data-reading-anchor id="ch3227-p039">The power of a domain!</p>
+<p data-reading-anchor id="ch3227-p040">Every bit of that strength had been bestowed by their King!</p>
+<p data-reading-anchor id="ch3227-p041">Jia'er glared at the approaching warriors. “Fight for His Majesty! Kill them!”</p>
+<p data-reading-anchor id="ch3227-p042">“Bang! Bang, bang!”</p>
+<p data-reading-anchor id="ch3227-p043">Blood Domains blossomed beneath the Vampires' feet!</p>
+<p data-reading-anchor id="ch3227-p044">Every Vampire prince had awakened a domain after consuming Divine Blood. The subsequent bloodline tempering boosted their attributes further, and dimensional power amplified those gains. The Vampire leadership had undergone a fundamental transformation!</p>
+<p data-reading-anchor id="ch3227-p045">Wu Yi sensed the tremendous blood energy rising from Prince Jia'er and the others, along with the domains expanding beneath them. Her expression changed.</p>
+<p data-reading-anchor id="ch3227-p046">What was going on?!</p>
+<p data-reading-anchor id="ch3227-p047">How had the Vampires grown so much stronger in such a short time?</p>
+<p data-reading-anchor id="ch3227-p048">Was it the Divine Blood?!</p>
+<p data-reading-anchor id="ch3227-p049">The unsettling domain power felt similar to the Death Domain Fang Heng had used before.</p>
+<p data-reading-anchor id="ch3227-p050">The difference was that Fang Heng's domain focused on deathly energy, while theirs concentrated on the power of blood.</p>
+<p data-reading-anchor id="ch3227-p051">Excitement flickered in Wu Yi's eyes. She looked down at the Divine Blood bottle tucked into her waist pouch.</p>
+<p data-reading-anchor id="ch3227-p052">She'd watched Fang Heng temper himself with Divine Blood earlier, but the visible results hadn't seemed especially dramatic.</p>
+<p data-reading-anchor id="ch3227-p053">These Vampires were another story entirely.</p>
+<p data-reading-anchor id="ch3227-p054">Their strength had undergone a complete transformation!</p>
+<p data-reading-anchor id="ch3227-p055">Miguel and his warriors were equally shocked to see Jia'er and the others.</p>
+<p data-reading-anchor id="ch3227-p056">Vampires?!</p>
+<p data-reading-anchor id="ch3227-p057">This many?!</p>
+<p data-reading-anchor id="ch3227-p058">Where had so many high-level Vampire combatants come from? There wasn't a word about them in the Kinsfolk's intelligence!</p>
+<p data-reading-anchor id="ch3227-p059">They'd have to fight!</p>
+<p data-reading-anchor id="ch3227-p060">Miguel gritted his teeth and unleashed his domain at full power.</p>
+<p data-reading-anchor id="ch3227-p061">There was no choice left but a desperate battle against the Vampires!</p>
+<p data-reading-anchor id="ch3227-p062">The opposing high-level warriors collided!</p>
+<p data-reading-anchor id="ch3227-p063">The Vampires enjoyed both a numerical and positional advantage. Moreover, their domains all drew on the same source, allowing them to coordinate exceptionally well. Groups of more than ten could even cast domain spells together.</p>
+<p data-reading-anchor id="ch3227-p064">And there was one crucial detail.</p>
+<p data-reading-anchor id="ch3227-p065">The Kinsfolk warriors had been seriously injured during their ships' landing!</p>
+<p data-reading-anchor id="ch3227-p066">This was bad!</p>
+<p data-reading-anchor id="ch3227-p067">Miguel's heart sank.</p>
+<p data-reading-anchor id="ch3227-p068">The Vampires were much harder to deal with than he'd imagined!</p>
+<p data-reading-anchor id="ch3227-p069">“Boom! Boom, boom!”</p>
+<p data-reading-anchor id="ch3227-p070">Miguel looked up. A Vampire he'd sent flying with a rock technique quickly drank a blood potion to heal, then formed a seal alongside three companions who rushed to join him.</p>
+<p data-reading-anchor id="ch3227-p071">“Blood! Burst! Shatter!”</p>
+<p data-reading-anchor id="ch3227-p072">A combined spell!</p>
+<p data-reading-anchor id="ch3227-p073">Three Vampires formed matching seals and released more than a dozen blood-red spears toward the surrounding warriors!</p>
+<p data-reading-anchor id="ch3227-p074">Miguel frowned.</p>
+<p data-reading-anchor id="ch3227-p075">A spear streaking straight toward him slammed into his Rock Domain. The layers of stone slowed it severalfold.</p>
+<p data-reading-anchor id="ch3227-p076">But the next moment, his pupils contracted.</p>
+<p data-reading-anchor id="ch3227-p077">What?!</p>
+<p data-reading-anchor id="ch3227-p078">“Whoosh!”</p>
+<p data-reading-anchor id="ch3227-p079">The spear exploded, shattering the stone barrier in front of him!</p>
+<p data-reading-anchor id="ch3227-p080">Smaller blood spears shot through the flying fragments!</p>
+<p data-reading-anchor id="ch3227-p081">Miguel dodged sideways, raising another barrier from his Rock Domain.</p>
+<p data-reading-anchor id="ch3227-p082">But a spear streaking past him suddenly burst apart. Vampire Prince Bulle emerged from it with a ferocious grin, smashed the stone wall with one palm, and struck Miguel hard in the back of the shoulder!</p>
+<p data-reading-anchor id="ch3227-p083">“Haha! Got you!”</p>
+<p data-reading-anchor id="ch3227-p084">Bulle laughed wildly. Using the Blood Domain's Blood Teleportation ability, he'd instantly teleported into position for an ambush.</p>
+<p data-reading-anchor id="ch3227-p085">This was the enhanced skill effect granted by the Blood Domain.</p>
+<p data-reading-anchor id="ch3227-p086">It felt incredible!</p>
+<p data-reading-anchor id="ch3227-p087">Caught completely off guard, Miguel was struck and sent hurtling downward.</p>
+<p data-reading-anchor id="ch3227-p088">And the Lickers and Abe Akaya's vines waiting on the ground were ready to show their vicious side.</p>
+<p data-reading-anchor id="ch3227-p089">When one side utterly dominated, they couldn't contribute much against these warriors. But in a struggle like this, they could provide invaluable support!</p>
+<p data-reading-anchor id="ch3227-p090">“Bang!”</p>
+<p data-reading-anchor id="ch3227-p091">Miguel struck the ground hard enough to leave a deep crater. Before he could rise, countless vines swarmed around him and bound him tight. Tiny needles sank into his flesh, inflicting Hell and Nature debuffs while relentlessly draining his energy.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3227-end">— End of Chapter 3227 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3228: 冲刺. English Chapter 3227: The Charge. Narrative paragraphs: 91/91 (source/English).</li><li>Prince Jia’er (迦尔) and Prince Bulle (布勒) keep the established spelling. All Vampire princes are stated to gain domains after consuming one drop of Divine Blood.</li><li>The source has a typographical error “哈哈！的手！” in Bulle’s ambush line; the intended triumphant exclamation is rendered “Haha! Got you!” in natural English.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3226_Interference.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3228_Royal_Bloodline.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

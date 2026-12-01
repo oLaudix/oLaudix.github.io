@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3154 — War Machines | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3154">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3153_Stage_by_Stage_Tutorial.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3154_War_Machines.html"><option value="Global_Game_AFK_Chapter_3154_War_Machines.html" selected>3154 · War Machines</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3155_Countermeasures.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3154" data-reading-anchor>
+<div class="chapter-num">Chapter 3154</div><h2 class="chapter-title">War Machines</h2>
+<p class="source-identity">From Chinese Chapter 3155 · 战争机械</p>
+<article class="prose">
+<p data-reading-anchor id="ch3154-p001">&quot;Energy is now at one hundred percent. We can manually initiate a test warp.&quot;</p>
+<p data-reading-anchor id="ch3154-p002">Finally!</p>
+<p data-reading-anchor id="ch3154-p003">They&#x27;d made it through without any major disasters.</p>
+<p data-reading-anchor id="ch3154-p004">After the vampires were driven back, they hadn&#x27;t reappeared, giving the allies enough time to assemble the Prism Attack Array.</p>
+<p data-reading-anchor id="ch3154-p005">Captain Granville took a deep breath. &quot;Begin the warp transmission test!&quot;</p>
+<p data-reading-anchor id="ch3154-p006">&quot;Hummm!&quot;</p>
+<p data-reading-anchor id="ch3154-p007">One by one, the prism warp towers outside lit up, and tiny points of spatial light began appearing around them.</p>
+<p data-reading-anchor id="ch3154-p008">Small mechanical flying devices emerged from the white lights.</p>
+<p data-reading-anchor id="ch3154-p009">Warp successful!</p>
+<p data-reading-anchor id="ch3154-p010">Kinsfolk combat aerial machine—White Bee.</p>
+<p data-reading-anchor id="ch3154-p011">Only two meters long, each White Bee contained an advanced energy module capable of firing high-frequency beam weapons. Its attacks also caused electromagnetic interference and enhanced electromagnetic paralysis, and the machine was extraordinarily agile.</p>
+<p data-reading-anchor id="ch3154-p012">&quot;Report! Test warp complete. Confirmation sent to Kinsfolk central intelligence. Headquarters has assumed master control.&quot;</p>
+<p data-reading-anchor id="ch3154-p013">&quot;Excellent! Continue deploying the defensive array.&quot;</p>
+<p data-reading-anchor id="ch3154-p014">&quot;Understood!&quot;</p>
+<p data-reading-anchor id="ch3154-p015">Granville looked out toward the distant expanse of white ice beyond the ship and prayed inwardly.</p>
+<p data-reading-anchor id="ch3154-p016">The Kinsfolk&#x27;s full attack-array deployment had three stages. The first took the most time; the second and third consisted mainly of targeted reinforcements and expansion.</p>
+<p data-reading-anchor id="ch3154-p017">Only three or four hours remained before everything was finished. If he could hold out until then, his mission was complete. What happened to the vampires afterward was none of his concern—the Kinsfolk could deal with them!</p>
+<p data-reading-anchor id="ch3154-p018">Granville turned to the Blue Lizard warriors behind him and nodded. &quot;Thank you for your hard work.&quot;</p>
+<p data-reading-anchor id="ch3154-p019">&quot;It&#x27;s our duty.&quot;</p>
+<p data-reading-anchor id="ch3154-p020">The Blue Lizard elder nodded slightly and looked outside as well, his expression grave.</p>
+<p data-reading-anchor id="ch3154-p021">The black mist...</p>
+<p data-reading-anchor id="ch3154-p022">It was thicker than when they&#x27;d arrived.</p>
+<p data-reading-anchor id="ch3154-p023">And he could sense it gathering faster and faster.</p>
+<p data-reading-anchor id="ch3154-p024">He didn&#x27;t know what negative effects it might cause, but given the Kinsfolk&#x27;s past fear of black mist, it was probably far more dangerous than anyone realized.</p>
+<p data-reading-anchor id="ch3154-p025">&quot;Hum, hummm...&quot;</p>
+<p data-reading-anchor id="ch3154-p026">Tiny spatial ripples appeared constantly around the prism structures now connected to the attack network.</p>
+<p data-reading-anchor id="ch3154-p027">White Bee combat aircraft rapidly assembled in midair, forming one battle formation after another.</p>
+<p data-reading-anchor id="ch3154-p028">After the aerial units came reinforced ground combat machines warping in beside the prisms—White Spiders.</p>
+<p data-reading-anchor id="ch3154-p029">Each was a relatively small hexagonal box with mechanical claws extending from it for movement, and several connection ports built into its body.</p>
+<p data-reading-anchor id="ch3154-p030">White Spiders could quickly link together and reconfigure into different shapes to meet changing battlefield requirements.</p>
+<p data-reading-anchor id="ch3154-p031">With enough of them, they could even assemble a gigantic warship covered in gun barrels.</p>
+<p data-reading-anchor id="ch3154-p032">Most importantly, the White Spider was a mass-produced light weapon designed by the Kinsfolk for warfare. Its production costs had been driven down to an extremely low level.</p>
+<p data-reading-anchor id="ch3154-p033">Dozens of prism teleportation arrays operated simultaneously, releasing continuous spatial fluctuations.</p>
+<p data-reading-anchor id="ch3154-p034">Large combat machines gradually arrived at the staging area through the warp system.</p>
+<p data-reading-anchor id="ch3154-p035">Kinsfolk heavy combat machine—codename Fortress.</p>
+<p data-reading-anchor id="ch3154-p036">The Fortress was enormous. It could absorb vast amounts of battlefield damage to protect allied units, while its tremendous mechanical power allowed it to smash defensive structures at close range.</p>
+<p data-reading-anchor id="ch3154-p037">The Kinsfolk&#x27;s most common ground combat unit was also arriving continuously: the Punisher war machine.</p>
+<p data-reading-anchor id="ch3154-p038">The Punisher had been refined through thousands of interstellar battles and subsequent redesigns, its combat specifications optimized to suit virtually any engagement.</p>
+<p data-reading-anchor id="ch3154-p039">But even more terrifying than their excellent combat performance were their numbers.</p>
+<p data-reading-anchor id="ch3154-p040">When Kinsfolk factories ran at full capacity and sufficient resources were available, they could manufacture millions of Punishers every second, then warp them directly onto the battlefield.</p>
+<p data-reading-anchor id="ch3154-p041">In just over ten minutes, huge numbers of machines had gathered on the ground.</p>
+<p data-reading-anchor id="ch3154-p042">Seeing the dense mechanical army outside, Captain Granville finally felt a little more secure.</p>
+<p data-reading-anchor id="ch3154-p043">The Kinsfolk were clearly sparing no expense this time.</p>
+<p data-reading-anchor id="ch3154-p044">Every unit was the latest version of their war machines.</p>
+<p data-reading-anchor id="ch3154-p045">And they&#x27;d deployed them in overwhelming numbers.</p>
+<p data-reading-anchor id="ch3154-p046">Whatever their actual combat capabilities, the sheer scale of the army gave the allied fleet a considerable sense of safety.</p>
+<p data-reading-anchor id="ch3154-p047">&quot;Click, click-click, click-click...&quot;</p>
+<p data-reading-anchor id="ch3154-p048">Green light appeared in the machines&#x27; eyes. They began moving in separate groups, gradually advancing to scout and engage targets ahead.</p>
+<p data-reading-anchor id="ch3154-p049">Granville frowned and demanded, &quot;What&#x27;s going on? I didn&#x27;t give an order! Who authorized those machines to move!?&quot;</p>
+<p data-reading-anchor id="ch3154-p050">&quot;Captain, the machines are connected to the Kinsfolk&#x27;s central control network. Their system has the highest control authority. They must have reviewed all the intelligence our ships collected in Frozen Soul Land and issued an attack order remotely.&quot;</p>
+<p data-reading-anchor id="ch3154-p051">Granville fell silent, his face darkening.</p>
+<p data-reading-anchor id="ch3154-p052">He said nothing, but he was furious inside.</p>
+<p data-reading-anchor id="ch3154-p053">Those damned Kinsfolk idiots! What was the rush!?</p>
+<p data-reading-anchor id="ch3154-p054">More than three hours remained before the array was fully deployed. If they attacked now and provoked a Zerg counterattack, drawing the whole swarm back out, what then?</p>
+<p data-reading-anchor id="ch3154-p055">They&#x27;d already waited this long. Couldn&#x27;t they wait another few hours?</p>
+<p data-reading-anchor id="ch3154-p056">Unfortunately, control was in the Kinsfolk&#x27;s hands. There was nothing he could do.</p>
+<p data-reading-anchor id="ch3154-p057">Granville composed himself and said, &quot;Fine. Deploy small reconnaissance drones to follow their forces. Establish a remote video feed. I want to observe every detail of this battle!&quot;</p>
+<p data-reading-anchor id="ch3154-p058">&quot;Understood! Small reconnaissance drones are connected to the Kinsfolk network and are departing for the combat zone.&quot;</p>
+<p data-reading-anchor id="ch3154-p059">&quot;Report! The reconnaissance drones have entered the combat area. The network connection is unstable, so the video feed may be intermittent.&quot;</p>
+<p data-reading-anchor id="ch3154-p060">As the operator spoke, he switched several displays to the built-in cameras of the machines advancing toward the Zerg headquarters.</p>
+<p data-reading-anchor id="ch3154-p061">The Blue Lizard Clan also remained in the command room.</p>
+<p data-reading-anchor id="ch3154-p062">Seeing the Kinsfolk machines launch their attack, several clan members looked toward their elder.</p>
+<p data-reading-anchor id="ch3154-p063">He shook his head slightly, signaling them to remain calm.</p>
+<p data-reading-anchor id="ch3154-p064">Their mission was to ensure the array was constructed successfully.</p>
+<p data-reading-anchor id="ch3154-p065">They&#x27;d lost a clan member on the battlefield and had a grudge against the vampires, but there was no need to rush into battle themselves.</p>
+<p data-reading-anchor id="ch3154-p066">Let the Kinsfolk&#x27;s machines test the situation first.</p>
+<p data-reading-anchor id="ch3154-p067">The first mechanical wave consisted of vast numbers of Punishers, a smaller contingent of White Bees and White Spiders, and heavy Fortress units.</p>
+<p data-reading-anchor id="ch3154-p068">The massed mechanical legion was so enormous it seemed to blot out the sky. In sheer numbers, it rivaled the Zerg, perhaps even surpassing the swarm.</p>
+<p data-reading-anchor id="ch3154-p069">With unstoppable momentum, the army surged toward the distant territory covered in Zerg fungal carpet.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3154-end">— End of Chapter 3154 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3155: 战争机械. English Chapter 3154: War Machines. Narrative paragraphs: 69/69 (source/English).</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3153_Stage_by_Stage_Tutorial.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3155_Countermeasures.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3242 — An Exchange | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3242">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3241_Farming.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3242_An_Exchange.html"><option value="Global_Game_AFK_Chapter_3242_An_Exchange.html" selected>3242 · An Exchange</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3243_Dismantle.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3242" data-reading-anchor>
+<div class="chapter-num">Chapter 3242</div><h2 class="chapter-title">An Exchange</h2>
+<p class="source-identity">From Chinese Chapter 3243 · 交换</p>
+<article class="prose">
+<p data-reading-anchor id="ch3242-p001">“The Kinsfolk deployed their finest troops and suffered heavy losses, but reinforcements from the other major races eventually arrived and managed to hold back the insects.”</p>
+<p data-reading-anchor id="ch3242-p002">“What's strange is that, according to information from several sources, the insect forces were already withdrawing when the reinforcements arrived.”</p>
+<p data-reading-anchor id="ch3242-p003">“Not only the insects attacking the Kinsfolk's territory, but the outer forces gathering to attack other regions of the Seven-Realm Martial Capital also began retreating in an orderly fashion.”</p>
+<p data-reading-anchor id="ch3242-p004">Ambrose paused before adding, “The Kinsfolk's behavior is equally strange. Several of their headquarters planets suffered devastating attacks, yet after the insects withdrew, they pursued them relentlessly and urged the Seven-Realm Martial Capital council to launch a full-scale pursuit.”</p>
+<p data-reading-anchor id="ch3242-p005">Pursue them?</p>
+<p data-reading-anchor id="ch3242-p006">Fang Heng narrowed his eyes.</p>
+<p data-reading-anchor id="ch3242-p007">From what the elder was saying, the insects had retreated voluntarily.</p>
+<p data-reading-anchor id="ch3242-p008">Yet the Kinsfolk, despite their heavy casualties, were desperate to chase after them?</p>
+<p data-reading-anchor id="ch3242-p009">How peculiar.</p>
+<p data-reading-anchor id="ch3242-p010">“The Noel Clan finds it strange too,” Ambrose said. “The Kinsfolk have offered substantial concessions to persuade the other races to join the pursuit. It's very unlike them.”</p>
+<p data-reading-anchor id="ch3242-p011">“We'll continue monitoring the situation. At least the Ouroboros Seed forces in our region are withdrawing rapidly.”</p>
+<p data-reading-anchor id="ch3242-p012">As he spoke, Ambrose accepted a large, bulging sack from an assistant.</p>
+<p data-reading-anchor id="ch3242-p013">“Here's what you asked for. We gathered some on the battlefield, and acquired the rest by trading considerable quantities of ore and other resources. The Noel Clan advanced part of the cost. We'll prepare a detailed account later.”</p>
+<p data-reading-anchor id="ch3242-p014">Fang Heng's pupils contracted as he took the sack.</p>
+<p data-reading-anchor id="ch3242-p015">He opened it. The entire bag was packed with cocoons!</p>
+<p data-reading-anchor id="ch3242-p016">Ouroboros Seed cocoons!</p>
+<p data-reading-anchor id="ch3242-p017">They were valuable for research, so the Kinsfolk and many other races were gathering them in large numbers.</p>
+<p data-reading-anchor id="ch3242-p018">Fang Heng had previously asked the Noel Clan to help him find some.</p>
+<p data-reading-anchor id="ch3242-p019">He hadn't expected them to be so effective—or to purchase this many from other groups.</p>
+<p data-reading-anchor id="ch3242-p020">“The war is ongoing, and we're contacting other races as well. We should be able to acquire more through trade.”</p>
+<p data-reading-anchor id="ch3242-p021">The Noel Clan hadn't asked why he needed the cocoons. They assumed he intended to use them to control insect creatures.</p>
+<p data-reading-anchor id="ch3242-p022">“Are you satisfied?”</p>
+<p data-reading-anchor id="ch3242-p023">“Very! Extremely satisfied!”</p>
+<p data-reading-anchor id="ch3242-p024">Compared with these cocoons, all the ore his insects had mined was practically worthless.</p>
+<p data-reading-anchor id="ch3242-p025">“A pleasure doing business.”</p>
+<p data-reading-anchor id="ch3242-p026">They smiled at each other.</p>
+<p data-reading-anchor id="ch3242-p027">After the Noel Clan elders departed, Fang Heng opened the sack and plunged his hand inside.</p>
+<p data-reading-anchor id="ch3242-p028">“Hiss... hiss, hiss...”</p>
+<p data-reading-anchor id="ch3242-p029">A black fissure opened in his palm and ravenously devoured the Ouroboros Seed cocoons.</p>
+<p data-reading-anchor id="ch3242-p030">[Hint: You have devoured Ouroboros Seed ×277...]</p>
+<p data-reading-anchor id="ch3242-p031">[Hint: Your Ouroboros Seed has reached LV 47. You have gained 2 additional evolution modification points.]</p>
+<p data-reading-anchor id="ch3242-p032">Excellent.</p>
+<p data-reading-anchor id="ch3242-p033">Fang Heng scrolled back through the notifications.</p>
+<p data-reading-anchor id="ch3242-p034">Most of the cocoons were low- or mid-tier, but there were so many that consuming them all had raised his level by a full eight levels!</p>
+<p data-reading-anchor id="ch3242-p035">Besides the corresponding increases to his basic attributes, he'd gained two additional mutation modification points.</p>
+<p data-reading-anchor id="ch3242-p036">What a windfall!</p>
+<p data-reading-anchor id="ch3242-p037">Fang Heng settled down again, closed his eyes, and resumed absorbing and converting Nature energy.</p>
+<p data-reading-anchor id="ch3242-p038">After two rounds of cultivation, he opened his eyes.</p>
+<p data-reading-anchor id="ch3242-p039">Game notifications began appearing.</p>
+<p data-reading-anchor id="ch3242-p040">[Hint: Tutorial quest completed—Black Mist Expansion (Death Realm), Stage Two. Rewards: Large Dimensional Crystal Cores ×10; Main God Points ×300,000.]</p>
+<p data-reading-anchor id="ch3242-p041">[Hint: Tutorial quest triggered—Black Mist Expansion (Death Realm), Stage Three.]</p>
+<p data-reading-anchor id="ch3242-p042">Current objective: Select fifty worlds not yet infected by Black Mist and raise their Black Mist infection levels to 100%.</p>
+<p data-reading-anchor id="ch3242-p043">Stage reward: Highest-grade Dimensional Crystal Cores ×5; Main God Points ×5,000,000.</p>
+<p data-reading-anchor id="ch3242-p044">As the mist on the planets where he'd placed Black Mist Pillars gradually spread to completion, the five-planet objective was fulfilled. The third stage was ten times as demanding: fifty planets!</p>
+<p data-reading-anchor id="ch3242-p045">And the reward was Dimensional Crystal Cores of the highest quality!</p>
+<p data-reading-anchor id="ch3242-p046">He had to get those!</p>
+<p data-reading-anchor id="ch3242-p047">Fang Heng stroked his chin, calculating.</p>
+<p data-reading-anchor id="ch3242-p048">There were certainly enough planets in the region. His Main God Points, however, were running low.</p>
+<p data-reading-anchor id="ch3242-p049">He'd earned plenty from missions against the hostile Kinsfolk recently.</p>
+<p data-reading-anchor id="ch3242-p050">He'd assumed the points would last a long time. Apparently, he'd been overly optimistic.</p>
+<p data-reading-anchor id="ch3242-p051">Modifying the insects' blade attacks and wormhole abilities had been costly enough, and upgrading the Eye of God had consumed most of what remained.</p>
+<p data-reading-anchor id="ch3242-p052">Now he barely had enough points to purchase high-grade Black Mist Pillars and expand the mist.</p>
+<p data-reading-anchor id="ch3242-p053">He needed to farm more points.</p>
+<p data-reading-anchor id="ch3242-p054">That shouldn't be difficult.</p>
+<p data-reading-anchor id="ch3242-p055">After all, the quest to eliminate hostile Kinsfolk was still active.</p>
+<p data-reading-anchor id="ch3242-p056">There were plenty of Kinsfolk positions scattered across this region.</p>
+<p data-reading-anchor id="ch3242-p057">He'd target them and farm some more points!</p>
+<p data-reading-anchor id="ch3242-p058">The Kinsfolk were busy fighting the Ouroboros Seed anyway. They had no time to deal with him!</p>
+<p data-reading-anchor id="ch3242-p059">Fang Heng soon found Anxi outside the spaceport.</p>
+<p data-reading-anchor id="ch3242-p060">She thought his request odd, but brought him to the control room and displayed the regional star chart on a large screen.</p>
+<p data-reading-anchor id="ch3242-p061">“Fang Heng, this is our latest map. The red planets are controlled by the Kinsfolk. Eighteen, marked in deep red, are actively being mined and guarded by Kinsfolk troops and transport machinery. The other seventy or so are patrolled only by automated prismatic defense arrays.”</p>
+<p data-reading-anchor id="ch3242-p062">Fang Heng studied the map. “By the way, have the ships finished recharging?”</p>
+<p data-reading-anchor id="ch3242-p063">“Yes. Since occupying planets requires so little manpower now, we've arranged smaller ships that can rotate continuously, allowing twenty-four-hour operations.”</p>
+<p data-reading-anchor id="ch3242-p064">“Good. Let's leave immediately.”</p>
+<p data-reading-anchor id="ch3242-p065">He pointed to a nearby planet. “That one. We'll start there.”</p>
+<p data-reading-anchor id="ch3242-p066">“Very well.” Anxi instructed her assistant to make the arrangements, then turned back with a serious expression. “You intend to enter Kinsfolk-controlled territory?”</p>
+<p data-reading-anchor id="ch3242-p067">“Haha, don't look so worried. We're just going over to say hello.”</p>
+<p data-reading-anchor id="ch3242-p068">Fang Heng chuckled.</p>
+<p data-reading-anchor id="ch3242-p069">The planets hosting Kinsfolk defenses were still too far away for direct wormhole travel.</p>
+<p data-reading-anchor id="ch3242-p070">He would simply establish wormholes one planet at a time until he reached them.</p>
+<p data-reading-anchor id="ch3242-p071">It wouldn't take long.</p>
+<p data-reading-anchor id="ch3242-p072">They should get there tonight.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3242-end">— End of Chapter 3242 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3243: 交换. English Chapter 3242: An Exchange. Narrative paragraphs: 72/72 (source/English).</li><li>Ouroboros Seed cocoons: 277 consumed, raising the skill to LV 47 (+8 levels) and giving 2 modification points.</li><li>Stage Three requires 50 planets; 500W means 5,000,000 Main God Points. The source phrase 星球导师足够多 appears to be a typo for “there are enough planets”; English follows its contextual meaning.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3241_Farming.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3243_Dismantle.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

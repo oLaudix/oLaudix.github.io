@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3231 — Withdrawal | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3231">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3230_Fusion.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3231_Withdrawal.html"><option value="Global_Game_AFK_Chapter_3231_Withdrawal.html" selected>3231 · Withdrawal</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3232_Return.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3231" data-reading-anchor>
+<div class="chapter-num">Chapter 3231</div><h2 class="chapter-title">Withdrawal</h2>
+<p class="source-identity">From Chinese Chapter 3232 · 撤离</p>
+<article class="prose">
+<p data-reading-anchor id="ch3231-p001">“Move! Fall back!”</p>
+<p data-reading-anchor id="ch3231-p002">Once most of the Vampires had escaped, Fang Heng gave the order. He cast one last reluctant look at the God Clan remains and couldn't resist leaving a Vampire mark on them.</p>
+<p data-reading-anchor id="ch3231-p003">Oh well.</p>
+<p data-reading-anchor id="ch3231-p004">Perhaps he'd get another chance to steal them back later.</p>
+<p data-reading-anchor id="ch3231-p005">The Clan of Evil's medicine was wearing off rapidly, and the recovery of mental power in his sea of consciousness was already slowing. With a sigh, Fang Heng forced himself to abandon his greed and led the remaining Vampires back through Abe Akaya's teleportation gate.</p>
+<p data-reading-anchor id="ch3231-p006">He also ordered Abe Akaya to self-destruct once the teleportation was complete.</p>
+<p data-reading-anchor id="ch3231-p007">In the distance, the Shadow Dragon chased Miguel's high-level warriors for more than a kilometer before finally stopping.</p>
+<p data-reading-anchor id="ch3231-p008">Deathly mist blanketed a vast section of the battlefield.</p>
+<p data-reading-anchor id="ch3231-p009">Miguel and his team peered through the darkness toward the hillside, apprehension in their eyes.</p>
+<p data-reading-anchor id="ch3231-p010">Such a terrifying area spell.</p>
+<p data-reading-anchor id="ch3231-p011">Who had cast it?</p>
+<p data-reading-anchor id="ch3231-p012">While they were still wondering, the reinforcements caught up.</p>
+<p data-reading-anchor id="ch3231-p013">“Miguel, are the divine remains safe?”</p>
+<p data-reading-anchor id="ch3231-p014">“I don't know. We can still sense them.” Miguel nodded toward the hill. “Be careful. Let's move!”</p>
+<p data-reading-anchor id="ch3231-p015">“Right!”</p>
+<p data-reading-anchor id="ch3231-p016">Regrouped, dozens of high-level warriors charged up the hill again.</p>
+<p data-reading-anchor id="ch3231-p017">This time, however, they encountered only scattered attacks from Abe Akaya's vines and low-level Lickers. There wasn't a single Vampire along the way.</p>
+<p data-reading-anchor id="ch3231-p018">Even the powerful caster who had unleashed the fusion spell was nowhere to be seen.</p>
+<p data-reading-anchor id="ch3231-p019">Had they left?</p>
+<p data-reading-anchor id="ch3231-p020">A bad feeling rose in Miguel's heart.</p>
+<p data-reading-anchor id="ch3231-p021">The signal from the divine body was terribly faint.</p>
+<p data-reading-anchor id="ch3231-p022">Could it be...?</p>
+<p data-reading-anchor id="ch3231-p023">“Hurry!”</p>
+<p data-reading-anchor id="ch3231-p024">They scrambled up the slope. Miguel smashed a Game Pillar that was still releasing black mist, then stared through the swirling darkness at a shadow on the hill.</p>
+<p data-reading-anchor id="ch3231-p025">It was still there!</p>
+<p data-reading-anchor id="ch3231-p026">The God Clan remains!</p>
+<p data-reading-anchor id="ch3231-p027">They'd simply been abandoned on the hillside.</p>
+<p data-reading-anchor id="ch3231-p028">Excited but cautious, Miguel examined the area before approaching the remains.</p>
+<p data-reading-anchor id="ch3231-p029">Hm?!</p>
+<p data-reading-anchor id="ch3231-p030">What had happened?</p>
+<p data-reading-anchor id="ch3231-p031">The remains were now pitifully weak. Their skin had sunk inward until they were almost skin and bones, and the overwhelming pressure they'd once radiated was barely detectable. They seemed to be hanging by a thread.</p>
+<p data-reading-anchor id="ch3231-p032">Looking more closely, Miguel noticed a narrow crack in the body's forehead.</p>
+<p data-reading-anchor id="ch3231-p033">What was going on?</p>
+<p data-reading-anchor id="ch3231-p034">What had those Vampires done to the God Clan remains?</p>
+<p data-reading-anchor id="ch3231-p035">Before Miguel and the newly arrived warriors could investigate, another fighter rushed up shouting, “Urgent message from the Kinsfolk! Two immensely powerful Ouroboros Seed auras are closing in fast! We have orders to withdraw with the remains immediately!”</p>
+<p data-reading-anchor id="ch3231-p036">Hm?!</p>
+<p data-reading-anchor id="ch3231-p037">Everyone's expression changed.</p>
+<p data-reading-anchor id="ch3231-p038">The Ouroboros Seed!</p>
+<p data-reading-anchor id="ch3231-p039">So the Vampires' retreat had only been temporary!</p>
+<p data-reading-anchor id="ch3231-p040">They hadn't given up!</p>
+<p data-reading-anchor id="ch3231-p041">“Quick! Take the remains and retreat!”</p>
+<p data-reading-anchor id="ch3231-p042">There was no time to assess the damage. Several warriors lifted the body together and rushed toward the Kinsfolk ships.</p>
+<p data-reading-anchor id="ch3231-p043">Before they could reach them, a vast darkness covered the sky.</p>
+<p data-reading-anchor id="ch3231-p044">A layer of living red cloud seemed to spread across the heavens.</p>
+<p data-reading-anchor id="ch3231-p045">Then countless insects poured down from the crimson mass!</p>
+<p data-reading-anchor id="ch3231-p046">Fungal-Carpet Insects rapidly spread carpet across the ground, and the swarm immediately rushed the warriors!</p>
+<p data-reading-anchor id="ch3231-p047">“The Ouroboros Seed!”</p>
+<p data-reading-anchor id="ch3231-p048">Miguel's heart jolted as he looked up.</p>
+<p data-reading-anchor id="ch3231-p049">“Whoosh!”</p>
+<p data-reading-anchor id="ch3231-p050">An Ouroboros Seed Newborn pierced through space and appeared directly in front of him.</p>
+<p data-reading-anchor id="ch3231-p051">“Boom!”</p>
+<p data-reading-anchor id="ch3231-p052">Miguel raised both arms to guard himself, but the impact sent him flying instantly!</p>
+<p data-reading-anchor id="ch3231-p053">Among the creatures falling from above were high-level Newborns whose strength rivaled warriors wielding domains. Both sides immediately became locked in combat.</p>
+<p data-reading-anchor id="ch3231-p054">High overhead, Insect Servant Fuke hovered and watched the Kinsfolk warriors struggling against the mutated Ouroboros Seed. He frowned slightly.</p>
+<p data-reading-anchor id="ch3231-p055">The remains sought by the Insect King were here!</p>
+<p data-reading-anchor id="ch3231-p056">He hadn't expected so many alien experts to be guarding them.</p>
+<p data-reading-anchor id="ch3231-p057">Though they looked badly injured.</p>
+<p data-reading-anchor id="ch3231-p058">Perhaps something had gone wrong, allowing the insects to detect the remains' aura.</p>
+<p data-reading-anchor id="ch3231-p059">Perfect!</p>
+<p data-reading-anchor id="ch3231-p060">Seize the remains and deliver them to the Insect King!</p>
+<p data-reading-anchor id="ch3231-p061">Fuke slowly raised his right hand. Stellar power gathered in his palm as he fixed his murderous gaze on a warrior guarding the remains below.</p>
+<p data-reading-anchor id="ch3231-p062">Nearby, Wu Yi and the Clan of Evil had not yet departed.</p>
+<p data-reading-anchor id="ch3231-p063">They watched the unfolding battle in confusion.</p>
+<p data-reading-anchor id="ch3231-p064">After seeing Fang Heng withdraw following his ultimate attack, they'd thought the matter settled: the Kinsfolk would recover the remains and return to their institute. Instead, an extraordinarily powerful Ouroboros Seed force had appeared halfway through!</p>
+<p data-reading-anchor id="ch3231-p065">Was Fang Heng controlling these Ouroboros Seed creatures too?</p>
+<p data-reading-anchor id="ch3231-p066">“Bang!”</p>
+<p data-reading-anchor id="ch3231-p067">A Fungal-Carpet Insect charging toward them exploded instantly.</p>
+<p data-reading-anchor id="ch3231-p068">A Clan of Evil elder frowned. “The insects are hostile to us. We shouldn't remain here. The Vampires have withdrawn, and we've secured the purified Divine Blood. Wu Yi, stay behind alone and observe the battle. I want to know who ends up with the divine body. Everyone else, come with me to escort the blood home.”</p>
+<p data-reading-anchor id="ch3231-p069">“Understood, Elder. Leave this to me.”</p>
+<p data-reading-anchor id="ch3231-p070">“Be careful.”</p>
+<p data-reading-anchor id="ch3231-p071">With that warning, the elder gathered his power and led the others through dark vortices, leaving the battlefield.</p>
+<p class="scene" data-reading-anchor id="ch3231-p072">...</p>
+<p data-reading-anchor id="ch3231-p073">The Vampire world.</p>
+<p data-reading-anchor id="ch3231-p074">The Elder Council.</p>
+<p data-reading-anchor id="ch3231-p075">After a fierce battle, most Vampires had been wounded, and more than twenty high-level Vampires had died. Even so, Divine Blood had fundamentally transformed the race's overall strength.</p>
+<p data-reading-anchor id="ch3231-p076">At the very least, the Vampires now ranked among the strongest races in the entire star region.</p>
+<p data-reading-anchor id="ch3231-p077">With time to consolidate their breakthroughs and master their domains fully, their upper limit would rise even further.</p>
+<p data-reading-anchor id="ch3231-p078">“You've worked hard.” Fang Heng opened his eyes and nodded. “Go and rest. There won't be any more missions for now. Heal your wounds, and familiarize yourselves with the power the Divine Blood has granted you.”</p>
+<p data-reading-anchor id="ch3231-p079">“Yes, Your Majesty! Thank you for your blessing!”</p>
+<p data-reading-anchor id="ch3231-p080">The Vampires bowed as one and filed out of the temple.</p>
+<p data-reading-anchor id="ch3231-p081">Zane had followed Fang Heng through the pursuit and back to the Vampire world. Watching this, he couldn't help smiling bitterly. *Boss Fang really knows how to profit. He stripped every useful thing from that God Clan body and left an empty shell.*</p>
+<p data-reading-anchor id="ch3231-p082">*What good is the shell now?*</p>
+<p data-reading-anchor id="ch3231-p083">The Kinsfolk and Ouroboros Seed would probably still fight bitterly over it.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3231-end">— End of Chapter 3231 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3232: 撤离. English Chapter 3231: Withdrawal. Narrative paragraphs: 83/83 (source/English).</li><li>A separate Insect Servant named Fuke (弗克) appears here; he is distinct from the earlier Fumo (弗摩) and is not merged into that name.</li><li>The original describes over twenty high-ranking Vampires killed during the battle; this is distinct from the Kinsfolk warrior losses.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3230_Fusion.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3232_Return.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

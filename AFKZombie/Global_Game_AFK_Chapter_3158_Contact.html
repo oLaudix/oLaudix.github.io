@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3158 — Contact | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3158">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3157_Surveillance.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3158_Contact.html"><option value="Global_Game_AFK_Chapter_3158_Contact.html" selected>3158 · Contact</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3159_Fissures.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3158" data-reading-anchor>
+<div class="chapter-num">Chapter 3158</div><h2 class="chapter-title">Contact</h2>
+<p class="source-identity">From Chinese Chapter 3159 · 接触</p>
+<article class="prose">
+<p data-reading-anchor id="ch3158-p001">The reconnaissance drones&#x27; live video feeds were suffering severe electromagnetic interference. They couldn&#x27;t advance any farther, and the transmitted footage stuttered constantly, threatening to cut out entirely at any moment.</p>
+<p data-reading-anchor id="ch3158-p002">Here it came. The Zerg had been driven into a corner, and it was time for a decisive battle.</p>
+<p data-reading-anchor id="ch3158-p003">Could the Kinsfolk mechanical legion destroy the vampires completely?</p>
+<p data-reading-anchor id="ch3158-p004">Captain Granville felt tense.</p>
+<p data-reading-anchor id="ch3158-p005">If things went badly, he&#x27;d abandon the mission immediately and flee with his fleet.</p>
+<p data-reading-anchor id="ch3158-p006">To hell with the mission. Staying alive was what mattered!</p>
+<p data-reading-anchor id="ch3158-p007">At that moment, Fang Heng stood behind the Zerg swarm alongside two vampire princes, Kappa, and the others.</p>
+<p data-reading-anchor id="ch3158-p008">Even the vampires had never seen such a terrifying sea of machinery. It looked as if mechanical creatures had overrun the entire world, covering everything as far as the eye could see.</p>
+<p data-reading-anchor id="ch3158-p009">Alongside their shock came excitement and anticipation for the coming battle.</p>
+<p data-reading-anchor id="ch3158-p010">Korkalot was equally stunned.</p>
+<p data-reading-anchor id="ch3158-p011">So this was the true power of the Kinsfolk, overlords of the star regions.</p>
+<p data-reading-anchor id="ch3158-p012">Could Boss Fang really withstand it?</p>
+<p data-reading-anchor id="ch3158-p013">Korkalot looked at Fang Heng with concern.</p>
+<p data-reading-anchor id="ch3158-p014">He genuinely couldn&#x27;t understand why Fang Heng wanted to wage such an exhausting war against the Kinsfolk over a little ore.</p>
+<p data-reading-anchor id="ch3158-p015">Was it really worth it?</p>
+<p data-reading-anchor id="ch3158-p016">But when he looked at Fang Heng, Korkalot froze.</p>
+<p data-reading-anchor id="ch3158-p017">There was no worry or fear on Fang Heng&#x27;s face, only a barely concealed eagerness and excitement.</p>
+<p data-reading-anchor id="ch3158-p018">Good grief.</p>
+<p data-reading-anchor id="ch3158-p019">What was he thinking?</p>
+<p data-reading-anchor id="ch3158-p020">Korkalot took a deep breath, calmed himself, and looked at the graceful alien woman standing beside Fang Heng.</p>
+<p data-reading-anchor id="ch3158-p021">She stood there with a cold expression, yet carried an alluring charm and a dangerous presence that inspired both wariness and an urge to approach.</p>
+<p data-reading-anchor id="ch3158-p022">Korkalot didn&#x27;t dare underestimate her in the slightest.</p>
+<p data-reading-anchor id="ch3158-p023">She belonged to the Clan of Evil.</p>
+<p data-reading-anchor id="ch3158-p024">He didn&#x27;t know what deal Fang Heng had reached with the clan, but one of its members had been accompanying Fang Heng ever since.</p>
+<p data-reading-anchor id="ch3158-p025">&quot;Boss Fang.&quot;</p>
+<p data-reading-anchor id="ch3158-p026">Wu Yi had been sent by a Clan of Evil elder to make contact with Fang Heng. She looked away from the mechanical army and said, &quot;The mechanical legion is approaching. The Clan of Evil&#x27;s offer remains open. You can choose to cooperate with us at any time.&quot;</p>
+<p data-reading-anchor id="ch3158-p027">&quot;Thanks, but I don&#x27;t need that yet.&quot;</p>
+<p data-reading-anchor id="ch3158-p028">Fang Heng kept his gaze fixed on the distant mechanical army, his growing excitement increasingly difficult to conceal.</p>
+<p data-reading-anchor id="ch3158-p029">Wow!</p>
+<p data-reading-anchor id="ch3158-p030">That many?</p>
+<p data-reading-anchor id="ch3158-p031">Staring at the vast sea of machines stretching before him, Fang Heng grew more excited by the moment, until that excitement turned into outright greed.</p>
+<p data-reading-anchor id="ch3158-p032">Without the quest, he would have fled long ago.</p>
+<p data-reading-anchor id="ch3158-p033">But now, the seemingly endless mechanical creatures before him didn&#x27;t frighten him in the slightest.</p>
+<p data-reading-anchor id="ch3158-p034">Was this the terrifying Kinsfolk mechanized legion everyone talked about?</p>
+<p data-reading-anchor id="ch3158-p035">No!</p>
+<p data-reading-anchor id="ch3158-p036">Not at all!</p>
+<p data-reading-anchor id="ch3158-p037">These were gifts from the Kinsfolk!</p>
+<p data-reading-anchor id="ch3158-p038">Every single machine was a precious source of Main God Points!</p>
+<p data-reading-anchor id="ch3158-p039">He&#x27;d use this opportunity to make a fortune!</p>
+<p data-reading-anchor id="ch3158-p040">As the mechanical swarm entered the black mist, Fang Heng forced himself to calm down. He raised his right hand and ordered coldly, &quot;Attack!&quot;</p>
+<p data-reading-anchor id="ch3158-p041">&quot;Yes!&quot;</p>
+<p data-reading-anchor id="ch3158-p042">The vampires took flight and entered the battle, launching the first wave of attacks from above.</p>
+<p data-reading-anchor id="ch3158-p043">Dense blood-red bombs fell like a torrential downpour, bombarding the packed mechanical army!</p>
+<p data-reading-anchor id="ch3158-p044">&quot;Hummm!&quot;</p>
+<p data-reading-anchor id="ch3158-p045">The shields generated by the Fortress machines lit up, forming a visible pale barrier over the legion.</p>
+<p data-reading-anchor id="ch3158-p046">&quot;Boom! Boom, boom, boom!&quot;</p>
+<p data-reading-anchor id="ch3158-p047">The bone dragons attacked from the flanks, sending another mass of long-range aerial fire crashing against the barriers raised by the giant Fortress machines.</p>
+<p data-reading-anchor id="ch3158-p048">Protected by those shields, the mechanical army on the ground remained completely unharmed!</p>
+<p data-reading-anchor id="ch3158-p049">&quot;The Kinsfolk war machines are strongest when supported by the prism energy towers.&quot;</p>
+<p data-reading-anchor id="ch3158-p050">&quot;The prism tower network connects directly to the Kinsfolk central intelligence, which analyzes incoming attacks and adjusts the defensive barriers to counter their damage and attack types. As time passes, the barriers become much more efficient at absorbing energy.&quot;</p>
+<p data-reading-anchor id="ch3158-p051">&quot;Once the system has fully analyzed an attack pattern, the barriers can even absorb energy from enemy attacks and use it for themselves.&quot;</p>
+<p data-reading-anchor id="ch3158-p052">Watching the Kinsfolk block the vampires&#x27; ranged assault, Wu Yi said calmly, &quot;The Zerg you control are extremely strong, among the finest in the entire universe. But attacks at this level aren&#x27;t enough against the Kinsfolk mechanical legion.&quot;</p>
+<p data-reading-anchor id="ch3158-p053">&quot;True, it doesn&#x27;t seem enough,&quot; Fang Heng said, excitement shining in his eyes. &quot;But the Zerg have much more than this. There&#x27;s no rush. Just watch.&quot;</p>
+<p data-reading-anchor id="ch3158-p054">Wu Yi looked at him in surprise, then turned away without saying another word.</p>
+<p data-reading-anchor id="ch3158-p055">The mechanical legion continued its steady advance, spraying fire from its own long-range weapons. White Bee fighters joined the battle overhead, engaging the vampires in the air.</p>
+<p data-reading-anchor id="ch3158-p056">&quot;Boom! Boom, boom, boom!&quot;</p>
+<p data-reading-anchor id="ch3158-p057">Dense fire swept forward, but the enhanced Undying Body properties of the Zerg meant ordinary ranged attacks couldn&#x27;t kill them permanently.</p>
+<p data-reading-anchor id="ch3158-p058">Most of the damage from their mutual ranged exchanges was effectively neutralized.</p>
+<p data-reading-anchor id="ch3158-p059">The real outcome would depend on close combat.</p>
+<p data-reading-anchor id="ch3158-p060">As construction machines behind the front lines finished erecting more prism towers, mass-produced Punisher melee units poured through the warp channels and charged toward the Zerg!</p>
+<p data-reading-anchor id="ch3158-p061">The front ranks of the Zerg swarm surged forward to meet them!</p>
+<p data-reading-anchor id="ch3158-p062">The battlefield instantly descended into a bloody slaughter!</p>
+<p data-reading-anchor id="ch3158-p063">The machines had powerful energy armor. As long as they remained within the protection of the energy prism towers, those towers could replenish their armor in just 0.1 seconds—provided the damage didn&#x27;t exceed a certain threshold in that brief interval.</p>
+<p data-reading-anchor id="ch3158-p064">The Lickers, meanwhile, relied on immunity to fatal physical damage and the resurrection abilities of their Progenitor Devourer and Red Worm forms to revive endlessly.</p>
+<p data-reading-anchor id="ch3158-p065">Wu Yi watched the battle in secret amazement.</p>
+<p data-reading-anchor id="ch3158-p066">She already knew the Zerg possessed extraordinary vitality, but seeing it firsthand was even more horrifying than the rumors. Their survival abilities surpassed anything she&#x27;d imagined.</p>
+<p data-reading-anchor id="ch3158-p067">She found herself recalling stories told by her elders.</p>
+<p data-reading-anchor id="ch3158-p068">Long ago, the Ouroboros Seed had ravaged the universe, relentlessly hunting the seven overlord factions and severely restricting their territories and room to survive.</p>
+<p data-reading-anchor id="ch3158-p069">It was because of that threat that the Seven Realms Martial Capital&#x27;s seven overlord factions had joined forces, changing the course of the universe&#x27;s history.</p>
+<p data-reading-anchor id="ch3158-p070">However...</p>
+<p data-reading-anchor id="ch3158-p071">This was no longer that ancient age.</p>
+<p data-reading-anchor id="ch3158-p072">The Kinsfolk had always guarded against the Ouroboros Seed&#x27;s return. They had researched it year after year, developing tens of thousands of specialized drugs!</p>
+<p data-reading-anchor id="ch3158-p073">Compartments opened in the Punishers&#x27; arm guards. Tiny flying injector machines emerged, each only one-tenth the size of an ordinary mosquito and equipped with special concealment. The Zerg could barely sense them, let alone attack them.</p>
+<p data-reading-anchor id="ch3158-p074">The nanomachines clung to the Zerg&#x27;s skin, drove reinforced alloy needles through it, and swiftly injected the Lickers with their drugs.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3158-end">— End of Chapter 3158 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3159: 接触. English Chapter 3158: Contact. Narrative paragraphs: 74/74 (source/English).</li><li>The Clan of Evil is distinct from the Shadow Clan and Blue Lizard Clan; Wu Yi (吴依) is female as stated in the Chinese.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3157_Surveillance.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3159_Fissures.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

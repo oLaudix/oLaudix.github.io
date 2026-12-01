@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3150 — Divine Blood Stone | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3150">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3149_Frozen_Solid.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3150_Divine_Blood_Stone.html"><option value="Global_Game_AFK_Chapter_3150_Divine_Blood_Stone.html" selected>3150 · Divine Blood Stone</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3151_Refinement.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3150" data-reading-anchor>
+<div class="chapter-num">Chapter 3150</div><h2 class="chapter-title">Divine Blood Stone</h2>
+<p class="source-identity">From Chinese Chapter 3151 · 神血之石</p>
+<article class="prose">
+<p data-reading-anchor id="ch3150-p001">After hearing Kalen&#x27;s account, the Blue Lizard Clan fell silent.</p>
+<p data-reading-anchor id="ch3150-p002">Combined with the blizzard they&#x27;d witnessed earlier, they could now piece together what had happened.</p>
+<p data-reading-anchor id="ch3150-p003">It seemed Jackett had been no match for the vampire and had made one final desperate stand, unleashing an ice storm with the power of the Divine Blood Stone.</p>
+<p data-reading-anchor id="ch3150-p004">Judging by the situation now...</p>
+<p data-reading-anchor id="ch3150-p005">Jackett&#x27;s aura had vanished. Most likely, he&#x27;d forced the power of the Divine Blood Stone to erupt, driving the laws of his surrounding domain into a frenzy for a brief time.</p>
+<p data-reading-anchor id="ch3150-p006">It was a method of using a domain that showed no concern for one&#x27;s own survival.</p>
+<p data-reading-anchor id="ch3150-p007">The domain had slipped completely beyond Jackett&#x27;s control, and he&#x27;d become the ice storm&#x27;s first victim.</p>
+<p data-reading-anchor id="ch3150-p008">Two Blue Lizards searching the battlefield approached. &quot;Elder, we&#x27;ve searched the entire area carefully, but we haven&#x27;t found Jackett or any trace of the Divine Blood Stone.&quot;</p>
+<p data-reading-anchor id="ch3150-p009">Nothing...</p>
+<p data-reading-anchor id="ch3150-p010">The elder frowned slightly.</p>
+<p data-reading-anchor id="ch3150-p011">The Divine Blood Stone was a by-product of the Heliom research program, a special consumable that could greatly enhance domain abilities for a short time. It could also assist in understanding and cultivating those abilities.</p>
+<p data-reading-anchor id="ch3150-p012">Given Jackett&#x27;s current strength, he couldn&#x27;t possibly have exhausted all the stone&#x27;s power in such a short time.</p>
+<p data-reading-anchor id="ch3150-p013">So the remaining Divine Blood Stone...</p>
+<p data-reading-anchor id="ch3150-p014">Had the vampire stolen it?</p>
+<p data-reading-anchor id="ch3150-p015">No, that couldn&#x27;t be right!</p>
+<p data-reading-anchor id="ch3150-p016">When they&#x27;d first arrived, the ice storm triggered by Jackett&#x27;s laws had still been raging.</p>
+<p data-reading-anchor id="ch3150-p017">No one could have remained inside an ice storm like that for long.</p>
+<p data-reading-anchor id="ch3150-p018">The elder looked toward the starships.</p>
+<p data-reading-anchor id="ch3150-p019">Then had someone from one of the ships found and taken the stone after the storm broke apart?</p>
+<p data-reading-anchor id="ch3150-p020">Just then, Granville, commander of the allied fleet, arrived with several officers.</p>
+<p data-reading-anchor id="ch3150-p021">Learning that the intruder had been a single vampire made Granville even more uneasy.</p>
+<p data-reading-anchor id="ch3150-p022">Damn it.</p>
+<p data-reading-anchor id="ch3150-p023">Frozen Soul Land was an accursed place.</p>
+<p data-reading-anchor id="ch3150-p024">It had Zerg and vampires, and now an elite warrior had appeared too.</p>
+<p data-reading-anchor id="ch3150-p025">Even the Blue Lizard Clan couldn&#x27;t defeat him, and one of their warriors had died.</p>
+<p data-reading-anchor id="ch3150-p026">Every Blue Lizard here was a survivor of the Kinsfolk&#x27;s Heliom modification program, certified as an optimal enhanced subject. Each was individually powerful enough to wipe out a small planet.</p>
+<p data-reading-anchor id="ch3150-p027">Granville cupped his hands respectfully toward the Blue Lizards. &quot;I&#x27;m sorry to hear this. Please accept my condolences. The enemy was extremely strong, and our fleet couldn&#x27;t do anything to help.&quot;</p>
+<p data-reading-anchor id="ch3150-p028">&quot;It wasn&#x27;t the fleet&#x27;s fault. The enemy was powerful,&quot; the elder replied with a slight nod. &quot;The vampire has fled, but we don&#x27;t know whether he was injured or will return. Still, the fact that he withdrew so hastily means he must fear us to some extent.&quot;</p>
+<p data-reading-anchor id="ch3150-p029">The accompanying captains nodded in agreement.</p>
+<p data-reading-anchor id="ch3150-p030">It was reassuring that the vampires had something to fear.</p>
+<p data-reading-anchor id="ch3150-p031">The elder continued, &quot;We&#x27;ll remain here to protect the fleet from now on. Please proceed with the original plan and complete the Prism Attack Array as quickly as possible, as the Kinsfolk ordered.&quot;</p>
+<p data-reading-anchor id="ch3150-p032">&quot;That would be excellent. Thank you!&quot;</p>
+<p data-reading-anchor id="ch3150-p033">Granville nodded and immediately ordered construction of the Prism Attack Array to resume.</p>
+<p data-reading-anchor id="ch3150-p034">This place was too damned strange.</p>
+<p data-reading-anchor id="ch3150-p035">He&#x27;d made up his mind: once the prism towers were complete, he&#x27;d get out of here at the earliest possible moment!</p>
+<p class="scene" data-reading-anchor id="ch3150-p036">...</p>
+<p data-reading-anchor id="ch3150-p037">Meanwhile, Fang Heng was racing back to the vampires&#x27; underground headquarters.</p>
+<p data-reading-anchor id="ch3150-p038">The layer of frost coating his body gradually melted.</p>
+<p data-reading-anchor id="ch3150-p039">That ice storm had been terrifying.</p>
+<p data-reading-anchor id="ch3150-p040">Recalling its final moments, Fang Heng felt a lingering unease.</p>
+<p data-reading-anchor id="ch3150-p041">Jackett had thrown the laws governing the entire area into a violent frenzy.</p>
+<p data-reading-anchor id="ch3150-p042">His control was limited, so he was the first to suffer the backlash and died outright. But the laws had already been disturbed, and Fang Heng had also been struck by the powerful law-driven ice storm.</p>
+<p data-reading-anchor id="ch3150-p043">Of course, if he&#x27;d withdrawn the instant the storm began, his terrifying Undying Body regeneration and enhanced attributes would have healed his wounds in no time.</p>
+<p data-reading-anchor id="ch3150-p044">But something unexpected happened: after Jackett died, Fang Heng noticed a dark red crystal among the remains of his exploded body.</p>
+<p data-reading-anchor id="ch3150-p045">It was the same crystal Jackett had swallowed earlier.</p>
+<p data-reading-anchor id="ch3150-p046">Fang Heng was extremely sensitive to blood. He detected unusual blood-energy fluctuations within the crystal, and even traces of law power.</p>
+<p data-reading-anchor id="ch3150-p047">That immediately caught his interest.</p>
+<p data-reading-anchor id="ch3150-p048">As luck would have it, the crystal was swept into the very center of the ice storm.</p>
+<p data-reading-anchor id="ch3150-p049">In the end, Fang Heng couldn&#x27;t resist his greed. He forced his way into the storm&#x27;s heart, enduring the backlash to seize the crystal.</p>
+<p data-reading-anchor id="ch3150-p050">The extreme cold at the center dealt terrible damage to his body.</p>
+<p data-reading-anchor id="ch3150-p051">Some of his muscles had been frostbitten and died, and even his blood had begun freezing. Only now was he starting to recover.</p>
+<p data-reading-anchor id="ch3150-p052">His mental energy was flowing sluggishly too, probably because of some kind of backlash.</p>
+<p data-reading-anchor id="ch3150-p053">There was no game notification, but Fang Heng estimated that a full recovery would take several more hours.</p>
+<p data-reading-anchor id="ch3150-p054">The good news was that he couldn&#x27;t sense any Blue Lizards pursuing him.</p>
+<p data-reading-anchor id="ch3150-p055">They were likely wary of him as well.</p>
+<p data-reading-anchor id="ch3150-p056">Fang Heng slowly landed.</p>
+<p data-reading-anchor id="ch3150-p057">The vampires on guard bowed together. &quot;Greetings, Your Majesty.&quot;</p>
+<p data-reading-anchor id="ch3150-p058">Fang Heng raised a hand in acknowledgment.</p>
+<p data-reading-anchor id="ch3150-p059">&quot;Send patrols around the perimeter. If the enemy comes, don&#x27;t engage them immediately. Inform me as soon as you have news. Jia&#x27;er, Bulle, come with me.&quot;</p>
+<p data-reading-anchor id="ch3150-p060">&quot;Yes!&quot;</p>
+<p data-reading-anchor id="ch3150-p061">Back inside the caverns, Fang Heng instructed Jia&#x27;er to summon everyone for an emergency discussion about their next move.</p>
+<p data-reading-anchor id="ch3150-p062">While the others gathered, he examined the crystal he&#x27;d obtained at the cost of such severe injuries.</p>
+<p data-reading-anchor id="ch3150-p063">Unlike the Law Orbs he&#x27;d acquired previously, this crystal plainly contained powerful blood energy along with some law power.</p>
+<p data-reading-anchor id="ch3150-p064">He remembered seeing Jackett&#x27;s domain grow much stronger immediately after he swallowed the stone.</p>
+<p data-reading-anchor id="ch3150-p065">This had to be the one.</p>
+<p data-reading-anchor id="ch3150-p066">Anything involving laws could be deadly if handled carelessly, so Fang Heng didn&#x27;t dare experiment blindly. He tried probing the crystal with his mental power.</p>
+<p class="game" data-reading-anchor id="ch3150-p067">[Hint: You have obtained an item of potentially high value. You may spend 5,000 Main God Points to appraise it.]</p>
+<p data-reading-anchor id="ch3150-p068">Huh!?</p>
+<p data-reading-anchor id="ch3150-p069">Fang Heng&#x27;s heart skipped a beat.</p>
+<p data-reading-anchor id="ch3150-p070">A notification?</p>
+<p data-reading-anchor id="ch3150-p071">And he could spend points to appraise it?</p>
+<p data-reading-anchor id="ch3150-p072">This seemed to be the first time he&#x27;d received such a high-value-item prompt outside the game itself.</p>
+<p data-reading-anchor id="ch3150-p073">This stone was probably something extraordinary!</p>
+<p data-reading-anchor id="ch3150-p074">&quot;Appraise it.&quot;</p>
+<p data-reading-anchor id="ch3150-p075">Detailed information appeared on his retina.</p>
+<p class="game" data-reading-anchor id="ch3150-p076">[Hint: 5,000 Main God Points deducted. Appraisal complete. Item information obtained.]</p>
+<p data-reading-anchor id="ch3150-p077">Item: Divine Blood Stone (Imitation) (Damaged).</p>
+<p data-reading-anchor id="ch3150-p078">Type: Medicine.</p>
+<p data-reading-anchor id="ch3150-p079">Grade: Pseudo-Divine Artifact (Damaged).</p>
+<p data-reading-anchor id="ch3150-p080">Description: A counterfeit Divine Blood Stone, a crude imitation of a god. Created by combining a trace of divine blood with the blood of various rare giant beasts, this imitation is less than one ten-thousandth as effective as a true Divine Blood Stone. Nevertheless, the concept behind its creation is worth studying.</p>
+<p data-reading-anchor id="ch3150-p081">Effect 1 (Absorption): After consumption, the user can gradually absorb the medicine&#x27;s power to improve and slightly strengthen their bloodline. This can increase the individual&#x27;s dimensional level to a limited extent (their race cannot inherit this increase), enhance certain academic abilities and aptitude for those disciplines (depending on the user&#x27;s main academic attribute), and slightly improve perception of laws. Because the item is an imitation, however, large amounts of impurities were added during production to stabilize it. Consuming it will cause some backlash.</p>
+<p data-reading-anchor id="ch3150-p082">Effect 2 (Activation): After swallowing the medicine, the user can immediately stimulate its power with mental energy, greatly increasing personal attributes, law perception, and domain abilities for a very short time. This also causes additional backlash. Use with caution.</p>
+<p data-reading-anchor id="ch3150-p083">Effect 3 (Triggered by Super-God-level Necromancy) (Refinement): After consuming the medicine, the player may refine the blood energy within the divine blood (requires considerable time). Once refined, the player&#x27;s Necromancy (fused with the blood attribute) will improve substantially, along with their main bloodline&#x27;s affinity for laws and law perception (current main bloodline: Ancient Titan). Additional note: This method makes the most efficient use of divine blood. There is a relatively low chance of comprehending a domain ability; the exact chance depends on the user&#x27;s attributes.</p>
+<p data-reading-anchor id="ch3150-p084">Special Note: Most of the item&#x27;s power has already been consumed. Less than one-fifth remains, greatly reducing its effects.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3150-end">— End of Chapter 3150 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3151: 神血之石. English Chapter 3150: Divine Blood Stone. Narrative paragraphs: 84/84 (source/English).</li><li>The Chinese chapter opens “after hearing Fang Heng’s account” (听完方恒的叙述), although Fang Heng had fled and the previous chapter explicitly says Kalen was reporting. The opening is rendered “after hearing Kalen’s account”; the source subject is a continuity typo.</li><li>The final item description says 有较地概率, an apparent typo for 有较低概率 (“relatively low chance”); this is distinguished from the subsequent extremely small chance caused by scarce remaining blood.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3149_Frozen_Solid.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3151_Refinement.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

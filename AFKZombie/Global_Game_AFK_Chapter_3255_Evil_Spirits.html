@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3255 — Evil Spirits | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3255">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3254_Realm.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3255_Evil_Spirits.html"><option value="Global_Game_AFK_Chapter_3255_Evil_Spirits.html" selected>3255 · Evil Spirits</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3256_Death_Crystal.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3255" data-reading-anchor>
+<div class="chapter-num">Chapter 3255</div><h2 class="chapter-title">Evil Spirits</h2>
+<p class="source-identity">From Chinese Chapter 3256 · 邪灵</p>
+<article class="prose">
+<p data-reading-anchor id="ch3255-p001">“Clang!”</p>
+<p data-reading-anchor id="ch3255-p002">Fang Heng raised his wrist. Death energy rushed into his palm, forming a dark blade with which he blocked the skeleton's attack.</p>
+<p data-reading-anchor id="ch3255-p003">“Bang!”</p>
+<p data-reading-anchor id="ch3255-p004">With a backhand swing, he shattered the entire possessed skeleton!</p>
+<p data-reading-anchor id="ch3255-p005">But the evil spirit inhabiting it wasn't dead. It drifted backward, while the broken bones gathered beneath it and reassembled themselves.</p>
+<p data-reading-anchor id="ch3255-p006">“Heh... interesting...”</p>
+<p data-reading-anchor id="ch3255-p007">High-level dungeons really were different!</p>
+<p data-reading-anchor id="ch3255-p008">Fang Heng smirked. His blade transformed into a dark scythe, which he swept toward the evil spirit!</p>
+<p data-reading-anchor id="ch3255-p009">A dark blade arc cut through the air.</p>
+<p data-reading-anchor id="ch3255-p010">“BOOM!!!”</p>
+<p data-reading-anchor id="ch3255-p011">The evil spirit exploded under the blow, and its skeleton collapsed into fragments.</p>
+<p data-reading-anchor id="ch3255-p012">Done.</p>
+<p data-reading-anchor id="ch3255-p013">These possessed skeletons weren't bad.</p>
+<p data-reading-anchor id="ch3255-p014">For low-level creatures, they were fairly strong.</p>
+<p data-reading-anchor id="ch3255-p015">Fang Heng was about to move on when his eyebrows rose.</p>
+<p data-reading-anchor id="ch3255-p016">What?</p>
+<p data-reading-anchor id="ch3255-p017">Another evil spirit emerged slowly from the dark wasteland. It gathered the bones again, rebuilding a body under its control.</p>
+<p data-reading-anchor id="ch3255-p018">Oh?</p>
+<p data-reading-anchor id="ch3255-p019">His expression grew serious, and he became more cautious.</p>
+<p data-reading-anchor id="ch3255-p020">They couldn't be killed?</p>
+<p data-reading-anchor id="ch3255-p021">Or could they resurrect indefinitely?</p>
+<p data-reading-anchor id="ch3255-p022">Interesting!</p>
+<p data-reading-anchor id="ch3255-p023">He swung his Death Scythe repeatedly!</p>
+<p data-reading-anchor id="ch3255-p024">“Bang! Bang, bang!!!”</p>
+<p data-reading-anchor id="ch3255-p025">Dark arcs shattered several possessed skeletons one after another. But every time a spirit was destroyed, another rose from the ground and revived the bones.</p>
+<p data-reading-anchor id="ch3255-p026">“Then how about...”</p>
+<p data-reading-anchor id="ch3255-p027">Fang Heng gathered what little mental power he'd recovered. A dark-gold alchemical array spun in his right eye as he formed a seal.</p>
+<p data-reading-anchor id="ch3255-p028">Elemental Spell—Earth Dragon's Roar!</p>
+<p data-reading-anchor id="ch3255-p029">“Boom! Boom, boom!!!!”</p>
+<p data-reading-anchor id="ch3255-p030">The earth rolled and churned uncontrollably amid deep explosions.</p>
+<p data-reading-anchor id="ch3255-p031">Empowered by the Eye of God, the earth-element spell's effects multiplied!</p>
+<p data-reading-anchor id="ch3255-p032">Fang Heng floated in midair as a vast swath of wasteland shook and burst repeatedly, the underground layers exploding again and again.</p>
+<p data-reading-anchor id="ch3255-p033">The spell lasted half a minute. Only after the entire area had been overturned and blasted hundreds of times did Fang Heng descend.</p>
+<p data-reading-anchor id="ch3255-p034">Hmm?</p>
+<p data-reading-anchor id="ch3255-p035">Damn it!</p>
+<p data-reading-anchor id="ch3255-p036">Again?!</p>
+<p data-reading-anchor id="ch3255-p037">He'd barely touched down, and had recovered almost none of the mental power he'd spent, when new evil spirits rose from the ground after less than half a second of peace.</p>
+<p data-reading-anchor id="ch3255-p038">They really couldn't be killed, could they?</p>
+<p data-reading-anchor id="ch3255-p039">The area attack had cost plenty of mental power, but the number of possessed skeletons hadn't decreased. If anything, there were more of them.</p>
+<p data-reading-anchor id="ch3255-p040">Fang Heng retreated a short distance, irritation rising inside him.</p>
+<p data-reading-anchor id="ch3255-p041">He'd spent ages fighting the Ouroboros Seed Insect King without being able to kill him.</p>
+<p data-reading-anchor id="ch3255-p042">And now even these low-level monsters were unkillable?</p>
+<p data-reading-anchor id="ch3255-p043">As he thought, more spirits rose from the ravaged soil, formed skeleton bodies, and rushed toward him from every direction.</p>
+<p data-reading-anchor id="ch3255-p044">Fang Heng locked onto more than twenty of them with his perception.</p>
+<p data-reading-anchor id="ch3255-p045">Then, suddenly, he relaxed. He lowered his hand and let his frustration fade.</p>
+<p data-reading-anchor id="ch3255-p046">Forget it.</p>
+<p data-reading-anchor id="ch3255-p047">If they couldn't die, then so be it.</p>
+<p data-reading-anchor id="ch3255-p048">His zombie clones were just as difficult to kill.</p>
+<p data-reading-anchor id="ch3255-p049">Neither side had any right to complain.</p>
+<p data-reading-anchor id="ch3255-p050">Besides, he'd confirmed these skeletons had no ranged attacks.</p>
+<p data-reading-anchor id="ch3255-p051">As long as he hovered in the air, they couldn't touch him.</p>
+<p data-reading-anchor id="ch3255-p052">When his talent's cooldown expired and his Lickers revived, he could let both sides fight and see who finally came out on top.</p>
+<p data-reading-anchor id="ch3255-p053">“Whoosh!”</p>
+<p data-reading-anchor id="ch3255-p054">The magic array reappeared in Fang Heng's right eye.</p>
+<p data-reading-anchor id="ch3255-p055">Eye of God!</p>
+<p data-reading-anchor id="ch3255-p056">Magic Array Imprinting!</p>
+<p data-reading-anchor id="ch3255-p057">A vast phantom magic array appeared across the wasteland, covering an enormous area.</p>
+<p data-reading-anchor id="ch3255-p058">The giant array engraved itself rapidly into the ground!</p>
+<p data-reading-anchor id="ch3255-p059">Fusion Magic Array!</p>
+<p data-reading-anchor id="ch3255-p060">The sealing array was completed. Dark-gold light rose, sealing off the surrounding terrain.</p>
+<p data-reading-anchor id="ch3255-p061">At the same time, a strange power bound the feet of any evil spirits entering the array, leaving them unable to move.</p>
+<p data-reading-anchor id="ch3255-p062">Done!</p>
+<p data-reading-anchor id="ch3255-p063">Fang Heng slowly descended to the ground.</p>
+<p data-reading-anchor id="ch3255-p064">As far as he could tell, the possessed skeletons were immortal in some sense.</p>
+<p data-reading-anchor id="ch3255-p065">There was no need to waste his temper on them. Sealing and restraining them would do.</p>
+<p data-reading-anchor id="ch3255-p066">The array suppressed the evil spirits beneath the ground, while the integrated binding effects trapped any skeletons that tried to enter the sealed area.</p>
+<p data-reading-anchor id="ch3255-p067">Problem solved!</p>
+<p data-reading-anchor id="ch3255-p068">His mental power was still suffering backlash, but he had enough left to keep the array operating.</p>
+<p data-reading-anchor id="ch3255-p069">Fang Heng opened his backpack again.</p>
+<p data-reading-anchor id="ch3255-p070">The Netherworld Stone was currently marked as active.</p>
+<p data-reading-anchor id="ch3255-p071">Presumably, after the trip ended, it would return to an uncharged state.</p>
+<p data-reading-anchor id="ch3255-p072">Fully charging the stone required absorbing enormous dimensional energy, so visiting the Netherworld wasn't easy. Better to ignore these troublesome skeletons and try completing the quest.</p>
+<p data-reading-anchor id="ch3255-p073">Fang Heng was intensely curious about the tutorial quest.</p>
+<p data-reading-anchor id="ch3255-p074">The six earlier stages had effectively taught him how to create a Netherworld Stone and guided him here.</p>
+<p data-reading-anchor id="ch3255-p075">But since entering the Netherworld, the quest line had introduced penalties.</p>
+<p data-reading-anchor id="ch3255-p076">If he left before completing the tasks, the entire quest line would fail.</p>
+<p data-reading-anchor id="ch3255-p077">Every stage offered a reward, and those rewards were exceptionally generous.</p>
+<p data-reading-anchor id="ch3255-p078">He'd never heard of the new reward, the Death Crystal.</p>
+<p data-reading-anchor id="ch3255-p079">What special properties could it have?</p>
+<p data-reading-anchor id="ch3255-p080">He certainly wasn't going to abandon it.</p>
+<p data-reading-anchor id="ch3255-p081">He'd explored enough of this area for now. Time to focus on the quest.</p>
+<p data-reading-anchor id="ch3255-p082">First, he'd purchase Black Mist Pillars and increase the local concentration!</p>
+<p data-reading-anchor id="ch3255-p083">Fang Heng opened his character panel.</p>
+<p data-reading-anchor id="ch3255-p084">He immediately exchanged points for two large Black Mist Pillars!</p>
+<p data-reading-anchor id="ch3255-p085">“Whoosh! Whoosh!”</p>
+<p data-reading-anchor id="ch3255-p086">Two alchemical arrays appeared on the ground, and a Black Mist tower rose slowly from each, one on either side of Fang Heng.</p>
+<p data-reading-anchor id="ch3255-p087">Dark game mist flowed rapidly from the pillars.</p>
+<p data-reading-anchor id="ch3255-p088">Hmm?</p>
+<p data-reading-anchor id="ch3255-p089">Fang Heng frowned.</p>
+<p data-reading-anchor id="ch3255-p090">As the Black Mist spread, the skeletons trapped inside his magic array appeared to mutate under its influence.</p>
+<p data-reading-anchor id="ch3255-p091">Their behavior grew agitated and hostile toward the mist, and they struggled more violently against their restraints.</p>
+<p data-reading-anchor id="ch3255-p092">That was troublesome.</p>
+<p data-reading-anchor id="ch3255-p093">If the Netherworld's undead were hostile to Black Mist, then...</p>
+<p data-reading-anchor id="ch3255-p094">Fang Heng watched the distance warily.</p>
+<p data-reading-anchor id="ch3255-p095">He could already foresee more and more evil-spirit skeletons converging on the source as the mist spread.</p>
+<p data-reading-anchor id="ch3255-p096">That could become a problem.</p>
+<p data-reading-anchor id="ch3255-p097">Was this a trap built into the game's quest?</p>
+<p data-reading-anchor id="ch3255-p098">Fang Heng frowned. His sealing array could restrain only so many possessed skeletons. If their numbers exceeded its capacity, he couldn't guarantee the safety of the Black Mist Pillars at its center.</p>
+<p data-reading-anchor id="ch3255-p099">It wouldn't matter in the short term, but it would become dangerous if this dragged on.</p>
+<p data-reading-anchor id="ch3255-p100">He needed to prepare in advance.</p>
+<p data-reading-anchor id="ch3255-p101">As he considered his options, a game notification appeared.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3255-end">— End of Chapter 3255 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3256: 邪灵. English Chapter 3255: Evil Spirits. Narrative paragraphs: 101/101 (source/English).</li><li>The source distinguishes sealing the evil spirits from killing them. Their souls and skeleton bodies repeatedly reconstitute.</li><li>Death Realm and Netherworld remain separate; this chapter first establishes Black Mist Pillars in the Netherworld.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3254_Realm.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3256_Death_Crystal.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3237 — The Expert | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3237">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3236_Transport.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3237_The_Expert.html"><option value="Global_Game_AFK_Chapter_3237_The_Expert.html" selected>3237 · The Expert</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3238_Conjecture.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3237" data-reading-anchor>
+<div class="chapter-num">Chapter 3237</div><h2 class="chapter-title">The Expert</h2>
+<p class="source-identity">From Chinese Chapter 3238 · 专家</p>
+<article class="prose">
+<p data-reading-anchor id="ch3237-p001">Excellent!</p>
+<p data-reading-anchor id="ch3237-p002">Fang Heng closed his eyes and concentrated on observing the process.</p>
+<p data-reading-anchor id="ch3237-p003">Now that his mental power had grown sufficiently strong, he could roughly perceive the surroundings of his zombie clones within a ten-kilometer radius.</p>
+<p data-reading-anchor id="ch3237-p004">The Fungal-Carpet Insect picked up another chunk of ore lying on the ground.</p>
+<p data-reading-anchor id="ch3237-p005">One after another, it deposited the chunks into its Insect Pouch.</p>
+<p data-reading-anchor id="ch3237-p006">After gathering roughly three small wheelbarrow loads, the insect stopped and waited for further orders.</p>
+<p data-reading-anchor id="ch3237-p007">Fang Heng understood immediately.</p>
+<p data-reading-anchor id="ch3237-p008">Its pouch was full.</p>
+<p data-reading-anchor id="ch3237-p009">Now for the most important step!</p>
+<p data-reading-anchor id="ch3237-p010">He ordered the insect to return through the wormhole.</p>
+<p data-reading-anchor id="ch3237-p011">It accepted the command easily and began moving back.</p>
+<p data-reading-anchor id="ch3237-p012">Fang Heng looked up toward the nearby wormhole passage.</p>
+<p data-reading-anchor id="ch3237-p013">The passage gave off a faint glow. Then several Fungal-Carpet Insects crawled out in single file and hurried toward him.</p>
+<p data-reading-anchor id="ch3237-p014">They'd made it!</p>
+<p data-reading-anchor id="ch3237-p015">Gathering around him, the insects flexed their mandibles and began spitting out the ore they'd stored in their pouches.</p>
+<p data-reading-anchor id="ch3237-p016">Within a dozen seconds, a small hill of ore had piled up on the ground.</p>
+<p data-reading-anchor id="ch3237-p017">“M-Mr. Fang Heng!”</p>
+<p data-reading-anchor id="ch3237-p018">Anxi stared in amazement before turning to him with a startled cry.</p>
+<p data-reading-anchor id="ch3237-p019">“Mm... Not bad.”</p>
+<p data-reading-anchor id="ch3237-p020">Fang Heng merely nodded, a small smile lifting his lips.</p>
+<p data-reading-anchor id="ch3237-p021">Very good indeed!</p>
+<p data-reading-anchor id="ch3237-p022">There was a drawback: loading ore into the pouches and unloading it took a little time.</p>
+<p data-reading-anchor id="ch3237-p023">It was a tiny blemish on an otherwise beautiful piece of jade.</p>
+<p data-reading-anchor id="ch3237-p024">He could practically ignore it!</p>
+<p data-reading-anchor id="ch3237-p025">With Fungal-Carpet Insects handling transport, the logistics problems that had plagued him for so long were finally solved!</p>
+<p data-reading-anchor id="ch3237-p026">“Looks like another big operation...”</p>
+<p data-reading-anchor id="ch3237-p027">Fang Heng murmured, closed his eyes again, and began redesigning his transport network, assigning a dedicated group of zombie clones to take on the Fungal-Carpet Insect form and move materials.</p>
+<p data-reading-anchor id="ch3237-p028">Anxi couldn't tell what he was doing. All she saw was a steady stream of insects passing through the wormholes, depositing ore in growing piles before going back for more.</p>
+<p data-reading-anchor id="ch3237-p029">Before long, Alec arrived on the planet with additional Vampires.</p>
+<p data-reading-anchor id="ch3237-p030">Previously, the Vampires had supplied most of the muscle for transport. Now they were no longer needed for the heavy hauling.</p>
+<p data-reading-anchor id="ch3237-p031">As intelligent workers capable of planning and coordination, Alec and his companions adjusted their assignments. Under Kappa's guidance, they began identifying and dividing up new mining zones.</p>
+<p data-reading-anchor id="ch3237-p032">Other Vampires operated mechanical transport equipment to clear the ore piles gathering at the starport.</p>
+<p data-reading-anchor id="ch3237-p033">Cartload after cartload of ore was packed up and moved into temporary storage.</p>
+<p data-reading-anchor id="ch3237-p034">Anxi watched the insects streaming through the wormholes in both directions, increasingly astonished.</p>
+<p data-reading-anchor id="ch3237-p035">She realized their gathering efficiency was rising at an incredible rate!</p>
+<p data-reading-anchor id="ch3237-p036">Once Fang Heng had finished adjusting the logic of his insect transport network, he opened his eyes again.</p>
+<p data-reading-anchor id="ch3237-p037">The rest was simple.</p>
+<p data-reading-anchor id="ch3237-p038">Let the system grind away on its own.</p>
+<p data-reading-anchor id="ch3237-p039">Oh, right!</p>
+<p data-reading-anchor id="ch3237-p040">There was also that quest.</p>
+<p data-reading-anchor id="ch3237-p041">Fang Heng glanced at his quest panel.</p>
+<p data-reading-anchor id="ch3237-p042">Quest: Black Mist Expansion (Death Realm) (Current Tutorial Stage: Stage One).</p>
+<p data-reading-anchor id="ch3237-p043">Description: The universe holds endless opportunities and dangers. This tutorial will guide you through a series of steps until you have fully mastered the spread of black mist and become the true ruler of the Death Realm.</p>
+<p data-reading-anchor id="ch3237-p044">Current Objective: Choose any world not yet infected by black mist and raise its black-mist infection level to 100%.</p>
+<p data-reading-anchor id="ch3237-p045">Current Reward: Large Dimensional Crystal Cores ×5; Main God Points: 200,000.</p>
+<p data-reading-anchor id="ch3237-p046">Last time the Kinsfolk had arrived too quickly for him to complete it.</p>
+<p data-reading-anchor id="ch3237-p047">Now, under Noel Clan protection, he had an ideal opportunity to finish the quest!</p>
+<p class="scene" data-reading-anchor id="ch3237-p048">...</p>
+<p data-reading-anchor id="ch3237-p049">The following day, the enormous teleportation hub on the horizon officially began operating, with high-frequency spatial ripples spreading across the entire structure.</p>
+<p data-reading-anchor id="ch3237-p050">The Noel Clan had invested enormous resources in the hub. Besides moving freight, it could also deploy troops rapidly.</p>
+<p data-reading-anchor id="ch3237-p051">Once the spatial fluctuations stabilized in testing, Elder Ambrose and several senior Noel Clan members stepped out of the passage.</p>
+<p data-reading-anchor id="ch3237-p052">Hm?</p>
+<p data-reading-anchor id="ch3237-p053">The sight of the planet's surface astonished Ambrose.</p>
+<p data-reading-anchor id="ch3237-p054">It looked nothing like it had when he left yesterday. A faint haze covered the entire world.</p>
+<p data-reading-anchor id="ch3237-p055">Beneath the black mist, a thick layer of fungal carpet stretched across the ground.</p>
+<p data-reading-anchor id="ch3237-p056">A closer look revealed strange vines entangled beneath it.</p>
+<p data-reading-anchor id="ch3237-p057">The Noel Clan delegation was equally surprised, and their attention was drawn to an immense pile of ore to the right.</p>
+<p data-reading-anchor id="ch3237-p058">The designated temporary mining area was already overflowing with mineral deposits.</p>
+<p data-reading-anchor id="ch3237-p059">And that wasn't all.</p>
+<p data-reading-anchor id="ch3237-p060">To the right of the mining zone, someone had excavated a huge pit. Fungal-Carpet Insects constantly carried ore there and dropped it inside.</p>
+<p data-reading-anchor id="ch3237-p061">At a glance, the pit was already densely filled with ore, so deep that its bottom couldn't be seen.</p>
+<p data-reading-anchor id="ch3237-p062">That much?!</p>
+<p data-reading-anchor id="ch3237-p063">After just one night?</p>
+<p data-reading-anchor id="ch3237-p064">Following the insects hauling ore back and forth, the delegation grew even more astonished.</p>
+<p data-reading-anchor id="ch3237-p065">Wormholes?!</p>
+<p data-reading-anchor id="ch3237-p066">That transportation efficiency...</p>
+<p data-reading-anchor id="ch3237-p067">They exchanged glances, each seeing the same apprehension in the others' eyes.</p>
+<p data-reading-anchor id="ch3237-p068">It was astonishing!</p>
+<p data-reading-anchor id="ch3237-p069">“Elder, you've arrived.”</p>
+<p data-reading-anchor id="ch3237-p070">Anxi approached with Fang Heng and greeted Ambrose.</p>
+<p data-reading-anchor id="ch3237-p071">“The Vampires' mining efficiency has exceeded our expectations. We ran out of temporary storage space, so we dug a pit to hold the surplus.”</p>
+<p data-reading-anchor id="ch3237-p072">“Excellent work.” Ambrose turned to Fang Heng. “From here on, the Noel Clan will handle sorting, storage, transport, and refining. Our goals are the same: obtain the greatest quantity of resources in the shortest possible time.”</p>
+<p data-reading-anchor id="ch3237-p073">“Of course.”</p>
+<p data-reading-anchor id="ch3237-p074">Fang Heng nodded, eyeing the heavy transport machinery emerging through the central passage. *Now that I have Fungal-Carpet Insects, I don't need any of those things.*</p>
+<p data-reading-anchor id="ch3237-p075">“Sorting and refining ores is complicated. Some of our people specialize in it. Would you like their help?”</p>
+<p data-reading-anchor id="ch3237-p076">Another captain accompanying the elder burst out laughing. “Haha, there's no need, Fang Heng! We know the Vampires excel at mining and gathering. Just focus on excavation. When it comes to refining, the Noel Clan is among the best in the entire universe. Leave that part to us!”</p>
+<p data-reading-anchor id="ch3237-p077">The Noel Clan wasn't merely boasting.</p>
+<p data-reading-anchor id="ch3237-p078">The Kinsfolk had enormous mechanical production capacity, but nearly ninety-nine percent of their processes relied on machines, which could reduce efficiency in certain areas.</p>
+<p data-reading-anchor id="ch3237-p079">The Noel Clan combined the strengths of many methods, mixing automation with manual labor. They had transformed hundreds of planets into industrial worlds, more than thirty of which specialized exclusively in ore sorting and refining!</p>
+<p data-reading-anchor id="ch3237-p080">That should be more than enough!</p>
+<p data-reading-anchor id="ch3237-p081">“Allow me to introduce Kappa, a friend of mine. He'll take charge of mineral prospecting. He's an expert in this field.”</p>
+<p data-reading-anchor id="ch3237-p082">Kappa could barely contain his excitement.</p>
+<p data-reading-anchor id="ch3237-p083">He'd already glanced over the regional star map.</p>
+<p data-reading-anchor id="ch3237-p084">High-grade ore was everywhere!</p>
+<p data-reading-anchor id="ch3237-p085">Resources? He'd make sure they stripped the place bare!</p>
+<p data-reading-anchor id="ch3237-p086">“Don't worry, Elder. We won't leave a single useful resource on any planet. We'll dig everything out!”</p>
+<p data-reading-anchor id="ch3237-p087">“Ah, a member of the Flying Squirrel Clan.”</p>
+<p data-reading-anchor id="ch3237-p088">The Noel Clan had heard of that race. Ambrose nodded in acknowledgment, then turned back to Fang Heng. “Well then, Fang Heng, if you're free, perhaps we can proceed with the other part of our agreement.”</p>
+<p data-reading-anchor id="ch3237-p089">“Certainly.”</p>
+<p data-reading-anchor id="ch3237-p090">Fang Heng leaned close and whispered a few instructions into Kappa's ear, then followed the elder into the teleportation passage.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3237-end">— End of Chapter 3237 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3238: 专家. English Chapter 3237: The Expert. Narrative paragraphs: 90/90 (source/English).</li><li>The tutorial reward “20W” is 200,000 Main God Points. Do not retain Chinese numerical shorthand in the English game notification.</li><li>瑕不掩瑜 retains the flaw-in-jade imagery in Fang Heng’s assessment of Insect Pouch transport.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3236_Transport.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3238_Conjecture.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

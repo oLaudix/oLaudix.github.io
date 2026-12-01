@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3204 — Target | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3204">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3203_Gathering.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3204_Target.html"><option value="Global_Game_AFK_Chapter_3204_Target.html" selected>3204 · Target</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3205_Escape.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3204" data-reading-anchor>
+<div class="chapter-num">Chapter 3204</div><h2 class="chapter-title">Target</h2>
+<p class="source-identity">From Chinese Chapter 3205 · 目标</p>
+<article class="prose">
+<p data-reading-anchor id="ch3204-p001">In the distance, Fang Heng emerged from the shadows beyond the forest.</p>
+<p data-reading-anchor id="ch3204-p002">Wu Yi stood beside him. Having witnessed the attack, she shook her head. “The White Tower Clan is a low-level Kinsfolk ally. They're not especially strong, but they began colonizing space long ago. More than a dozen nearby planets belong to them.”</p>
+<p data-reading-anchor id="ch3204-p003">“This planet has few minerals worth mining. As far as the Kinsfolk are concerned, neither the world nor the White Tower Clan matters much.”</p>
+<p data-reading-anchor id="ch3204-p004">Fang Heng watched the White Tower guards fleeing in the distance. “You're telling me that even if I use the Ouroboros Seed to seize this planet, the Kinsfolk probably won't send help. They might simply abandon it. Is that right?”</p>
+<p data-reading-anchor id="ch3204-p005">Wu Yi nodded. “I'm afraid luring the snake out of its hole might not work.”</p>
+<p data-reading-anchor id="ch3204-p006">“Not necessarily,” Fang Heng said with a chuckle. “I've learned a few interesting tricks lately. This seems like a good chance to try one.”</p>
+<p data-reading-anchor id="ch3204-p007">Tricks?</p>
+<p data-reading-anchor id="ch3204-p008">Wu Yi regarded him curiously.</p>
+<p data-reading-anchor id="ch3204-p009">“Hiss... hiss, hiss...”</p>
+<p data-reading-anchor id="ch3204-p010">Several mutated Lickers approached Fang Heng, formed fleshy cocoons on the ground, and emerged a moment later in fungal-carpet insect form.</p>
+<p data-reading-anchor id="ch3204-p011">Three fungal-carpet insects burrowed beneath the carpet.</p>
+<p data-reading-anchor id="ch3204-p012">Then, to Wu Yi's astonishment, the ground began to bulge.</p>
+<p data-reading-anchor id="ch3204-p013">Three mutated wormhole gates rose in succession from beneath the fungal surface.</p>
+<p data-reading-anchor id="ch3204-p014">Wu Yi's eyes widened. She turned to Fang Heng. “Wormhole passages?”</p>
+<p data-reading-anchor id="ch3204-p015">Just what was this man capable of?</p>
+<p data-reading-anchor id="ch3204-p016">At first, she'd thought Fang Heng could merely control Ouroboros Seeds. Now it seemed his mastery went far beyond simple command.</p>
+<p data-reading-anchor id="ch3204-p017">“Exactly. Unfortunately, the wormholes only work in one direction, so...”</p>
+<p data-reading-anchor id="ch3204-p018">Fang Heng turned to the three Clan of Evil members standing behind Wu Yi.</p>
+<p data-reading-anchor id="ch3204-p019">“Understood.”</p>
+<p data-reading-anchor id="ch3204-p020">Wu Yi nodded and instructed her companions to form a magic array. “Teleport us over there.”</p>
+<p data-reading-anchor id="ch3204-p021">Ten minutes later, the teleportation array was complete.</p>
+<p data-reading-anchor id="ch3204-p022">Fang Heng stepped into the Clan of Evil's array and traveled to a desolate white planet nearest to G-2934.</p>
+<p data-reading-anchor id="ch3204-p023">The world was resource-poor, judged worthless for mining and unsuitable for most living creatures.</p>
+<p data-reading-anchor id="ch3204-p024">The Kinsfolk possessed technology capable of terraforming such planets, but doing so would consume enormous resources for little benefit.</p>
+<p data-reading-anchor id="ch3204-p025">Countless other planets existed across the star regions. There was no reason to waste resources on this one.</p>
+<p data-reading-anchor id="ch3204-p026">Fang Heng emerged from the teleportation and stood on the barren ground.</p>
+<p data-reading-anchor id="ch3204-p027">Several dark vortices formed behind him.</p>
+<p data-reading-anchor id="ch3204-p028">Clan of Evil members stepped out and gathered around him.</p>
+<p data-reading-anchor id="ch3204-p029">Fang Heng raised a hand and flung two sealing talismans.</p>
+<p data-reading-anchor id="ch3204-p030">“Hiss! Hiss!!”</p>
+<p data-reading-anchor id="ch3204-p031">Two Lickers leaped from the talismans and rapidly divided into sixty-four, then formed fleshy cocoons where they stood.</p>
+<p data-reading-anchor id="ch3204-p032">“Gurgle... gurgle...”</p>
+<p data-reading-anchor id="ch3204-p033">In less than a minute, fungal-carpet insects transformed into hive forms and spread fungal growth across the ground. Several wormholes began rising from the newly carpeted surface.</p>
+<p data-reading-anchor id="ch3204-p034">Before the astonished Clan of Evil members, swarms from Planet G-2934 streamed out of the portals.</p>
+<p data-reading-anchor id="ch3204-p035">The insects could now move between the two planets with astonishing speed.</p>
+<p data-reading-anchor id="ch3204-p036">More and more fungal-carpet hives appeared, spreading across the surface like malignant tumors.</p>
+<p data-reading-anchor id="ch3204-p037">The carpet expanded across the world, bringing the swarms with it.</p>
+<p data-reading-anchor id="ch3204-p038">Not five minutes after Fang Heng arrived, the once-barren land was covered with fungal carpet as far as the eye could see.</p>
+<p data-reading-anchor id="ch3204-p039">“Gulp...”</p>
+<p data-reading-anchor id="ch3204-p040">One of the Clan of Evil members behind Wu Yi swallowed hard.</p>
+<p data-reading-anchor id="ch3204-p041">It was as though he were watching the very beginning of an Ouroboros Seed outbreak.</p>
+<p data-reading-anchor id="ch3204-p042">Fang Heng surveyed the surroundings.</p>
+<p data-reading-anchor id="ch3204-p043">In his earlier battle against the Kinsfolk's mechanized army, he'd seen them use networks of prismatic crystal towers and attack formations to move entire mechanical forces rapidly.</p>
+<p data-reading-anchor id="ch3204-p044">The insects could imitate that method to some extent with wormholes.</p>
+<p data-reading-anchor id="ch3204-p045">They only needed to keep extending the portal network.</p>
+<p data-reading-anchor id="ch3204-p046">But...</p>
+<p data-reading-anchor id="ch3204-p047">To truly match or surpass the Kinsfolk system, he'd have to transport Vampires and Abe Akaya as well.</p>
+<p data-reading-anchor id="ch3204-p048">Unfortunately, his earlier experiments had shown that neither Vampires nor Abe Akaya could pass through the wormholes.</p>
+<p data-reading-anchor id="ch3204-p049">For now, the infestation would have to spread one planet at a time.</p>
+<p data-reading-anchor id="ch3204-p050">Of course, that wasn't all he had planned.</p>
+<p data-reading-anchor id="ch3204-p051">If the insects took only a handful of planets, the Kinsfolk might stay on the defensive.</p>
+<p data-reading-anchor id="ch3204-p052">Then he'd add this to the mix!</p>
+<p data-reading-anchor id="ch3204-p053">Fang Heng planted his feet and slowly raised both hands.</p>
+<p data-reading-anchor id="ch3204-p054">Two black magic arrays appeared beneath him on the carpeted ground.</p>
+<p data-reading-anchor id="ch3204-p055">As the arrays turned and black mist poured forth, two medium-sized Game Black Mist Pillars rose from the formations.</p>
+<p data-reading-anchor id="ch3204-p056">While he was at it, he might as well spread more black mist.</p>
+<p data-reading-anchor id="ch3204-p057">He hadn't finished his earlier main quest. This would help with that too.</p>
+<p data-reading-anchor id="ch3204-p058">This planet was much smaller than the Frozen Soul Land world, so the mist should spread at least ten times faster.</p>
+<p data-reading-anchor id="ch3204-p059">As black vapor poured from the Game Pillars and spread outward, the Clan of Evil members grew increasingly grave.</p>
+<p data-reading-anchor id="ch3204-p060">This was the game-born black mist the Kinsfolk feared so much.</p>
+<p data-reading-anchor id="ch3204-p061">And Fang Heng wasn't finished. He produced an alchemical engraving pen and started drawing another array on the ground.</p>
+<p data-reading-anchor id="ch3204-p062">The Abe Akaya Summoning Array!</p>
+<p class="scene" data-reading-anchor id="ch3204-p063">...</p>
+<p data-reading-anchor id="ch3204-p064">Reaching the demigod level in alchemy had greatly increased the speed at which he could draw arrays.</p>
+<p data-reading-anchor id="ch3204-p065">Even so, completing this one took nearly two hours.</p>
+<p data-reading-anchor id="ch3204-p066">Once the array was finished, dense black mist began seeping from its slowly turning lines.</p>
+<p data-reading-anchor id="ch3204-p067">Only after the mist grew sufficiently concentrated did Abe Akaya's vines emerge. Fine tendrils spread outward while thick roots pierced the soil and extended beneath the fungal carpet.</p>
+<p data-reading-anchor id="ch3204-p068">Wu Yi and her companions exchanged uneasy glances.</p>
+<p data-reading-anchor id="ch3204-p069">They were watching Fang Heng rapidly transform an entire planet!</p>
+<p data-reading-anchor id="ch3204-p070">Fang Heng turned back to Wu Yi. “I assume the Kinsfolk have heard what happened on the White Tower Clan's planet by now. Any response?”</p>
+<p data-reading-anchor id="ch3204-p071">“Not yet. We have informants among them. If the Kinsfolk mobilize, we'll know immediately.”</p>
+<p data-reading-anchor id="ch3204-p072">In fact, because the Kinsfolk rarely acted openly themselves, they delegated more than 99% of their assignments to subordinate allies.</p>
+<p data-reading-anchor id="ch3204-p073">They maintained those allies' loyalty through special psychic powers.</p>
+<p data-reading-anchor id="ch3204-p074">Even so, intelligence leaked from their organization more readily than from other races. Large-scale troop movements, in particular, were practically impossible to conceal.</p>
+<p data-reading-anchor id="ch3204-p075">“Good.”</p>
+<p data-reading-anchor id="ch3204-p076">Fang Heng nodded.</p>
+<p data-reading-anchor id="ch3204-p077">Their lack of action was just what he'd expected.</p>
+<p data-reading-anchor id="ch3204-p078">An Ouroboros Seed outbreak on a single insignificant White Tower world wasn't enough to prompt Kinsfolk intervention.</p>
+<p data-reading-anchor id="ch3204-p079">But if the crisis spread rapidly from planet to planet, they wouldn't be able to sit still.</p>
+<p data-reading-anchor id="ch3204-p080">He could also complete the first stage of his tutorial quest by spreading black mist across 100% of a planet.</p>
+<p data-reading-anchor id="ch3204-p081">Then he'd see what came next.</p>
+<p data-reading-anchor id="ch3204-p082">“Let's go,” Fang Heng said. “On to the next planet.”</p>
+<p data-reading-anchor id="ch3204-p083">Wu Yi nodded and told her companions to prepare a teleportation passage, still astonished by what she'd seen.</p>
+<p data-reading-anchor id="ch3204-p084">By now she finally understood his plan.</p>
+<p data-reading-anchor id="ch3204-p085">One Ouroboros Seed-infested planet might not provoke a quick response from the Kinsfolk.</p>
+<p data-reading-anchor id="ch3204-p086">But what if the infestation raced outward to world after world?</p>
+<p data-reading-anchor id="ch3204-p087">And what if it gradually advanced toward their secret research institute?</p>
+<p data-reading-anchor id="ch3204-p088">The Kinsfolk would have no choice but to react!</p>
+</article>
+<p class="end" data-reading-anchor id="ch3204-end">— End of Chapter 3204 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3205: 目标. English Chapter 3204: Target. Narrative paragraphs: 88/88 (source/English).</li><li>The source typo 生气 in the black-mist-pillar sentence means 升起 (“rise”) in context. The English uses rise, without inventing a new mechanic.</li><li>Chinese claims the fungus wormholes carry Ouroboros Seeds but not Abe Akaya or Vampires; these limits are retained.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3203_Gathering.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3205_Escape.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

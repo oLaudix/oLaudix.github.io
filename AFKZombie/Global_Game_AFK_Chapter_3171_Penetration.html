@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3171 — Penetration | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3171">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3170_Ineffective.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3171_Penetration.html"><option value="Global_Game_AFK_Chapter_3171_Penetration.html" selected>3171 · Penetration</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3172_A_Gamble.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3171" data-reading-anchor>
+<div class="chapter-num">Chapter 3171</div><h2 class="chapter-title">Penetration</h2>
+<p class="source-identity">From Chinese Chapter 3172 · 贯穿</p>
+<article class="prose">
+<p data-reading-anchor id="ch3171-p001">"Condense!"</p>
+<p data-reading-anchor id="ch3171-p002">Black mist rushed madly into the magic array once again.</p>
+<p data-reading-anchor id="ch3171-p003">As the array operated, it drew in Frozen Soul Land's dimensional energy and rapidly poured it into Abe Akaya.</p>
+<p data-reading-anchor id="ch3171-p004">Outside the cavern, meanwhile, the Kinsfolk's mechanical battle groups renewed their assault on the fortress of tightly interwoven giant trees!</p>
+<p data-reading-anchor id="ch3171-p005">Relying on their immense numbers, the mechanical legions surrounded the fortress and launched concentrated ranged bombardments to whittle down the zombie creatures.</p>
+<p data-reading-anchor id="ch3171-p006">"Whoosh!!!"</p>
+<p data-reading-anchor id="ch3171-p007">High above them, a beam from an orbital platform pierced the heavens and struck the giant-tree fortress head-on!</p>
+<p data-reading-anchor id="ch3171-p008">"BOOM!!!"</p>
+<p data-reading-anchor id="ch3171-p009">A hole was blasted through the fortifications. The beam then slammed into the ground outside the cavern, gouging out an enormous crater.</p>
+<p data-reading-anchor id="ch3171-p010">"Crack, crack, crack..."</p>
+<p data-reading-anchor id="ch3171-p011">Abe Akaya's vines immediately radiated natural energy and rapidly sealed the opening. Large groups of Lickers gathered to fill the gap as well.</p>
+<p data-reading-anchor id="ch3171-p012">"It seems Captain Granville has begun using orbital beams, too. Are they planning to wear the vampires down...?"</p>
+<p data-reading-anchor id="ch3171-p013">The Blue Lizard elder considered the situation.</p>
+<p data-reading-anchor id="ch3171-p014">Of the warriors sent to reinforce the assault against the vampire leadership, only a dozen or so remained.</p>
+<p data-reading-anchor id="ch3171-p015">The captain in charge of that squad turned to the Blue Lizard elder.</p>
+<p data-reading-anchor id="ch3171-p016">"The vampires are at the end of their strength! If your clan attacks alongside us, we should be able to wipe them out completely!"</p>
+<p data-reading-anchor id="ch3171-p017">The elder hesitated, then slowly turned to the assembled warriors. "The vampires are cunning. A direct assault would be unwise. Let's observe a little longer. The Kinsfolk have already dispatched another team of recruited warriors. They're expected in three hours. We can combine our forces and finish the vampires in one strike then."</p>
+<p data-reading-anchor id="ch3171-p018">The elder understood the situation perfectly well.</p>
+<p data-reading-anchor id="ch3171-p019">A full-scale assault?</p>
+<p data-reading-anchor id="ch3171-p020">Of course they could launch one!</p>
+<p data-reading-anchor id="ch3171-p021">But...</p>
+<p data-reading-anchor id="ch3171-p022">Why shouldn't the Kinsfolk's machines do the attacking? What did it have to do with the Blue Lizard Clan?</p>
+<p data-reading-anchor id="ch3171-p023">They weren't going to let someone use them as a spearhead and throw their elite clansmen into a desperate fight against the vampires.</p>
+<p data-reading-anchor id="ch3171-p024">What a joke! The claim that the vampires were on their last legs came from these warriors alone. Who knew whether it was a trap?</p>
+<p data-reading-anchor id="ch3171-p025">Gamble the lives of the Blue Lizard Clan's finest fighters on that?</p>
+<p data-reading-anchor id="ch3171-p026">As if!</p>
+<p data-reading-anchor id="ch3171-p027">Absolutely not!</p>
+<p data-reading-anchor id="ch3171-p028">The squad captain frowned.</p>
+<p data-reading-anchor id="ch3171-p029">Now was the perfect time. If they waited until that man recovered...</p>
+<p data-reading-anchor id="ch3171-p030">"Elder..."</p>
+<p data-reading-anchor id="ch3171-p031">The Blue Lizard elder raised a hand to interrupt him. "I understand your concern. But don't worry. If that terrifying domain really has reached the God-level threshold as you said, its backlash can't be insignificant. He certainly won't be able to use it again anytime soon."</p>
+<p data-reading-anchor id="ch3171-p032">The captain opened his mouth, but found no immediate rebuttal.</p>
+<p data-reading-anchor id="ch3171-p033">That did make sense.</p>
+<p data-reading-anchor id="ch3171-p034">He was still psychologically shaken by Fang Heng's domain attack.</p>
+<p data-reading-anchor id="ch3171-p035">That had unquestionably been God-level power.</p>
+<p data-reading-anchor id="ch3171-p036">If the vampires had a second or third monster like Fang Heng—or if he could repeat that move in a short time—the balance of the universe's seven great powers would have been broken long ago.</p>
+<p data-reading-anchor id="ch3171-p037">There would already be an eighth overlord: the vampires.</p>
+<p data-reading-anchor id="ch3171-p038">The captain had to compromise. "In that case, please at least support the attack from the perimeter so we can eliminate more of the vampires' remaining forces."</p>
+<p data-reading-anchor id="ch3171-p039">"Of course. That was my intention."</p>
+<p data-reading-anchor id="ch3171-p040">The Blue Lizard elder was speaking when something suddenly caught his attention.</p>
+<p data-reading-anchor id="ch3171-p041">Hmm? What was that?!</p>
+<p data-reading-anchor id="ch3171-p042">The three surviving warriors in the squad also changed expression and looked down.</p>
+<p data-reading-anchor id="ch3171-p043">The ground had begun trembling faintly.</p>
+<p data-reading-anchor id="ch3171-p044">Something was wrong!</p>
+<p data-reading-anchor id="ch3171-p045">These small vibrations were nothing like the violent shaking caused by Lickers tunneling upward and attacking from below!</p>
+<p data-reading-anchor id="ch3171-p046">"BOOM!!!"</p>
+<p data-reading-anchor id="ch3171-p047">A thunderclap!</p>
+<p data-reading-anchor id="ch3171-p048">Everyone instinctively looked skyward.</p>
+<p data-reading-anchor id="ch3171-p049">The sky was completely obscured by black mist, making anything high above difficult to see. Only occasional flashes of lightning could be glimpsed through the dense darkness.</p>
+<p data-reading-anchor id="ch3171-p050">That unease rising from the depths of their hearts...</p>
+<p data-reading-anchor id="ch3171-p051">Something was very wrong!</p>
+<p data-reading-anchor id="ch3171-p052">They exchanged nervous glances.</p>
+<p data-reading-anchor id="ch3171-p053">Every living creature still on Frozen Soul Land felt its heart tighten, gripped by the premonition of an approaching catastrophe.</p>
+<p data-reading-anchor id="ch3171-p054">"No! It's the vampires!"</p>
+<p data-reading-anchor id="ch3171-p055">The squad captain suddenly remembered the mission briefing and shouted, "The vampires are extracting the world's energy!"</p>
+<p data-reading-anchor id="ch3171-p056">Damn it!</p>
+<p data-reading-anchor id="ch3171-p057">They actually dared!</p>
+<p data-reading-anchor id="ch3171-p058">The Clan of Evil had persuaded the Kinsfolk to suspend hostilities by warning them that the vampires possessed the ability to destroy Frozen Soul Land.</p>
+<p data-reading-anchor id="ch3171-p059">The Kinsfolk had gambled that the vampires either wouldn't dare do it or couldn't—and that they could destroy the vampires before the world was ruined!</p>
+<p data-reading-anchor id="ch3171-p060">But their gamble had failed!</p>
+<p data-reading-anchor id="ch3171-p061">The energy of heaven and earth was being extracted at an astonishing rate!</p>
+<p data-reading-anchor id="ch3171-p062">The Kinsfolk had already exterminated Frozen Soul Land's native creatures several times over, so relatively few remained to be agitated by the draining of its dimensional power.</p>
+<p data-reading-anchor id="ch3171-p063">Meanwhile, the mechanical legions surrounding the fortress of trees and Lickers were attacking frantically, trying to weaken and break through its defenses.</p>
+<p data-reading-anchor id="ch3171-p064">The remaining native creatures instinctively swarmed toward the fortress, only to be wiped out by the Kinsfolk machines on the perimeter before reaching it.</p>
+<p data-reading-anchor id="ch3171-p065">The Kinsfolk's enormous mechanical army and orbital beams could inflict serious damage on the Lickers and giant trees.</p>
+<p data-reading-anchor id="ch3171-p066">But they couldn't destroy them completely in a short time.</p>
+<p data-reading-anchor id="ch3171-p067">At least with their present strength, there was no way to break through the giant-tree wall outside the cavern quickly!</p>
+<p data-reading-anchor id="ch3171-p068">"We can't allow this to continue."</p>
+<p data-reading-anchor id="ch3171-p069">Fear showed in the Blue Lizard elder's eyes.</p>
+<p data-reading-anchor id="ch3171-p070">The vampires!</p>
+<p data-reading-anchor id="ch3171-p071">What kind of terrifying race could possess such a dreadful way of absorbing a world's power?</p>
+<p data-reading-anchor id="ch3171-p072">And the worst part was the speed!</p>
+<p data-reading-anchor id="ch3171-p073">He could feel the world beneath his feet declining at an extraordinary rate.</p>
+<p data-reading-anchor id="ch3171-p074">The Blue Lizard Clan also possessed a secret technique for absorbing world energy, but it required sacrificing the vitality of their strongest members, and the extraction was agonizingly slow.</p>
+<p data-reading-anchor id="ch3171-p075">The process took centuries.</p>
+<p data-reading-anchor id="ch3171-p076">But the vampires?</p>
+<p data-reading-anchor id="ch3171-p077">They'd reduced this world to such a state in only a few minutes?!</p>
+<p data-reading-anchor id="ch3171-p078">It seemed the Kinsfolk had miscalculated badly this time.</p>
+<p data-reading-anchor id="ch3171-p079">Not only had they failed to deal with the vampires, but the vampires were about to swallow Frozen Soul Land whole.</p>
+<p data-reading-anchor id="ch3171-p080">The elite warriors made a few experimental attacks on the giant trees around the vampire headquarters, then stopped and exchanged glances.</p>
+<p data-reading-anchor id="ch3171-p081">The barrier really was extraordinarily sturdy.</p>
+<p data-reading-anchor id="ch3171-p082">And the vampires really were reckless enough to try this.</p>
+<p data-reading-anchor id="ch3171-p083">It looked as though they intended to burn jade and stone alike, destroying themselves and the Kinsfolk together.</p>
+<p data-reading-anchor id="ch3171-p084">The Kinsfolk appeared to have detected the changes through their instruments. They intensified the machines' assault, even ordering units to self-destruct to maximize damage.</p>
+<p data-reading-anchor id="ch3171-p085">The strange giant trees had terrifying vitality. Combined with the insect creatures attached to them, they formed an extraordinarily resilient defense.</p>
+<p data-reading-anchor id="ch3171-p086">"Beep, beep-beep..."</p>
+<p data-reading-anchor id="ch3171-p087">Suddenly, the communicator on the Blue Lizard elder's wrist sounded.</p>
+<p data-reading-anchor id="ch3171-p088">After reading the message, the elder said gravely, "The Kinsfolk have authorized their highest-level strikes from beyond the planet. Captain Granville will fire the orbital cannons at maximum frequency after a one-minute charge. Everyone, fall back."</p>
+<p data-reading-anchor id="ch3171-p089">Hearing that, the warriors immediately retreated.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3171-end">— End of Chapter 3171 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3172: 贯穿. English Chapter 3171: Penetration. Narrative paragraphs: 89/89 (source/English).</li><li>Source idiom 玉石俱焚 retains the image “burn jade and stone alike” in the battle context.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3170_Ineffective.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3172_A_Gamble.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

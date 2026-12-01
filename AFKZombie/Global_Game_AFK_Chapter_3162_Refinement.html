@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3162 — Refinement | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3162">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3161_Frozen.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3162_Refinement.html"><option value="Global_Game_AFK_Chapter_3162_Refinement.html" selected>3162 · Refinement</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3163_Artificial_God.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3162" data-reading-anchor>
+<div class="chapter-num">Chapter 3162</div><h2 class="chapter-title">Refinement</h2>
+<p class="source-identity">From Chinese Chapter 3163 · 炼化</p>
+<article class="prose">
+<p data-reading-anchor id="ch3162-p001">"Rise."</p>
+<p data-reading-anchor id="ch3162-p002">Fang Heng raised one hand slightly. His face was a little pale.</p>
+<p data-reading-anchor id="ch3162-p003">The battle had given him a deeper understanding of domains.</p>
+<p data-reading-anchor id="ch3162-p004">Unless two domains possessed directly conflicting properties, their powers tended to merge rather than repel one another.</p>
+<p data-reading-anchor id="ch3162-p005">That meant he'd actually endured the enemy's attack with his own body during the clash just now.</p>
+<p data-reading-anchor id="ch3162-p006">Life Diversion had transferred most of the freezing damage to the countless Lickers around him, so he could withstand that part. But the freezing and other negative effects carried by the icy power were much harder to deal with.</p>
+<p data-reading-anchor id="ch3162-p007">They were law-based negative effects, which his Undying Body couldn't completely remove. He would need time to recover.</p>
+<p data-reading-anchor id="ch3162-p008">Worse still, while he was fighting the Blue Lizard warriors, the Kinsfolk's psychic machines had kept harassing him from the perimeter with ranged psychic impacts. Already badly injured, he'd suffered a backlash in his sea of consciousness.</p>
+<p data-reading-anchor id="ch3162-p009">That kind of backlash took time to heal. A few hours wouldn't be nearly enough.</p>
+<p data-reading-anchor id="ch3162-p010">What a loss!</p>
+<p data-reading-anchor id="ch3162-p011">It was Fang Heng's first attempt to control Descent of the Death Realm like a proper domain, and his lack of experience had cost him. Another wave of backlash struck, setting his sea of consciousness churning again.</p>
+<p data-reading-anchor id="ch3162-p012">Wu Yi focused on Fang Heng. Seeing that his sea of consciousness had been injured, she nodded slightly. "Fang Heng, you've exceeded my expectations. The Clan of Evil is prepared to offer you better terms. We can increase our previous offer by twenty percent. You still have a chance to reconsider."</p>
+<p data-reading-anchor id="ch3162-p013">Fang Heng said nothing until the backlash subsided a little. Then he looked up at Wu Yi and smiled faintly. "What? Offering better terms already? You think we're about to lose?"</p>
+<p data-reading-anchor id="ch3162-p014">Wu Yi froze, looking at him in surprise.</p>
+<p data-reading-anchor id="ch3162-p015">What did he mean?</p>
+<p data-reading-anchor id="ch3162-p016">Did he still have another trump card, even now?</p>
+<p data-reading-anchor id="ch3162-p017">She looked back at the battlefield. The fissures in the ground were gradually settling, and Abe Akaya's vines were withdrawing into them. The Lickers were being worn down at an alarming rate, and the Kinsfolk machines were less than a thousand meters from the cavern.</p>
+<p data-reading-anchor id="ch3162-p018">Fang Heng closed his eyes and established a mental link with Abe Akaya.</p>
+<p data-reading-anchor id="ch3162-p019">"It's up to you now, Abe Akaya. You've absorbed quite a lot of energy in Hell lately, haven't you? Come on, it's time to show what you can do. Hold them off for a while."</p>
+<p data-reading-anchor id="ch3162-p020">"Hiss... hiss, hiss..."</p>
+<p data-reading-anchor id="ch3162-p021">In the next instant, Abe Akaya unleashed its stored power!</p>
+<p data-reading-anchor id="ch3162-p022">Enormous trees burst from the ground, growing rapidly around the entire mountain range!</p>
+<p data-reading-anchor id="ch3162-p023">The towering trees rose forty or fifty meters high, enclosing the mountains in dense, overlapping layers and forming an enormous circular defense around the cavern entrance!</p>
+<p data-reading-anchor id="ch3162-p024">"Hiss... hiss, hiss..."</p>
+<p data-reading-anchor id="ch3162-p025">Countless Lickers climbed the vines, hanging from the ancient trees as they entered their deployed firing stances.</p>
+<p data-reading-anchor id="ch3162-p026">And that wasn't all.</p>
+<p data-reading-anchor id="ch3162-p027">Vines continued spreading over the ground and up the trees around the perimeter, enveloping the entire defensive zone and its Lickers. A blue-green glow radiated from the growth.</p>
+<p data-reading-anchor id="ch3162-p028">"Whoosh! Whoosh, whoosh!!!"</p>
+<p data-reading-anchor id="ch3162-p029">The deployed Lickers opened continuous fire on the distant mechanical legions with their concentrated biological cannons.</p>
+<p data-reading-anchor id="ch3162-p030">The Kinsfolk machines tried to advance overland. Suddenly, the ground shifted and turned into broad stretches of mire beneath their feet. Abe Akaya's vines erupted from the mud and dragged the ground units down into it!</p>
+<p data-reading-anchor id="ch3162-p031">Punisher machines were equipped with levitation systems in their legs and could fly, but their agility was poor while airborne.</p>
+<p data-reading-anchor id="ch3162-p032">Jia'er had already deployed the vampires and bone dragons overhead. Working with the Lickers' ranged artillery, they intercepted the enemy's aerial forces and repeatedly knocked Punishers out of the sky.</p>
+<p data-reading-anchor id="ch3162-p033">Unable to get close to the Lickers, the Punishers couldn't deploy their flying nanomachines to inject them.</p>
+<p data-reading-anchor id="ch3162-p034">"BOOM! BOOM, BOOM!!!"</p>
+<p data-reading-anchor id="ch3162-p035">From the rear, dense beams of Kinsfolk energy fire bombarded Abe Akaya's vines, striking inward from all around the forest's perimeter.</p>
+<p data-reading-anchor id="ch3162-p036">But the Lickers clinging to the giant trees absorbed most of the ranged damage, while Abe Akaya's vines released natural healing energy. Together they withstood the bombardment completely.</p>
+<p data-reading-anchor id="ch3162-p037">Wu Yi watched, her eyes lighting up once more.</p>
+<p data-reading-anchor id="ch3162-p038">For the moment, the mechanical legions' offensive had been stopped cold.</p>
+<p data-reading-anchor id="ch3162-p039">"An impressive defensive system. Is that the elves' ancient Tree of Life? I never imagined that, after merging with another power, it could become even stronger than the legendary Tree of Life."</p>
+<p data-reading-anchor id="ch3162-p040">As she spoke, Wu Yi cast an appreciative glance at Korkalot before continuing. "But I should warn you. The Kinsfolk can adapt to changes on the battlefield. Their attack patterns will soon change, and they'll use energy-beam weapons designed specifically to counter plant-based defenses and the Tree of Life."</p>
+<p data-reading-anchor id="ch3162-p041">"That will put your defenses under much greater pressure." Wu Yi turned to Fang Heng. "How long can you hold out? One hour? Two?"</p>
+<p data-reading-anchor id="ch3162-p042">"Hmph." Korkalot couldn't help retorting, "You needn't concern yourself with that. Outsiders like you can't begin to imagine the power of the ancient Tree of Life."</p>
+<p data-reading-anchor id="ch3162-p043">He added another thought silently.</p>
+<p data-reading-anchor id="ch3162-p044">Especially with Boss Fang Heng supporting it.</p>
+<p data-reading-anchor id="ch3162-p045">Wu Yi didn't argue. She merely nodded. "Well, I hope so."</p>
+<p data-reading-anchor id="ch3162-p046">Fang Heng had no time for an argument, either. His full attention was on communicating with Abe Akaya.</p>
+<p data-reading-anchor id="ch3162-p047">Recently, Abe Akaya had absorbed vast quantities of energy from the areas of Hell its vines had covered and from various Demon Cores. Some of that energy had been converted into natural energy to help Fang Heng level up, but the remainder was enough to sustain a prolonged defense.</p>
+<p data-reading-anchor id="ch3162-p048">At the current intensity of the attack, it could last around thirty hours.</p>
+<p data-reading-anchor id="ch3162-p049">Allowing for the Kinsfolk to adjust their weapons and tactics, that might shrink to a third of the time—ten hours.</p>
+<p data-reading-anchor id="ch3162-p050">Besides, even if Abe Akaya could keep going, the vampires fighting in the air would probably begin taking casualties.</p>
+<p data-reading-anchor id="ch3162-p051">After a moment's thought, Fang Heng said, "Bulle, stay here and command the vampires. Jia'er, come with me."</p>
+<p data-reading-anchor id="ch3162-p052">"Yes, my Lord!"</p>
+<p data-reading-anchor id="ch3162-p053">With that, Fang Heng darted into the cavern.</p>
+<p data-reading-anchor id="ch3162-p054">Curious, Wu Yi followed him.</p>
+<p data-reading-anchor id="ch3162-p055">In an open area farther down inside the cavern, Fang Heng swiftly tossed three Divine Blood Stones into the air.</p>
+<p data-reading-anchor id="ch3162-p056">He had killed six Blue Lizard warriors with Descent of the Death Realm and recovered these three stones from their bodies.</p>
+<p data-reading-anchor id="ch3162-p057">They contained more residual energy than the one he'd obtained earlier.</p>
+<p data-reading-anchor id="ch3162-p058">With the battle at such a critical stage, even a small increase in strength would help.</p>
+<p data-reading-anchor id="ch3162-p059">Jia'er's expression shifted when he saw the stones. He didn't know what they were, but he could feel the intense power of blood and vitality within them.</p>
+<p data-reading-anchor id="ch3162-p060">Fang Heng opened his palm toward the three stones suspended in midair.</p>
+<p data-reading-anchor id="ch3162-p061">"Hiss... hiss, hiss..."</p>
+<p data-reading-anchor id="ch3162-p062">As he activated his blood power, the impurities inside the stones were refined away, rising as wisps of white vapor.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3162-end">— End of Chapter 3162 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3163: 炼化. English Chapter 3162: Refinement. Narrative paragraphs: 62/62 (source/English).</li><li>The original describes natural healing, Life Diversion, and the Blue Lizard domain backlash as separate mechanisms.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3161_Frozen.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3163_Artificial_God.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

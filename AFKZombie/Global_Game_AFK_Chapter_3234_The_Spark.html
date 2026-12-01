@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3234 — The Spark | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3234">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3233_Training.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3234_The_Spark.html"><option value="Global_Game_AFK_Chapter_3234_The_Spark.html" selected>3234 · The Spark</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3235_The_Hub.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3234" data-reading-anchor>
+<div class="chapter-num">Chapter 3234</div><h2 class="chapter-title">The Spark</h2>
+<p class="source-identity">From Chinese Chapter 3235 · 导火索</p>
+<article class="prose">
+<p data-reading-anchor id="ch3234-p001">News of Fang Heng's return caused quite a stir among the Noel Clan's senior leadership.</p>
+<p data-reading-anchor id="ch3234-p002">On the surface, their entire dispute with the Kinsfolk had begun because of him.</p>
+<p data-reading-anchor id="ch3234-p003">There was still no proof that the Kinsfolk had sabotaged the Noel Clan's ships during the joint campaign against the Ouroboros Seed, so the Noel Clan had initially tolerated the incident. But the Kinsfolk had pushed further and further, eventually attempting to board, search, and even detain Noel vessels by force.</p>
+<p data-reading-anchor id="ch3234-p004">The Noel Clan could never accept that, and the two races had fallen out.</p>
+<p data-reading-anchor id="ch3234-p005">And now they were being told Fang Heng wasn't dead after all?</p>
+<p data-reading-anchor id="ch3234-p006">Once the Noel Clan leadership recovered from the news, they felt a strange mixture of emotions.</p>
+<p data-reading-anchor id="ch3234-p007">The Kinsfolk had gone to all that trouble and still hadn't managed to kill Fang Heng?</p>
+<p data-reading-anchor id="ch3234-p008">Why did that seem almost funny?</p>
+<p data-reading-anchor id="ch3234-p009">Even so, the feud wouldn't end simply because Fang Heng had survived.</p>
+<p data-reading-anchor id="ch3234-p010">He had merely been the fuse.</p>
+<p data-reading-anchor id="ch3234-p011">Deeper tensions between the Kinsfolk and Noel Clan had existed for years, and the Noel leadership had accumulated plenty of resentment.</p>
+<p data-reading-anchor id="ch3234-p012">With the God Clan's favor behind them, the Kinsfolk had steadily encroached on Noel interests. Their recent attempts to poach the Noel Clan's warriors were only one example.</p>
+<p data-reading-anchor id="ch3234-p013">To the Noel Clan, the entire incident involving Fang Heng looked like yet another test.</p>
+<p data-reading-anchor id="ch3234-p014">If they backed down again, the Kinsfolk would only demand more next time.</p>
+<p data-reading-anchor id="ch3234-p015">The Noel Clan hadn't survived this long by being foolish. Once they learned of Fang Heng's ability to control insects and black mist, they quickly connected him with the attacks on Kinsfolk leaders and the incidents in Frozen Soul Land.</p>
+<p data-reading-anchor id="ch3234-p016">By now they were almost certain that Fang Heng was the Vampire leader, or at least one of its highest-ranking figures, with the ability to control the Ouroboros Seed and the Black Mist Game.</p>
+<p data-reading-anchor id="ch3234-p017">That connection forced the Noel Clan to proceed cautiously.</p>
+<p data-reading-anchor id="ch3234-p018">Black mist spread through the universe like a virus, taking root in tiny corners. The Ouroboros Seed was even more dangerous: it had once come close to annihilating the entire Seven Realms Martial Capital.</p>
+<p data-reading-anchor id="ch3234-p019">The Noel leadership was divided over what to do about Fang Heng.</p>
+<p data-reading-anchor id="ch3234-p020">Their greatest concern wasn't the Kinsfolk, but the God Clan's attitude toward the Black Mist Game.</p>
+<p data-reading-anchor id="ch3234-p021">If the Noel Clan were implicated...</p>
+<p data-reading-anchor id="ch3234-p022">The entire race might face extermination!</p>
+<p data-reading-anchor id="ch3234-p023">Keeping out of trouble was clearly the safest choice.</p>
+<p data-reading-anchor id="ch3234-p024">After debating for most of the night, the leaders finally reached a consensus.</p>
+<p data-reading-anchor id="ch3234-p025">“I'll go and meet him.”</p>
+<p data-reading-anchor id="ch3234-p026">One Noel elder stood, interest gleaming in his eyes. “I've never heard of anyone breaking through Transcendent and Demigod levels in such a short time and already approaching the threshold of god level.”</p>
+<p class="scene" data-reading-anchor id="ch3234-p027">...</p>
+<p data-reading-anchor id="ch3234-p028">Early the next morning, Anxi arrived at the villa with Ambrose, the Grand Elder of the Noel Clan's Elder Council.</p>
+<p data-reading-anchor id="ch3234-p029">She bowed and introduced them. “This is Elder Ambrose, and this is Mr. Fang Heng.”</p>
+<p data-reading-anchor id="ch3234-p030">“Elder.”</p>
+<p data-reading-anchor id="ch3234-p031">Fang Heng cupped his hands respectfully to the short old man standing outside and invited them in.</p>
+<p data-reading-anchor id="ch3234-p032">“An impressive young man. I've heard quite a bit about you from the captain and Anxi.”</p>
+<p data-reading-anchor id="ch3234-p033">The Noel Clan was a long-lived race. Elder Ambrose was short, with a hunched back and a beard that had long since turned gray-white.</p>
+<p data-reading-anchor id="ch3234-p034">Following Fang Heng into the villa, he sat on the sofa opposite him. “Fang Heng, thank you for saving our ships. Without your help, the entire fleet might have been swallowed by the insect sea. That would have been a tremendous loss for the Noel Clan.”</p>
+<p data-reading-anchor id="ch3234-p035">Fang Heng felt a little embarrassed and returned the courtesy. “You're too kind, Elder. The spatial turbulence that struck your ships was probably caused by the Kinsfolk in secret. When you get down to it, your fleet was dragged into danger because of me...”</p>
+<p data-reading-anchor id="ch3234-p036">“I wouldn't call it that. We recruited you as a warrior, so your safety was our responsibility.”</p>
+<p data-reading-anchor id="ch3234-p037">Ambrose nodded with a smile while quietly studying Fang Heng, a hint of seriousness entering his eyes.</p>
+<p data-reading-anchor id="ch3234-p038">He couldn't discern Fang Heng's academic level?</p>
+<p data-reading-anchor id="ch3234-p039">Did the young man possess some ability that concealed his aura?</p>
+<p data-reading-anchor id="ch3234-p040">Or had his studies already approached the threshold of god level?</p>
+<p data-reading-anchor id="ch3234-p041">Noticing Ambrose's scrutiny, Fang Heng glanced questioningly at Anxi.</p>
+<p data-reading-anchor id="ch3234-p042">Half an hour earlier, she'd said she was bringing someone who had mastered a god-level academic discipline.</p>
+<p data-reading-anchor id="ch3234-p043">Was this him?</p>
+<p data-reading-anchor id="ch3234-p044">Standing respectfully behind the elder, Anxi gave Fang Heng a small nod.</p>
+<p data-reading-anchor id="ch3234-p045">“Elder.”</p>
+<p data-reading-anchor id="ch3234-p046">Fang Heng went straight to the point. “I've reached a bottleneck in my academic studies. I'd like to know how to advance to god level. I'm willing to offer something in return...”</p>
+<p data-reading-anchor id="ch3234-p047">Ambrose had already guessed what he wanted. He raised a hand, stopping Fang Heng.</p>
+<p data-reading-anchor id="ch3234-p048">“The Noel leadership discussed this before I came. Would you hear our position first?”</p>
+<p data-reading-anchor id="ch3234-p049">“Of course, Elder.”</p>
+<p data-reading-anchor id="ch3234-p050">“We know you're connected with several recent incidents involving the black mist and Vampires. For now, only the Noel Clan's leaders know you're alive, but I believe that news will soon spread.”</p>
+<p data-reading-anchor id="ch3234-p051">“The Kinsfolk won't stop hunting you anytime soon. They're currently facing internal difficulties, and the Seven Realms Martial Capital is under attack by the insect calamity. That may keep them occupied for a while, but once they have breathing room, they won't let you go.”</p>
+<p data-reading-anchor id="ch3234-p052">Grand Elder Ambrose deliberately avoided mentioning the God Clan. After a pause, he continued, “Your presence will intensify the conflict between us and the Kinsfolk, which is not what the Noel Clan wants. This isn't the time for our races to fight to the death.”</p>
+<p data-reading-anchor id="ch3234-p053">“Given your identity, it would no longer be appropriate for you to remain a warrior in our employ.”</p>
+<p data-reading-anchor id="ch3234-p054">Fang Heng nodded as he listened.</p>
+<p data-reading-anchor id="ch3234-p055">That was much as he'd expected.</p>
+<p data-reading-anchor id="ch3234-p056">The Noel Clan had already done a great deal by risking such a serious dispute with the Kinsfolk over a warrior they'd recruited.</p>
+<p data-reading-anchor id="ch3234-p057">Still, he was a little disappointed.</p>
+<p data-reading-anchor id="ch3234-p058">Oh well. With the Eye of God, breaking through shouldn't be too hard. He could look for help elsewhere.</p>
+<p data-reading-anchor id="ch3234-p059">Perhaps he could ask the Clan of Evil?</p>
+<p data-reading-anchor id="ch3234-p060">“However...”</p>
+<p data-reading-anchor id="ch3234-p061">Ambrose changed direction, his gaze sharpening. “Fang Heng, I believe we could establish a different kind of cooperation.”</p>
+<p data-reading-anchor id="ch3234-p062">“Hm?”</p>
+<p data-reading-anchor id="ch3234-p063">Fang Heng looked up. “What kind?”</p>
+<p data-reading-anchor id="ch3234-p064">“The Noel Clan is now in a full cold war with the Kinsfolk. We can't openly attack them, but the Vampires have no such restrictions.”</p>
+<p data-reading-anchor id="ch3234-p065">“We'd like to join forces with the Vampires to strike at the Kinsfolk.”</p>
+</article>
+<p class="end" data-reading-anchor id="ch3234-end">— End of Chapter 3234 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3235: 导火索. English Chapter 3234: The Spark. Narrative paragraphs: 65/65 (source/English).</li><li>安布鲁斯 is newly established as Grand Elder Ambrose, a Noel Clan elder; keep his title consistent through later chapters.</li><li>导火索 means the fuse or spark that ignites a larger preexisting conflict; the source expressly states the Fang Heng incident is not the underlying cause of the Noel–Kinsfolk dispute.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3233_Training.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3235_The_Hub.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

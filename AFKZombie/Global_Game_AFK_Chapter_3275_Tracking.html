@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3275 — Tracking | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3275" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3274_Seeking.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3275_Tracking.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3275_Tracking.html">3275 · Tracking</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3276_The_Great_Lord_of_Shadows.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3275">
+<div class="chapter-num">Chapter 3275</div><h2 class="chapter-title">Tracking</h2>
+<p class="source-identity">From Chinese Chapter 3276 · 追踪</p>
+<article class="prose"><p data-reading-anchor="" id="ch3275-p001">“There's more. We've heard rumors that the Kinsfolk may also have captured the Ouroboros Seed's Insect King. They appear to be conducting some kind of research on the Ouroboros Seed.”</p><p data-reading-anchor="" id="ch3275-p002">Wu Yi bowed slightly, lowering herself into as humble a posture as possible to demonstrate her sincerity.</p><p data-reading-anchor="" id="ch3275-p003">“We hope you'll intervene, Mr. Fang Heng. Neither the divine remains nor the Ouroboros Seed should remain in the Kinsfolk's hands.”</p><p data-reading-anchor="" id="ch3275-p004">The elders behind her bowed as well, their expressions solemn.</p><p data-reading-anchor="" id="ch3275-p005">Fang Heng frowned.</p><p data-reading-anchor="" id="ch3275-p006">So his earlier suspicion had probably been right. The Insect King wasn't dead.</p><p data-reading-anchor="" id="ch3275-p007">Or had the Kinsfolk simply been incredibly lucky, finding a half-dead Insect King while searching for the God Clan remains?</p><p data-reading-anchor="" id="ch3275-p008">Fang Heng weighed the possibilities.</p><p data-reading-anchor="" id="ch3275-p009">There wasn't much usable material left in the divine remains, so they held relatively little value for him.</p><p data-reading-anchor="" id="ch3275-p010">But he absolutely had to obtain the cocoon left behind by the Insect King!</p><p data-reading-anchor="" id="ch3275-p011">He looked up. “And what does the Clan of Evil want in return?”</p><p data-reading-anchor="" id="ch3275-p012">“We've already obtained information related to the Heliom research. If possible, we'd like to go further, acquire the divine body, and work with you to study the remains and continue the Heliom project.”</p><p data-reading-anchor="" id="ch3275-p013">Wu Yi answered without hesitation. “We'll provide whatever support you need, as long as you're willing to help.”</p><p data-reading-anchor="" id="ch3275-p014">A faint smile appeared on Fang Heng's lips.</p><p data-reading-anchor="" id="ch3275-p015">“Agreed.”</p><p data-reading-anchor="" id="ch3275-p016">Wu Yi exchanged looks with her companions. “We're tracing the Kinsfolk's movements, trying to narrow down the area from their travel records. We expect to learn something soon and will contact you immediately when we do.”</p><p data-reading-anchor="" id="ch3275-p017">“There's no need to go to all that trouble.”</p><p data-reading-anchor="" id="ch3275-p018">Fang Heng extended his senses and slowly lifted his head. His gaze seemed to pierce layer upon layer of obstacles, reaching toward a distant point among the stars.</p><p data-reading-anchor="" id="ch3275-p019">Blood Mark!</p><p data-reading-anchor="" id="ch3275-p020">“I know where it is.”</p><p data-reading-anchor="" id="ch3275-p021">Wu Yi and the other Clan of Evil members were visibly shaken.</p><p data-reading-anchor="" id="ch3275-p022">Something even the God Clan couldn't do—Fang Heng could accomplish it?</p><p class="scene" data-reading-anchor="" id="ch3275-p023">...</p><p data-reading-anchor="" id="ch3275-p024">An interstellar spacecraft.</p><p data-reading-anchor="" id="ch3275-p025">After fifteen hours of successive spatial jumps, the ship entered orbit around a planet in stealth mode.</p><p data-reading-anchor="" id="ch3275-p026">“We're very far from the Kinsfolk's main headquarters regions,” the captain said, “and well beyond the star territory they control.”</p><p data-reading-anchor="" id="ch3275-p027">From the bridge, the Clan of Evil captain looked through the glass at the brown planet. “It's strange that the divine remains would be here rather than at one of their headquarters.”</p><p data-reading-anchor="" id="ch3275-p028">A crew member who had retrieved the planet's records reported, “Planet CU-29 lies in Mechanic Clan territory. The Mechanic Clan exercises very little control over regions without valuable resources. They largely leave such worlds alone. This impoverished belt, including CU-29, has effectively become a three-way no-man's-land that no authority bothers to govern.”</p><p data-reading-anchor="" id="ch3275-p029">The captain turned toward Fang Heng. “Are you certain your senses haven't led us astray?”</p><p data-reading-anchor="" id="ch3275-p030">Fang Heng shook his head calmly.</p><p data-reading-anchor="" id="ch3275-p031">“There's no mistake.”</p><p data-reading-anchor="" id="ch3275-p032">The Blood Mark's signal was unmistakable.</p><p data-reading-anchor="" id="ch3275-p033">Besides, he could faintly sense the aura of the Ouroboros Seed coming from the planet.</p><p data-reading-anchor="" id="ch3275-p034">Wu Yi nodded thoughtfully. “The God Clan would never tolerate one of its members' remains being abandoned, much less desecrated by outsiders. Perhaps the Kinsfolk are hiding them here to avoid detection. Even if the God Clan discovers the remains, the Kinsfolk may be able to deny any involvement.”</p><p data-reading-anchor="" id="ch3275-p035">“Mm. That's quite possible.”</p><p data-reading-anchor="" id="ch3275-p036">The captain nodded. “We've conducted a preliminary surface scan and found only signs of low-level life. Our ship is now in stealth mode. We'll remain hidden in high orbit, ready to evacuate you. If we detect anything unusual, we'll send a warning signal.”</p><p data-reading-anchor="" id="ch3275-p037">At the rear of the vessel, several Clan of Evil members had already gathered around the teleportation array.</p><p data-reading-anchor="" id="ch3275-p038">“Teleportation is ready. We can depart whenever you wish.”</p><p data-reading-anchor="" id="ch3275-p039">Wu Yi turned to Fang Heng. “Shall we go down and have a look?”</p><p data-reading-anchor="" id="ch3275-p040">“I'll go alone first.” Fang Heng approached the array and stood at its center. “You should stay here. The Clan of Evil can't afford to appear openly in this matter yet.”</p><p data-reading-anchor="" id="ch3275-p041">Light flashed, and Fang Heng vanished from the array.</p><p class="scene" data-reading-anchor="" id="ch3275-p042">...</p><p data-reading-anchor="" id="ch3275-p043">A landscape covered with towering fungal canopies.</p><p data-reading-anchor="" id="ch3275-p044">A dark magic array flickered into existence.</p><p data-reading-anchor="" id="ch3275-p045">Fang Heng gradually materialized within it and swept his gaze around.</p><p data-reading-anchor="" id="ch3275-p046">Enormous fungal stalks rose from the ground, their spreading caps blocking the sky like a forest canopy.</p><p data-reading-anchor="" id="ch3275-p047">Smaller fungi carpeted the ground in dense layers, producing dry cracking sounds whenever he stepped on them.</p><p data-reading-anchor="" id="ch3275-p048">He'd already noticed from the ship that most of the planet's surface was covered in thick fungal growth.</p><p data-reading-anchor="" id="ch3275-p049">Fang Heng extended his perception.</p><p data-reading-anchor="" id="ch3275-p050">How strange.</p><p data-reading-anchor="" id="ch3275-p051">Despite his Super-Divine blood perception, he couldn't sense any enemies nearby.</p><p data-reading-anchor="" id="ch3275-p052">Fortunately, the Blood Mark was still clear.</p><p data-reading-anchor="" id="ch3275-p053">In that case...</p><p data-reading-anchor="" id="ch3275-p054">He'd locate the God Clan remains first!</p><p data-reading-anchor="" id="ch3275-p055">Whoosh!</p><p data-reading-anchor="" id="ch3275-p056">Pushing lightly off the ground, Fang Heng became a dark streak and raced into the forest of giant mushrooms.</p><p data-reading-anchor="" id="ch3275-p057">Crack, crackle...</p><p data-reading-anchor="" id="ch3275-p058">Fungi burst and crumbled under his feet.</p><p data-reading-anchor="" id="ch3275-p059">After a while, he stopped before a stretch of ground that looked no different from the rest of the mushroom forest.</p><p data-reading-anchor="" id="ch3275-p060">“Somewhere around here.”</p><p data-reading-anchor="" id="ch3275-p061">He surveyed the surroundings again, formed a seal with both hands, and barked, “Explode!”</p><p data-reading-anchor="" id="ch3275-p062">BOOM! BOOM, BOOM!</p><p data-reading-anchor="" id="ch3275-p063">A series of muffled explosions shook the ground ahead, sending the fungus-covered surface heaving.</p><p data-reading-anchor="" id="ch3275-p064">BOOM!</p><p data-reading-anchor="" id="ch3275-p065">A moment later, the entire upper layer collapsed with a tremendous crash, revealing a pitch-black opening beneath.</p><p data-reading-anchor="" id="ch3275-p066">Fang Heng stepped closer and peered down, frowning.</p><p data-reading-anchor="" id="ch3275-p067">The shaft appeared bottomless. Fine, writhing strands of mycelium covered its walls, and a faint fragrance drifted from within.</p><p data-reading-anchor="" id="ch3275-p068">“So it's deep underground...”</p><p data-reading-anchor="" id="ch3275-p069">What were the Kinsfolk up to now?</p><p data-reading-anchor="" id="ch3275-p070">With his present strength, he feared few opponents other than a God Clan member in direct combat.</p><p data-reading-anchor="" id="ch3275-p071">No point wasting time!</p><p data-reading-anchor="" id="ch3275-p072">Fang Heng jumped straight into the shaft.</p><p data-reading-anchor="" id="ch3275-p073">Whoosh!</p><p data-reading-anchor="" id="ch3275-p074">He kept himself balanced as he plunged through the darkness.</p><p data-reading-anchor="" id="ch3275-p075">Several minutes later, he landed at the bottom.</p><p data-reading-anchor="" id="ch3275-p076">It was an enormous underground cavern.</p><p data-reading-anchor="" id="ch3275-p077">Glowing fungi covered its walls, providing enough light to see the surroundings.</p><p data-reading-anchor="" id="ch3275-p078">Fang Heng looked around.</p><p data-reading-anchor="" id="ch3275-p079">Hiss, hisssss...</p><p data-reading-anchor="" id="ch3275-p080">The fungi began making strange sounds.</p><p data-reading-anchor="" id="ch3275-p081">Bzzzz...</p><p data-reading-anchor="" id="ch3275-p082">A low, vibrating hum rose from every direction. Fungal masses detached themselves from the cavern walls, gathered rapidly on the ground, and formed crawling creatures resembling enormous worms.</p><p data-reading-anchor="" id="ch3275-p083">The best comparison was a writhing heap of oversized brown maggots.</p></article>
+<p class="end" data-reading-anchor="" id="ch3275-end">— End of Chapter 3275 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3276: 追踪. English Chapter 3275: Tracking. Narrative paragraphs: 83/83 (source/English).</li><li>The source describes Planet CU-29 in Mechanic Clan territory (机械一族), far outside Kinsfolk-controlled space; three-way no-man's-land imagery is retained for 三不管地带.</li><li>The fifteen-hour journey and the fungal planet's concealed underground cavern are translated without new facts.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3274_Seeking.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3276_The_Great_Lord_of_Shadows.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3257 — Fusion | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3257">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3256_Death_Crystal.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3257_Fusion.html"><option value="Global_Game_AFK_Chapter_3257_Fusion.html" selected>3257 · Fusion</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3258_Acceleration.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3257" data-reading-anchor>
+<div class="chapter-num">Chapter 3257</div><h2 class="chapter-title">Fusion</h2>
+<p class="source-identity">From Chinese Chapter 3258 · 融合</p>
+<article class="prose">
+<p data-reading-anchor id="ch3257-p001">Fang Heng watched the fighting outside and nodded inwardly.</p>
+<p data-reading-anchor id="ch3257-p002">Excellent.</p>
+<p data-reading-anchor id="ch3257-p003">The possessed skeletons weren't intelligent, and the zombie clones themselves emitted Black Mist, drawing the skeletons' aggression.</p>
+<p data-reading-anchor id="ch3257-p004">At this rate, raising the mist concentration to thirty percent and completing the eighth quest stage should be straightforward.</p>
+<p data-reading-anchor id="ch3257-p005">He glanced at his game notifications again.</p>
+<p data-reading-anchor id="ch3257-p006">As the number of zombie clones increased, the Black Mist's spread accelerated slightly.</p>
+<p data-reading-anchor id="ch3257-p007">Might as well speed things up!</p>
+<p data-reading-anchor id="ch3257-p008">Fang Heng opened his character panel and purchased more Black Mist Pillars.</p>
+<p data-reading-anchor id="ch3257-p009">“Hiss... hiss...”</p>
+<p data-reading-anchor id="ch3257-p010">Two more high-grade pillars rose slowly from magic arrays beneath his feet.</p>
+<p data-reading-anchor id="ch3257-p011">Dense Black Mist poured out of them.</p>
+<p data-reading-anchor id="ch3257-p012">As the mist spread faster, still more possessed skeletons converged on the area.</p>
+<p data-reading-anchor id="ch3257-p013">They could hold for now!</p>
+<p data-reading-anchor id="ch3257-p014">...</p>
+<p data-reading-anchor id="ch3257-p015">An hour passed quickly.</p>
+<p data-reading-anchor id="ch3257-p016">By now, the zombie clones had formed a dense mass around the alchemical array, using their bodies to block the attacks of the possessed skeletons outside.</p>
+<p data-reading-anchor id="ch3257-p017">Beyond the array, an enormous crowd of undead skeletons had gathered.</p>
+<p data-reading-anchor id="ch3257-p018">Fang Heng stood calmly, doing little besides maintaining the array and observing the battlefield.</p>
+<p data-reading-anchor id="ch3257-p019">The Netherworld's strange environment seemed to grant the possessed skeletons endless resurrection. To him, it was like fighting inside an extremely concentrated domain.</p>
+<p data-reading-anchor id="ch3257-p020">As long as the domain remained intact, the skeletons would keep reviving.</p>
+<p data-reading-anchor id="ch3257-p021">For convenience, he would call it the Netherworld Domain.</p>
+<p data-reading-anchor id="ch3257-p022">It wasn't impossible to destroy their resurrection ability completely.</p>
+<p data-reading-anchor id="ch3257-p023">He would simply have to break the domain itself.</p>
+<p data-reading-anchor id="ch3257-p024">For example, by expanding a Sacred Domain.</p>
+<p data-reading-anchor id="ch3257-p025">Unfortunately, he didn't know how to do that yet.</p>
+<p data-reading-anchor id="ch3257-p026">And here in the Netherworld, under the pressure of the entire environment, opening an opposing Sacred Domain would be even more difficult.</p>
+<p data-reading-anchor id="ch3257-p027">Since he couldn't destroy it, he'd have to rely on the zombies to hold the line.</p>
+<p data-reading-anchor id="ch3257-p028">Things were still manageable, but every creature he'd met since arriving had been a possessed skeleton. Those were probably nothing more than ordinary bottom-tier inhabitants of the Netherworld.</p>
+<p data-reading-anchor id="ch3257-p029">Judging by the way games usually worked, higher-level creatures would soon appear.</p>
+<p data-reading-anchor id="ch3257-p030">Perhaps even elites.</p>
+<p data-reading-anchor id="ch3257-p031">As he considered this, another notification appeared.</p>
+<p data-reading-anchor id="ch3257-p032">[Hint: Quest completed—Black Mist Expansion (Death Realm), Stage Eight.]</p>
+<p data-reading-anchor id="ch3257-p033">[Hint: Rewards: Death Crystal ×1; Main God Points ×200,000.]</p>
+<p data-reading-anchor id="ch3257-p034">There it was!</p>
+<p data-reading-anchor id="ch3257-p035">The Netherworld quests weren't easy, but the rewards were incredibly generous. In little more than an hour, he'd earned two Death Crystals—two entire character levels!</p>
+<p data-reading-anchor id="ch3257-p036">Before he could use the latest crystal, the next quest stage triggered.</p>
+<p data-reading-anchor id="ch3257-p037">[Hint: Tutorial quest triggered—Black Mist Expansion (Death Realm), Stage Nine.]</p>
+<p data-reading-anchor id="ch3257-p038">Description: You have established Black Mist Pillars in the Netherworld and reached the minimum mist concentration required to form a fusion passage to the Death Realm. The fusion passage is now forming. Help complete its opening.</p>
+<p data-reading-anchor id="ch3257-p039">Objective: Protect the Death Realm fusion passage and keep the local Black Mist concentration above 20% until it is complete. Higher concentrations accelerate the process.</p>
+<p data-reading-anchor id="ch3257-p040">Reward: Death Crystal ×1; Main God Points ×200,000.</p>
+<p data-reading-anchor id="ch3257-p041">Additional note: Leaving the Netherworld will cause this quest line to fail.</p>
+<p data-reading-anchor id="ch3257-p042">Hmm?!</p>
+<p data-reading-anchor id="ch3257-p043">Fang Heng frowned.</p>
+<p data-reading-anchor id="ch3257-p044">A Death Realm fusion passage? What was that supposed to mean?</p>
+<p data-reading-anchor id="ch3257-p045">The notification faded from his vision.</p>
+<p data-reading-anchor id="ch3257-p046">Then a dark spatial magic array appeared at the center of the four Black Mist Pillars.</p>
+<p data-reading-anchor id="ch3257-p047">The surrounding mist seemed drawn toward it, rapidly concentrating at its center.</p>
+<p data-reading-anchor id="ch3257-p048">“Hiss! Hiss, hiss!!”</p>
+<p data-reading-anchor id="ch3257-p049">The array spun quickly, releasing dense Black Mist as it operated.</p>
+<p data-reading-anchor id="ch3257-p050">Fang Heng stepped back, watching a dark core form at its heart.</p>
+<p data-reading-anchor id="ch3257-p051">A core made entirely of condensed Black Mist!</p>
+<p data-reading-anchor id="ch3257-p052">Surprise flashed across his face.</p>
+<p data-reading-anchor id="ch3257-p053">Was this...?</p>
+<p data-reading-anchor id="ch3257-p054">What exactly was it?</p>
+<p data-reading-anchor id="ch3257-p055">The Death Realm fusion passage mentioned in the quest?</p>
+<p data-reading-anchor id="ch3257-p056">Fang Heng stood guard beside the core, watching intently.</p>
+<p data-reading-anchor id="ch3257-p057">After ten minutes, the core had gradually taken the form of a prismatic pillar more than half a person's height, floating in midair.</p>
+<p data-reading-anchor id="ch3257-p058">“Hiss... hiss, hiss...”</p>
+<p data-reading-anchor id="ch3257-p059">Space trembled unnaturally around it. The boundary of a strange world began twisting and fading into existence, then spreading outward as though two separate realities were being fused together.</p>
+<p data-reading-anchor id="ch3257-p060">That was...</p>
+<p data-reading-anchor id="ch3257-p061">Fang Heng stared at the forming passage.</p>
+<p data-reading-anchor id="ch3257-p062">The Death Realm!</p>
+<p data-reading-anchor id="ch3257-p063">He could clearly sense the familiar aura of the Death Realm within it!</p>
+<p data-reading-anchor id="ch3257-p064">The Death Realm itself was emerging from the core!</p>
+<p data-reading-anchor id="ch3257-p065">It began as a tiny point, then slowly expanded outward.</p>
+<p data-reading-anchor id="ch3257-p066">Astonished, Fang Heng hurriedly checked his quest notifications again.</p>
+<p data-reading-anchor id="ch3257-p067">Could it be...?</p>
+<p data-reading-anchor id="ch3257-p068">This so-called fusion...</p>
+<p data-reading-anchor id="ch3257-p069">Did it mean the world he controlled was merging with the Death Realm?</p>
+<p data-reading-anchor id="ch3257-p070">What was going on?</p>
+<p data-reading-anchor id="ch3257-p071">The more he thought, the stranger it seemed.</p>
+<p data-reading-anchor id="ch3257-p072">Come to think of it, there was something else peculiar.</p>
+<p data-reading-anchor id="ch3257-p073">Since entering the wider universe, Fang Heng had killed many enemies using Necromancy. Their souls hadn't drifted toward the Death Realm after death, nor had any special force protected them. Instead, they'd shattered or dissipated in an inexplicable manner.</p>
+<p data-reading-anchor id="ch3257-p074">As he pondered, the dark prismatic pillar dissolved completely, leaving a Death Realm fusion passage about the size of a fist.</p>
+<p data-reading-anchor id="ch3257-p075">The Death Realm passage was merging with the Netherworld!</p>
+<p data-reading-anchor id="ch3257-p076">The boundary between them was growing indistinct.</p>
+<p data-reading-anchor id="ch3257-p077">[Hint: Quest completed—Black Mist Expansion (Death Realm), Stage Nine.]</p>
+<p data-reading-anchor id="ch3257-p078">[Hint: Rewards: Death Crystal ×1; Main God Points ×200,000.]</p>
+<p data-reading-anchor id="ch3257-p079">[Hint: Tutorial quest triggered—Black Mist Expansion (Death Realm), Stage Ten.]</p>
+<p data-reading-anchor id="ch3257-p080">Description: The Death Realm fusion passage has been formed. Assist its expansion until it enters the next stage. Provided surrounding Black Mist concentration is sufficient, the passage will expand automatically.</p>
+<p data-reading-anchor id="ch3257-p081">Objective: Continue expanding the Death Realm fusion passage.</p>
+<p data-reading-anchor id="ch3257-p082">Current completion: 0.1%.</p>
+<p data-reading-anchor id="ch3257-p083">Reward: Death Crystal ×1; Main God Points ×200,000.</p>
+<p data-reading-anchor id="ch3257-p084">Additional note: Leaving the Netherworld will cause this quest line to fail.</p>
+<p data-reading-anchor id="ch3257-p085">Fang Heng narrowed his eyes, read the notifications repeatedly, and murmured to himself.</p>
+<p data-reading-anchor id="ch3257-p086">“Merge with the Death Realm... spread the Death Realm...”</p>
+<p data-reading-anchor id="ch3257-p087">Did the game mean that literally?</p>
+<p data-reading-anchor id="ch3257-p088">It couldn't be quite as simple as it sounded.</p>
+<p data-reading-anchor id="ch3257-p089">The boundary between the Death Realm and Netherworld was slowly dissolving. The two worlds seemed on the verge of becoming one.</p>
+<p data-reading-anchor id="ch3257-p090">It was reminiscent of how Hell had once encroached upon the real world!</p>
+<p data-reading-anchor id="ch3257-p091">The difference was that thick Black Mist now surrounded the point where the two spaces met.</p>
+<p data-reading-anchor id="ch3257-p092">Fang Heng watched the fusion, feeling as though he'd almost grasped an important clue, yet couldn't quite put it into words.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3257-end">— End of Chapter 3257 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3258: 融合. English Chapter 3257: Fusion. Narrative paragraphs: 92/92 (source/English).</li><li>The source introduces a Death Realm fusion passage inside the Netherworld, without establishing that the realms have fully connected.</li><li>Stage Eight requires 30% Black Mist; Stage Nine requires at least 20% while the passage forms.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3256_Death_Crystal.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3258_Acceleration.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

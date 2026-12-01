@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3273 — Structure | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3273" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3272_Training.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3273_Structure.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3273_Structure.html">3273 · Structure</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3274_Seeking.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3273">
+<div class="chapter-num">Chapter 3273</div><h2 class="chapter-title">Structure</h2>
+<p class="source-identity">From Chinese Chapter 3274 · 建筑</p>
+<article class="prose"><p data-reading-anchor="" id="ch3273-p001">Was this single inscribed monument really all the enormous temple contained?</p><p data-reading-anchor="" id="ch3273-p002">The mentors looked puzzled.</p><p data-reading-anchor="" id="ch3273-p003">On closer inspection, they saw that the entire monument was wrapped in layer upon layer of fine iron chains.</p><p data-reading-anchor="" id="ch3273-p004">“Is that a seal?” one mentor asked.</p><p data-reading-anchor="" id="ch3273-p005">“Mm.”</p><p data-reading-anchor="" id="ch3273-p006">Fang Heng nodded as he examined the tightly wound chains. A dark-gold magic array began revolving rapidly in his right pupil.</p><p data-reading-anchor="" id="ch3273-p007">Huh?</p><p data-reading-anchor="" id="ch3273-p008">Sacred energy!</p><p data-reading-anchor="" id="ch3273-p009">The chains sealing the monument concealed sacred power too!</p><p data-reading-anchor="" id="ch3273-p010">The holy glow in his eye faded. “These chains carry the same sacred power as the seals in the sky. They share a common source.”</p><p data-reading-anchor="" id="ch3273-p011">The mentors exchanged glances and fell silent again.</p><p data-reading-anchor="" id="ch3273-p012">One stepped forward for a closer look, but Georgi put a hand on his shoulder. “Back away!”</p><p data-reading-anchor="" id="ch3273-p013">Hiss, hisssss...</p><p data-reading-anchor="" id="ch3273-p014">Hmm?!</p><p data-reading-anchor="" id="ch3273-p015">Everyone turned toward the monument. It was suddenly changing. Streams of death energy seeped through the chains and condensed rapidly in front of it.</p><p data-reading-anchor="" id="ch3273-p016">At the same time, more than a dozen pitch-black vortices appeared on the ground around it, and dark spiritual figures rose from within.</p><p data-reading-anchor="" id="ch3273-p017">Fang Heng stared at the forming shapes, his pupils contracting.</p><p data-reading-anchor="" id="ch3273-p018">Could those be...?</p><p data-reading-anchor="" id="ch3273-p019">Death Gods?!</p><p data-reading-anchor="" id="ch3273-p020">Whoosh! Whoosh, whoosh!</p><p data-reading-anchor="" id="ch3273-p021">Twelve Death Gods completed their transformations, swung their scythes, and lunged at Fang Heng's group together.</p><p data-reading-anchor="" id="ch3273-p022">“Fall back!”</p><p data-reading-anchor="" id="ch3273-p023">“Ghost Possession!”</p><p data-reading-anchor="" id="ch3273-p024">“Wall of Shadow!”</p><p data-reading-anchor="" id="ch3273-p025">“Shadow Corrosion!”</p><p data-reading-anchor="" id="ch3273-p026">As the mentors retreated, they unleashed an array of control spells and Necromancy attacks. Georgi and another mentor even activated their newly developed domains.</p><p data-reading-anchor="" id="ch3273-p027">Yet the Death Gods were immune to most Necromancy spells. Dark scythe arcs swept through the air, smashing the Wall of Shadow to pieces.</p><p data-reading-anchor="" id="ch3273-p028">The Death Domain spread rapidly beneath Fang Heng. He formed a blood-red scythe between his hands and swept it forward, releasing a huge crescent of cutting energy.</p><p data-reading-anchor="" id="ch3273-p029">BANG!</p><p data-reading-anchor="" id="ch3273-p030">Dense necromantic energy detonated inside the hall, hurling the Death Gods backward.</p><p data-reading-anchor="" id="ch3273-p031">Before the blast had even dispersed, the Death Knights assembled behind Fang Heng surged forward, runic greatswords raised against the Death Gods!</p><p data-reading-anchor="" id="ch3273-p032">Georgi and the other mentors withdrew behind Fang Heng, leaving the cavalry to hold the enemy at bay.</p><p data-reading-anchor="" id="ch3273-p033">Fang Heng retreated only a short distance. Standing behind his knights, he kept his attention fixed on the black monument.</p><p data-reading-anchor="" id="ch3273-p034">Whoosh, whoosh...</p><p data-reading-anchor="" id="ch3273-p035">The sacred sealing chains shook violently. Death energy continued pouring from the monument as a black vortex opened upon its surface.</p><p data-reading-anchor="" id="ch3273-p036">An elite Death God, twice the size of the others, began taking shape inside it.</p><p data-reading-anchor="" id="ch3273-p037">Unlike the ordinary Death Gods, this elite was twice as tall. Fine dark markings covered the scythe in its hand, and eight dark Death Orbs spun rapidly around its neck.</p><p data-reading-anchor="" id="ch3273-p038">Whoosh!</p><p data-reading-anchor="" id="ch3273-p039">The instant it finished materializing, the elite charged straight at Fang Heng, passing between the battling knights and lesser Death Gods and reaching him in the blink of an eye.</p><p data-reading-anchor="" id="ch3273-p040">Death God's Scythe!</p><p data-reading-anchor="" id="ch3273-p041">BOOM!</p><p data-reading-anchor="" id="ch3273-p042">Necromantic energy exploded again!</p><p data-reading-anchor="" id="ch3273-p043">The wave of force whipped the mentors' robes as it swept toward them.</p><p data-reading-anchor="" id="ch3273-p044">Their expressions turned solemn.</p><p data-reading-anchor="" id="ch3273-p045">This was the first time they'd seen Fang Heng wield a domain in battle.</p><p data-reading-anchor="" id="ch3273-p046">The reality was far different from what they'd imagined.</p><p data-reading-anchor="" id="ch3273-p047">It was an extraordinary lesson: they were witnessing Fang Heng's domain power firsthand.</p><p data-reading-anchor="" id="ch3273-p048">With a single hand gripping his dark-red scythe, he easily blocked the elite Death God's full-strength blow!</p><p data-reading-anchor="" id="ch3273-p049">Both sides used the same academic discipline.</p><p data-reading-anchor="" id="ch3273-p050">Yet the difference in power was obvious—especially since Fang Heng had also fused blood powers into his Necromancy.</p><p data-reading-anchor="" id="ch3273-p051">BOOM!</p><p data-reading-anchor="" id="ch3273-p052">Energy erupted from the scythes, blasting the Death God backward again.</p><p data-reading-anchor="" id="ch3273-p053">Fang Heng raised his right hand. His domain faded as he instantly switched to his sacred form, and an alchemy array appeared in his right pupil.</p><p data-reading-anchor="" id="ch3273-p054">The airborne Death God abruptly lost control of its body and floated helplessly upward.</p><p data-reading-anchor="" id="ch3273-p055">“Divine Punishment!”</p><p data-reading-anchor="" id="ch3273-p056">BOOM!</p><p data-reading-anchor="" id="ch3273-p057">Purple-red lightning crashed down on the Death God, sending dense Black Mist boiling around it.</p><p data-reading-anchor="" id="ch3273-p058">Again!</p><p data-reading-anchor="" id="ch3273-p059">Divine Punishment! Again!</p><p data-reading-anchor="" id="ch3273-p060">BOOM! BOOM!</p><p data-reading-anchor="" id="ch3273-p061">Three more consecutive bolts of Divine Punishment struck the target.</p><p data-reading-anchor="" id="ch3273-p062">Previously, Fang Heng had been suffering mental backlash and couldn't fight at full strength. Now he'd completely recovered, and casting Divine Punishment repeatedly barely troubled him.</p><p data-reading-anchor="" id="ch3273-p063">The repeated strikes weakened the elite Death God's soul until the final blow shattered it into a cloud of necromantic mist.</p><p data-reading-anchor="" id="ch3273-p064">Done!</p><p data-reading-anchor="" id="ch3273-p065">Easy.</p><p data-reading-anchor="" id="ch3273-p066">Hm?</p><p data-reading-anchor="" id="ch3273-p067">Fang Heng raised his eyebrows.</p><p data-reading-anchor="" id="ch3273-p068">A dark crystal had appeared amid the dissipating mist.</p><p data-reading-anchor="" id="ch3273-p069">What's that?</p><p data-reading-anchor="" id="ch3273-p070">He reached out.</p><p data-reading-anchor="" id="ch3273-p071">Whoosh!</p><p data-reading-anchor="" id="ch3273-p072">The crystal flew into his palm.</p><p class="game" data-reading-anchor="" id="ch3273-p073">[Hint: You have obtained an item — Death Crystal.]</p><p data-reading-anchor="" id="ch3273-p074">These enemies could actually drop the Death Crystals he needed to level up?</p><p data-reading-anchor="" id="ch3273-p075">Surprised, Fang Heng tucked it into his inventory.</p><p data-reading-anchor="" id="ch3273-p076">His ordinary zombie clones still lacked combat power, and he didn't have enough Main God Points to upgrade them. There was no rush to raise his level yet. The crystal might prove far more useful later.</p><p data-reading-anchor="" id="ch3273-p077">With the elite defeated, he turned his attention to the remaining Death Gods in the temple.</p><p data-reading-anchor="" id="ch3273-p078">The Death Knights and Death Gods were roughly equal in strength. Neither could kill the other permanently, leaving them tangled in a battle of attrition.</p><p data-reading-anchor="" id="ch3273-p079">Fang Heng wasted no more time. He aimed his right hand at one of the Death Gods.</p><p data-reading-anchor="" id="ch3273-p080">Divine Punishment!</p><p data-reading-anchor="" id="ch3273-p081">BOOM! BOOM, BOOM!</p><p data-reading-anchor="" id="ch3273-p082">A barrage of lightning bolts swept through the hall, rapidly clearing out the remaining Death Gods.</p><p data-reading-anchor="" id="ch3273-p083">Once the temple had fallen silent again, Georgi and the mentors approached.</p><p data-reading-anchor="" id="ch3273-p084">They were privately relieved they'd brought Fang Heng along.</p><p data-reading-anchor="" id="ch3273-p085">They might have managed to solve the problem without him, but certainly not as easily—and they would have paid a considerable price.</p><p data-reading-anchor="" id="ch3273-p086">Still, why did this young man's Sacred Studies seem even more practiced than their own Necromancy?</p><p data-reading-anchor="" id="ch3273-p087">Fang Heng had noticed the same oddity. The Eye of God enhanced all his academic skills dramatically, yet its effect on Sacred Studies—especially Divine Punishment—was exceptional.</p><p data-reading-anchor="" id="ch3273-p088">“What we just encountered were probably Death Gods.”</p><p data-reading-anchor="" id="ch3273-p089">Georgi nodded. “We've read many accounts of them. They are Death Realm beings that maintain the world's order, guiding wandering souls into the Death Realm so they can enter the cycle of reincarnation.”</p><p data-reading-anchor="" id="ch3273-p090">Fang Heng looked back at the black monument in the temple's center, more puzzled than ever.</p><p data-reading-anchor="" id="ch3273-p091">The Netherworld wasn't a game environment.</p><p data-reading-anchor="" id="ch3273-p092">Why would Death Gods appear here?</p><p data-reading-anchor="" id="ch3273-p093">Come to think of it, he'd never seen any Death Gods in the world outside, either.</p><p data-reading-anchor="" id="ch3273-p094">Once they were satisfied it was safe, the group cautiously approached the monument again.</p><p data-reading-anchor="" id="ch3273-p095">It had returned to stillness.</p><p data-reading-anchor="" id="ch3273-p096">Georgi asked, “Can you open the seal?”</p></article>
+<p class="end" data-reading-anchor="" id="ch3273-end">— End of Chapter 3273 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3274: 建筑. English Chapter 3273: Structure. Narrative paragraphs: 96/96 (source/English).</li><li>The twelve initial temple guardians are 死神 (Death Gods), followed by an elite Death God carrying eight dark orbs. These are not the God Clan.</li><li>The source explicitly states that a Death Crystal can drop from the elite guardian.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3272_Training.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3274_Seeking.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3278 — Remnants | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3278" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3277_The_Whole_Story.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3278_Remnants.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3278_Remnants.html">3278 · Remnants</option></select>
+<span aria-disabled="true" class="toolbtn jump-link disabled">›</span>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3278">
+<div class="chapter-num">Chapter 3278</div><h2 class="chapter-title">Remnants</h2>
+<p class="source-identity">From Chinese Chapter 3279 · 残存</p>
+<article class="prose"><p data-reading-anchor="" id="ch3278-p001">“AAAAAH!”</p><p data-reading-anchor="" id="ch3278-p002">The Insect King let out an agonized scream. His body convulsed under the lightning, the tiny serpents growing from his skin exploding one after another. Even the barbs covering his body were stripped away by Divine Punishment.</p><p data-reading-anchor="" id="ch3278-p003">“Fang Heng! I'll kill you!”</p><p data-reading-anchor="" id="ch3278-p004">Tantalus's remaining consciousness gave way entirely to pain and hatred. He roared madly as his body swelled, growing from three meters to ten in the blink of an eye.</p><p data-reading-anchor="" id="ch3278-p005">“You've grown so much bigger, yet somehow you're even weaker.”</p><p data-reading-anchor="" id="ch3278-p006">Fang Heng shook his head, clearly disappointed.</p><p data-reading-anchor="" id="ch3278-p007">Tantalus had absorbed some of the God Clan remains' power. But his body was too weak to digest it properly, and that borrowed strength had become a burden instead.</p><p data-reading-anchor="" id="ch3278-p008">Fang Heng, on the other hand, was in a very different state from their last encounter. He'd recovered completely.</p><p data-reading-anchor="" id="ch3278-p009">His attributes had also improved tremendously during his recent training.</p><p data-reading-anchor="" id="ch3278-p010">BOOM!</p><p data-reading-anchor="" id="ch3278-p011">He raised his hand again, and another thick bolt of purple lightning slammed into Tantalus.</p><p data-reading-anchor="" id="ch3278-p012">“No! I won't die! I'll devour your flesh! You're nothing but food to me...!”</p><p data-reading-anchor="" id="ch3278-p013">Great chunks of flesh sloughed from his swollen body.</p><p data-reading-anchor="" id="ch3278-p014">BOOM! BOOM! BOOM!</p><p data-reading-anchor="" id="ch3278-p015">“AAAAH—!”</p><p data-reading-anchor="" id="ch3278-p016">The Insect King's screams gradually faded beneath the relentless purple lightning. His enormous body shrank and dissolved until nothing remained but a pool of black liquid.</p><p data-reading-anchor="" id="ch3278-p017">Silence returned to the cavern.</p><p data-reading-anchor="" id="ch3278-p018">The Ancient Fungus Clan elders watched the last signs of life vanish from Tantalus. Hardly daring to breathe, they stared at the scene in terror.</p><p data-reading-anchor="" id="ch3278-p019">The terrifying creature the Kinsfolk had ordered them to guard...</p><p data-reading-anchor="" id="ch3278-p020">It had been destroyed?</p><p data-reading-anchor="" id="ch3278-p021">“Ahem. Brother Fang Heng...”</p><p data-reading-anchor="" id="ch3278-p022">Zane emerged from the shadows beside him, eyed the slime on the ground, and felt a chill of unease.</p><p data-reading-anchor="" id="ch3278-p023">Fang Heng's strength had grown terrifyingly again in the short time since they'd last met.</p><p data-reading-anchor="" id="ch3278-p024">What on earth did this monster eat to grow so fast?</p><p data-reading-anchor="" id="ch3278-p025">Zane glanced toward the God Clan remains on the bronze altar. “Is that thing really dead? Something still feels wrong. I've heard the Ouroboros Seed is incredibly difficult to kill. We'd better be careful.”</p><p data-reading-anchor="" id="ch3278-p026">“Mm. You're right. We arrived a little late. Tantalus has already partially fused with the remains, so wiping him out completely won't be easy.”</p><p data-reading-anchor="" id="ch3278-p027">Fang Heng spoke as he approached the bronze altar.</p><p data-reading-anchor="" id="ch3278-p028">Of course the Ouroboros Seed wouldn't die so easily!</p><p data-reading-anchor="" id="ch3278-p029">Especially not Tantalus, the newly crowned Insect King!</p><p data-reading-anchor="" id="ch3278-p030">Fang Heng stopped beside the altar.</p><p data-reading-anchor="" id="ch3278-p031">The divine remains had settled down again, and the black mottling on their surface was rapidly receding.</p><p data-reading-anchor="" id="ch3278-p032">Outwardly, the body appeared to be recovering. But the power of the Ouroboros Seed was still growing deep within it.</p><p data-reading-anchor="" id="ch3278-p033">Tantalus had merely entered a state of false death. His cells and consciousness were already partially merged with the corpse.</p><p data-reading-anchor="" id="ch3278-p034">“But I have a solution.”</p><p data-reading-anchor="" id="ch3278-p035">Fang Heng raised one hand toward the remains.</p><p data-reading-anchor="" id="ch3278-p036">Hiss! Hisssss!</p><p data-reading-anchor="" id="ch3278-p037">Three dark cocoons burst out through wounds in the corpse, one after another, and flew neatly into his hand.</p><p class="game" data-reading-anchor="" id="ch3278-p038">[Hint: You have obtained Damaged Ouroboros Seed Cocoons (Ultimate) ×3.]</p><p data-reading-anchor="" id="ch3278-p039">Done!</p><p data-reading-anchor="" id="ch3278-p040">Once the cocoons were removed, the wounds on the divine remains began closing again.</p><p data-reading-anchor="" id="ch3278-p041">Zane leaned closer, curious. “What are those?”</p><p data-reading-anchor="" id="ch3278-p042">“You can think of them as the source of Tantalus's power. Without them, he can't suppress the remains' own strength. The divine body will naturally purge the Ouroboros Seed's power that invaded and fused with it.”</p><p data-reading-anchor="" id="ch3278-p043">“Of course, that will take some time.”</p><p data-reading-anchor="" id="ch3278-p044">Zane thought about it, decided the Ouroboros Seed worked nothing like the Evil Gods he knew, and gave up trying to understand. “Brother Fang, that's impressive.”</p><p data-reading-anchor="" id="ch3278-p045">“Not bad.”</p><p data-reading-anchor="" id="ch3278-p046">Fang Heng answered absentmindedly, his brow furrowing.</p><p data-reading-anchor="" id="ch3278-p047">Something wasn't right.</p><p data-reading-anchor="" id="ch3278-p048">He remembered seeing roughly fifteen cocoons at the end of his battle with the Insect King, when they had nearly destroyed each other.</p><p data-reading-anchor="" id="ch3278-p049">Before entering the Netherworld, he'd spent his last scraps of strength collecting two to keep Tantalus from resurrecting quickly. Add the three he'd just retrieved, and he had only five.</p><p data-reading-anchor="" id="ch3278-p050">Where were the rest?</p><p data-reading-anchor="" id="ch3278-p051">While he was thinking, hurried footsteps sounded from deeper in the cavern.</p><p data-reading-anchor="" id="ch3278-p052">“Clan leader! Intruders! We've got intruders!”</p><p data-reading-anchor="" id="ch3278-p053">Intruders?</p><p data-reading-anchor="" id="ch3278-p054">More of them?</p><p data-reading-anchor="" id="ch3278-p055">The Ancient Fungus Clan leader and elders looked at Fang Heng in confusion.</p><p data-reading-anchor="" id="ch3278-p056">Were they his companions?</p><p data-reading-anchor="" id="ch3278-p057">Fang Heng also looked up curiously toward the passage behind them.</p><p data-reading-anchor="" id="ch3278-p058">That wasn't the Clan of Evil. It was the aura of the Ouroboros Seed!</p><p data-reading-anchor="" id="ch3278-p059">Tantalus's Insect Servants?</p><p data-reading-anchor="" id="ch3278-p060">Perfect. He could ask them what had happened to the remaining cocoons.</p><p data-reading-anchor="" id="ch3278-p061">“Let's take a look.”</p><p data-reading-anchor="" id="ch3278-p062">Fang Heng vanished in a blur, racing in the direction of the Ouroboros Seed's aura.</p><p data-reading-anchor="" id="ch3278-p063">Zane followed immediately, shadows swirling around him as he transformed into a dark streak.</p><p data-reading-anchor="" id="ch3278-p064">The Ancient Fungus Clan members exchanged looks, then hurried after them.</p><p class="scene" data-reading-anchor="" id="ch3278-p065">...</p><p data-reading-anchor="" id="ch3278-p066">Fang Heng raced through a winding fungal passage and soon heard fierce fighting ahead.</p><p data-reading-anchor="" id="ch3278-p067">Acid sprayed from the fused fungal worms. Three humanoid Ouroboros Seed insects stood at the center of the outer cavern battlefield, directing one-horned insect creatures against the fungal mutants.</p><p data-reading-anchor="" id="ch3278-p068">More insect creatures poured into the caverns from outside, slaughtering masses of fungal worms.</p><p data-reading-anchor="" id="ch3278-p069">Huh?</p><p data-reading-anchor="" id="ch3278-p070">One Insect Servant suddenly sensed something and snapped its head toward a figure emerging ahead, surprise flashing in its eyes.</p><p data-reading-anchor="" id="ch3278-p071">Was that...?</p><p data-reading-anchor="" id="ch3278-p072">The aura of its own species!</p><p data-reading-anchor="" id="ch3278-p073">But the energy coming from Fang Heng was unlike anything it had ever sensed from another member of its kind!</p><p data-reading-anchor="" id="ch3278-p074">Where had he come from?</p><p data-reading-anchor="" id="ch3278-p075">The servant was about to speak when the approaching figure abruptly flickered.</p><p data-reading-anchor="" id="ch3278-p076">Oh no!</p><p data-reading-anchor="" id="ch3278-p077">Its pupils widened.</p><p data-reading-anchor="" id="ch3278-p078">In the next instant, Fang Heng appeared directly before it. The servant could only throw up both arms to defend itself.</p><p data-reading-anchor="" id="ch3278-p079">BOOM!</p><p data-reading-anchor="" id="ch3278-p080">Its pupils contracted.</p><p data-reading-anchor="" id="ch3278-p081">A terrifying force crashed into it!</p><p data-reading-anchor="" id="ch3278-p082">It was hurled backward, its arms and entire chest exploding under the impact!</p><p data-reading-anchor="" id="ch3278-p083">Only then did the other two Insect Servants register the sudden eruption of power beside them. They whirled toward Fang Heng, horror filling their eyes.</p><p data-reading-anchor="" id="ch3278-p084">Who was this man?</p><p data-reading-anchor="" id="ch3278-p085">When had he...?</p><p data-reading-anchor="" id="ch3278-p086">Almost simultaneously, both servants struck back on instinct. Their right arms mutated and burst outward, opening into enormous, hideous jaws that lunged at Fang Heng from either side!</p><p data-reading-anchor="" id="ch3278-p087">Fang Heng snorted coldly and merely raised his hand as the dark-gold alchemy array in his right pupil began spinning rapidly.</p></article>
+<p class="end" data-reading-anchor="" id="ch3278-end">— End of Chapter 3278 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3279: 残存. English Chapter 3278: Remnants. Narrative paragraphs: 87/87 (source/English).</li><li>The source recalls approximately fifteen cocoons at the previous battle, two recovered then and three now. The remaining cocoon count is a deliberate unresolved question in the narrative, not silently reconciled.</li><li>Zane and Tantalus are different entities; the Insect Servants are not treated as the Insect King.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3277_The_Whole_Story.html#start">← Previous</a><span aria-disabled="true" class="next">Next →</span></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

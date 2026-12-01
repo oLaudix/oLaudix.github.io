@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3153 — Stage-by-Stage Tutorial | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3153">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3152_Slim_Chance.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3153_Stage_by_Stage_Tutorial.html"><option value="Global_Game_AFK_Chapter_3153_Stage_by_Stage_Tutorial.html" selected>3153 · Stage-by-Stage Tutorial</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3154_War_Machines.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3153" data-reading-anchor>
+<div class="chapter-num">Chapter 3153</div><h2 class="chapter-title">Stage-by-Stage Tutorial</h2>
+<p class="source-identity">From Chinese Chapter 3154 · 环任务教学</p>
+<article class="prose">
+<p data-reading-anchor id="ch3153-p001">Fang Heng nodded thoughtfully. He&#x27;d seen warp prisms like these in the game before. They could continuously summon Kinsfolk war machines through teleportation.</p>
+<p data-reading-anchor id="ch3153-p002">As he considered this, another game notification suddenly appeared on his retina.</p>
+<p class="game" data-reading-anchor id="ch3153-p003">[Hint: The current world&#x27;s black mist concentration has surpassed 20%. The concentration in the current region has exceeded 70%. Dimensional crystal core usage has been unlocked.]</p>
+<p class="game" data-reading-anchor id="ch3153-p004">[Hint: You are currently in a world not fully occupied by black mist.]</p>
+<p class="game" data-reading-anchor id="ch3153-p005">[Hint: You have mastered Necromancy (Super-God-level).]</p>
+<p class="game" data-reading-anchor id="ch3153-p006">[Hint: Tutorial guidance quest triggered—Spread of the Black Mist (Death Realm).]</p>
+<p data-reading-anchor id="ch3153-p007">Quest: Spread of the Black Mist (Death Realm) (Current tutorial stage: Stage 1).</p>
+<p data-reading-anchor id="ch3153-p008">Quest Description: Endless opportunities and dangers exist throughout the cosmic sea. This guidance quest will lead you through a series of tasks until you fully master the means of spreading black mist and become the true ruler of the Death Realm.</p>
+<p data-reading-anchor id="ch3153-p009">Current Stage Requirement: Select any world not yet infected by black mist and spread the world&#x27;s black mist infection to 100%.</p>
+<p data-reading-anchor id="ch3153-p010">Current Stage Reward: Large Dimensional Crystal Cores ×5; Main God Points: 200,000.</p>
+<p data-reading-anchor id="ch3153-p011">Fang Heng&#x27;s pupils contracted sharply.</p>
+<p data-reading-anchor id="ch3153-p012">A quest!</p>
+<p data-reading-anchor id="ch3153-p013">A quest outside the game?</p>
+<p data-reading-anchor id="ch3153-p014">Was it triggered because the black mist concentration had reached a certain threshold?</p>
+<p data-reading-anchor id="ch3153-p015">Most likely!</p>
+<p data-reading-anchor id="ch3153-p016">Fang Heng felt as if he&#x27;d caught hold of an important idea.</p>
+<p data-reading-anchor id="ch3153-p017">Perhaps spreading black mist represented how thoroughly the game had assimilated a world. Once that assimilation reached a certain level, the planet itself might undergo changes.</p>
+<p data-reading-anchor id="ch3153-p018">He thought it over and carefully examined the quest details again.</p>
+<p data-reading-anchor id="ch3153-p019">The reward actually included large dimensional crystal cores!</p>
+<p data-reading-anchor id="ch3153-p020">And five of them!</p>
+<p data-reading-anchor id="ch3153-p021">Excellent stuff!</p>
+<p data-reading-anchor id="ch3153-p022">The quest didn&#x27;t specifically require him to spread black mist across all of Frozen Soul Land. Even if he abandoned this planet, he could complete the quest on another world later.</p>
+<p data-reading-anchor id="ch3153-p023">It was practically a free reward.</p>
+<p data-reading-anchor id="ch3153-p024">But what did the notification mean by &quot;true ruler of the Death Realm&quot;?</p>
+<p data-reading-anchor id="ch3153-p025">Before Fang Heng could work it out, more notifications appeared.</p>
+<p class="game" data-reading-anchor id="ch3153-p026">[Hint: You are in an area not under black mist control. Hostile forces have been detected constructing a warp attack matrix...]</p>
+<p class="game" data-reading-anchor id="ch3153-p027">[Hint: Hostile-side quest triggered—Kinsfolk: Mechanical Warfare.]</p>
+<p data-reading-anchor id="ch3153-p028">Hostile Quest: Kinsfolk—Mechanical Warfare.</p>
+<p data-reading-anchor id="ch3153-p029">Quest Name: During the spread of black mist, various hostile forces will obstruct us. The Kinsfolk are among them. Defeat the Kinsfolk.</p>
+<p data-reading-anchor id="ch3153-p030">Quest Description: Killing Kinsfolk units and Kinsfolk allied units will award corresponding Main God Points.</p>
+<p data-reading-anchor id="ch3153-p031">Huh? There was a reward for that too!?</p>
+<p data-reading-anchor id="ch3153-p032">Fang Heng&#x27;s eyes lit up when he read the quest.</p>
+<p data-reading-anchor id="ch3153-p033">What he needed most right now was Main God Points!</p>
+<p data-reading-anchor id="ch3153-p034">Building the Black Mist Pillars required crystals, and permanently modifying the Lickers&#x27; additional states also required points!</p>
+<p data-reading-anchor id="ch3153-p035">Originally, Fang Heng had planned to grab one final haul and flee.</p>
+<p data-reading-anchor id="ch3153-p036">But the new quest notifications changed his mind.</p>
+<p data-reading-anchor id="ch3153-p037">It wasn&#x27;t a fight he was guaranteed to lose. How could he sleep at night if he passed up this opportunity to make a killing?</p>
+<p data-reading-anchor id="ch3153-p038">He&#x27;d stay a while longer!</p>
+<p data-reading-anchor id="ch3153-p039">And test the strength of the Kinsfolk&#x27;s mechanical legions!</p>
+<p data-reading-anchor id="ch3153-p040">Within moments, Fang Heng had made his decision.</p>
+<p data-reading-anchor id="ch3153-p041">He was going to make a big play!</p>
+<p data-reading-anchor id="ch3153-p042">Fang Heng raised his head and asked, &quot;Uncle Hong, can you find a way to assemble a Prism Attack Array?&quot;</p>
+<p data-reading-anchor id="ch3153-p043">&quot;I can try.&quot; Uncle Hong examined the parts more closely. &quot;The Kinsfolk redesigned them as modular components so their allied races could build the towers more easily. That makes assembly a lot simpler, but I can&#x27;t guarantee we&#x27;ll succeed.&quot;</p>
+<p data-reading-anchor id="ch3153-p044">Fang Heng nodded and turned to Jia&#x27;er. &quot;The Shadow Clan alliance is setting up a defensive network outside. We&#x27;ll probably face more mechanical attackers soon. Jia&#x27;er, I need you to bring more vampire princes into the battle. Have everyone prepare. The next enemies might not be so easy to handle.&quot;</p>
+<p data-reading-anchor id="ch3153-p045">Jia&#x27;er&#x27;s expression tightened. &quot;Yes, Your Majesty!&quot;</p>
+<p data-reading-anchor id="ch3153-p046">With his orders issued, Fang Heng glanced at the game notifications again.</p>
+<p data-reading-anchor id="ch3153-p047">He remembered that high-concentration black mist could interfere with detection and electromagnetic systems. If he could strengthen that effect significantly, it might disrupt the Kinsfolk&#x27;s mechanical units.</p>
+<p data-reading-anchor id="ch3153-p048">Unfortunately, world-wide black mist spread was still only 23%.</p>
+<p data-reading-anchor id="ch3153-p049">Far too slow.</p>
+<p data-reading-anchor id="ch3153-p050">The latest game notifications had also mentioned dimensional crystal cores.</p>
+<p data-reading-anchor id="ch3153-p051">Previously, the cores had always been marked unusable outside the game.</p>
+<p data-reading-anchor id="ch3153-p052">But now things had changed. As the black mist concentration increased, the cores had become usable and their descriptions had changed.</p>
+<p data-reading-anchor id="ch3153-p053">[Item: Dimensional Crystal Core]</p>
+<p data-reading-anchor id="ch3153-p054">Item: Dimensional Crystal Core (Medium).</p>
+<p data-reading-anchor id="ch3153-p055">Description: A dimensional crystal core can serve as an intermediary to extract a world&#x27;s dimensional energy at extremely high speed.</p>
+<p data-reading-anchor id="ch3153-p056">Special Note: Under the current environmental conditions, you can absorb up to 14.5243% of the current world&#x27;s dimensional energy.</p>
+<p data-reading-anchor id="ch3153-p057">The percentage at the end of the notification was still slowly rising.</p>
+<p data-reading-anchor id="ch3153-p058">Combining everything he&#x27;d seen, Fang Heng reached a conclusion.</p>
+<p data-reading-anchor id="ch3153-p059">&quot;Current environmental conditions&quot; most likely referred to the black mist concentration throughout the world.</p>
+<p data-reading-anchor id="ch3153-p060">As that concentration increased, the maximum extraction percentage would rise too.</p>
+<p data-reading-anchor id="ch3153-p061">Very good.</p>
+<p data-reading-anchor id="ch3153-p062">An icy glint crept into Fang Heng&#x27;s eyes.</p>
+<p data-reading-anchor id="ch3153-p063">If he couldn&#x27;t have something, nobody else would get it either!</p>
+<p data-reading-anchor id="ch3153-p064">If he couldn&#x27;t withstand the Kinsfolk machines, he could simply use dimensional crystal cores to drain Frozen Soul Land dry.</p>
+<p data-reading-anchor id="ch3153-p065">And with any luck, he&#x27;d blow up another batch of Kinsfolk war machines in the process and rake in a fortune in Main God Points.</p>
+<p data-reading-anchor id="ch3153-p066">Of course, that was the ideal outcome.</p>
+<p data-reading-anchor id="ch3153-p067">He still didn&#x27;t know how powerful the Kinsfolk&#x27;s army would be, or whether he could hold out until the black mist reached a sufficient concentration.</p>
+<p data-reading-anchor id="ch3153-p068">He&#x27;d take the gamble!</p>
+<p data-reading-anchor id="ch3153-p069">Fang Heng steeled himself, opened the special shop again, and exchanged for twenty more high-grade Black Mist Crystals.</p>
+<p data-reading-anchor id="ch3153-p070">If he was going to play, he&#x27;d play big!</p>
+<p data-reading-anchor id="ch3153-p071">&quot;Bulle.&quot;</p>
+<p data-reading-anchor id="ch3153-p072">&quot;I&#x27;m here, Your Majesty.&quot;</p>
+<p data-reading-anchor id="ch3153-p073">Fang Heng said calmly, &quot;Clear an area on the second level of the cavern and summon the vampire elders. I&#x27;ll need them to help construct a dimensional magic array.&quot;</p>
+<p data-reading-anchor id="ch3153-p074">&quot;Yes, Your Majesty! I&#x27;ll see to it immediately!&quot;</p>
+<p class="scene" data-reading-anchor id="ch3153-p075">...</p>
+<p data-reading-anchor id="ch3153-p076">Five hours later.</p>
+<p data-reading-anchor id="ch3153-p077">The starship landing zone.</p>
+<p data-reading-anchor id="ch3153-p078">With the allied races working at full capacity, the first phase of the Prism Attack Array&#x27;s modular construction was complete.</p>
+<p data-reading-anchor id="ch3153-p079">&quot;Phase One of the matrix has been assembled. Beginning initial testing.&quot;</p>
+<p data-reading-anchor id="ch3153-p080">&quot;Report! The prism warp tower modules have passed their integrity checks. Charging underway.&quot;</p>
+<p data-reading-anchor id="ch3153-p081">&quot;Rapid charging in progress...&quot;</p>
+<p data-reading-anchor id="ch3153-p082">&quot;Charging complete. Establishing a connection between the Prism Attack Array and the Kinsfolk central intelligence.&quot;</p>
+<p data-reading-anchor id="ch3153-p083">&quot;Connecting... Connection established...&quot;</p>
+<p data-reading-anchor id="ch3153-p084">&quot;The connection is suffering strong electromagnetic interference and is partially restricted. Semiautomatic offline mode has been activated.&quot;</p>
+<p data-reading-anchor id="ch3153-p085">&quot;Report! Remote connection established for the first group of Prism Attack Array modules. Deployment complete.&quot;</p>
+</article>
+<p class="end" data-reading-anchor id="ch3153-end">— End of Chapter 3153 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3154: 环任务教学. English Chapter 3153: Stage-by-Stage Tutorial. Narrative paragraphs: 85/85 (source/English).</li><li>Chinese 永久花改造 is an apparent typo for 永久化改造 (“make modifications permanent”); the English keeps that apparent meaning.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3152_Slim_Chance.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3154_War_Machines.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

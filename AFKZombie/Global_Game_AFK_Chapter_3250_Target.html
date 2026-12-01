@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3250 — Target | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3250">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3249_Falling.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3250_Target.html"><option value="Global_Game_AFK_Chapter_3250_Target.html" selected>3250 · Target</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3251_Miscalculation.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3250" data-reading-anchor>
+<div class="chapter-num">Chapter 3250</div><h2 class="chapter-title">Target</h2>
+<p class="source-identity">From Chinese Chapter 3251 · 目标</p>
+<article class="prose">
+<p data-reading-anchor id="ch3250-p001">“BOOM!!!”</p>
+<p data-reading-anchor id="ch3250-p002">Law energy erupted as the Insect King lunged fiercely toward an elder of the Kate Clan.</p>
+<p data-reading-anchor id="ch3250-p003">“Watch out! Stop him!”</p>
+<p data-reading-anchor id="ch3250-p004">Over a dozen God-level warriors unleashed their Law Domains to restrain him, but the King responded with a much stronger domain of his own, violently disrupting theirs.</p>
+<p data-reading-anchor id="ch3250-p005">Their domains collapsed and exploded one after another in midair.</p>
+<p data-reading-anchor id="ch3250-p006">Shock spread across the warriors' faces.</p>
+<p data-reading-anchor id="ch3250-p007">Was this the King's special ability?</p>
+<p data-reading-anchor id="ch3250-p008">He could directly detonate their domains?</p>
+<p data-reading-anchor id="ch3250-p009">Below, Wu Yi's heart raced as chaos swept through the ritual ground.</p>
+<p data-reading-anchor id="ch3250-p010">Huh?</p>
+<p data-reading-anchor id="ch3250-p011">Where was Fang Heng?</p>
+<p data-reading-anchor id="ch3250-p012">When had he disappeared?</p>
+<p data-reading-anchor id="ch3250-p013">As soon as the fighting broke out, Fang Heng had assumed his spiritual form and used its unique properties to slip beneath the ground.</p>
+<p data-reading-anchor id="ch3250-p014">The Kinsfolk had constructed at least two underground levels.</p>
+<p data-reading-anchor id="ch3250-p015">He entered near the lower-right corner of the ritual array and took several steps toward its center.</p>
+<p data-reading-anchor id="ch3250-p016">The King had arrived too quickly. The array wasn't finished, and the God Clan hadn't yet descended.</p>
+<p data-reading-anchor id="ch3250-p017">Well, he'd give them a hand!</p>
+<p data-reading-anchor id="ch3250-p018">“Whoosh!”</p>
+<p data-reading-anchor id="ch3250-p019">A rapidly revolving magic array appeared in his right pupil.</p>
+<p data-reading-anchor id="ch3250-p020">Aboveground.</p>
+<p data-reading-anchor id="ch3250-p021">The elders conducting the ritual suddenly changed expressions.</p>
+<p data-reading-anchor id="ch3250-p022">The array had been nearing completion, but some outside force was now interfering with it, making it accelerate beyond their control!</p>
+<p data-reading-anchor id="ch3250-p023">Mental power poured uncontrollably from their bodies into the array.</p>
+<p data-reading-anchor id="ch3250-p024">What was happening? Why had it suddenly sped up so much?</p>
+<p data-reading-anchor id="ch3250-p025">The elders of the seven races exchanged alarmed glances.</p>
+<p data-reading-anchor id="ch3250-p026">This wasn't normal!</p>
+<p data-reading-anchor id="ch3250-p027">Someone was tampering with the array.</p>
+<p data-reading-anchor id="ch3250-p028">A Kate Clan elder expanded his senses and barked, “Underneath us!”</p>
+<p data-reading-anchor id="ch3250-p029">What?!</p>
+<p data-reading-anchor id="ch3250-p030">“BOOM!”</p>
+<p data-reading-anchor id="ch3250-p031">Before he finished speaking, two elite guards behind him punched the ground with all their strength!</p>
+<p data-reading-anchor id="ch3250-p032">Law power reinforced their blows, blasting a deep hole beside the ritual array.</p>
+<p data-reading-anchor id="ch3250-p033">They immediately leaped down into the lower level and spotted Fang Heng accelerating the ritual from a distance.</p>
+<p data-reading-anchor id="ch3250-p034">“Who's there?!”</p>
+<p data-reading-anchor id="ch3250-p035">“Hmph!”</p>
+<p data-reading-anchor id="ch3250-p036">Fang Heng withdrew the Eye of God and returned to his spiritual form, retreating swiftly while they watched.</p>
+<p data-reading-anchor id="ch3250-p037">Who was this intruder?</p>
+<p data-reading-anchor id="ch3250-p038">How had he slipped in unnoticed and tried to sabotage their ritual array?</p>
+<p data-reading-anchor id="ch3250-p039">“Don't chase him! Let him go! Protect the array!”</p>
+<p data-reading-anchor id="ch3250-p040">Hearing the elder's order from above, the two guards abandoned the pursuit and remained to ensure he couldn't interfere again.</p>
+<p data-reading-anchor id="ch3250-p041">Fang Heng slipped back to the surface in spirit form and resumed his normal body behind Wu Yi.</p>
+<p data-reading-anchor id="ch3250-p042">By then, the scales covering the Insect King had begun bursting outward like the quills of an enraged porcupine, exposing a body that appeared stitched together underneath.</p>
+<p data-reading-anchor id="ch3250-p043">Under attack from more than a dozen God-level scholars and dozens of warriors approaching Demi-God level, the Insect King had entered his second phase!</p>
+<p data-reading-anchor id="ch3250-p044">With his physical power unleashed, he streaked through their defensive formation like a dark shadow, leaving afterimages behind.</p>
+<p data-reading-anchor id="ch3250-p045">Deep impacts echoed across the battlefield as powerful warriors were injured and sent flying.</p>
+<p data-reading-anchor id="ch3250-p046">Fang Heng watched the King with rising battle intent. “Hey, do you have any more medicine that restores mental power?”</p>
+<p data-reading-anchor id="ch3250-p047">Wu Yi blinked, then shook her head. “No. You've already taken the secret medicine. Your body has built up resistance to it, so another dose wouldn't work.”</p>
+<p data-reading-anchor id="ch3250-p048">“Really? Never mind, then.”</p>
+<p data-reading-anchor id="ch3250-p049">Fang Heng shook his head and looked back toward the sky.</p>
+<p data-reading-anchor id="ch3250-p050">As if sensing his gaze, Tantalus slowed his erratic movements amid the surrounding warriors and came to a stop in midair. His eyes turned toward Fang Heng in the crowd.</p>
+<p data-reading-anchor id="ch3250-p051">Their gazes met.</p>
+<p data-reading-anchor id="ch3250-p052">Tantalus narrowed his eyes.</p>
+<p data-reading-anchor id="ch3250-p053">Him!</p>
+<p data-reading-anchor id="ch3250-p054">He possessed the Eye of God!</p>
+<p data-reading-anchor id="ch3250-p055">“Now! Restrain him!”</p>
+<p data-reading-anchor id="ch3250-p056">A Noel Clan elder noticed that the King had stopped moving and roared a command.</p>
+<p data-reading-anchor id="ch3250-p057">Almost simultaneously, dozens of elite warriors formed a defensive net of overlapping domains around the King!</p>
+<p data-reading-anchor id="ch3250-p058">The spherical barrier sealed him inside and began shrinking inward, compressing the space in which he could move.</p>
+<p data-reading-anchor id="ch3250-p059">Tantalus regarded the surrounding trash with contempt. He raised both hands and suddenly pressed his palms together!</p>
+<p data-reading-anchor id="ch3250-p060">Divine Rings!</p>
+<p data-reading-anchor id="ch3250-p061">Markings resembling the Divine Rings unique to the God Clan appeared across his skin!</p>
+<p data-reading-anchor id="ch3250-p062">“BOOM!!!”</p>
+<p data-reading-anchor id="ch3250-p063">An overwhelming shock wave erupted from the King and swept outward!</p>
+<p data-reading-anchor id="ch3250-p064">It struck the enclosing domain barrier and detonated!</p>
+<p data-reading-anchor id="ch3250-p065">“Boom! Boom, boom, boom!!!”</p>
+<p data-reading-anchor id="ch3250-p066">A chain of dense explosions followed!</p>
+<p data-reading-anchor id="ch3250-p067">Violently colliding fusion energy struck the barrier. Each detonation triggered another impact, piling shock wave upon shock wave!</p>
+<p data-reading-anchor id="ch3250-p068">The warriors outside poured mental power into the shield to keep it intact. Sweat streamed down their faces, veins bulged, and they struggled desperately to maintain control.</p>
+<p data-reading-anchor id="ch3250-p069">The explosions continued for dozens of seconds!</p>
+<p data-reading-anchor id="ch3250-p070">They'd reached their limit!</p>
+<p data-reading-anchor id="ch3250-p071">“Pfft!!!”</p>
+<p data-reading-anchor id="ch3250-p072">Nearly all the warriors spat blood simultaneously and were hurled backward!</p>
+<p data-reading-anchor id="ch3250-p073">“Boom! Boom, boom, boom!!!”</p>
+<p data-reading-anchor id="ch3250-p074">The central domain shield shattered, releasing all the energy that had been trapped and accumulated inside it.</p>
+<p data-reading-anchor id="ch3250-p075">A violent blast spread outward, throwing warriors and insects away and leaving an empty area around the center.</p>
+<p data-reading-anchor id="ch3250-p076">Eventually, the fluctuations in the sky faded.</p>
+<p data-reading-anchor id="ch3250-p077">Everyone looked up again.</p>
+<p data-reading-anchor id="ch3250-p078">The Insect King!</p>
+<p data-reading-anchor id="ch3250-p079">He was still alive!</p>
+<p data-reading-anchor id="ch3250-p080">Tantalus floated above them, his damaged body slowly regenerating.</p>
+<p data-reading-anchor id="ch3250-p081">He turned toward the Clan of Evil's delegation.</p>
+<p data-reading-anchor id="ch3250-p082">“Whoosh!!!”</p>
+<p data-reading-anchor id="ch3250-p083">He shot straight toward Fang Heng behind them.</p>
+<p data-reading-anchor id="ch3250-p084">“Get back!”</p>
+<p data-reading-anchor id="ch3250-p085">Fang Heng snorted, battle lust flashing in his eyes. He pushed off the ground and launched himself out of the crowd to meet the King head-on!</p>
+<p data-reading-anchor id="ch3250-p086">“BOOM!!!”</p>
+<p data-reading-anchor id="ch3250-p087">A figure flashed across the battlefield, and a frontal impact shook the scales covering the King's body.</p>
+<p data-reading-anchor id="ch3250-p088">“BANG!!!”</p>
+<p data-reading-anchor id="ch3250-p089">Their fists collided, producing a visible explosion of compressed air!</p>
+<p data-reading-anchor id="ch3250-p090">Both were knocked backward. The King slammed into the ground, gouging out a deep crater!</p>
+<p data-reading-anchor id="ch3250-p091">Who was that?</p>
+<p data-reading-anchor id="ch3250-p092">What kind of person could do this?!</p>
+<p data-reading-anchor id="ch3250-p093">Every eye turned toward Fang Heng.</p>
+<p data-reading-anchor id="ch3250-p094">When the Kinsfolk consuls recognized him, their expressions changed.</p>
+<p data-reading-anchor id="ch3250-p095">A Vampire! Fang Heng?!</p>
+<p data-reading-anchor id="ch3250-p096">Why was he here?!</p>
+<p data-reading-anchor id="ch3250-p097">When had he even arrived?</p>
+<p data-reading-anchor id="ch3250-p098">More terrifying still, his physical strength appeared comparable to the Insect King's!</p>
+<p data-reading-anchor id="ch3250-p099">Admittedly, Tantalus had already expended considerable energy in the previous fighting.</p>
+<p data-reading-anchor id="ch3250-p100">Even so, Fang Heng's feat was astonishing!</p>
+</article>
+<p class="end" data-reading-anchor id="ch3250-end">— End of Chapter 3250 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3251: 目标. English Chapter 3250: Target. Narrative paragraphs: 100/100 (source/English).</li><li>The source uses the God Clan-specific 神之轮 (Divine Rings), distinct from the God Clan royal Eye of God.</li><li>Fang Heng manipulates the ceremony from below the floor, then openly clashes with the Insect King.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3249_Falling.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3251_Miscalculation.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3180 — Lower Levels | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3180">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3179_Infiltration.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3180_Lower_Levels.html"><option value="Global_Game_AFK_Chapter_3180_Lower_Levels.html" selected>3180 · Lower Levels</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3181_Underground_Cavern.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3180" data-reading-anchor>
+<div class="chapter-num">Chapter 3180</div><h2 class="chapter-title">Lower Levels</h2>
+<p class="source-identity">From Chinese Chapter 3181 · 下层</p>
+<article class="prose">
+<p data-reading-anchor id="ch3180-p001">An hour later, every warrior taking part in the trial had lost consciousness. The researchers carried them away one by one.</p>
+<p data-reading-anchor id="ch3180-p002">Fang Heng remained attached to one of the test subjects.</p>
+<p data-reading-anchor id="ch3180-p003">The staff carried the unconscious subjects through a small door at the back of the laboratory and placed them in cultivation chambers.</p>
+<p data-reading-anchor id="ch3180-p004">Following the readings on their instruments, the researchers filled the chambers with nutrient fluid and administered special drugs.</p>
+<p data-reading-anchor id="ch3180-p005">There didn't seem to be anything more to learn here. He needed to find a way out and look around.</p>
+<p data-reading-anchor id="ch3180-p006">Fang Heng continued observing in soul form.</p>
+<p data-reading-anchor id="ch3180-p007">But...</p>
+<p data-reading-anchor id="ch3180-p008">His gaze soon settled on the two high-level warriors guarding the laboratory entrance.</p>
+<p data-reading-anchor id="ch3180-p009">Strong!</p>
+<p data-reading-anchor id="ch3180-p010">Both were powerful enough to rank among the very best warriors.</p>
+<p data-reading-anchor id="ch3180-p011">They had probably undergone the Heliom experiments themselves.</p>
+<p data-reading-anchor id="ch3180-p012">If he tried to slip past them in soul form, they would certainly detect him.</p>
+<p data-reading-anchor id="ch3180-p013">An opportunity!</p>
+<p data-reading-anchor id="ch3180-p014">The door opened, and a researcher entered, walking past the cultivation chamber to which Fang Heng was attached.</p>
+<p data-reading-anchor id="ch3180-p015">Now!</p>
+<p data-reading-anchor id="ch3180-p016">Fang Heng swiftly detached himself from his current host and attached his soul to the passing researcher.</p>
+<p data-reading-anchor id="ch3180-p017">A sudden chill ran down the researcher's back. It felt as though something were weighing on him, and he instinctively reached behind himself to feel around.</p>
+<p data-reading-anchor id="ch3180-p018">Nothing there?</p>
+<p data-reading-anchor id="ch3180-p019">Frowning, he dismissed it as his imagination and went on to report to the research team leader.</p>
+<p data-reading-anchor id="ch3180-p020">"How are things going?"</p>
+<p data-reading-anchor id="ch3180-p021">The researcher handed over the data analysis report. "All readings are stable. These subjects were specially selected and are performing much better than the earlier batches. We haven't seen any backlash yet."</p>
+<p data-reading-anchor id="ch3180-p022">"Hmm. In theory, the longer they can sustain the first stage, the better the subsequent modifications." The team leader pondered the data, marked several entries on the list, and continued, "Take this report to the director. Request a higher dose of B-29 and prepare for delayed injections."</p>
+<p data-reading-anchor id="ch3180-p023">"Understood."</p>
+<p data-reading-anchor id="ch3180-p024">The researcher took the report and paper application form and hurried toward the exit.</p>
+<p data-reading-anchor id="ch3180-p025">The two high-level warriors at the door fixed their eyes on him, studying him carefully.</p>
+<p data-reading-anchor id="ch3180-p026">Something about the researcher's aura felt strange.</p>
+<p data-reading-anchor id="ch3180-p027">But neither had encountered a soul-form being before, so neither could see Fang Heng attached to him.</p>
+<p data-reading-anchor id="ch3180-p028">"What are you doing?"</p>
+<p data-reading-anchor id="ch3180-p029">Finding the two warriors blocking his way, the researcher frowned. "Move aside."</p>
+<p data-reading-anchor id="ch3180-p030">The warriors were momentarily speechless.</p>
+<p data-reading-anchor id="ch3180-p031">They could tell something seemed off about him.</p>
+<p data-reading-anchor id="ch3180-p032">But they couldn't say exactly what.</p>
+<p data-reading-anchor id="ch3180-p033">"You're here to protect the experiment, not cause trouble! This document is extremely important. Are you going to take responsibility if you delay the experiment?"</p>
+<p data-reading-anchor id="ch3180-p034">When the pair still hesitated, the researcher lost his temper, barked at them, pushed past their obstruction, and walked out.</p>
+<p data-reading-anchor id="ch3180-p035">The two warriors exchanged glances.</p>
+<p data-reading-anchor id="ch3180-p036">Had they imagined it?</p>
+<p data-reading-anchor id="ch3180-p037">Or had the man picked up some unusual energy fluctuation somewhere?</p>
+<p data-reading-anchor id="ch3180-p038">Unaware that Fang Heng's soul was attached to him, the researcher reported to the institute director and then headed to the secure storeroom on the lower floors to collect drugs.</p>
+<p data-reading-anchor id="ch3180-p039">"Looks like we're getting deeper into the research institute."</p>
+<p data-reading-anchor id="ch3180-p040">Fang Heng considered the situation.</p>
+<p data-reading-anchor id="ch3180-p041">What was that thing?</p>
+<p data-reading-anchor id="ch3180-p042">Ever since they had descended below the third underground floor, he had felt a powerful pressure bearing directly on his soul, severely affecting him in soul form.</p>
+<p data-reading-anchor id="ch3180-p043">As the researcher continued downward, that pressure only grew stronger.</p>
+<p data-reading-anchor id="ch3180-p044">Then the elevator reached the tenth basement level.</p>
+<p data-reading-anchor id="ch3180-p045">By now the pressure was unmistakable. Fang Heng had to draw on his own strength to resist it, but doing so meant he could no longer conceal his aura completely. Discovery was becoming increasingly likely.</p>
+<p data-reading-anchor id="ch3180-p046">The researcher, meanwhile, felt no pressure at all. He stepped out of the elevator and walked down the corridor as usual.</p>
+<p data-reading-anchor id="ch3180-p047">Fang Heng frowned.</p>
+<p data-reading-anchor id="ch3180-p048">This was bad.</p>
+<p data-reading-anchor id="ch3180-p049">Two exceptionally strong high-level warriors stood at the far end of the corridor. They had already sensed something wrong with the approaching researcher and were watching him warily.</p>
+<p data-reading-anchor id="ch3180-p050">No. He couldn't hide the energy fluctuations anymore. If he continued like this, they were bound to discover him.</p>
+<p data-reading-anchor id="ch3180-p051">This was an infiltration mission. Exposing himself could ruin the deal between the Clan of Evil and the Kinsfolk—and cost him the Divine Blood that was practically within reach. That would be a real loss.</p>
+<p data-reading-anchor id="ch3180-p052">After a moment's thought, Fang Heng detached from the researcher and hovered in the middle of the corridor in soul form.</p>
+<p data-reading-anchor id="ch3180-p053">The two warriors stared at his position, puzzled.</p>
+<p data-reading-anchor id="ch3180-p054">They couldn't see a thing, yet something in their senses insisted that someone was there.</p>
+<p data-reading-anchor id="ch3180-p055">They readied themselves for a fight, watching the researcher approach step by step.</p>
+<p data-reading-anchor id="ch3180-p056">Fang Heng remained motionless, thinking.</p>
+<p data-reading-anchor id="ch3180-p057">The pressure came from below. Did that mean a powerful Kinsfolk warrior was guarding the lower floors?</p>
+<p data-reading-anchor id="ch3180-p058">After several attempts, he found that the pressure also made it extremely difficult to pass through walls in soul form.</p>
+<p data-reading-anchor id="ch3180-p059">No!</p>
+<p data-reading-anchor id="ch3180-p060">He'd come all this way. How could he turn back without looking inside?</p>
+<p data-reading-anchor id="ch3180-p061">Whatever happened, he had to go down and take a look!</p>
+<p data-reading-anchor id="ch3180-p062">The elevator had brought him ten floors underground, and from what he'd seen, the layout seemed fairly consistent. The floor beneath him probably had another corridor.</p>
+<p data-reading-anchor id="ch3180-p063">To hell with it. He'd try!</p>
+<p data-reading-anchor id="ch3180-p064">At the far end of the corridor, the two guards had already sensed a faint leak of energy.</p>
+<p data-reading-anchor id="ch3180-p065">Their eyes remained fixed on Fang Heng's invisible soul.</p>
+<p data-reading-anchor id="ch3180-p066">They couldn't see him, but they knew something was there. And the sensation was getting stronger.</p>
+<p data-reading-anchor id="ch3180-p067">The researcher had no idea what was happening. All he knew was that everyone seemed to be picking on him.</p>
+<p data-reading-anchor id="ch3180-p068">Every warrior he'd passed had worn a sour expression and scrutinized him like a criminal. It was thoroughly irritating.</p>
+<p data-reading-anchor id="ch3180-p069">As he approached, one of the guards suddenly roared, "Who's there?!"</p>
+<p data-reading-anchor id="ch3180-p070">Huh?</p>
+<p data-reading-anchor id="ch3180-p071">The researcher jumped at the shout, stopped short, and spun around.</p>
+<p data-reading-anchor id="ch3180-p072">Who?</p>
+<p data-reading-anchor id="ch3180-p073">There was nobody there!</p>
+<p data-reading-anchor id="ch3180-p074">The corridor was completely empty.</p>
+<p data-reading-anchor id="ch3180-p075">What the hell was wrong with these people?</p>
+<p data-reading-anchor id="ch3180-p076">He turned back and glared at the guard. "What are you shouting about? Where's this person you're talking about?"</p>
+<p data-reading-anchor id="ch3180-p077">The two warriors ignored him, their brows knitted as they stared down the corridor behind him.</p>
+<p data-reading-anchor id="ch3180-p078">They were certain something had been there, radiating a sizable fluctuation of power. But in the instant before they could investigate, that presence had vanished completely.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3180-end">— End of Chapter 3180 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3181: 下层. English Chapter 3180: Lower Levels. Narrative paragraphs: 78/78 (source/English).</li><li>Fang Heng remains in soul form while attached to a researcher. B-29 is the experiment drug code, not a bloodline level.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3179_Infiltration.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3181_Underground_Cavern.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3210 — Shadow Calamity Beasts | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3210">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3209_Trapped.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3210_Shadow_Calamity_Beasts.html"><option value="Global_Game_AFK_Chapter_3210_Shadow_Calamity_Beasts.html" selected>3210 · Shadow Calamity Beasts</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3211_Captivity.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3210" data-reading-anchor>
+<div class="chapter-num">Chapter 3210</div><h2 class="chapter-title">Shadow Calamity Beasts</h2>
+<p class="source-identity">From Chinese Chapter 3211 · 暗影厄兽</p>
+<article class="prose">
+<p data-reading-anchor id="ch3210-p001">Zane felt that something was very wrong.</p>
+<p data-reading-anchor id="ch3210-p002">Still...</p>
+<p data-reading-anchor id="ch3210-p003">After waiting so long for prey to fall into his domain, how could he let this opportunity slip away?</p>
+<p data-reading-anchor id="ch3210-p004">He'd been trapped in the Evil God's space for ages. Now that a sacrifice had finally arrived, surely he deserved a proper feast?</p>
+<p data-reading-anchor id="ch3210-p005">As Zane watched Fang Heng, he found himself unconsciously affected by the man's gaze. An indescribable hunger and greed filled his eyes.</p>
+<p data-reading-anchor id="ch3210-p006">Devour him!</p>
+<p data-reading-anchor id="ch3210-p007">The boy was quite powerful. Eating him might restore some of Zane's lost strength.</p>
+<p data-reading-anchor id="ch3210-p008">Fang Heng had already sensed something watching him from the shadows.</p>
+<p data-reading-anchor id="ch3210-p009">But the strange mist filling this place was unlike anything he'd encountered.</p>
+<p data-reading-anchor id="ch3210-p010">Interesting.</p>
+<p data-reading-anchor id="ch3210-p011">Without revealing his suspicions, he extended his senses and focused on the shadowy figures emerging from the fog.</p>
+<p data-reading-anchor id="ch3210-p012">Couldn't resist attacking, could they?</p>
+<p data-reading-anchor id="ch3210-p013">Fang Heng closed his hand around empty air, conjuring a dark scythe condensed from crimson blood.</p>
+<p data-reading-anchor id="ch3210-p014">“Whoosh!”</p>
+<p data-reading-anchor id="ch3210-p015">He pushed off the ground and shot toward the shadows like a bolt of lightning!</p>
+<p data-reading-anchor id="ch3210-p016">A figure stepping out of the gray mist instantly transformed into a hideous, four-limbed monster with sharp fangs and lunged at him.</p>
+<p data-reading-anchor id="ch3210-p017">“BOOM!!!”</p>
+<p data-reading-anchor id="ch3210-p018">A crimson wave swept forward. The moment it struck the shadow, the creature exploded.</p>
+<p data-reading-anchor id="ch3210-p019">Huh?</p>
+<p data-reading-anchor id="ch3210-p020">Fang Heng gave a surprised murmur.</p>
+<p data-reading-anchor id="ch3210-p021">The destroyed shadow appeared unharmed. Its fragments rapidly recombined in midair, reforming into the same monster before charging him again.</p>
+<p data-reading-anchor id="ch3210-p022">Were his attacks being nullified?</p>
+<p data-reading-anchor id="ch3210-p023">Fang Heng narrowed his eyes at the apparition.</p>
+<p data-reading-anchor id="ch3210-p024">He'd seen countless self-reviving Ouroboros Seeds. Now he'd finally encountered a magical creature that could also regenerate endlessly.</p>
+<p data-reading-anchor id="ch3210-p025">Interesting!</p>
+<p data-reading-anchor id="ch3210-p026">The reconstituted shadow monster lunged at him again.</p>
+<p data-reading-anchor id="ch3210-p027">“Hmph!”</p>
+<p data-reading-anchor id="ch3210-p028">Fang Heng snorted, a reflection appearing in his pupils.</p>
+<p data-reading-anchor id="ch3210-p029">Omniscient Eye!</p>
+<p data-reading-anchor id="ch3210-p030">Still nothing clear.</p>
+<p data-reading-anchor id="ch3210-p031">Even combining the Omniscient Eye with the Eye of Death revealed only a clump of dark mist.</p>
+<p data-reading-anchor id="ch3210-p032">It was as though the mist itself were an incorporeal, immortal living being.</p>
+<p data-reading-anchor id="ch3210-p033">So this wasn't an illusion.</p>
+<p data-reading-anchor id="ch3210-p034">And the creature was saturated with a gloomy energy.</p>
+<p data-reading-anchor id="ch3210-p035">In that case...</p>
+<p data-reading-anchor id="ch3210-p036">Fang Heng flipped his wrist. The crimson aura around him rapidly receded, replaced by a pure, holy presence.</p>
+<p data-reading-anchor id="ch3210-p037">Form Shift—Sacred Studies!</p>
+<p data-reading-anchor id="ch3210-p038">The Grand Sage's Staff appeared in his hand. He aimed it at the shadow monster charging from his right.</p>
+<p data-reading-anchor id="ch3210-p039">Holy Sanction!</p>
+<p data-reading-anchor id="ch3210-p040">“Whoosh!!”</p>
+<p data-reading-anchor id="ch3210-p041">A dark golden beam shot from the staff's tip and pierced straight through the monster!</p>
+<p data-reading-anchor id="ch3210-p042">It worked!</p>
+<p data-reading-anchor id="ch3210-p043">Sacred power was particularly effective against these creatures!</p>
+<p data-reading-anchor id="ch3210-p044">The shadow monster shuddered in midair, froze in place, and lost a noticeable portion of its dark aura.</p>
+<p data-reading-anchor id="ch3210-p045">“Heh. Interesting.”</p>
+<p data-reading-anchor id="ch3210-p046">Seeing his Sacred Studies work, Fang Heng pushed off the ground and dashed toward another monster.</p>
+<p data-reading-anchor id="ch3210-p047">“Whoosh! Whoosh, whoosh!!”</p>
+<p data-reading-anchor id="ch3210-p048">Dark golden flashes filled the gloomy space.</p>
+<p data-reading-anchor id="ch3210-p049">Fang Heng pinned the monsters in place with repeated sacred attacks. Each beam piercing them thinned their misty bodies further.</p>
+<p data-reading-anchor id="ch3210-p050">In a distant corner of the Evil God's realm, Zane looked as though he'd witnessed something horrifying. All his earlier excitement vanished as he curled up in terror.</p>
+<p data-reading-anchor id="ch3210-p051">He was finished.</p>
+<p data-reading-anchor id="ch3210-p052">This wasn't a sacrifice—it was someone who had come to take his life!</p>
+<p data-reading-anchor id="ch3210-p053">Zane wanted to weep.</p>
+<p data-reading-anchor id="ch3210-p054">He'd been sealed and suppressed here for untold years, waiting for a sacrifice to replenish his power. And now that one had finally appeared, it turned out to be a member of the God Clan!</p>
+<p data-reading-anchor id="ch3210-p055">The man's sacred power wasn't especially strong, but the God Clan's abilities were a natural bane to Zane!</p>
+<p data-reading-anchor id="ch3210-p056">Yet something was strange. Members of the God Clan were tall, and their faces didn't look like Fang Heng's...</p>
+<p data-reading-anchor id="ch3210-p057">Zane had almost no capacity to resist, nor any desire to try. He didn't even dare leave the dark mist. All he could do was watch the Shadow Calamity Beasts grow weaker beneath the sacred attacks.</p>
+<p data-reading-anchor id="ch3210-p058">That man...</p>
+<p data-reading-anchor id="ch3210-p059">The longer he watched Fang Heng from afar, the harder Zane trembled.</p>
+<p data-reading-anchor id="ch3210-p060">He couldn't win...</p>
+<p data-reading-anchor id="ch3210-p061">Bang! Bang, bang!!</p>
+<p data-reading-anchor id="ch3210-p062">Fang Heng flashed through the pack of Shadow Calamity Beasts, weakening them again and again until their auras were so faint that they were close to collapse.</p>
+<p data-reading-anchor id="ch3210-p063">“Hmph!”</p>
+<p data-reading-anchor id="ch3210-p064">He raised his staff and struck the ground hard.</p>
+<p data-reading-anchor id="ch3210-p065">“BANG!!!”</p>
+<p data-reading-anchor id="ch3210-p066">Dark golden light spread rapidly outward from beneath Fang Heng's feet!</p>
+<p data-reading-anchor id="ch3210-p067">Under the Sacred Dispel effect, the Shadow Calamity Beasts dissolved completely. Great swathes of the dark mist filling the Evil God's realm vanished with them.</p>
+<p data-reading-anchor id="ch3210-p068">I'm finished! Completely finished!</p>
+<p data-reading-anchor id="ch3210-p069">Zane curled up in the corner, clutching his head and trembling as he prayed desperately.</p>
+<p data-reading-anchor id="ch3210-p070">Fang Heng swept his gaze around the space. “Still won't come out? Then don't blame me for what happens next!”</p>
+<p data-reading-anchor id="ch3210-p071">“Hum...”</p>
+<p data-reading-anchor id="ch3210-p072">Waves of dark golden sacred energy spread from the point where his staff touched the floor. The Shadow Calamity Beasts dissolved one after another.</p>
+<p data-reading-anchor id="ch3210-p073">Even the dark fog filling the realm began rapidly thinning.</p>
+<p data-reading-anchor id="ch3210-p074">“Stop! Stop! I surrender! I surrender!”</p>
+<p data-reading-anchor id="ch3210-p075">Unable to bear the pressure any longer, Zane emerged from the shadows, shouting his surrender.</p>
+<p data-reading-anchor id="ch3210-p076">Interesting!</p>
+<p data-reading-anchor id="ch3210-p077">Fang Heng studied the figure emerging from the dark corner. “Who are you?”</p>
+<p data-reading-anchor id="ch3210-p078">“Zane.”</p>
+<p data-reading-anchor id="ch3210-p079">Faced with Fang Heng, Zane had no intention of resisting and surrendered outright.</p>
+<p data-reading-anchor id="ch3210-p080">“Zane, the Evil God.”</p>
+<p data-reading-anchor id="ch3210-p081">An Evil God?</p>
+<p data-reading-anchor id="ch3210-p082">An amused glint appeared in Fang Heng's eyes.</p>
+<p data-reading-anchor id="ch3210-p083">He immediately recalled the Evil Embryo he'd encountered in the Lanyue Clan's secret realm.</p>
+<p data-reading-anchor id="ch3210-p084">Were they the same sort of being?</p>
+<p data-reading-anchor id="ch3210-p085">No wonder sacred power was so effective against them both.</p>
+<p data-reading-anchor id="ch3210-p086">“Is that so?” Fang Heng kept his expression neutral. “Tell me more.”</p>
+<p data-reading-anchor id="ch3210-p087">“Huh?”</p>
+<p data-reading-anchor id="ch3210-p088">Zane was dumbfounded.</p>
+<p data-reading-anchor id="ch3210-p089">More? More about what?</p>
+<p data-reading-anchor id="ch3210-p090">“Talk!”</p>
+<p data-reading-anchor id="ch3210-p091">Startled, Zane hurried to explain. “I come from the Endless Void. What you see now is an incarnation of my consciousness. I left it in this sealed place to gather power for my original body.”</p>
+<p data-reading-anchor id="ch3210-p092">Fang Heng frowned.</p>
+<p data-reading-anchor id="ch3210-p093">He still found the explanation difficult to follow.</p>
+<p data-reading-anchor id="ch3210-p094">After all, he knew almost nothing about the Evil Gods' power system.</p>
+<p data-reading-anchor id="ch3210-p095">“Keep going.”</p>
+<p data-reading-anchor id="ch3210-p096">Zane promptly spilled everything he knew, as though emptying beans from a bamboo tube, leaving nothing out.</p>
+<p data-reading-anchor id="ch3210-p097">“I deliberately released the tablet into the world to find sacrifices and absorb their power.”</p>
+<p data-reading-anchor id="ch3210-p098">“At first, a race called the Qita found and kept it. They prayed to me for power and offered sacrifices, and I granted them a portion of my strength in return.”</p>
+<p data-reading-anchor id="ch3210-p099">“Then one day, the Qita apparently offended someone powerful and were wiped out. The tablet was lost again.”</p>
+</article>
+<p class="end" data-reading-anchor id="ch3210-end">— End of Chapter 3210 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3211: 暗影厄兽. English Chapter 3210: Shadow Calamity Beasts. Narrative paragraphs: 99/99 (source/English).</li><li>The idiom 竹筒倒豆子 retains bamboo-tube and beans imagery, with natural English grammar.</li><li>The source introduces 契塔, provisionally Qita, a destroyed people who once offered Zane sacrifices.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3209_Trapped.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3211_Captivity.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

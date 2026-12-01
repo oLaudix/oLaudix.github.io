@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3200 — Wormhole | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3200">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3199_Head_On.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3200_Wormhole.html"><option value="Global_Game_AFK_Chapter_3200_Wormhole.html" selected>3200 · Wormhole</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3201_Pursuit.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3200" data-reading-anchor>
+<div class="chapter-num">Chapter 3200</div><h2 class="chapter-title">Wormhole</h2>
+<p class="source-identity">From Chinese Chapter 3201 · 虫洞</p>
+<article class="prose">
+<p data-reading-anchor id="ch3200-p001">“Hiss... hiss, hiss...”</p>
+<p data-reading-anchor id="ch3200-p002">Abe Akaya's vines slowly reached Fang Heng, uncoiling to reveal seven insect cocoons wrapped inside.</p>
+<p data-reading-anchor id="ch3200-p003">The seven Ouroboros Seed Newborns had varied in strength, with Kamu the strongest among them.</p>
+<p data-reading-anchor id="ch3200-p004">After Fang Heng killed them, Abe Akaya had gathered the cocoons left behind on the battlefield.</p>
+<p data-reading-anchor id="ch3200-p005">“Good work, Abe Akaya.”</p>
+<p data-reading-anchor id="ch3200-p006">Fang Heng praised it and reached out to grasp a cocoon.</p>
+<p data-reading-anchor id="ch3200-p007">“Hiss!”</p>
+<p data-reading-anchor id="ch3200-p008">A black fissure opened in his palm and swallowed the cocoon whole.</p>
+<p class="game" data-reading-anchor id="ch3200-p009">[Hint: You have devoured Ouroboros Seed cocoons (Complete Form) ×7. Choose one: (1) Obtain the special modification form—Wormhole Gate—and most of the remaining Ouroboros Seed EXP; or (2) obtain all Ouroboros Seed skill EXP.]</p>
+<p data-reading-anchor id="ch3200-p010">Wormholes!</p>
+<p data-reading-anchor id="ch3200-p011">Fang Heng's spirits lifted at the notification. He immediately opened the details.</p>
+<p data-reading-anchor id="ch3200-p012">[Special Ouroboros Seed insect modification—Wormhole Gate.]</p>
+<p data-reading-anchor id="ch3200-p013">Description: Following this special mutation, insects in fungal-carpet form can create wormhole gates within an area covered by fungal carpet. Ouroboros Seeds can travel between two such gates (maximum range: 5,000 stellar li).</p>
+<p data-reading-anchor id="ch3200-p014">Description: This form requires the fungal-carpet insect form as a prerequisite. Wormholes can only be established on fungal-carpet terrain.</p>
+<p data-reading-anchor id="ch3200-p015">Now that was useful!</p>
+<p data-reading-anchor id="ch3200-p016">Across the Seven Realms Martial Capital, most teleportation methods relied on three techniques: spatial folding, spatial jumping, and spatial warping.</p>
+<p data-reading-anchor id="ch3200-p017">The Ouroboros Seed's wormholes offered rapid spatial transport and were generally considered a form of spatial folding.</p>
+<p data-reading-anchor id="ch3200-p018">Their advantage was almost instantaneous, one-way, point-to-point travel, which consumed virtually no energy and was rarely affected by spatial turbulence.</p>
+<p data-reading-anchor id="ch3200-p019">They were ideal for rapidly moving entire insect swarms.</p>
+<p data-reading-anchor id="ch3200-p020">The downside was the extremely limited range.</p>
+<p data-reading-anchor id="ch3200-p021">Five thousand stellar li wasn't very far.</p>
+<p data-reading-anchor id="ch3200-p022">Traveling between star regions was out of the question.</p>
+<p data-reading-anchor id="ch3200-p023">Even two planets separated by a substantial distance might be too far apart for a direct connection.</p>
+<p data-reading-anchor id="ch3200-p024">Of course, if another planet lay between them, it could serve as a stepping stone for another jump.</p>
+<p data-reading-anchor id="ch3200-p025">But what if there were no planets along the way?</p>
+<p data-reading-anchor id="ch3200-p026">Forget it. He'd worry about that later.</p>
+<p data-reading-anchor id="ch3200-p027">Fang Heng shook his head.</p>
+<p data-reading-anchor id="ch3200-p028">He had no immediate need for the ability anyway.</p>
+<p data-reading-anchor id="ch3200-p029">A range of 5,000 was enough to cover an entire planet, allowing instantaneous travel anywhere within a single world.</p>
+<p data-reading-anchor id="ch3200-p030">Definitely worth having!</p>
+<p data-reading-anchor id="ch3200-p031">Fang Heng immediately selected Wormhole Gate.</p>
+<p class="game" data-reading-anchor id="ch3200-p032">[Hint: You have mastered Wormhole Gate. This modification conflicts with most other mutations and consumes 5 mutation slots. You have gained Ouroboros Seed EXP. Your Ouroboros Seed has reached LV36. You have gained 1 additional selectable modification.]</p>
+<p data-reading-anchor id="ch3200-p033">Excellent!</p>
+<p data-reading-anchor id="ch3200-p034">Devouring seven Newborn cocoons had raised his level by more than five in one go.</p>
+<p data-reading-anchor id="ch3200-p035">The cost was steep, though.</p>
+<p data-reading-anchor id="ch3200-p036">Five entire mutation slots!</p>
+<p data-reading-anchor id="ch3200-p037">Still, that was manageable. He could simply set aside a few zombie clones specifically for the wormhole mutation.</p>
+<p data-reading-anchor id="ch3200-p038">He was considering testing the wormhole when another dark vortex formed beside him.</p>
+<p data-reading-anchor id="ch3200-p039">A young member of the Clan of Evil emerged.</p>
+<p data-reading-anchor id="ch3200-p040">“Mr. Fang Heng.”</p>
+<p data-reading-anchor id="ch3200-p041">“What is it?”</p>
+<p data-reading-anchor id="ch3200-p042">The young man had exhausted himself by forcing a long-distance spatial transfer. He caught his breath before continuing. “The Kinsfolk intercepted the rescue fleet and demanded to search every ship for you.”</p>
+<p data-reading-anchor id="ch3200-p043">Just as Fang Heng had expected.</p>
+<p data-reading-anchor id="ch3200-p044">The Kinsfolk weren't going to let him off easily.</p>
+<p data-reading-anchor id="ch3200-p045">“I imagine they were disappointed.”</p>
+<p data-reading-anchor id="ch3200-p046">“Yes. They couldn't find you aboard any of the ships. Upon learning you were still on the planet, they decided to use an interstellar long-range targeting weapon to annihilate Planet V-29. We rushed to warn you as soon as we heard. This planet is extremely dangerous. Please leave immediately.”</p>
+<p data-reading-anchor id="ch3200-p047">Fang Heng raised an eyebrow and looked up at the sky.</p>
+<p data-reading-anchor id="ch3200-p048">They were prepared to destroy an entire planet just to kill him?</p>
+<p data-reading-anchor id="ch3200-p049">Heh.</p>
+<p data-reading-anchor id="ch3200-p050">Fang Heng chuckled.</p>
+<p data-reading-anchor id="ch3200-p051">Whatever. The world was poor in resources, and insects had already overrun most of it.</p>
+<p data-reading-anchor id="ch3200-p052">It was just a bit of a shame.</p>
+<p data-reading-anchor id="ch3200-p053">He could still sense Ouroboros Seed Newborns streaming toward the planet.</p>
+<p data-reading-anchor id="ch3200-p054">He hadn't even used his Everlasting Moon ultimate yet. He'd been hoping for another round of farming.</p>
+<p data-reading-anchor id="ch3200-p055">Wait a moment.</p>
+<p data-reading-anchor id="ch3200-p056">Now that he had wormholes, couldn't he follow the connections backward until he found where the Ouroboros Seed assault had originated?</p>
+<p data-reading-anchor id="ch3200-p057">The young man grew nervous when Fang Heng fell silent. Surely he wasn't thinking of staying?</p>
+<p data-reading-anchor id="ch3200-p058">“Mr. Fang Heng, you...”</p>
+<p data-reading-anchor id="ch3200-p059">“Hmm...”</p>
+<p data-reading-anchor id="ch3200-p060">Fang Heng considered his situation.</p>
+<p data-reading-anchor id="ch3200-p061">With the Ouroboros Seeds attacking from the front and the Kinsfolk plotting behind his back, he was caught between two enemies. What a nuisance.</p>
+<p data-reading-anchor id="ch3200-p062">Fighting both at once would be foolish.</p>
+<p data-reading-anchor id="ch3200-p063">Why not fake his death while the Kinsfolk and insects were fighting, shake off his pursuers, and sneak back to rob the Kinsfolk research institute?</p>
+<p data-reading-anchor id="ch3200-p064">Now that sounded entertaining.</p>
+<p data-reading-anchor id="ch3200-p065">Besides, he was still curious about the bronze altar he'd discovered inside the institute.</p>
+<p data-reading-anchor id="ch3200-p066">The prospect brought an eager look back to his face.</p>
+<p data-reading-anchor id="ch3200-p067">Before leaving, though, he still had a little time to farm.</p>
+<p data-reading-anchor id="ch3200-p068">Fang Heng looked up. “How long until they destroy the planet?”</p>
+<p data-reading-anchor id="ch3200-p069">“We can't give an exact time,” the young man replied. “The attack had already been authorized when I left. The beam weapon could acquire its target in as little as ten minutes; the strike will begin within twenty minutes at the latest.”</p>
+<p data-reading-anchor id="ch3200-p070">Ten minutes...</p>
+<p data-reading-anchor id="ch3200-p071">Fang Heng licked his lips.</p>
+<p data-reading-anchor id="ch3200-p072">Plenty of time!</p>
+<p class="scene" data-reading-anchor id="ch3200-p073">...</p>
+<p data-reading-anchor id="ch3200-p074">Out in the starry expanse.</p>
+<p data-reading-anchor id="ch3200-p075">On an insect planet transformed by the Ouroboros Seed.</p>
+<p data-reading-anchor id="ch3200-p076">“Is that so? Even Kamu was killed... Our fellow insect seems to bear us quite a grudge.”</p>
+<p data-reading-anchor id="ch3200-p077">Fumo murmured to himself.</p>
+<p data-reading-anchor id="ch3200-p078">He could tell Fang Heng was powerful, but the strength he sensed was still nowhere near the terrifying presence they'd detected on their previous scouting mission.</p>
+<p data-reading-anchor id="ch3200-p079">A humanoid insect beside him nodded. “Lord Insect Servant, our plan is progressing steadily. We've drawn the Seven Realms Martial Capital's attention entirely to the war zone. Two other teams have already infiltrated the star region to investigate the Shattered Body.”</p>
+<p data-reading-anchor id="ch3200-p080">“Hmm. But we can't keep ignoring that fellow. Very well. I'll go and see for myself.”</p>
+<p data-reading-anchor id="ch3200-p081">“Yes, Lord Insect Servant.”</p>
+<p data-reading-anchor id="ch3200-p082">The swarm took heart at the news that Fumo would act personally.</p>
+<p data-reading-anchor id="ch3200-p083">Fumo was exceptionally powerful, once ranking among the greatest fighters in his star region. He had controlled three entire star regions, and if he hadn't encountered the Insect King, he might have become the strongest Ouroboros Seed of his generation.</p>
+<p data-reading-anchor id="ch3200-p084">With Fumo taking the field, there was no chance Fang Heng could escape!</p>
+</article>
+<p class="end" data-reading-anchor id="ch3200-end">— End of Chapter 3200 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3201: 虫洞. English Chapter 3200: Wormhole. Narrative paragraphs: 84/84 (source/English).</li><li>The 5,000 星里 wormhole range is preserved as 5,000 stellar li; the source gives no explicit English unit conversion. The original briefly repeats 空间 in its list of transport techniques.</li><li>The source explicitly says the seven complete cocoons bring Fang Heng to Ouroboros Seed LV36 and cost five mutation slots.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3199_Head_On.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3201_Pursuit.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3142 — Frantic Flight | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3142">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3141_Expanding_Production_Lines.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3142_Frantic_Flight.html"><option value="Global_Game_AFK_Chapter_3142_Frantic_Flight.html" selected>3142 · Frantic Flight</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3143_Concentration_Limit.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3142" data-reading-anchor>
+<div class="chapter-num">Chapter 3142</div><h2 class="chapter-title">Frantic Flight</h2>
+<p class="source-identity">From Chinese Chapter 3143 · 疯狂逃窜</p>
+<article class="prose">
+<p data-reading-anchor id="ch3142-p001">Fang Heng opened his character panel, exchanged for two Small Black Mist Crystals, and began constructing the black mist structures.</p>
+<p class="game" data-reading-anchor id="ch3142-p002">[Hint: Do you wish to consume a Small Black Mist Crystal to construct a Small Game Black Mist Pillar?]</p>
+<p data-reading-anchor id="ch3142-p003">&quot;Yes!&quot;</p>
+<p data-reading-anchor id="ch3142-p004">The two crystals in his palm dissolved into black mist and streamed out between his fingers.</p>
+<p data-reading-anchor id="ch3142-p005">At the same time, two large magic arrays formed on the ground, one on either side of Fang Heng.</p>
+<p data-reading-anchor id="ch3142-p006">As the arrays activated, a Black Mist Pillar slowly rose from each alchemy array.</p>
+<p class="game" data-reading-anchor id="ch3142-p007">[Hint: You have completed construction of Black Mist Pillars (Small). Black mist spreads faster in the current region, and the regional black mist concentration cap has increased.]</p>
+<p data-reading-anchor id="ch3142-p008">With the arrays established, thick black mist poured from the pillars.</p>
+<p data-reading-anchor id="ch3142-p009">So the Black Mist Pillars could further improve the efficiency of spreading the mist?</p>
+<p data-reading-anchor id="ch3142-p010">Fang Heng narrowed his eyes slightly.</p>
+<p data-reading-anchor id="ch3142-p011">&quot;Report, sir!&quot;</p>
+<p data-reading-anchor id="ch3142-p012">Vampire Prince Bulle hurried over. &quot;Command has detected energy fluctuations. They&#x27;re most likely Kinsfolk enemies.&quot;</p>
+<p data-reading-anchor id="ch3142-p013">&quot;Mm.&quot; Fang Heng shifted his gaze from the pillars to the sky. &quot;Assemble the vampires. Prepare for battle.&quot;</p>
+<p data-reading-anchor id="ch3142-p014">&quot;Yes, Your Majesty!&quot;</p>
+<p data-reading-anchor id="ch3142-p015">Fang Heng concentrated, directing some of the Lickers mining underground to gather on the surface.</p>
+<p data-reading-anchor id="ch3142-p016">They reached the battlefield quickly and formed cocoons on the ground, transforming into fungal-carpet insect forms. Soon, nests emerged and spread fungal carpet in every direction.</p>
+<p data-reading-anchor id="ch3142-p017">&quot;Hiss, hiss...&quot;</p>
+<p data-reading-anchor id="ch3142-p018">Meanwhile, more Lickers assembled on the fungal carpet. They anchored all four limbs deep into the ground, entered their deployed forms, and aimed the biological cannons on their backs toward the sky.</p>
+<p data-reading-anchor id="ch3142-p019">Kinsfolk!</p>
+<p data-reading-anchor id="ch3142-p020">Let&#x27;s have ourselves a proper fight!</p>
+<p class="scene" data-reading-anchor id="ch3142-p021">...</p>
+<p data-reading-anchor id="ch3142-p022">The starry sky.</p>
+<p data-reading-anchor id="ch3142-p023">Spatial ripples spread as several defensive barriers unfolded around the starships.</p>
+<p data-reading-anchor id="ch3142-p024">The Kinsfolk allied fleet had arrived.</p>
+<p data-reading-anchor id="ch3142-p025">The allied fleet had received an emergency assignment to conduct a rescue operation in Frozen Soul Land.</p>
+<p data-reading-anchor id="ch3142-p026">The Kinsfolk&#x27;s mission briefing was vague. It mentioned a rebellion by foreign races in Frozen Soul Land, with traces of Ouroboros Seed Zerg detected during the uprising. As a result, the mission difficulty had been raised by two grades, along with a corresponding increase in rewards.</p>
+<p data-reading-anchor id="ch3142-p027">Senior Captain Holt of the Kinsfolk Alliance had immediately brought his forces in response to the order.</p>
+<p data-reading-anchor id="ch3142-p028">But the moment his fleet completed its warp into Frozen Soul Land, before the ships could stabilize, a barrage of fire erupted from the Lickers below.</p>
+<p data-reading-anchor id="ch3142-p029">Countless Zerg blanketing the surface fired concentrated biological artillery at the starships!</p>
+<p data-reading-anchor id="ch3142-p030">The overlapping volleys painted the entire sky dark red!</p>
+<p data-reading-anchor id="ch3142-p031">&quot;Boom! Boom, boom, boom!&quot;</p>
+<p data-reading-anchor id="ch3142-p032">Defensive barriers sprang up around the vessels, flashing bright white again and again.</p>
+<p data-reading-anchor id="ch3142-p033">The ships had only just emerged from warp and were still unstable. They shook violently under the barrage.</p>
+<p data-reading-anchor id="ch3142-p034">&quot;Captain! Zerg! We&#x27;ve encountered Zerg! Their firepower is intense! Our defensive barrier energy is dropping rapidly!&quot;</p>
+<p data-reading-anchor id="ch3142-p035">The fleet was caught completely off guard. Holt stared through the reinforced glass at the mass of Zerg spread across the ground, and a chill ran through him.</p>
+<p data-reading-anchor id="ch3142-p036">Damn it!</p>
+<p data-reading-anchor id="ch3142-p037">Which idiot had supplied this intelligence?</p>
+<p data-reading-anchor id="ch3142-p038">They called this *traces* of the Ouroboros Seed?</p>
+<p data-reading-anchor id="ch3142-p039">The whole damn world had been taken over by Ouroboros!</p>
+<p data-reading-anchor id="ch3142-p040">Looking more closely, he saw dense clouds of bats rising from the ground and swarming toward the fleet.</p>
+<p data-reading-anchor id="ch3142-p041">What were those?</p>
+<p data-reading-anchor id="ch3142-p042">Mutated Zerg that could fly?</p>
+<p data-reading-anchor id="ch3142-p043">Captain Holt felt deeply uneasy at the sight of the countless bats.</p>
+<p data-reading-anchor id="ch3142-p044">The battle had barely begun. The fleet hadn&#x27;t stabilized or entered combat formation, and its advanced weapons weren&#x27;t even deployed. Yet Holt&#x27;s forehead was already covered in cold sweat.</p>
+<p data-reading-anchor id="ch3142-p045">&quot;Quick! Emergency warp evasive maneuver! Offset the target coordinates by five hundred! Move immediately! Don&#x27;t let those bats get close! Hurry!&quot;</p>
+<p data-reading-anchor id="ch3142-p046">&quot;Yes, sir!&quot;</p>
+<p data-reading-anchor id="ch3142-p047">The crew grew nervous too and frantically plotted emergency warp routes.</p>
+<p data-reading-anchor id="ch3142-p048">Their energy shields couldn&#x27;t withstand this density of powerful artillery fire for long. They should never have come to this hellhole.</p>
+<p data-reading-anchor id="ch3142-p049">Get out, now!</p>
+<p data-reading-anchor id="ch3142-p050">&quot;Hummm...&quot;</p>
+<p data-reading-anchor id="ch3142-p051">White ripples of spatial energy appeared around the vessels.</p>
+<p data-reading-anchor id="ch3142-p052">Whoosh! Whoosh, whoosh!</p>
+<p data-reading-anchor id="ch3142-p053">After enduring several rounds of the Lickers&#x27; biological artillery, the ships vanished from space one after another.</p>
+<p data-reading-anchor id="ch3142-p054">&quot;Tch! They ran quickly enough!&quot;</p>
+<p data-reading-anchor id="ch3142-p055">Bulle, who had been leading the vampires in a charge to destroy the ships, snorted in contempt before flying down to report.</p>
+<p data-reading-anchor id="ch3142-p056">&quot;Your Majesty, I&#x27;ve failed you. The fleet made an emergency warp escape before we could stop them.&quot;</p>
+<p data-reading-anchor id="ch3142-p057">&quot;Never mind.&quot;</p>
+<p data-reading-anchor id="ch3142-p058">Even Fang Heng hadn&#x27;t expected the reinforcements to retreat so decisively.</p>
+<p data-reading-anchor id="ch3142-p059">Had he known, he would have kept the zombies hidden until the entire fleet was within firing range, then struck while they were helpless—like beating a drowning dog.</p>
+<p data-reading-anchor id="ch3142-p060">&quot;Boss Fang.&quot;</p>
+<p data-reading-anchor id="ch3142-p061">A researcher from the main control platform approached. &quot;We&#x27;ve tracked the enemy fleet&#x27;s warp destination. It&#x27;s about a hundred kilometers from here.&quot;</p>
+<p data-reading-anchor id="ch3142-p062">Bulle was embarrassed to have let them escape. &quot;Your Majesty, they aren&#x27;t far. Please give me another chance to pursue them...&quot;</p>
+<p data-reading-anchor id="ch3142-p063">&quot;Boss Fang, we&#x27;re detecting another high-intensity spatial jump roughly a hundred kilometers away. Uh... they&#x27;ve apparently used their backup emergency warp system. They&#x27;re gone.&quot;</p>
+<p data-reading-anchor id="ch3142-p064">What? They&#x27;d fled *that* decisively?</p>
+<p data-reading-anchor id="ch3142-p065">Bulle opened his mouth, overwhelmed by a sense of helplessness.</p>
+<p data-reading-anchor id="ch3142-p066">Elsewhere, the Kinsfolk allied fleet warped back onto an interstellar route.</p>
+<p data-reading-anchor id="ch3142-p067">Only then did the crews discover that, in less than a minute, their defensive barriers had lost a full third of their energy!</p>
+<p data-reading-anchor id="ch3142-p068">Captain Holt wiped the sweat from his forehead.</p>
+<p data-reading-anchor id="ch3142-p069">He was now deeply thankful he&#x27;d made the right decision.</p>
+<p data-reading-anchor id="ch3142-p070">Another few seconds of hesitation and their barriers would have failed. Once the ships were damaged, they might never have escaped!</p>
+<p data-reading-anchor id="ch3142-p071">Remembering that brief encounter sent another chill down Holt&#x27;s spine. He hurriedly ordered his crew to transmit their recorded footage to Kinsfolk headquarters, then initiated another warp to put even more distance between them and the planet.</p>
+<p data-reading-anchor id="ch3142-p072">This was no joke.</p>
+<p data-reading-anchor id="ch3142-p073">Staying alive mattered more than anything. Zerg of that caliber were far beyond their ability to handle!</p>
+<p data-reading-anchor id="ch3142-p074">The farther away, the better!</p>
+<p class="scene" data-reading-anchor id="ch3142-p075">...</p>
+<p data-reading-anchor id="ch3142-p076">The Kinsfolk Council soon received the footage from Frozen Soul Land.</p>
+<p data-reading-anchor id="ch3142-p077">Once the presence of the Zerg was confirmed, the entire council chamber fell silent for a moment.</p>
+<p data-reading-anchor id="ch3142-p078">They had encountered similar creatures before.</p>
+<p data-reading-anchor id="ch3142-p079">The Shadow Clan had once been destroyed by Zerg of this kind.</p>
+<p data-reading-anchor id="ch3142-p080">They had suspected a connection between those creatures and that group of humans.</p>
+<p data-reading-anchor id="ch3142-p081">And now another unusual species had appeared at the scene—a race capable of transforming into bats: the vampires.</p>
+<p data-reading-anchor id="ch3142-p082">Nothing like them had ever appeared in the Kinsfolk&#x27;s databases.</p>
+<p data-reading-anchor id="ch3142-p083">After a moment&#x27;s thought, the Grand Administrator nodded. &quot;Inform the Seven Realms Martial Capital council of the star system where the Ouroboros Seed was found. Issue an extermination contract. Authorize the Shadow Clan and the other races to deploy their highest-grade weapons and forces. Send the laboratory-enhanced warrior teams and authorize the highest-level Prism Attack Array. The Ouroboros Seed and the vampires on that world must be eradicated.&quot;</p>
+<p data-reading-anchor id="ch3142-p084">&quot;Yes, sir!&quot;</p>
+</article>
+<p class="end" data-reading-anchor id="ch3142-end">— End of Chapter 3142 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3143: 疯狂逃窜. English Chapter 3142: Frantic Flight. Narrative paragraphs: 84/84 (source/English).</li><li>The Grand Administrator’s final order has an omitted/malformed verb around reporting to the Seven Realms Martial Capital council; “Inform” restores the intended directive without inventing a new faction.</li><li>Chinese 痛打落水狗 is preserved with the image “beating a drowning dog.”</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3141_Expanding_Production_Lines.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3143_Concentration_Limit.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

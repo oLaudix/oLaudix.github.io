@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3144 — Frontal Assault | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3144">
+
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3143_Concentration_Limit.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3144_Frontal_Assault.html"><option value="Global_Game_AFK_Chapter_3144_Frontal_Assault.html" selected>3144 · Frontal Assault</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3145_Tactical_Squads.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3144" data-reading-anchor>
+<div class="chapter-num">Chapter 3144</div><h2 class="chapter-title">Frontal Assault</h2>
+<p class="source-identity">From Chinese Chapter 3145 · 正面突击</p>
+<article class="prose">
+<p data-reading-anchor id="ch3144-p001">&quot;No.&quot;</p>
+<p data-reading-anchor id="ch3144-p002">Fleet commander Granville shook his head, rejecting the proposal.</p>
+<p data-reading-anchor id="ch3144-p003">&quot;Frozen Soul Land contains an exceptionally rare ore. Indiscriminate orbital bombardment would damage the veins. Our mission specifically requires us to protect them. The Kinsfolk have emphasized that repeatedly.&quot;</p>
+<p data-reading-anchor id="ch3144-p004">After a moment&#x27;s thought, Granville addressed the captains on the communication screens. &quot;There&#x27;s no need to worry, allies. The Kinsfolk have authorized us to construct a high-grade Prism Attack Array. We only need to land on Frozen Soul Land, find an area the Zerg haven&#x27;t occupied, and hold it long enough to finish the array. Kinsfolk war machines will then teleport straight onto the battlefield through the prism devices.&quot;</p>
+<p data-reading-anchor id="ch3144-p005">&quot;We&#x27;ve come prepared this time. We have high-frequency weapons designed specifically to counter the Ouroboros Seed. Dealing with mere Zerg should be easy. If things go smoothly, we might not even need to engage the swarm directly.&quot;</p>
+<p data-reading-anchor id="ch3144-p006">As he spoke, Granville looked toward one of the alien figures projected on the monitor.</p>
+<p data-reading-anchor id="ch3144-p007">&quot;Moreover, an elite team of Blue Lizard Clan warriors will accompany us to ensure we can build the Prism Attack Array safely.&quot;</p>
+<p data-reading-anchor id="ch3144-p008">The captains of the various allied races turned their attention to the Blue Lizard Clan representatives.</p>
+<p data-reading-anchor id="ch3144-p009">Historically, the Blue Lizard Clan had ranked somewhere in the upper-middle tier among the major races.</p>
+<p data-reading-anchor id="ch3144-p010">Recently, however, their entire race had undergone a dramatic leap in strength.</p>
+<p data-reading-anchor id="ch3144-p011">&quot;Then prepare yourselves. We&#x27;ve identified a weak spot in the fungal-carpet coverage. Our designated warp coordinates are 2891 by 2781. We begin the landing warp in thirty minutes.&quot;</p>
+<p class="scene" data-reading-anchor id="ch3144-p012">...</p>
+<p data-reading-anchor id="ch3144-p013">The surface of Frozen Soul Land.</p>
+<p data-reading-anchor id="ch3144-p014">Using the defense network&#x27;s tracking system in the ground command center, Fang Heng had located the Kinsfolk allied fleet in orbit around the planet.</p>
+<p data-reading-anchor id="ch3144-p015">Unfortunately, his forces lacked weapons capable of reaching outer space, so there was nothing he could do to attack them there.</p>
+<p data-reading-anchor id="ch3144-p016">He didn&#x27;t retreat either. He was betting that the Kinsfolk valued the planet&#x27;s ore too much to destroy Frozen Soul Land and all its deposits.</p>
+<p data-reading-anchor id="ch3144-p017">Sure enough, the allied fleet soon made its move.</p>
+<p data-reading-anchor id="ch3144-p018">&quot;Boss Fang, we&#x27;re detecting massive spatial fluctuations in Sector B283. We believe the enemy ships are entering through that area.&quot;</p>
+<p data-reading-anchor id="ch3144-p019">&quot;Mm.&quot;</p>
+<p data-reading-anchor id="ch3144-p020">Fang Heng stared at the command room display and rapidly redirected his zombie clones. &quot;Bulle, assemble our forces. Prepare for battle.&quot;</p>
+<p data-reading-anchor id="ch3144-p021">&quot;Yes!&quot;</p>
+<p data-reading-anchor id="ch3144-p022">A fierce gleam flashed in Bulle&#x27;s eyes.</p>
+<p data-reading-anchor id="ch3144-p023">A few alien races? Nothing more.</p>
+<p data-reading-anchor id="ch3144-p024">Time for a proper fight!</p>
+<p data-reading-anchor id="ch3144-p025">Several thousand kilometers from headquarters, violent spatial fluctuations rippled above the frozen plains as more than five hundred ships emerged from warp.</p>
+<p data-reading-anchor id="ch3144-p026">The Kinsfolk had deliberately chosen an area untouched by fungal carpet after their preliminary reconnaissance.</p>
+<p data-reading-anchor id="ch3144-p027">Once the warp was complete, the ships lined up in defensive formation, spreading their wing-like side decks and deploying their onboard cannons, ready to meet any attack.</p>
+<p data-reading-anchor id="ch3144-p028">&quot;Scanning initiated. High concentrations of black mist detected in the surrounding environment. No Ouroboros Seed signatures within five kilometers.&quot;</p>
+<p data-reading-anchor id="ch3144-p029">&quot;Mm. Expand the scanning range.&quot;</p>
+<p data-reading-anchor id="ch3144-p030">Granville, the Shadow Clan captain, relaxed slightly now that the warp had succeeded.</p>
+<p data-reading-anchor id="ch3144-p031">The thought of Ouroboros Seed Zerg combined with black mist was terrifying enough.</p>
+<p data-reading-anchor id="ch3144-p032">He didn&#x27;t dare let down his guard and turned toward the Blue Lizard Clan members who had entered the command deck behind him.</p>
+<p data-reading-anchor id="ch3144-p033">The Blue Lizard elder nodded. &quot;Don&#x27;t worry, Captain. Proceed according to plan. If danger arises, the Blue Lizard Clan will assist you.&quot;</p>
+<p data-reading-anchor id="ch3144-p034">&quot;Good. With your clan&#x27;s experts supporting us, I can rest easy.&quot;</p>
+<p data-reading-anchor id="ch3144-p035">Granville gathered his resolve and picked up the microphone, issuing orders across the fleet. &quot;Send teams down. Begin deploying the prism warp system.&quot;</p>
+<p data-reading-anchor id="ch3144-p036">&quot;Understood!&quot;</p>
+<p data-reading-anchor id="ch3144-p037">Small teleportation channels opened one after another in the center of the fleet&#x27;s defensive formation.</p>
+<p data-reading-anchor id="ch3144-p038">Well-equipped alien squads passed through the channels onto the vine-covered ice below and began unloading and assembling the Kinsfolk&#x27;s Prism Attack Array.</p>
+<p data-reading-anchor id="ch3144-p039">Granville looked through the ship&#x27;s window at the bustling allied troops outside.</p>
+<p data-reading-anchor id="ch3144-p040">The Prism Attack Array consisted of advanced prism towers. Once built and activated in their designated positions, the towers would allow sophisticated Kinsfolk war machines to warp continuously onto the battlefield from headquarters.</p>
+<p data-reading-anchor id="ch3144-p041">In most cases, the Kinsfolk never entered combat personally. Their wars were fought almost entirely through allied armies and mechanical legions.</p>
+<p data-reading-anchor id="ch3144-p042">Arrays like this were among the Kinsfolk&#x27;s most advanced offensive methods.</p>
+<p data-reading-anchor id="ch3144-p043">Once the array was complete, their mission would effectively be finished. The Kinsfolk&#x27;s remote central intelligence would take over the entire battlefield.</p>
+<p data-reading-anchor id="ch3144-p044">Everything would be fine!</p>
+<p data-reading-anchor id="ch3144-p045">Granville was still reassuring himself when an operator sounded the alarm. &quot;Report, Captain! Multiple Ouroboros Seed signatures have suddenly appeared ten kilometers away! A large number of Zerg are approaching!&quot;</p>
+<p data-reading-anchor id="ch3144-p046">&quot;The creatures are moving quickly. Estimated arrival in under ten minutes.&quot;</p>
+<p data-reading-anchor id="ch3144-p047">Granville narrowed his eyes and opened the fleet-wide channel. &quot;All ships, attention. We&#x27;ve detected a swarm approaching. Adopt defensive formations and prepare to engage the Zerg!&quot;</p>
+<p data-reading-anchor id="ch3144-p048">&quot;Understood!&quot;</p>
+<p data-reading-anchor id="ch3144-p049">The ships entered combat readiness, their crews rushing to their battle stations.</p>
+<p data-reading-anchor id="ch3144-p050">Granville stood in the command room and looked out toward the horizon.</p>
+<p data-reading-anchor id="ch3144-p051">Soon, a spreading brown tide of insects came into view!</p>
+<p data-reading-anchor id="ch3144-p052">The swarm wasn&#x27;t moving particularly fast. It advanced steadily alongside the fungal carpet spreading across the ground.</p>
+<p data-reading-anchor id="ch3144-p053">As soon as the Zerg entered range, batteries of beam weapons aboard the ships locked on and opened fire.</p>
+<p data-reading-anchor id="ch3144-p054">&quot;Whoosh! Whoosh, whoosh!&quot;</p>
+<p data-reading-anchor id="ch3144-p055">Energy beams filled the sky, sweeping through the dense swarm.</p>
+<p data-reading-anchor id="ch3144-p056">The blasts exploded among the Zerg, throwing huge numbers of creatures into the air.</p>
+<p data-reading-anchor id="ch3144-p057">Granville watched the fighting coldly.</p>
+<p data-reading-anchor id="ch3144-p058">As the intelligence had warned, the Zerg possessed terrifying vitality and could revive themselves. Ordinary beam weapons could scarcely deal fatal damage.</p>
+<p data-reading-anchor id="ch3144-p059">Even the energy beams developed specifically against the Ouroboros Seed only increased the damage dealt; they couldn&#x27;t suppress the swarm&#x27;s ability to revive.</p>
+<p data-reading-anchor id="ch3144-p060">As the Lickers approached the ships and entered their own firing range, they flattened themselves against the ground, plunged their limbs into the fungal carpet for support, and aimed the biological cannons on their backs at the fleet.</p>
+<p data-reading-anchor id="ch3144-p061">&quot;Boom! Boom, boom, boom!&quot;</p>
+<p data-reading-anchor id="ch3144-p062">Long-range biological artillery!</p>
+<p data-reading-anchor id="ch3144-p063">Dense volleys struck the fleet&#x27;s defensive barriers, blooming into explosions of flame.</p>
+<p data-reading-anchor id="ch3144-p064">The Lickers split into two groups. One deployed to exchange artillery fire with the ships, while the front ranks charged straight toward the fleet under the barrage of beams.</p>
+<p data-reading-anchor id="ch3144-p065">&quot;All tactical squads, prepare! Move out and join the battle!&quot;</p>
+<p data-reading-anchor id="ch3144-p066">Armed and ready, the tactical teams leaped from the warships&#x27; decks and rushed toward the approaching Lickers.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3144-end">— End of Chapter 3144 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3145: 正面突击. English Chapter 3144: Frontal Assault. Narrative paragraphs: 66/66 (source/English).</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3143_Concentration_Limit.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3145_Tactical_Squads.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>
