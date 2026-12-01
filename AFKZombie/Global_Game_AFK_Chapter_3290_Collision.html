@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3290 — Collision | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3290" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3289_Swarm.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3290_Collision.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3290_Collision.html">3290 · Collision</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3291_Breakthrough.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3290">
+<div class="chapter-num">Chapter 3290</div><h2 class="chapter-title">Collision</h2>
+<p class="source-identity">From Chinese Chapter 3291 · 撞击</p>
+<article class="prose"><p data-reading-anchor="" id="ch3290-p001">One operator stared at the screen, his voice trembling. "Commander! The insect planet is on a collision course! Impact in five minutes!"</p><p data-reading-anchor="" id="ch3290-p002">Impact?!</p><p data-reading-anchor="" id="ch3290-p003">It still wasn't slowing down?</p><p data-reading-anchor="" id="ch3290-p004">What were those things planning?!</p><p data-reading-anchor="" id="ch3290-p005">Valentin looked up at the rapidly approaching world and gritted his teeth. "Activate the highest-grade defensive barrier! All warriors, prepare for battle!"</p><p class="sound" data-reading-anchor="" id="ch3290-p006">Hummm!</p><p data-reading-anchor="" id="ch3290-p007">A colossal energy shield rose from the planet's surface, becoming a transparent shell that enveloped the entire world.</p><p data-reading-anchor="" id="ch3290-p008">"Second salvo of charged convergence cannons preparing. Firing in ten seconds..."</p><p data-reading-anchor="" id="ch3290-p009">At almost the same moment, thousands of elite Kinsfolk warriors flew out from bases across the planet and formed successive lines of defense overhead.</p><p data-reading-anchor="" id="ch3290-p010">Everyone knew their energy weapons alone couldn't destroy the insect planet. A ground battle was unavoidable.</p><p data-reading-anchor="" id="ch3290-p011">Still, Kinsfolk headquarters was practically a fortress. Breaking through the planet's outer protective shield wouldn't be easy, even for the Ouroboros Seed!</p><p data-reading-anchor="" id="ch3290-p012">Above the insect planet, Fang Heng floated among the fleshy tentacles, his expression unreadable as he watched the Kinsfolk world.</p><p data-reading-anchor="" id="ch3290-p013">"Brother Fang, the Kinsfolk have some respectable defenses. That outer barrier won't be easy to break."</p><p data-reading-anchor="" id="ch3290-p014">Zane licked his lips, a trace of wariness in his eyes, but couldn't resist boasting. "Still, it's nothing special. Before my true body was sealed, I could have torn that barrier apart for you in no time."</p><p data-reading-anchor="" id="ch3290-p015">"And now?"</p><p data-reading-anchor="" id="ch3290-p016">"Now..." Zane rubbed his chin. "If you kept their interference off me, I could probably do it in an hour."</p><p data-reading-anchor="" id="ch3290-p017">"No need."</p><p data-reading-anchor="" id="ch3290-p018">Fang Heng shook his head. "I'll handle it."</p><p data-reading-anchor="" id="ch3290-p019">As he spoke, the Eye of God in his right eye spun faster. Mental power surged outward like a tidal wave.</p><p data-reading-anchor="" id="ch3290-p020">The fleshy tentacles across the entire insect planet suddenly writhed violently. They released powerful spatial fluctuations and extended forward. Even the planet's shape began to change as its leading surface narrowed into a massive, elongated spike.</p><p data-reading-anchor="" id="ch3290-p021">At the same time, the insect planet accelerated again!</p><p data-reading-anchor="" id="ch3290-p022">Huh?!</p><p data-reading-anchor="" id="ch3290-p023">Zane's pupils contracted. He turned toward Fang Heng.</p><p data-reading-anchor="" id="ch3290-p024">He couldn't possibly be planning to...</p><p data-reading-anchor="" id="ch3290-p025">Kinsfolk headquarters.</p><p data-reading-anchor="" id="ch3290-p026">"Report! The insect planet is accelerating! Estimated arrival in one minute!"</p><p data-reading-anchor="" id="ch3290-p027">"Executive! It still isn't slowing down!"</p><p data-reading-anchor="" id="ch3290-p028">An operator went pale and shouted, "This is bad! It's going to crash into us!"</p><p data-reading-anchor="" id="ch3290-p029">What?!</p><p data-reading-anchor="" id="ch3290-p030">Valentin stared at the planet hurtling toward the outer shield, his palms slick with sweat.</p><p data-reading-anchor="" id="ch3290-p031">Was Fang Heng planning to slam two planets into each other head-on?!</p><p data-reading-anchor="" id="ch3290-p032">"Quick! Get clear!"</p><p data-reading-anchor="" id="ch3290-p033">The warriors preparing to fight on the surface had never imagined the entire insect planet would simply crash into their world.</p><p data-reading-anchor="" id="ch3290-p034">How was anyone supposed to withstand that?!</p><p data-reading-anchor="" id="ch3290-p035">Elite warriors fled frantically away from the projected impact point.</p><p data-reading-anchor="" id="ch3290-p036">The next instant, the insect planet slammed into the Kinsfolk world's outer energy shield.</p><p data-reading-anchor="" id="ch3290-p037">Crack, crack, crack...</p><p data-reading-anchor="" id="ch3290-p038">The shield buckled inward on contact, emitting an ear-splitting hum while slowing the incoming planet.</p><p class="sound" data-reading-anchor="" id="ch3290-p039">BOOOOOM!</p><p data-reading-anchor="" id="ch3290-p040">When the energy barrier could compress no farther, it shattered violently!</p><p data-reading-anchor="" id="ch3290-p041">Blinding light burst across the star sea, illuminating everything like midday.</p><p data-reading-anchor="" id="ch3290-p042">The two planets collided!</p><p data-reading-anchor="" id="ch3290-p043">The entire Kinsfolk world shook. Enormous cracks spread across its surface, and countless structures built around the Kinsfolk bases collapsed.</p><p data-reading-anchor="" id="ch3290-p044">It had held!</p><p data-reading-anchor="" id="ch3290-p045">Inside the main base, Valentin's heart hammered in his chest.</p><p data-reading-anchor="" id="ch3290-p046">The high-strength outer shield had absorbed most of the impact. Only parts of the two planets had actually collided, sparing the Kinsfolk world from a truly catastrophic blow.</p><p data-reading-anchor="" id="ch3290-p047">And they were fortunate: the impact point was far from headquarters.</p><p data-reading-anchor="" id="ch3290-p048">At least the main base hadn't suffered major damage.</p><p data-reading-anchor="" id="ch3290-p049">Almost immediately, mutated parasitic insects began spreading from the insect planet toward the Kinsfolk world!</p><p data-reading-anchor="" id="ch3290-p050">Countless fleshy tentacles surged outward from the collision site in every direction. Wherever they passed, the ground corroded and changed color, sprouting dense clusters of red tumors.</p><p data-reading-anchor="" id="ch3290-p051">Swarms of Lickers and parasitic spores poured from the insect planet like a flood, spreading across the Kinsfolk world!</p><p data-reading-anchor="" id="ch3290-p052">"Quick! Activate the internal defensive lines!"</p><p data-reading-anchor="" id="ch3290-p053">Ignoring the violently shaking ground beneath his feet, Valentin shouted orders from the main command room.</p><p data-reading-anchor="" id="ch3290-p054">Defensive structures came online across the planet, and enormous prismatic towers rose from underground.</p><p data-reading-anchor="" id="ch3290-p055">Pale spatial ripples appeared around the emerging prisms.</p><p data-reading-anchor="" id="ch3290-p056">The ground war had begun!</p><p data-reading-anchor="" id="ch3290-p057">The Kinsfolk prismatic defense array!</p><p data-reading-anchor="" id="ch3290-p058">Valentin gritted his teeth as he looked out of the command room, furious and alarmed.</p><p data-reading-anchor="" id="ch3290-p059">The collision had damaged more than a third of the planet's prismatic defense arrays, rendering them unusable and preventing the system from operating at full strength.</p><p data-reading-anchor="" id="ch3290-p060">Amid countless spatial flashes, Kinsfolk mechanical units entered the battlefield through prism teleportation channels. Elite warriors followed them into combat.</p><p data-reading-anchor="" id="ch3290-p061">On the other side, dense swarms of spores and Lickers poured onto the planet from the insect world, while huge Ouroboros Seed tentacles erupted from the ground to meet the mechanical units head-on.</p><p data-reading-anchor="" id="ch3290-p062">Brutal fighting erupted across the planetary surface.</p><p data-reading-anchor="" id="ch3290-p063">"Our turn. Let's go!"</p><p data-reading-anchor="" id="ch3290-p064">Camu spoke grimly and led a group of servants into battle, targeting the Kinsfolk's elite warriors for assassination!</p><p data-reading-anchor="" id="ch3290-p065">Deep within the swarm, Fang Heng surveyed the battle through his mental perception, then glanced at Zane.</p><p data-reading-anchor="" id="ch3290-p066">"Zane, it's your turn to perform."</p><p data-reading-anchor="" id="ch3290-p067">"Heh, Brother Fang, I've been waiting for this!"</p><p data-reading-anchor="" id="ch3290-p068">Laughing eagerly, Zane scattered into countless shadows that seeped toward the Kinsfolk world.</p><p data-reading-anchor="" id="ch3290-p069">Fang Heng turned to several Ouroboros Seed cultivators behind him.</p><p data-reading-anchor="" id="ch3290-p070">The cultivators finished their sensing ritual and pointed together toward the Kinsfolk main base.</p><p data-reading-anchor="" id="ch3290-p071">One said, "Your Majesty, the Curse of Ouroboros is somewhere in that direction."</p><p data-reading-anchor="" id="ch3290-p072">"All right. Stay here."</p><p data-reading-anchor="" id="ch3290-p073">Fang Heng transformed into a shadow in midair and entered his soul-body state. In that intangible form, he slipped past the battling Kinsfolk and insect swarms and raced toward the main base.</p><p data-reading-anchor="" id="ch3290-p074">The soul-body form was invisible, and the Kinsfolk warriors knew little about it. With their attention fixed on the swarm, they never sensed his approach.</p><p data-reading-anchor="" id="ch3290-p075">Fang Heng passed easily through the outer perimeter and entered the headquarters building.</p><p data-reading-anchor="" id="ch3290-p076">Beep! Beep, beep, beep!</p><p data-reading-anchor="" id="ch3290-p077">A soul-detection prismatic tower activated, setting off a piercing alarm throughout the building.</p></article>
+<p class="end" data-reading-anchor="" id="ch3290-end">— End of Chapter 3290 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3291: 撞击. English Chapter 3290: Collision. Narrative paragraphs: 77/77 (source/English).</li><li>The original says the planetary defense shield absorbs much of the collision but the insect planet still penetrates, damaging over one-third of the prismatic defense arrays.</li><li>The source's 眷族棱晶防御整列 is treated as the prismatic defense array, following the surrounding technical description.</li><li>Zane's earlier boast prints 十分钟个小时, an evidently damaged time phrase; English avoids inventing an exact duration.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3289_Swarm.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3291_Breakthrough.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

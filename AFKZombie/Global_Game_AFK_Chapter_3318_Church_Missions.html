@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3318 — Church Missions | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3318" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3317_Construction.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3318_Church_Missions.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3318_Church_Missions.html">3318 · Church Missions</option></select>
+<span aria-disabled="true" class="toolbtn jump-link disabled">›</span>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3318">
+<div class="chapter-num">Chapter 3318</div><h2 class="chapter-title">Church Missions</h2>
+<p class="source-identity">From Chinese Chapter 3319 · 教会任务</p>
+<article class="prose"><p data-reading-anchor="" id="ch3318-p001">"Of course, my believer."</p><p data-reading-anchor="" id="ch3318-p002">"God of Shadows, which mission should I accept?"</p><p data-reading-anchor="" id="ch3318-p003">Fang Heng studied the rows of assignments on the noticeboard and asked, "Which one pays the most overall?"</p><p data-reading-anchor="" id="ch3318-p004">"That's difficult to say. Netherworld missions fall into roughly three categories. First are gathering missions. We enter the Netherworld to collect rare herbs and minerals that only grow there."</p><p data-reading-anchor="" id="ch3318-p005">"Second are missions to repair seals in dangerous regions."</p><p data-reading-anchor="" id="ch3318-p006">Adam explained, "Apart from the Netherworld temples, those mostly concern the vast seal covering the sky. The Netherworld's energy gradually opens breaches in it. Most breaches don't immediately affect the main seal, but if they're ignored, they'll grow over time until the entire structure is threatened."</p><p data-reading-anchor="" id="ch3318-p007">"Third are combat missions. Some involve lowering the concentration of Netherworld creatures by exterminating them in a designated region. Others are harder and require killing specified high-tier creatures."</p><p data-reading-anchor="" id="ch3318-p008">"Powerful Netherworld creatures appear from time to time. If left alone, they keep growing stronger until they threaten the seal. After gathering intelligence, the temples regularly issue extermination assignments."</p><p data-reading-anchor="" id="ch3318-p009">"Other jobs are more varied: exploring regions, reconnaissance, searching for missing people, collecting energy samples, and so on."</p><p data-reading-anchor="" id="ch3318-p010">Fang Heng thought it over.</p><p data-reading-anchor="" id="ch3318-p011">He hadn't expected the Church to manage the Netherworld through such a loose system.</p><p data-reading-anchor="" id="ch3318-p012">As for the assignments, the usual rule applied: the more work and risk, the greater the reward.</p><p data-reading-anchor="" id="ch3318-p013">Harder missions offered better payouts.</p><p data-reading-anchor="" id="ch3318-p014">Scanning the board, Fang Heng saw that many gathering missions demanded extremely high-level materials. He hadn't even heard of some of them.</p><p data-reading-anchor="" id="ch3318-p015">Too troublesome. Gathering would take far too long, so he'd ignore those for now.</p><p data-reading-anchor="" id="ch3318-p016">That left fighting and seal repairs.</p><p data-reading-anchor="" id="ch3318-p017">Worth a try.</p><p data-reading-anchor="" id="ch3318-p018">He quickly selected a mission offering a respectable points reward. "Mission sixty-nine."</p><p data-reading-anchor="" id="ch3318-p019">Adam instinctively looked up at the corresponding entry.</p><p data-reading-anchor="" id="ch3318-p020">What?!</p><p data-reading-anchor="" id="ch3318-p021">Reading its description, his heart lurched. He bowed his head and whispered, "Mission sixty-nine is a high-difficulty team assignment."</p><p data-reading-anchor="" id="ch3318-p022">Zane replied, "And? My believer, you seem to have doubts. Your faith isn't devout enough."</p><p data-reading-anchor="" id="ch3318-p023">Adam shuddered. "N-no, honored God of Shadows. Perhaps you don't know much about the Netherworld. This mission takes place in a C-rank danger zone, where we'll encounter large numbers of undead creatures."</p><p data-reading-anchor="" id="ch3318-p024">"So?"</p><p data-reading-anchor="" id="ch3318-p025">"Repairing the Netherworld seal is different from ordinary repairs. The process releases energy waves that provoke the undead, so missions like this require a coordinated team."</p><p data-reading-anchor="" id="ch3318-p026">Adam desperately wanted to explain that such assignments weren't intended for trainee Oracles at all.</p><p data-reading-anchor="" id="ch3318-p027">Normally, a Tier Two Oracle led a team of six to eight Oracles to complete one.</p><p data-reading-anchor="" id="ch3318-p028">But him?</p><p data-reading-anchor="" id="ch3318-p029">A mere trainee Oracle?</p><p data-reading-anchor="" id="ch3318-p030">What a joke!</p><p data-reading-anchor="" id="ch3318-p031">How was that any different from suicide?!</p><p data-reading-anchor="" id="ch3318-p032">"What's there to fear? You have the protection of the God of Shadows. Get moving."</p><p data-reading-anchor="" id="ch3318-p033">Adam looked miserable.</p><p data-reading-anchor="" id="ch3318-p034">Would that really be enough?</p><p data-reading-anchor="" id="ch3318-p035">He had two Battle Soul Heroic Spirits of his own, plus the God of Shadows' four—a total of six Tier Two Heroic Spirits.</p><p data-reading-anchor="" id="ch3318-p036">That wouldn't be anywhere near enough!</p><p data-reading-anchor="" id="ch3318-p037">Yes, the God of Shadows was terrifyingly strong in this world, but the mission was in the Netherworld!</p><p data-reading-anchor="" id="ch3318-p038">What if his power couldn't reach there?</p><p data-reading-anchor="" id="ch3318-p039">Adam would be finished.</p><p data-reading-anchor="" id="ch3318-p040">Sensing Adam's doubts, Zane snorted and spoke sternly. "Believer, what are you questioning? Go!"</p><p data-reading-anchor="" id="ch3318-p041">"Yes!"</p><p data-reading-anchor="" id="ch3318-p042">With no other choice, Adam forced himself to accept the assignment at the counter and received a mission teleportation token from the clerk.</p><p data-reading-anchor="" id="ch3318-p043">"God of Shadows, we're heading to the Netherworld teleportation area now."</p><p data-reading-anchor="" id="ch3318-p044">On his way down to the basement, Adam gradually settled on a plan.</p><p data-reading-anchor="" id="ch3318-p045">He would enter the Netherworld and assess the situation first.</p><p data-reading-anchor="" id="ch3318-p046">If the God of Shadows' power couldn't reach him, he'd abandon the mission and leave immediately.</p><p data-reading-anchor="" id="ch3318-p047">He could live with the loss of Church mission-completion rating and personal points. Losing his life would be far worse.</p><p data-reading-anchor="" id="ch3318-p048">With that in mind, Adam entered the underground teleportation area.</p><p data-reading-anchor="" id="ch3318-p049">Numbered descent magic arrays covered the hall's floor.</p><p data-reading-anchor="" id="ch3318-p050">Adam nervously entered a large array and nodded to the priest nearby. "Honored Priest, I'm ready."</p><p data-reading-anchor="" id="ch3318-p051">"You're going alone?"</p><p data-reading-anchor="" id="ch3318-p052">The priest glanced at him in surprise.</p><p data-reading-anchor="" id="ch3318-p053">Adam nodded awkwardly and summoned all six Tier Two Battle Soul Heroic Spirits.</p><p data-reading-anchor="" id="ch3318-p054">The priest frowned even more.</p><p data-reading-anchor="" id="ch3318-p055">A team assignment, and only one person going?</p><p data-reading-anchor="" id="ch3318-p056">"Don't push yourself beyond your limits."</p><p data-reading-anchor="" id="ch3318-p057">When Adam didn't reply, the priest decided not to argue. "If you're ready, we'll begin."</p><p data-reading-anchor="" id="ch3318-p058">The array beneath Adam glowed dark gold, gradually enveloping him until he vanished completely from the hall.</p><p class="scene" data-reading-anchor="" id="ch3318-p059">...</p><p data-reading-anchor="" id="ch3318-p060">The Netherworld.</p><p data-reading-anchor="" id="ch3318-p061">Adam and his six Battle Soul Heroic Spirits descended together, their sacred protective armor appearing as they entered.</p><p data-reading-anchor="" id="ch3318-p062">Large masses of Evil Spirit Skeletons were gathered nearby.</p><p data-reading-anchor="" id="ch3318-p063">Sensing the sacred aura radiating from Adam's armor, the skeletons retreated in every direction.</p><p data-reading-anchor="" id="ch3318-p064">Adam quickly ordered his Heroic Spirits to form a protective circle around him, then murmured, "God of Shadows, are you there?"</p><p data-reading-anchor="" id="ch3318-p065">"Of course." Zane's voice was majestic. "The God of Shadows' power is everywhere."</p><p data-reading-anchor="" id="ch3318-p066">Adam's heart leaped in shock.</p><p data-reading-anchor="" id="ch3318-p067">He really was there?</p><p data-reading-anchor="" id="ch3318-p068">From childhood, every textbook and story had described the Netherworld as a terrifying place, one beyond the easy reach of even divine power.</p><p data-reading-anchor="" id="ch3318-p069">Yet this so-called God of Shadows had reached it without difficulty?</p><p data-reading-anchor="" id="ch3318-p070">Could his power actually be greater than that of the gods?!</p><p data-reading-anchor="" id="ch3318-p071">"Forgive me, God of Shadows. I am your faithful believer. I should never have doubted your power."</p><p data-reading-anchor="" id="ch3318-p072">Adam hurriedly apologized.</p><p data-reading-anchor="" id="ch3318-p073">"Hmph. I'll forgive you this once."</p><p data-reading-anchor="" id="ch3318-p074">Adam exhaled and scanned the surroundings, focusing on a distant section of the sky. "God of Shadows, that should be the damaged seal described in the mission. I need to repair it."</p><p data-reading-anchor="" id="ch3318-p075">"Go on," Fang Heng replied calmly. "Just get there. Leave the rest to me."</p><p data-reading-anchor="" id="ch3318-p076">Adam walked toward the distant region where death energy was densely concentrated.</p><p data-reading-anchor="" id="ch3318-p077">Upon entering the affected zone, Fang Heng looked up. A large section of the sealing chains spanning the sky had been corroded by death energy for ages. The damage penetrated three entire layers.</p><p data-reading-anchor="" id="ch3318-p078">Even so, the seal continued functioning.</p><p data-reading-anchor="" id="ch3318-p079">Fang Heng sensed at least another three hundred layers of sealing chains behind the damaged ones.</p><p data-reading-anchor="" id="ch3318-p080">Damage this minor would remain limited even if left alone for another ten or twenty years. It posed no fundamental threat to the overall seal.</p></article>
+<p class="end" data-reading-anchor="" id="ch3318-end">— End of Chapter 3318 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3319: 教会任务. English Chapter 3318: Church Missions. Narrative paragraphs: 80/80 (source/English).</li><li>Mission 69 is a C-rank dangerous-area team assignment; typical party six to eight Oracles with a Tier Two Oracle leader. Adam is a trainee with six Tier Two Heroic Spirits.</li><li>The Netherworld's overhead seal has three corroded layers but more than 300 further layers remain; the text explicitly says it is not yet a major structural threat.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3317_Construction.html#start">← Previous</a><span aria-disabled="true" class="next">Next →</span></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

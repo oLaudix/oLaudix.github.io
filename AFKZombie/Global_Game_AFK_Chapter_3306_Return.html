@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3306 — Return | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3306" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3305_Clones.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3306_Return.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3306_Return.html">3306 · Return</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3307_New_Form.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3306">
+<div class="chapter-num">Chapter 3306</div><h2 class="chapter-title">Return</h2>
+<p class="source-identity">From Chinese Chapter 3307 · 返回</p>
+<article class="prose"><p data-reading-anchor="" id="ch3306-p001">Fang Heng listened to Zane and thought it over.</p><p data-reading-anchor="" id="ch3306-p002">The game's quests certainly seemed unusually hostile toward the Kinsfolk.</p><p data-reading-anchor="" id="ch3306-p003">If the Black Mist World had been created deliberately, could Ymir be the old man Fang Heng had seen in his vision?</p><p data-reading-anchor="" id="ch3306-p004">"Brother Fang Heng, some of your power comes from the black-mist game too, doesn't it?"</p><p data-reading-anchor="" id="ch3306-p005">"That's right." Fang Heng nodded. "I need to return to the game, perhaps for quite a while. What will you do?"</p><p data-reading-anchor="" id="ch3306-p006">"Come along, obviously."</p><p data-reading-anchor="" id="ch3306-p007">"You?"</p><p data-reading-anchor="" id="ch3306-p008">"Heh. Brother Fang Heng, I admit you're strong. I probably couldn't withstand a single move from you. But when it comes to certain little tricks, you might not be as skilled as I am."</p><p data-reading-anchor="" id="ch3306-p009">Zane pulled a dark jade stone from his bag and tossed it to Fang Heng.</p><p data-reading-anchor="" id="ch3306-p010">"Take this. Let's roll!"</p><p data-reading-anchor="" id="ch3306-p011">The instant Fang Heng caught the jade pendant, Zane transformed into a shadow and slipped inside it.</p><p class="game" data-reading-anchor="" id="ch3306-p012">[Hint: Player obtained item: Unknown Jade.]</p><p class="game" data-reading-anchor="" id="ch3306-p013">Description: An unidentified piece of jade. You can sense an ominous power contained within.</p><p data-reading-anchor="" id="ch3306-p014">"Interesting."</p><p data-reading-anchor="" id="ch3306-p015">Fang Heng examined the jade and found he couldn't detect Zane's aura at all. Impressed, he turned his wrist and slipped it into his game backpack.</p><p class="sound" data-reading-anchor="" id="ch3306-p016">Whoosh!</p><p data-reading-anchor="" id="ch3306-p017">He closed his eyes. The image of a skeletal gate appeared before him.</p><p data-reading-anchor="" id="ch3306-p018">At the same moment, black mist spread swiftly across the ground beneath his feet.</p><p class="scene" data-reading-anchor="" id="ch3306-p019">...</p><p data-reading-anchor="" id="ch3306-p020">When he opened his eyes again, Fang Heng was back at the camp beside the River of the Netherworld in the game's Death Realm.</p><p class="sound" data-reading-anchor="" id="ch3306-p021">Whoosh!</p><p data-reading-anchor="" id="ch3306-p022">The jade flew out of his backpack and hovered in midair, releasing dark wisps of mist.</p><p data-reading-anchor="" id="ch3306-p023">Zane emerged from the haze in human form beside him.</p><p data-reading-anchor="" id="ch3306-p024">"Whew. So this is the Netherworld you were telling me about?"</p><p data-reading-anchor="" id="ch3306-p025">Zane felt the energy in the Death Realm and surveyed his surroundings curiously.</p><p data-reading-anchor="" id="ch3306-p026">"No. We're in the Death Realm. The Netherworld lies beyond that world-fusion passage."</p><p data-reading-anchor="" id="ch3306-p027">Fang Heng pointed toward the nearby channel connecting the two worlds.</p><p data-reading-anchor="" id="ch3306-p028">"Interesting." Zane searched his memories. "Long ago, people used to speak of the Netherworld as the place where souls went after death to enter the cycle of reincarnation. I don't know when that belief stopped spreading."</p><p data-reading-anchor="" id="ch3306-p029">"Mr. Fang Heng, you've come at just the right time."</p><p data-reading-anchor="" id="ch3306-p030">Notar had been notified of Fang Heng's arrival and hurried over with several people. "Working with the teachers from the Undead Association, we've made a major discovery while studying rubbings of the inscriptions on the stone tablet."</p><p data-reading-anchor="" id="ch3306-p031">Zane examined the Nether Clan with curiosity.</p><p data-reading-anchor="" id="ch3306-p032">Their gray-white skin fascinated him.</p><p data-reading-anchor="" id="ch3306-p033">"According to our translation, a powerful race really did once inhabit the Netherworld. The translated name is the Clan of Death."</p><p data-reading-anchor="" id="ch3306-p034">Notar spoke with reverence. "They ruled the Netherworld, established a complete system of order within it, and commanded the powers of death and reincarnation."</p><p data-reading-anchor="" id="ch3306-p035">"The structures we've found are best understood as temples formed naturally by the Netherworld, rather than built by the Clan of Death. They may be destroyed, but as long as the Netherworld exists, they will gradually form again."</p><p data-reading-anchor="" id="ch3306-p036">"The Clan of Death regarded each temple as a point where the Netherworld's power gathered."</p><p data-reading-anchor="" id="ch3306-p037">Notar continued, "Through these temples, the Clan of Death could collect faith power from across the Netherworld and permanently improve their strength. Different temples also possessed special transformation abilities depending on their size and structure."</p><p data-reading-anchor="" id="ch3306-p038">"Hey, Brother Fang Heng," Zane interrupted. "That sounds an awful lot like how we Evil Gods advance..."</p><p data-reading-anchor="" id="ch3306-p039">Notar looked at Zane in surprise, then nodded. "Exactly. The temples' transformation abilities are also called advancement. With certain prayers and sufficient faith power, a temple can transform qualifying believers or Netherworld creatures into higher-level combat units."</p><p data-reading-anchor="" id="ch3306-p040">Fang Heng fell silent, thinking.</p><p data-reading-anchor="" id="ch3306-p041">The God Clan, the Clan of Death...</p><p data-reading-anchor="" id="ch3306-p042">Both races strengthened themselves through faith.</p><p data-reading-anchor="" id="ch3306-p043">"Have you found any other clues about the Clan of Death?"</p><p data-reading-anchor="" id="ch3306-p044">"Not yet. There's little recorded on the tablet. In the last two months we've explored only a small portion of the Netherworld, and the strongest creatures we've encountered are Death Knights. We've never found any trace of the Clan of Death mentioned in the inscriptions."</p><p data-reading-anchor="" id="ch3306-p045">Notar looked embarrassed. "We also studied the seal around the tablet in detail. Unfortunately, the Nether Clan isn't particularly skilled in Alchemy or Sealing Studies, so we haven't learned anything useful."</p><p data-reading-anchor="" id="ch3306-p046">"Interesting."</p><p data-reading-anchor="" id="ch3306-p047">Zane looked at Fang Heng. "Brother Fang Heng, why don't we take a look? Maybe I'll spot something."</p><p data-reading-anchor="" id="ch3306-p048">"All right."</p><p data-reading-anchor="" id="ch3306-p049">Fang Heng waved a hand and summoned several Death Knights. He leaped onto the back of one.</p><p data-reading-anchor="" id="ch3306-p050">Oh?</p><p data-reading-anchor="" id="ch3306-p051">Zane had never seen a Death Knight in its ghostly form before. Intrigued, he turned into a shadow and settled on the back of another.</p><p data-reading-anchor="" id="ch3306-p052">"Let's go."</p><p data-reading-anchor="" id="ch3306-p053">The Death Knights accelerated to full speed, carrying them through the passage into the Netherworld.</p><p data-reading-anchor="" id="ch3306-p054">Fang Heng glanced sideways at Zane.</p><p data-reading-anchor="" id="ch3306-p055">An Evil God really did have a few tricks.</p><p data-reading-anchor="" id="ch3306-p056">The undead teachers needed layer upon layer of protection to enter the Netherworld, and even Nether Clan members raised in the Death Realm struggled with its dense death energy. Yet Zane crossed into it as casually as if nothing were wrong.</p><p data-reading-anchor="" id="ch3306-p057">After the knights had raced at full speed for more than ten minutes, the outline of a structure emerged from the thick black necromantic fog ahead.</p><p data-reading-anchor="" id="ch3306-p058">Zane studied the Netherworld temple shrouded in death energy. "Fang Heng, this thing resembles the God Clan's temples a little."</p><p data-reading-anchor="" id="ch3306-p059">The Death Knights stopped before it.</p><p data-reading-anchor="" id="ch3306-p060">Teacher Holland of the Undead Council, an expert in languages, was examining the temple with his research team. Hearing movement outside, they rose to investigate.</p><p data-reading-anchor="" id="ch3306-p061">When they saw Fang Heng, they came out and greeted him with cupped hands.</p><p data-reading-anchor="" id="ch3306-p062">"President Fang Heng."</p><p data-reading-anchor="" id="ch3306-p063">"Teachers."</p><p data-reading-anchor="" id="ch3306-p064">Fang Heng returned the greeting and introduced his companion. "This is Zane. He's interested in the temple too, so I brought him along to see whether he could discover anything."</p><p data-reading-anchor="" id="ch3306-p065">The teachers were surprised Zane could withstand the Netherworld environment without protection. They gave him several curious looks before returning the formal greeting.</p><p data-reading-anchor="" id="ch3306-p066">Everyone entered the temple together.</p><p data-reading-anchor="" id="ch3306-p067">The instant Zane saw the seal on the stone tablet, his heart jolted and unpleasant memories surfaced. He turned toward Fang Heng.</p><p data-reading-anchor="" id="ch3306-p068">"You set me up."</p><p data-reading-anchor="" id="ch3306-p069">"What do you mean?"</p><p data-reading-anchor="" id="ch3306-p070">"Brother Fang Heng, the God Clan's aura is so obvious on this thing that you should recognize it better than I do. And you still brought me here?"</p></article>
+<p class="end" data-reading-anchor="" id="ch3306-end">— End of Chapter 3306 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3307: 返回. English Chapter 3306: Return. Narrative paragraphs: 70/70 (source/English).</li><li>The source explicitly distinguishes Death Realm (死界) from Netherworld (冥界). Zane initially mistakes one for the other; Fang Heng corrects him.</li><li>The previously locked Notar (诺塔尔) retains his spelling. New Teacher Holland (霍兰), a specialist in languages from the Undead Council, is introduced.</li><li>Clan of Death (死之一族) is the race described on the tablet. Its identity and fate remain uncertain, distinct from God Clan (神之一族).</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3305_Clones.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3307_New_Form.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

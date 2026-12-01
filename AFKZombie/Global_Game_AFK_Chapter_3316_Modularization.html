@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3316 — Modularization | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3316" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3315_Trapped.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3316_Modularization.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3316_Modularization.html">3316 · Modularization</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3317_Construction.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3316">
+<div class="chapter-num">Chapter 3316</div><h2 class="chapter-title">Modularization</h2>
+<p class="source-identity">From Chinese Chapter 3317 · 模块化</p>
+<article class="prose"><p data-reading-anchor="" id="ch3316-p001">It was actually an excellent example of modular modification.</p><p data-reading-anchor="" id="ch3316-p002">A psychic construct alone had limited ways to attack and was vulnerable to mental shocks. But with sacred protective armor and sacred enchantments, it gained more versatile attacks and greatly improved defenses, making up for its weaknesses.</p><p data-reading-anchor="" id="ch3316-p003">Most importantly, the sacred armor made it far better suited to fighting in the Netherworld.</p><p data-reading-anchor="" id="ch3316-p004">"Interesting ability. Let me try."</p><p data-reading-anchor="" id="ch3316-p005">Interest gleamed in Fang Heng's eyes.</p><p data-reading-anchor="" id="ch3316-p006">With his Transcendent God-Level Alchemy, watching Adam perform the procedure once had been enough for him to understand it thoroughly.</p><p data-reading-anchor="" id="ch3316-p007">Besides, the parchment and room were custom-built for the magic array, and all the materials had been prepared in advance. It was practically idiot-proof.</p><p data-reading-anchor="" id="ch3316-p008">Seeing that materials remained, Fang Heng immediately poured his own mental strength into the parchment.</p><p data-reading-anchor="" id="ch3316-p009">Adam had only just finished making one Battle Soul Heroic Spirit and had almost no mental strength left. He sat to one side to rest.</p><p data-reading-anchor="" id="ch3316-p010">Hm?!</p><p data-reading-anchor="" id="ch3316-p011">Suddenly the parchment glowed dark gold on its own. Adam was so startled that he sprang to his feet.</p><p data-reading-anchor="" id="ch3316-p012">What?!</p><p data-reading-anchor="" id="ch3316-p013">The remaining alchemical materials rose into the air and floated into their assigned slots on the parchment.</p><p data-reading-anchor="" id="ch3316-p014">Finally, the Heroic Spirit Orb hovered over the central recess.</p><p data-reading-anchor="" id="ch3316-p015">Adam froze and stared.</p><p data-reading-anchor="" id="ch3316-p016">Everything he was witnessing lay completely beyond his understanding.</p><p data-reading-anchor="" id="ch3316-p017">"Step back!"</p><p data-reading-anchor="" id="ch3316-p018">Zane's voice suddenly echoed in his mind, and Adam hurried backward.</p><p data-reading-anchor="" id="ch3316-p019">The parchment flared with blinding golden light, activating every alchemical rune in the workshop and releasing pulses of sacred power.</p><p data-reading-anchor="" id="ch3316-p020">Four souls rose from the Heroic Spirit Orb and hovered together over the parchment.</p><p data-reading-anchor="" id="ch3316-p021">Sacred protective armor formed rapidly around each spirit, and inscriptions appeared over their bodies.</p><p data-reading-anchor="" id="ch3316-p022">Within seconds, the light faded.</p><p data-reading-anchor="" id="ch3316-p023">Four Battle Soul Heroic Spirits descended and stood near Adam.</p><p data-reading-anchor="" id="ch3316-p024">"Ah... this..."</p><p data-reading-anchor="" id="ch3316-p025">Adam stared in astonishment, unable to find words.</p><p data-reading-anchor="" id="ch3316-p026">He thought he was going mad.</p><p data-reading-anchor="" id="ch3316-p027">Was this the power of a god?!</p><p data-reading-anchor="" id="ch3316-p028">How terrifying!</p><p data-reading-anchor="" id="ch3316-p029">Making one Battle Soul Heroic Spirit had cost him so much effort, yet the god had created four complete spirits in mere seconds.</p><p data-reading-anchor="" id="ch3316-p030">Zane looked at Fang Heng and muttered, "Brother Fang Heng, why are you so practiced at using God Clan techniques?"</p><p data-reading-anchor="" id="ch3316-p031">"I've studied a little."</p><p data-reading-anchor="" id="ch3316-p032">Fang Heng replied calmly.</p><p data-reading-anchor="" id="ch3316-p033">"Hey, believer."</p><p data-reading-anchor="" id="ch3316-p034">Hearing the voice in his head, Adam looked around fearfully again.</p><p data-reading-anchor="" id="ch3316-p035">Nobody!</p><p data-reading-anchor="" id="ch3316-p036">There wasn't a single person anywhere near him!</p><p data-reading-anchor="" id="ch3316-p037">"God of Shadows."</p><p data-reading-anchor="" id="ch3316-p038">After witnessing the power of the God of Shadows step by step, Adam felt only increasing terror. He bowed his head, knelt on one knee, and spoke in a trembling voice. "What are your commands?"</p><p data-reading-anchor="" id="ch3316-p039">"You can't bind any more Battle Soul Heroic Spirits with your current abilities. But that's all right. I'll help you control them. Now open your sea of consciousness and become my true believer. I'll give you a gift."</p><p data-reading-anchor="" id="ch3316-p040">Adam's face changed instantly.</p><p data-reading-anchor="" id="ch3316-p041">Become a believer in a foreign god?</p><p data-reading-anchor="" id="ch3316-p042">But what about the God Clan?</p><p data-reading-anchor="" id="ch3316-p043">"What? Unwilling?" Sensing Adam's hesitation, Zane's voice grew heavy. "Very well. Refuse the gift, and I'll take back everything I've given you. The choice is yours."</p><p data-reading-anchor="" id="ch3316-p044">Adam's pupils contracted as he struggled with the decision.</p><p data-reading-anchor="" id="ch3316-p045">Give up everything he'd gained?</p><p data-reading-anchor="" id="ch3316-p046">Impossible!</p><p data-reading-anchor="" id="ch3316-p047">Absolutely not!</p><p data-reading-anchor="" id="ch3316-p048">But if he worshipped a foreign god and the Church discovered it...</p><p data-reading-anchor="" id="ch3316-p049">"Hmph! Fool!" Fang Heng's voice intervened in the mental exchange. "With what you've done, do you think the God Clan would let you go if they found out? If you refuse the God of Shadows, do you expect the God Clan to save you? Ridiculous!"</p><p data-reading-anchor="" id="ch3316-p050">Adam's pupils shrank.</p><p data-reading-anchor="" id="ch3316-p051">He suddenly understood. From the moment he'd accepted the bag of coins, there had been no turning back.</p><p data-reading-anchor="" id="ch3316-p052">He might as well follow this road all the way into darkness!</p><p data-reading-anchor="" id="ch3316-p053">"I'm willing! I want to become your believer!"</p><p data-reading-anchor="" id="ch3316-p054">Adam stopped hesitating and opened his sea of consciousness. Immediately, he felt a powerful energy flow into it.</p><p data-reading-anchor="" id="ch3316-p055">Zane swiftly left a psychic brand within Adam's consciousness.</p><p data-reading-anchor="" id="ch3316-p056">Adam's eyes briefly clouded, then filled with wild delight.</p><p data-reading-anchor="" id="ch3316-p057">He felt his sea of consciousness expand violently, growing outward from what had once been little more than a clear spring.</p><p data-reading-anchor="" id="ch3316-p058">It had more than tripled in size!</p><p data-reading-anchor="" id="ch3316-p059">"Heh, done." Zane chuckled and turned to Fang Heng. "The boy is completely under my control now. He's become my believer."</p><p data-reading-anchor="" id="ch3316-p060">"Congratulations, then."</p><p data-reading-anchor="" id="ch3316-p061">Fang Heng shrugged.</p><p data-reading-anchor="" id="ch3316-p062">Adam closed his eyes, experiencing the great mental blessing bestowed by the God of Shadows and stabilizing his newly expanded consciousness.</p><p data-reading-anchor="" id="ch3316-p063">After a full ten minutes, he opened his eyes and bowed solemnly toward empty space.</p><p data-reading-anchor="" id="ch3316-p064">This time, his expression was much more devout.</p><p data-reading-anchor="" id="ch3316-p065">Rising again, Adam lifted a hand toward the five Battle Soul Heroic Spirits in the workshop.</p><p data-reading-anchor="" id="ch3316-p066">One of them entered the Holy Spirit Gem in his pocket, while the other four remained standing where they were.</p><p data-reading-anchor="" id="ch3316-p067">Zane asked, "What's that stone?"</p><p data-reading-anchor="" id="ch3316-p068">"A Holy Spirit Gem."</p><p data-reading-anchor="" id="ch3316-p069">Adam cupped it respectfully in both hands and explained, "Once a Battle Soul Heroic Spirit has been branded, it can be stored in a Holy Spirit Gem. The gem nourishes the spirit continuously, slowly healing any injuries it suffers."</p><p data-reading-anchor="" id="ch3316-p070">"Different grades of Holy Spirit Gem vary in how many spirits they can store, what tiers they can hold, and how quickly they restore them."</p><p data-reading-anchor="" id="ch3316-p071">The gem floated slowly up from Adam's palms.</p><p data-reading-anchor="" id="ch3316-p072">Fang Heng examined it with his perception.</p><p data-reading-anchor="" id="ch3316-p073">It was made of an unfamiliar material, with alchemical inscriptions on its surface.</p><p data-reading-anchor="" id="ch3316-p074">Apparently it was a special product created by the God Clan.</p><p data-reading-anchor="" id="ch3316-p075">The gem had already been soul-bound to Adam.</p><p data-reading-anchor="" id="ch3316-p076">Unless Fang Heng forcibly erased Adam's imprint, he couldn't use it himself.</p><p data-reading-anchor="" id="ch3316-p077">Imitating Zane's tone, Fang Heng asked, "Do you have any other Holy Spirit Gems?"</p><p data-reading-anchor="" id="ch3316-p078">"They're expensive, so I don't have a spare. If you need one, the academy sells them. I can buy one immediately."</p><p data-reading-anchor="" id="ch3316-p079">"Then go. Quickly."</p><p data-reading-anchor="" id="ch3316-p080">"Yes!"</p><p data-reading-anchor="" id="ch3316-p081">Adam didn't dare hesitate. Leaving the four Heroic Spirits in the room, he hurried to the academy shop and bought a low-level Holy Spirit Gem.</p><p data-reading-anchor="" id="ch3316-p082">"Hum..."</p><p data-reading-anchor="" id="ch3316-p083">The moment he returned, the newly purchased gem floated uncontrollably out of his pocket.</p><p data-reading-anchor="" id="ch3316-p084">Hm?!</p><p data-reading-anchor="" id="ch3316-p085">Adam looked up in surprise as lines of magic-array runes flared across its surface.</p><p data-reading-anchor="" id="ch3316-p086">The four Battle Soul Heroic Spirits in the workshop were drawn toward it by mental power, disappearing into the gem one after another.</p></article>
+<p class="end" data-reading-anchor="" id="ch3316-end">— End of Chapter 3316 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3317: 模块化. English Chapter 3316: Modularization. Narrative paragraphs: 86/86 (source/English).</li><li>Holy Spirit Gem (圣灵宝石/圣灵之石) is used for storage and recovery of completed Battle Soul Heroic Spirits. It is not the Heroic Spirit Orb used for capture.</li><li>The source compares the transformation to modular construction: an alchemy framework together with sacred armor and psychic branding. Fang Heng has extremely advanced Alchemy.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3315_Trapped.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3317_Construction.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

@@ -1351,3 +1351,72 @@ The entire V34 cumulative glossary above remains unchanged and authoritative. Ne
 | **Insect King Tantalus** | 虫王坦塔罗 | Previously established Insect King; a surviving fragment is hidden within the divine remains, not a new character. |
 
 **V62 source cautions:** Chinese 3261 labels the removed metal covering 位置防护网 (unexplained 'Position Protective Mesh'). Chinese 3262 calls the five **Death Crystals** in a quest reward five 死界之石 in the following narration. Chinese 3263 briefly says the researchers enter 死界 while describing their entry into 冥界, a directional slip. Chinese 3267 alternates 冥界之门 / 死界之门 / 死者之门 around one rewarded gate. Chinese 3273 writes 小说 where context clearly calls for 线索 (clues), and Chinese 3278 writes 逆袭 where it means 信息/消息. The 15 cocoons mentioned in Chinese 3279 versus five recovered are an unanswered plot question, not normalized. Chinese imagery was retained for 依葫芦画瓢 (the same gourd pattern), 磕头如捣蒜 (pounding garlic), 油尽灯枯 (the lamp's spent oil), and 三不管地带 (three-way no-man's-land). Numerals and percentages are preserved, with W notation expanded to full decimal values.
+
+
+## V63 — Chinese 3280–3299 / English 3279–3298 (1 December 2026)
+
+**Batch boundary:** V62 ended at English chapter 3278 (Chinese 3279). This release translates all 20 new originals Chinese 3280–3299, producing English chapters 3279–3298. No duplicate or missing chapter. The V62 reader layout and JavaScript are preserved; English 3278's Next navigation points to English 3279.
+
+| Locked English | Chinese | Notes |
+|---|---|---|
+| **Camu** | 卡缪 / 卡谬 | Male Insect Servant. Chinese alternates variants, not different people. Distinct from Karen, Karu, Kaku. |
+| **Karen** | 卡伦 | Male Insect Servant captured with Camu; distinct from Camu. |
+| **Karu** | 卡鲁 | Strong Insect Servant possessing seven ancestral cocoon fragments; rival of Kaku. |
+| **Kaku** | 卡库 | Strong Insect Servant possessing four ancestral cocoon fragments; surrenders to Fang Heng. |
+| **Cassie** | 卡西 | Male Ouroboros Seed Insect Servant who reports the civil war; not Camu or Karen. |
+| **Kazan** | 卡赞 | Armored Insect Servant with six compound eyes guarding the canyon. |
+| **Ancestral Ouroboros Seed Cocoon / ancestral cocoon fragments** | 始祖乌洛波洛斯之种虫茧 / 始祖虫茧碎片 | One cocoon divided into sixteen fragments. Fang Heng holds five, takes Karu's seven, then Kaku's four. Use a single stable term. |
+| **Curse of Ouroboros** | 乌洛波洛斯之咒 | Ritual sacred artifact of the ancestral Ouroboros Seed; physically a rusty dagger with runes, later recovered from Kinsfolk HQ. Not a game debuff. |
+| **Ouroboros Seed cultivator** | 乌洛波洛斯培育者 / 培育者 | Guardian/breeder who can sense the ancestral Curse and help conduct the succession ritual; Fang Heng wonders if Xia Xi is his cultivator. |
+| **Planetary Parasitization** | 星球寄生 | New inherited Ouroboros Seed ability used to transform planet VI-182 into a mobile, parasitized insect planet. |
+| **Insect Planet** | 虫星 | The completely parasitized planet VI-182 used to attack UU-03. |
+| **Planet VI-182** | VI-182星球 | Gathering place for the Insect Servants, site of Karu/Kaku battle. |
+| **Planet UU-03** | UU-03号星球 / UU-03星球 | Kinsfolk headquarters under assault by the insect planet. |
+| **Erwin** | 厄尔温 | Kinsfolk commander of interception fleet. |
+| **Valentin** | 瓦伦汀 | Kinsfolk senior executive defending headquarters, distinct from the offworld Grand Executive. |
+| **Mudar** | 穆达尔 | Male captain of a Clan of Evil reconnaissance ship. |
+| **Psychic Mother Sphere** | 精神母球 | Silver psychic-energy orb guarded in a hidden God Clan core below UU-03; distinctly resembles Death Realm Jewel and Divine Realm Jewel. |
+| **War God Puppet** | 战神傀儡 / 战魂傀儡 | Intelligent bronze guardians with giant crescent-bladed polearms, God Clan creations; some paragraphs alternate 战魂 for 战神 but refer to the same guardians. |
+| **Heliom** | 赫利俄姆 | Kinsfolk-enhancement research/drug program; retain prior established term. |
+| **Piercing Insight** | 窥破 | Eye of God ability allowing Fang Heng to discern the puppets' structure. |
+| **Undying Body** | 不死体 | Earlier locked Fang Heng health-regeneration skill. |
+| **Everlasting Moon** | 永续之月 | Earlier locked skill; 7-day cooldown becomes 5.5 days after 5/16 cocoon fragments. |
+
+**Numerical fidelity:** The cocoon fragments sum to 16 (5 + 7 + 4). After first fusion, Ouroboros Seed skill effects +50%, modification cost −30%, fusion ability +50%; Undying Body heals 18% maximum HP/second instead of 12%, and minimum HP rises to 12% from 8%. Everlasting Moon cooldown changes from 7 to 5.5 days in the source. Quest rewards written 500W are **5,000,000** Main God Points. Ancestral-cocoon fusion requires the Curse and participation of the cultivator. In later scenes a 300-metre radius around the Psychic Mother Sphere destroys physical objects; the final blast levels tens of kilometres and leaves a crater thousands of metres deep.
+
+**Chinese imagery and source notes:** Chinese 3283 鹬蚌相争，渔翁得利 preserves its snipe, clam, and fisherman imagery. Chinese 3297 关门打狗 retains its trapped-dogs image. Chinese 3298–3299 摧枯拉朽 retains the image of sweeping away dry, rotten wood. Chinese 3284 says Fang Heng obtains 12/16 ancestral fragments but later calls them 'five portions' once—reported, not silently rationalized. Chinese 3287 gives the Kinsfolk fleet twelve giant capital ships, while Chinese 3288–3289 mention three of them in the battle—reporting follows each source passage without inventing whether the three are a subset or an authorial slip. Chinese 3291 has a damaged time phrase (十分钟个小时) in Zane's boast, rendered nonspecifically rather than inventing a duration. Chinese 3294 writes 神之痛 for 神之瞳, corrected to **Eye of God**. Chinese 3295 intermittently says 战魂傀儡 for **War God Puppet**; same guardians. Chinese 3281 prints 技能效果体外提升50% where 体外 is extraneous. Chinese 3280 writes the servant's name 卡谬 once but elsewhere 卡缪; locked as Camu. Some source paragraphs use locale-specific superlatives, but all proper names, numbers, and repeated skill labels remain stable.
+
+**Release:** V63 includes 20 new English HTML chapters 3279–3298, patched English ch3278 Next, cumulative `index.html`, `chapters.js`, and `AFK_Translation_Glossary.md`; cumulative index English 2000–3298 (1,299 chapters). Source and English paragraph totals **1,661/1,661**.
+
+
+## V64 — Chinese 3300–3319 / English 3299–3318 (1 December 2026)
+
+**Batch boundary:** V63 ended at English chapter 3298 (Chinese 3299). This release translates Chinese 3300–3319 as English 3299–3318, with 20 non-overlapping chapters. The V63 dark reader is retained; English chapter 3298 Next is patched to chapter 3299.
+
+| Locked English | Chinese | Notes |
+|---|---|---|
+| **Xius** | 修斯 | Established male God Clan representative; fights Fang Heng and returns involuntarily to Divine Kingdom. |
+| **Psychic Mother Sphere / Psychic Jewel** | 精神母球 / 精神宝珠 | Two names of the same captured item. God Clan called it Psychic Mother Sphere; the game identifies it as Psychic Jewel. Do not confuse with Death Realm Jewel or Divine Realm Jewel. |
+| **Psychic Dimensional Realm** | 精神次元界 | World to be constructed using Psychic Jewel altar. Distinct from existing Psychic Realm (精神世界). |
+| **Psychic Realm** | 精神世界 / 精神之界 | Spiritual world inhabited by Heroic Spirits and psychic constructs; first named in old records and accessed through Holy Spirit Temple. Connection with Psychic Jewel initially speculative. |
+| **Clan of Death** | 死之一族 | Former rulers of the Netherworld according to stone-tablet texts. Distinct from God Clan (神之一族). |
+| **Teacher Holland** | 霍兰导师 | Male Undead Council language specialist researching Netherworld temple seal and inscriptions. Ordinary title teacher/导师, not a renaming of Teacher Gu Luo. |
+| **Evil Spirit Skeleton** | 邪灵骸骨 / 邪灵骨骸 | Undead unit near Netherworld temples, distinct from Battle Soul Warriors and Death Knights. |
+| **Battle Soul Heroic Spirit** | 战魂英灵 | Spiritual combat construct with sacred armor; captured/bound in the Psychic Realm. Not the Netherworld's Battle Soul Warrior (战魂武士). |
+| **Psychic Construct** | 精神构造体 / 精神体 | A disembodied mental-form entity, possibly a posthumous state. Psychic Constructs appear within Heroic Spirits and outside protected arrays. |
+| **Holy Eagle Kingdom** | 圣雄鹰之国 | Adam's kingdom, where the five empire's religions are directed by the Church. |
+| **Adam** | 亚当 | Male Pilgrim Academy trainee Oracle and struggling academy student. Secretly recruited as Zane's follower. |
+| **Pilgrim Academy** | 朝圣者学院 | Academy of trainee Oracles in the Holy Eagle Kingdom. |
+| **Oracle / Instructor Jon** | 神谕者 / 乔恩教官 | Church role and Adam's Tier Three Oracle instructor. Not a God Clan member by default. |
+| **Holy Spirit Temple** | 圣灵神殿 / 神灵神殿 | Physical seven-storey institution offering access to the Psychic Realm. Same building despite one Chinese spelling variation. |
+| **Heroic Spirit Orb** | 英灵宝珠 | Soul-capturing and binding orb, distinct from Psychic Jewel and Holy Spirit Gem. |
+| **Holy Spirit Gem** | 圣灵宝石 / 圣灵之石 | Storage and recovery item for finished Battle Soul Heroic Spirits, which can be modified. |
+| **Duke** | 杜克 | Male academy moneylender pressuring Adam. Source has several accidental mistaken speaker references; no new person. |
+| **Red Insect Body / Division / Aura Mimicry** | 红虫体 / 分裂 / 气息拟化、拟化气息 | Fang Heng's three personal Ouroboros Seed modifications at max level. |
+| **Undead Clone form** | 亡灵形态 | New form of Zombie Clone unlocked by God-Level Necromancy, 80% original attributes; fixation costs 5,000 Main God Points. |
+
+**Numerical and mechanics fidelity:** Game reward **1993.82亿 = 199,382,000,000 Main God Points**. Ouroboros Seed Complete Form adds **12,000 Constitution, 6,000 Strength, 6,000 Agility**, plus **20% final physical damage exemption**. At the final upgrade, **Undying Body** restores **20% maximum HP per second** and physical attacks cannot lower HP below **60%**; **Everlasting Moon** cooldown becomes **24 hours** and mental cost is halved; Zombie Clone resurrection becomes **30 minutes**. New Undead Clone form inherits **80%** of original attributes and costs **5,000** Main God Points to fix. Adam's weakest Heroic Spirit Orb can hold five spirits according to one source statement, while Zane later says four; the actual subsequent narrative collects five. His Holy Spirit Gem is separate from the Orb. A fully built Battle Soul Heroic Spirit is different from the raw Psychic Construct. The damaged Netherworld seal has **three compromised layers**, but **more than three hundred intact layers** remain behind them.
+
+**Editing and source notes:** Chinese 3301 has garbled 修斯挥拳的权益顺, interpreted from clear surrounding action without inventing a new event. Chinese 3305 has a damaged upgrade alert that reads 乌洛波洛斯之种遗忘得到提升; it refers to the established Ouroboros Seed skill, not a new Oblivion skill. Chinese 3312 ends with Adam leaving 'school' while the scene is at home; translation makes his direction toward the academy clear. Chinese 3313 mistakenly gives the moneylender Duke a sentence describing Adam's desperation and has a self-addressed line 抱歉啊，杜克, corrected to context. Chinese 3317 describes Fang Heng's intervention as addressed to Zane's consciousness yet includes words apparently directed at Adam; no new actor is invented. Chinese 3317 also calls the bag 'gold coins' after Chinese 3314 identified its contents as silver coins. Chinese 3315 gives Heroic Spirit Orb capacity as five, but Zane tells Adam to capture four; Chinese 3316 then says he captured five. These contradictions are documented, not silently reconciled.
+
+**Release:** V64 contains English chapters 3299–3318, patched chapter 3298 Next, cumulative `index.html`, `chapters.js`, and `AFK_Translation_Glossary.md`; cumulative index English 2000–3318 (1,319 chapters). Source and English paragraph totals **1,714/1,714**.

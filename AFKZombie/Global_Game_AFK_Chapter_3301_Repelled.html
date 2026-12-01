@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3301 — Repelled | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3301" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3300_Devour.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3301_Repelled.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3301_Repelled.html">3301 · Repelled</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3302_Psychic_Jewel.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3301">
+<div class="chapter-num">Chapter 3301</div><h2 class="chapter-title">Repelled</h2>
+<p class="source-identity">From Chinese Chapter 3302 · 击退</p>
+<article class="prose"><p data-reading-anchor="" id="ch3301-p001">The ravenous worms swallowed terrifying quantities of sacred power in a short time. Their bodies swelled rapidly, growing to dozens of times their original size until they reached their limits.</p><p data-reading-anchor="" id="ch3301-p002">"POP! POP, POP!"</p><p data-reading-anchor="" id="ch3301-p003">One worm after another burst from overeating, only for fresh worms to crawl from the surrounding space and descend upon Xius.</p><p data-reading-anchor="" id="ch3301-p004">In an instant, cracks spread across the sacred barrier covering his body.</p><p data-reading-anchor="" id="ch3301-p005">To the inhabitants of the tens of thousands of ships watching from outside, Xius had disappeared inside an enormous, perfectly black sphere.</p><p data-reading-anchor="" id="ch3301-p006">Every trace of power and perception had been trapped within it.</p><p data-reading-anchor="" id="ch3301-p007">They couldn't see what was happening inside, nor could they sense anything beyond its surface.</p><p data-reading-anchor="" id="ch3301-p008">But there was one thing they could be certain of.</p><p data-reading-anchor="" id="ch3301-p009">Xius of the God Clan had been trapped!</p><p data-reading-anchor="" id="ch3301-p010">One of the universe's supposedly supreme beings had been restrained by an Ouroboros Seed!</p><p data-reading-anchor="" id="ch3301-p011">Nothing like this had ever happened before!</p><p data-reading-anchor="" id="ch3301-p012">The Clan of Evil ship captain stared at Fang Heng, astonishment filling his eyes.</p><p data-reading-anchor="" id="ch3301-p013">That kid!</p><p data-reading-anchor="" id="ch3301-p014">Hidden nearby, Zane was also watching the dark sphere. He swallowed involuntarily.</p><p data-reading-anchor="" id="ch3301-p015">He'd seen Fang Heng use this technique before, but it was several times stronger now!</p><p data-reading-anchor="" id="ch3301-p016">And he'd even trapped a member of the God Clan!</p><p data-reading-anchor="" id="ch3301-p017">The black sphere lasted a full three minutes!</p><p data-reading-anchor="" id="ch3301-p018">By then, every race of the Seven Realms Martial Capital had begun to sense that something was very wrong.</p><p data-reading-anchor="" id="ch3301-p019">"BOOM!"</p><p data-reading-anchor="" id="ch3301-p020">Suddenly, an enormous roar rang out.</p><p data-reading-anchor="" id="ch3301-p021">The black sphere exploded!</p><p data-reading-anchor="" id="ch3301-p022">Dark power swept wildly outward toward the surrounding rings of warships. Multicolored shields flashed around every vessel, trembling under the impact of the dark energy.</p><p data-reading-anchor="" id="ch3301-p023">What happened?!</p><p data-reading-anchor="" id="ch3301-p024">The Clan of Evil captain ignored the violent shaking beneath his feet and stared at the spot where the sphere had burst.</p><p data-reading-anchor="" id="ch3301-p025">Xius!</p><p data-reading-anchor="" id="ch3301-p026">He was alive!</p><p data-reading-anchor="" id="ch3301-p027">The dark-gold film that had covered Xius was gone. His body was a bloody ruin, with chunks of rotting flesh dropping from it.</p><p data-reading-anchor="" id="ch3301-p028">"INSECT! I'LL EXTERMINATE YOUR ENTIRE RACE!"</p><p data-reading-anchor="" id="ch3301-p029">Xius had never suffered such humiliation. Staring furiously at Fang Heng, he unleashed an immense pulse of sacred power from the region of his heart!</p><p data-reading-anchor="" id="ch3301-p030">Terrifying vitality erupted once more!</p><p data-reading-anchor="" id="ch3301-p031">His horribly damaged body regenerated at incredible speed, and he vanished from where he stood.</p><p data-reading-anchor="" id="ch3301-p032">"Whoosh!"</p><p data-reading-anchor="" id="ch3301-p033">Fang Heng had already exhausted his ultimate technique. Seeing Xius recover, his eyelids twitched, and he threw both arms up to defend himself.</p><p data-reading-anchor="" id="ch3301-p034">In the next instant, Xius broke through space and appeared before him, driving an enormous fist straight at his face!</p><p data-reading-anchor="" id="ch3301-p035">"BOOOOM!"</p><p data-reading-anchor="" id="ch3301-p036">The death barrier surrounding Fang Heng shattered under the blow. He hurtled backward into the Insect Planet, carving a massive crater in its surface.</p><p data-reading-anchor="" id="ch3301-p037">Whoosh! Whoosh, whoosh!</p><p data-reading-anchor="" id="ch3301-p038">The Insect Servants gathered around the impact site, putting themselves between their king and Xius. They were prepared to sacrifice their lives to buy Fang Heng time.</p><p data-reading-anchor="" id="ch3301-p039">That bastard!</p><p data-reading-anchor="" id="ch3301-p040">Death energy churned around Fang Heng as his Undying Body rapidly healed the damage. He stared past the servants at Xius, his mind racing.</p><p data-reading-anchor="" id="ch3301-p041">Everlasting Moon had nearly exhausted Xius, but an extraordinary surge of vitality had burst from his heart and restored his body.</p><p data-reading-anchor="" id="ch3301-p042">A second phase? Or some special God Clan ability?</p><p data-reading-anchor="" id="ch3301-p043">No.</p><p data-reading-anchor="" id="ch3301-p044">Fang Heng studied him closely. The energy emerging from Xius's heart was weakening at a remarkable rate.</p><p data-reading-anchor="" id="ch3301-p045">So that energy didn't belong to Xius himself!</p><p data-reading-anchor="" id="ch3301-p046">Hm?!</p><p data-reading-anchor="" id="ch3301-p047">As Fang Heng prepared his next move, he noticed faint white specks drifting from Xius's body.</p><p data-reading-anchor="" id="ch3301-p048">What were those?</p><p data-reading-anchor="" id="ch3301-p049">Spatial energy?</p><p data-reading-anchor="" id="ch3301-p050">Seeing that Fang Heng had survived his furious strike and even stood up again, Xius burned with rage. He wanted nothing more than to charge over and tear him apart with another punch.</p><p class="sound" data-reading-anchor="" id="ch3301-p051">Whoosh!</p><p data-reading-anchor="" id="ch3301-p052">Yet with a flash of dark-gold light, Xius suddenly vanished.</p><p data-reading-anchor="" id="ch3301-p053">Hm?!</p><p data-reading-anchor="" id="ch3301-p054">He ran?</p><p data-reading-anchor="" id="ch3301-p055">Fang Heng stared at the fading ripples of spatial energy, momentarily bewildered.</p><p data-reading-anchor="" id="ch3301-p056">The Insect Servants, prepared for a desperate final stand, were equally confused by his sudden disappearance.</p><p data-reading-anchor="" id="ch3301-p057">Where was he?</p><p data-reading-anchor="" id="ch3301-p058">Had he fled?</p><p data-reading-anchor="" id="ch3301-p059">As they wondered, a dark shadow swept in from the distance.</p><p data-reading-anchor="" id="ch3301-p060">Zane emerged from it in human form. "Brother Fang Heng, I can't sense Xius anymore. What he did just now looked like my own manifestation technique. He probably escaped. Forget him—we should get out of here."</p><p data-reading-anchor="" id="ch3301-p061">"Mm. All right."</p><p data-reading-anchor="" id="ch3301-p062">Drained by his ultimate technique, Fang Heng wasn't in good shape either. He climbed out of the crater and surveyed the layers of warships surrounding them.</p><p data-reading-anchor="" id="ch3301-p063">On those ships, the various races of the Seven Realms Martial Capital could scarcely believe their eyes.</p><p data-reading-anchor="" id="ch3301-p064">A member of the God Clan—the pinnacle of power in the universe...</p><p data-reading-anchor="" id="ch3301-p065">Had been driven away by an Ouroboros Seed?!</p><p data-reading-anchor="" id="ch3301-p066">The Kinsfolk were utterly unprepared for this outcome. They sat stunned at their stations.</p><p data-reading-anchor="" id="ch3301-p067">Xius had been transported back to the Divine Kingdom!</p><p data-reading-anchor="" id="ch3301-p068">More precisely, he hadn't left voluntarily.</p><p data-reading-anchor="" id="ch3301-p069">For reasons unknown, members of the God Clan could remain in this universe for only a limited period after descending. A crystal was therefore embedded near their hearts.</p><p data-reading-anchor="" id="ch3301-p070">The crystal allowed them to remain for a time.</p><p data-reading-anchor="" id="ch3301-p071">Its power gradually diminished as time passed.</p><p data-reading-anchor="" id="ch3301-p072">Once its energy was exhausted, they would automatically be transported back to the Divine Kingdom.</p><p data-reading-anchor="" id="ch3301-p073">Under certain special circumstances, the crystal could also activate on its own, saving the God Clan member's life and transporting them home.</p><p data-reading-anchor="" id="ch3301-p074">"Quick! Stop gawking! Retreat! Get out of here!"</p><p data-reading-anchor="" id="ch3301-p075">The Kate Clan and Mechanical Clan fleets blocking Fang Heng's route reacted first.</p><p data-reading-anchor="" id="ch3301-p076">What the hell?!</p><p data-reading-anchor="" id="ch3301-p077">Even the God Clan couldn't defeat Fang Heng, and they were still blocking his path?</p><p data-reading-anchor="" id="ch3301-p078">Wasn't that asking to die?!</p><p data-reading-anchor="" id="ch3301-p079">Warships scattered in every direction.</p><p data-reading-anchor="" id="ch3301-p080">Fang Heng watched specks of spatial light appear around the fleeing ships before they vanished, and gave a disdainful smile.</p><p data-reading-anchor="" id="ch3301-p081">Heh. They certainly ran quickly.</p><p data-reading-anchor="" id="ch3301-p082">Everlasting Moon had placed an enormous strain on his mental strength. He genuinely had no energy left to fight those ships one by one.</p><p data-reading-anchor="" id="ch3301-p083">If they ran, so much the better!</p><p data-reading-anchor="" id="ch3301-p084">He didn't pursue them. Raising both hands again, Fang Heng resumed control of the Insect Planet.</p><p data-reading-anchor="" id="ch3301-p085">"Don't retreat! Stop them!"</p><p data-reading-anchor="" id="ch3301-p086">Only the Kinsfolk Grand Executive, finally recovering from his shock, was shouting over the Seven Realms Martial Capital communications channel.</p><p data-reading-anchor="" id="ch3301-p087">The other races ignored him, their lips curling into mocking smiles as they fled even faster.</p><p data-reading-anchor="" id="ch3301-p088">Did he take them for fools?!</p><p data-reading-anchor="" id="ch3301-p089">Soon, only a few dozen Kinsfolk warships remained in front of the Insect Planet.</p><p data-reading-anchor="" id="ch3301-p090">Spores spilling from its surface swiftly infected and destroyed them.</p><p data-reading-anchor="" id="ch3301-p091">Tens of thousands of other interstellar vessels simply watched as Fang Heng drove the Insect Planet through their blockade and sped away into the distant starry sea.</p></article>
+<p class="end" data-reading-anchor="" id="ch3301-end">— End of Chapter 3301 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3302: 击退. English Chapter 3301: Repelled. Narrative paragraphs: 91/91 (source/English).</li><li>Xius is not willingly retreating. The narration explains that a crystal near his heart triggers automatic transport to the Divine Kingdom when depleted or to preserve his life.</li><li>The source calls the fleeing Kate Clan 凯特一族 and Mechanical Clan 机械一族; the two are distinct from the Kinsfolk.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3300_Devour.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3302_Psychic_Jewel.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

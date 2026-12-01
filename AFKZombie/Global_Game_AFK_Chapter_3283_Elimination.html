@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3283 — Elimination | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3283" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3282_Reinforcements.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3283_Elimination.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3283_Elimination.html">3283 · Elimination</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3284_Curse_of_Ouroboros.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3283">
+<div class="chapter-num">Chapter 3283</div><h2 class="chapter-title">Elimination</h2>
+<p class="source-identity">From Chinese Chapter 3284 · 消灭</p>
+<article class="prose"><p data-reading-anchor="" id="ch3283-p001">"Kaku! How long are you planning to keep resisting? Waiting for someone to save you?"</p><p data-reading-anchor="" id="ch3283-p002">Karu was enormous, but his size didn't slow him down. Blending spatial abilities into his movements, he repeatedly blinked around Kaku and attacked from every direction.</p><p data-reading-anchor="" id="ch3283-p003">"Hand over your ancestral cocoons and I'll give you a quick death!"</p><p data-reading-anchor="" id="ch3283-p004">"Dream on!"</p><p data-reading-anchor="" id="ch3283-p005">Kaku crossed his mutated arms and blocked a punch from Karu, who appeared out of Secondary Space Projection to his right. The impact hurled him backward.</p><p data-reading-anchor="" id="ch3283-p006">"Hmph!"</p><p data-reading-anchor="" id="ch3283-p007">Karu sneered.</p><p data-reading-anchor="" id="ch3283-p008">He'd known from the start that Kaku hadn't truly exhausted his strength and was hiding some kind of finishing move. Rather than grow careless, he kept circling and attacking, wearing his opponent down while waiting for that final trick.</p><p data-reading-anchor="" id="ch3283-p009">"Let's see how long you can keep talking tough!"</p><p class="sound" data-reading-anchor="" id="ch3283-p010">BOOM!</p><p data-reading-anchor="" id="ch3283-p011">Karu blinked forward again and punched Kaku into the canyon wall, blasting a huge crater through the rock.</p><p class="sound" data-reading-anchor="" id="ch3283-p012">Whoosh!</p><p data-reading-anchor="" id="ch3283-p013">Huh?! What?!</p><p data-reading-anchor="" id="ch3283-p014">Just as Karu delivered the blow, a chill ran down his spine. He instantly vanished into Secondary Space Projection.</p><p data-reading-anchor="" id="ch3283-p015">Whoooosh!</p><p data-reading-anchor="" id="ch3283-p016">A dark slash swept through the afterimage he'd left behind.</p><p data-reading-anchor="" id="ch3283-p017">Karu's heart jolted. He turned toward the newcomer.</p><p data-reading-anchor="" id="ch3283-p018">"Who's there?!"</p><p data-reading-anchor="" id="ch3283-p019">Fang Heng appeared in midair, regarding him calmly. He turned his wrist, condensing blood energy and death energy into a long, dark-red scythe.</p><p data-reading-anchor="" id="ch3283-p020">"You're Karu? I hear you have seven ancestral cocoon fragments."</p><p data-reading-anchor="" id="ch3283-p021">"You came for the ancestral cocoons?"</p><p data-reading-anchor="" id="ch3283-p022">Karu watched Fang Heng warily.</p><p data-reading-anchor="" id="ch3283-p023">Anyone who could evade his perception and launch that attack was clearly no ordinary fighter!</p><p data-reading-anchor="" id="ch3283-p024">Was this stranger another holder of ancestral cocoons?</p><p data-reading-anchor="" id="ch3283-p025">Why had he never seen him before?</p><p data-reading-anchor="" id="ch3283-p026">Karu's thoughts raced.</p><p data-reading-anchor="" id="ch3283-p027">Fang Heng looked at him without emotion. "Hand over the ancestral cocoons. I'll give you a chance to swear loyalty to me."</p><p data-reading-anchor="" id="ch3283-p028">"Hmph! Swear loyalty to you? What kind of fantasy are you living in?!"</p><p data-reading-anchor="" id="ch3283-p029">Proud as ever, Karu felt deeply insulted. With an angry snort, he transformed into a shadow and vanished into space.</p><p data-reading-anchor="" id="ch3283-p030">Fang Heng didn't move. His Death Domain spread from beneath his feet, and his perception locked firmly onto Karu inside Secondary Space Projection.</p><p data-reading-anchor="" id="ch3283-p031">The outcome was already decided!</p><p data-reading-anchor="" id="ch3283-p032">"Die!"</p><p data-reading-anchor="" id="ch3283-p033">Karu emerged behind Fang Heng, his wrist transformed into a blade that sliced through the air with a shriek. Fine spores of flesh appeared around the strike.</p><p class="sound" data-reading-anchor="" id="ch3283-p034">Whoosh!</p><p data-reading-anchor="" id="ch3283-p035">But the blade passed straight through Fang Heng's phantom image.</p><p data-reading-anchor="" id="ch3283-p036">Huh?</p><p data-reading-anchor="" id="ch3283-p037">Karu froze, his pupils contracting as dread swept over him.</p><p data-reading-anchor="" id="ch3283-p038">What was that? An illusion? Even his senses had been fooled?!</p><p data-reading-anchor="" id="ch3283-p039">Before he could respond, a layer of gray-white spread across his body. He lost all control of his limbs.</p><p data-reading-anchor="" id="ch3283-p040">What was happening?</p><p data-reading-anchor="" id="ch3283-p041">Fang Heng appeared behind him, a sacred magic array spinning in his eye.</p><p data-reading-anchor="" id="ch3283-p042">Every hair on Karu's body stood on end. He frantically drew on his Ouroboros Seed power, struggling to regain control.</p><p data-reading-anchor="" id="ch3283-p043">It was useless!</p><p data-reading-anchor="" id="ch3283-p044">What kind of terrifying power was this?!</p><p data-reading-anchor="" id="ch3283-p045">He couldn't resist at all!</p><p data-reading-anchor="" id="ch3283-p046">A calm voice spoke from behind him.</p><p data-reading-anchor="" id="ch3283-p047">"Divine Punishment!"</p><p class="sound" data-reading-anchor="" id="ch3283-p048">BOOOOOM!</p><p data-reading-anchor="" id="ch3283-p049">Dozens of thick purple lightning bolts crashed down in rapid succession. The flashes lit the entire canyon as brightly as day!</p><p data-reading-anchor="" id="ch3283-p050">Karu's muscles bulged and his eyes turned scarlet as he gritted his teeth against the punishment. At the seventh strike, his body finally ruptured!</p><p data-reading-anchor="" id="ch3283-p051">His figure swelled dozens of times over, revealing a monstrous true insect form and sending his Strength soaring!</p><p data-reading-anchor="" id="ch3283-p052">Yet even that couldn't break Divine Punishment's hold!</p><p data-reading-anchor="" id="ch3283-p053">BOOM! BOOM, BOOM!</p><p data-reading-anchor="" id="ch3283-p054">Purple-red lightning continued to hammer Karu!</p><p data-reading-anchor="" id="ch3283-p055">In his giant insect form, he thrashed madly while flesh charred and fell from his body. He endured the skill's damage through brute force alone.</p><p data-reading-anchor="" id="ch3283-p056">Until the twelfth bolt fell.</p><p class="sound" data-reading-anchor="" id="ch3283-p057">BOOM!</p><p data-reading-anchor="" id="ch3283-p058">A deafening explosion!</p><p data-reading-anchor="" id="ch3283-p059">Karu's giant insect body burst apart beneath the lightning, scattering enormous chunks of blackened flesh.</p><p data-reading-anchor="" id="ch3283-p060">Only one pulsing, fused ancestral cocoon remained where he'd stood.</p><p data-reading-anchor="" id="ch3283-p061">It rose slowly into the air and drifted toward Fang Heng.</p><p data-reading-anchor="" id="ch3283-p062">The canyon fell silent.</p><p data-reading-anchor="" id="ch3283-p063">Even Cassie and the other servants who'd been fighting stopped in unison, staring in disbelief.</p><p data-reading-anchor="" id="ch3283-p064">What had just happened?</p><p data-reading-anchor="" id="ch3283-p065">Karu, who possessed seven ancestral cocoon fragments, had been killed just like that?</p><p data-reading-anchor="" id="ch3283-p066">A moment ago, he'd been poised to become the next Insect King and rule the servants left leaderless by Tantalus's disappearance. Then some unknown member of their own race had appeared and killed him in an instant?</p><p data-reading-anchor="" id="ch3283-p067">Cassie's group turned toward Camu, eyes wide with disbelief.</p><p data-reading-anchor="" id="ch3283-p068">Where the hell had he found reinforcements like that?</p><p data-reading-anchor="" id="ch3283-p069">This stranger was even stronger than Kaku, surely!</p><p data-reading-anchor="" id="ch3283-p070">Camu didn't know what to say.</p><p data-reading-anchor="" id="ch3283-p071">He'd thought Karu might lose, but he'd never imagined the man would die so helplessly at Fang Heng's hands.</p><p data-reading-anchor="" id="ch3283-p072">And as for Cassie's question...</p><p data-reading-anchor="" id="ch3283-p073">Who exactly was Fang Heng?</p><p data-reading-anchor="" id="ch3283-p074">Fuck if Camu knew!</p><p data-reading-anchor="" id="ch3283-p075">Ignoring their stares, Fang Heng reached toward the approaching cocoon.</p><p class="sound" data-reading-anchor="" id="ch3283-p076">Hiss!</p><p data-reading-anchor="" id="ch3283-p077">A slit opened in his palm and swallowed it.</p><p class="game" data-reading-anchor="" id="ch3283-p078">[Hint: You have obtained ancestral cocoon fragments (12/16).]</p><p data-reading-anchor="" id="ch3283-p079">"Y-you... Who are you?"</p><p data-reading-anchor="" id="ch3283-p080">Not far away, Kaku struggled free of the shattered rocks, looking at Fang Heng in shock.</p><p data-reading-anchor="" id="ch3283-p081">He'd known he couldn't beat Karu head-on, so he'd held back and waited for an opening to use his final move, hoping to strike a fatal blow when Karu grew careless.</p><p data-reading-anchor="" id="ch3283-p082">Fang Heng's arrival had given him hope, but he hadn't expected Karu to prove utterly helpless against the newcomer.</p><p data-reading-anchor="" id="ch3283-p083">Compared with Karu, this man was the truly terrifying one.</p><p data-reading-anchor="" id="ch3283-p084">So who was he?</p><p data-reading-anchor="" id="ch3283-p085">Fang Heng drew the fused ancestral cocoon into his body and felt its effects. Then he turned toward Kaku and said evenly, "Your turn. Hand over your ancestral cocoons, and I'll give you a chance to swear loyalty."</p><p data-reading-anchor="" id="ch3283-p086">The watching servants' expressions changed.</p><p data-reading-anchor="" id="ch3283-p087">Only now did Cassie and his companions realize how badly they'd misunderstood.</p><p data-reading-anchor="" id="ch3283-p088">This man hadn't come to save Kaku at all.</p><p data-reading-anchor="" id="ch3283-p089">From the very beginning, he'd been after the ancestral cocoons!</p></article>
+<p class="end" data-reading-anchor="" id="ch3283-end">— End of Chapter 3283 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3284: 消灭. English Chapter 3283: Elimination. Narrative paragraphs: 89/89 (source/English).</li><li>The source says Karu's seven fragments raise Fang Heng's possession to 12/16. One later sentence refers to Fang Heng absorbing 'five portions' despite that updated total; retained as an unexplained source slip in the narration.</li><li>Karu and Kaku are distinct rival Insect Servants; the prince-like title is Insect King, not God Clan royalty.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3282_Reinforcements.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3284_Curse_of_Ouroboros.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

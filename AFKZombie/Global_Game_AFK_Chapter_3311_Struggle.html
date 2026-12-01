@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3311 — Struggle | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3311" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3310_Attachment.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3311_Struggle.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3311_Struggle.html">3311 · Struggle</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3312_Faith.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3311">
+<div class="chapter-num">Chapter 3311</div><h2 class="chapter-title">Struggle</h2>
+<p class="source-identity">From Chinese Chapter 3312 · 拼</p>
+<article class="prose"><p data-reading-anchor="" id="ch3311-p001">A narrow escape.</p><p data-reading-anchor="" id="ch3311-p002">Adam wasted no time. He recalled his Battle Soul Heroic Spirit, went upstairs to complete the registration, and hurried out of the temple.</p><p data-reading-anchor="" id="ch3311-p003">After the extreme tension, exhaustion swept over him.</p><p data-reading-anchor="" id="ch3311-p004">He didn't feel up to taking more assignments or returning to the academy for martial training that day.</p><p data-reading-anchor="" id="ch3311-p005">Better go home.</p><p data-reading-anchor="" id="ch3311-p006">Perhaps he could do some low-intensity mental cultivation there and get an early night.</p><p data-reading-anchor="" id="ch3311-p007">Leaving the temple, Adam hurried toward his house.</p><p data-reading-anchor="" id="ch3311-p008">Zane finally dared to relax a little. Still attached to Adam, he communicated with Fang Heng through mental consciousness.</p><p data-reading-anchor="" id="ch3311-p009">"Fuck, that scared me! I nearly got dispersed. Brother Fang Heng, you're really something."</p><p data-reading-anchor="" id="ch3311-p010">Zane had been badly startled.</p><p data-reading-anchor="" id="ch3311-p011">Who would have thought the holy light during the final moments of reverse descent would be so intense? He'd barely held on.</p><p data-reading-anchor="" id="ch3311-p012">Fortunately, Fang Heng had protected him from the sacred energy in time.</p><p data-reading-anchor="" id="ch3311-p013">"Your technique is impressive too. Without you, I couldn't have attached myself to him alone."</p><p data-reading-anchor="" id="ch3311-p014">"Heh, just a little trick."</p><p data-reading-anchor="" id="ch3311-p015">Zane chuckled.</p><p data-reading-anchor="" id="ch3311-p016">Unfamiliar with this world, he didn't dare spread his shadows recklessly to investigate. Instead, he observed their surroundings. "Brother Fang Heng, this place is seriously unnatural. Everything reeks of the God Clan, and every person carries traces of their aura."</p><p data-reading-anchor="" id="ch3311-p017">"More precisely, sacred power."</p><p data-reading-anchor="" id="ch3311-p018">Fang Heng was rather bolder than Zane.</p><p data-reading-anchor="" id="ch3311-p019">By switching to his Sacred Studies form, he could not only conceal Zane's Evil God power but also blend his own aura with Adam's, making their presence exceedingly difficult to detect.</p><p data-reading-anchor="" id="ch3311-p020">"In our world, Sacred Studies is a system of power that anyone can theoretically cultivate."</p><p data-reading-anchor="" id="ch3311-p021">Fang Heng explained briefly while examining the city's layout. "This world looks much like several I've seen before. Nearly everyone here has received some basic Sacred Studies training."</p><p data-reading-anchor="" id="ch3311-p022">"Fuck. Sounds like an absolutely miserable world."</p><p data-reading-anchor="" id="ch3311-p023">Zane hated the God Clan's power more than anything. He curled his lip. "Well, they still haven't discovered what happened in the Netherworld. What do we do next?"</p><p data-reading-anchor="" id="ch3311-p024">"No rush. We have plenty of time. Let's get to know this world first."</p><p data-reading-anchor="" id="ch3311-p025">"Fine by me."</p><p class="scene" data-reading-anchor="" id="ch3311-p026">...</p><p data-reading-anchor="" id="ch3311-p027">"Adam, why are you home so early? Are you feeling ill? Are you still going to the academy to train tonight?"</p><p data-reading-anchor="" id="ch3311-p028">Adam's family lived in the slums.</p><p data-reading-anchor="" id="ch3311-p029">All six shared a shabby upstairs apartment of less than eighty square meters.</p><p data-reading-anchor="" id="ch3311-p030">His mother was worried to see him come home early looking so pale.</p><p data-reading-anchor="" id="ch3311-p031">"I'm fine. Just tired today. Leave dinner outside my room. I'm going to meditate."</p><p data-reading-anchor="" id="ch3311-p032">Feeling miserable, Adam greeted his parents, went into his tiny room, locked the door, and began practicing mental meditation.</p><p data-reading-anchor="" id="ch3311-p033">Time was running out, and there was too much to do.</p><p data-reading-anchor="" id="ch3311-p034">The final assessment was almost here.</p><p data-reading-anchor="" id="ch3311-p035">There was barely enough time to scrape together the money for a replacement Battle Soul Heroic Spirit.</p><p data-reading-anchor="" id="ch3311-p036">What could he do?</p><p data-reading-anchor="" id="ch3311-p037">He couldn't bring himself to tell his parents that one of his Heroic Spirits had been lost.</p><p data-reading-anchor="" id="ch3311-p038">The words simply wouldn't come.</p><p data-reading-anchor="" id="ch3311-p039">And what good would telling them do? They'd already sacrificed everything to send him to the academy. The family lived hand to mouth, and even their home was mortgaged. There was no more money to be had.</p><p data-reading-anchor="" id="ch3311-p040">Perhaps because he was so anxious, Adam found it unusually difficult to enter meditation that day.</p><p data-reading-anchor="" id="ch3311-p041">He also had a strange feeling that someone was secretly watching him.</p><p data-reading-anchor="" id="ch3311-p042">The more agitated he became, the worse his meditation went.</p><p data-reading-anchor="" id="ch3311-p043">Meanwhile, Fang Heng and Zane had separated from Adam. One existed as a mass of Evil God shadow mist; the other, as a soul-like form. They spoke privately.</p><p data-reading-anchor="" id="ch3311-p044">"Fang Heng, I can feel his anxiety and unease."</p><p data-reading-anchor="" id="ch3311-p045">Zane licked his lips and looked at Adam appreciatively. "This boy has potential. His soul is resilient too. You don't mind if I recruit a believer, do you?"</p><p data-reading-anchor="" id="ch3311-p046">"Oh?"</p><p data-reading-anchor="" id="ch3311-p047">Fang Heng looked at Adam with new interest. "Go ahead. But he seems to worship the God Clan. Are you sure that won't be a problem?"</p><p data-reading-anchor="" id="ch3311-p048">"Heh. The difficult ones are the most interesting."</p><p data-reading-anchor="" id="ch3311-p049">Zane laughed and transformed into shadow, attaching himself to Adam again.</p><p data-reading-anchor="" id="ch3311-p050">Adam was still meditating when he suddenly stiffened.</p><p data-reading-anchor="" id="ch3311-p051">A voice rang inside his consciousness.</p><p data-reading-anchor="" id="ch3311-p052">"Adam... this world is terribly unfair, isn't it?"</p><p data-reading-anchor="" id="ch3311-p053">Hm?!</p><p data-reading-anchor="" id="ch3311-p054">Adam jolted awake from his meditative state.</p><p data-reading-anchor="" id="ch3311-p055">"Who's there?! Who's speaking?!"</p><p data-reading-anchor="" id="ch3311-p056">No answer came.</p><p data-reading-anchor="" id="ch3311-p057">A chill crept down Adam's spine. He stared around his shabby room, examining every corner for anything suspicious.</p><p data-reading-anchor="" id="ch3311-p058">That voice... had he imagined it?</p><p data-reading-anchor="" id="ch3311-p059">Was the pressure getting to him?</p><p data-reading-anchor="" id="ch3311-p060">Too frightened to continue meditating, Adam decided to take a quick shower and go to bed.</p><p data-reading-anchor="" id="ch3311-p061">"That's it?"</p><p data-reading-anchor="" id="ch3311-p062">Fang Heng looked at Zane floating free of Adam again, puzzled.</p><p data-reading-anchor="" id="ch3311-p063">"Be patient, Brother Fang Heng. I can't match you in a fight, but I've got plenty of experience recruiting believers."</p><p data-reading-anchor="" id="ch3311-p064">Zane chuckled, unbothered.</p><p data-reading-anchor="" id="ch3311-p065">"I've planted the seed of an inner demon. Now we wait for it to sprout."</p><p data-reading-anchor="" id="ch3311-p066">"If you say so."</p><p data-reading-anchor="" id="ch3311-p067">Fang Heng shrugged. That old-fashioned Evil God method seemed terribly roundabout to him. He would have simply made a *ding* inside Adam's head and issued him a quest.</p><p data-reading-anchor="" id="ch3311-p068">"The kid's asleep. Let's explore the neighborhood."</p><p data-reading-anchor="" id="ch3311-p069">"All right."</p><p class="scene" data-reading-anchor="" id="ch3311-p070">...</p><p data-reading-anchor="" id="ch3311-p071">The next morning.</p><p data-reading-anchor="" id="ch3311-p072">An alarm clock woke Adam.</p><p data-reading-anchor="" id="ch3311-p073">He'd slept poorly, and his body still felt heavy.</p><p data-reading-anchor="" id="ch3311-p074">Throughout the night, he'd kept recalling that voice and pondering what it had said.</p><p data-reading-anchor="" id="ch3311-p075">Fairness?</p><p data-reading-anchor="" id="ch3311-p076">Ever since tests showed his talent for Alchemy and Sealing Studies as a child, his parents had poured their hopes and resources into him. His two younger brothers had even been forced to quit school.</p><p data-reading-anchor="" id="ch3311-p077">What a joke! What fucking fairness?!</p><p data-reading-anchor="" id="ch3311-p078">For someone born at the bottom like him, life had always been a struggle.</p><p data-reading-anchor="" id="ch3311-p079">A struggle day and night!</p><p data-reading-anchor="" id="ch3311-p080">He'd fought with everything he had just for the chance of a better life!</p><p data-reading-anchor="" id="ch3311-p081">Stop fighting?</p><p data-reading-anchor="" id="ch3311-p082">That meant death—or something close enough.</p><p data-reading-anchor="" id="ch3311-p083">Remembering his family's crushing burdens, Adam forced his exhausted body out of bed.</p><p data-reading-anchor="" id="ch3311-p084">He had practical classes at the academy that morning.</p><p data-reading-anchor="" id="ch3311-p085">He washed his face with cold water to wake himself up.</p><p data-reading-anchor="" id="ch3311-p086">His mother had already prepared breakfast in the living room.</p><p data-reading-anchor="" id="ch3311-p087">"You look tired. Were you up late again?"</p><p data-reading-anchor="" id="ch3311-p088">"Mm. I went to sleep a little late."</p><p data-reading-anchor="" id="ch3311-p089">"Don't push yourself too hard. You need to relax sometimes too."</p><p data-reading-anchor="" id="ch3311-p090">"I know, Mom."</p><p data-reading-anchor="" id="ch3311-p091">His two younger brothers no longer attended school. They worked as apprentices hauling supplies outside the city alongside their father. The whole family rose early and ate together, unusually quiet.</p><p data-reading-anchor="" id="ch3311-p092">Everyone knew Adam was under enormous pressure from his upcoming assessment.</p><p data-reading-anchor="" id="ch3311-p093">"I'm done eating."</p><p data-reading-anchor="" id="ch3311-p094">"Good luck, big brother."</p><p data-reading-anchor="" id="ch3311-p095">"Thanks. I'll do my best."</p><p data-reading-anchor="" id="ch3311-p096">Adam clenched his fist, patted his brother on the shoulder, and strode out toward the academy.</p></article>
+<p class="end" data-reading-anchor="" id="ch3311-end">— End of Chapter 3311 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3312: 拼. English Chapter 3311: Struggle. Narrative paragraphs: 96/96 (source/English).</li><li>The source says Adam's family numbers six, living in less than 80 square meters. His two younger brothers work rather than attend school.</li><li>The last source line says he strides out of 'school' (学校), although the scene is his home; English uses 'toward the academy' to preserve intended movement.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3310_Attachment.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3312_Faith.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

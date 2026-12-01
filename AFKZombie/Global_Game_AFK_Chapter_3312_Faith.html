@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3312 — Faith | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3312" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3311_Struggle.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3312_Faith.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3312_Faith.html">3312 · Faith</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3313_Student.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3312">
+<div class="chapter-num">Chapter 3312</div><h2 class="chapter-title">Faith</h2>
+<p class="source-identity">From Chinese Chapter 3313 · 信仰</p>
+<article class="prose"><p data-reading-anchor="" id="ch3312-p001">Fang Heng and Zane were still attached to Adam. The night before, they'd spent some time exploring the city.</p><p data-reading-anchor="" id="ch3312-p002">In short, Adam lived in the slums of a small frontier city.</p><p data-reading-anchor="" id="ch3312-p003">Its technology resembled a peculiar medieval era. It lacked advanced devices such as mobile phones, cars, and computers, but ordinary electric lights and wired telephones existed.</p><p data-reading-anchor="" id="ch3312-p004">Each city's military strength was controlled by its lord, and those city lords belonged to one of five empires.</p><p data-reading-anchor="" id="ch3312-p005">All five empires worshipped the God Clan.</p><p data-reading-anchor="" id="ch3312-p006">Collectively, they called this faith the Church.</p><p data-reading-anchor="" id="ch3312-p007">Even when the empires went to war against one another, they would first report the conflict to the Church.</p><p data-reading-anchor="" id="ch3312-p008">Perhaps because this city lay on the frontier, security was relatively lax.</p><p data-reading-anchor="" id="ch3312-p009">It contained many religious buildings devoted to the God Clan. Fang Heng had spotted Eye of God insignia on some of them and confirmed that many had powers capable of seeing through concealment.</p><p data-reading-anchor="" id="ch3312-p010">Unsure whether the God Clan had placed him on a wanted list, Fang Heng decided it was safer for both of them to remain secretly attached to Adam and use him as their way into this world.</p><p data-reading-anchor="" id="ch3312-p011">Adam returned to the academy, donned heavy armor, gripped a massive longsword, and began striking a wooden training dummy.</p><p data-reading-anchor="" id="ch3312-p012">He repeated the same movement methodically, over and over, striving for perfect form.</p><p data-reading-anchor="" id="ch3312-p013">Sweat streamed down his face.</p><p data-reading-anchor="" id="ch3312-p014">Only when he was utterly exhausted did he sit down on a nearby bench to rest.</p><p data-reading-anchor="" id="ch3312-p015">"Hey, Adam! Knew I'd find you here. Working hard as always, huh? You must be pretty confident about that final assessment."</p><p data-reading-anchor="" id="ch3312-p016">Adam's heart gave an involuntary lurch at the familiar voice. He turned toward the group approaching together.</p><p data-reading-anchor="" id="ch3312-p017">Their leader was short, with dark skin and contempt in his eyes.</p><p data-reading-anchor="" id="ch3312-p018">"Duke, I..."</p><p data-reading-anchor="" id="ch3312-p019">Duke waved him silent. "It's about time to settle this month's interest. How much was it again?"</p><p data-reading-anchor="" id="ch3312-p020">One of his lackeys handed him a slip of paper.</p><p data-reading-anchor="" id="ch3312-p021">Duke glanced at it. "Not much. Three hundred."</p><p data-reading-anchor="" id="ch3312-p022">Adam looked embarrassed. "Brother Duke, things are a little tight this month. Could you...?"</p><p data-reading-anchor="" id="ch3312-p023">"Of course." Smiling, Duke clapped him on the shoulder with feigned warmth. "I hear you've got a good chance of placing in the top fifty and entering the elite class. Keep working hard. I've got high hopes for you."</p><p data-reading-anchor="" id="ch3312-p024">A lackey chimed in, "Exactly! Brother Adam is so talented. Not like that idiot from the class next door. Borrowed a pile of money he couldn't repay, then failed the academy's midterm assessment. Want to guess what happened to him?"</p><p data-reading-anchor="" id="ch3312-p025">"Shut up." Duke shot his subordinate a glare. "What do you take Brother Adam for? He's nothing like those worthless losers!"</p><p data-reading-anchor="" id="ch3312-p026">"Ha, ha! My mistake! I shouldn't have said that..."</p><p data-reading-anchor="" id="ch3312-p027">The lackey laughed and pretended to slap his own face twice.</p><p data-reading-anchor="" id="ch3312-p028">Duke waved casually. "See you later, brother. We'll settle everything together next time."</p><p data-reading-anchor="" id="ch3312-p029">Adam's face flushed, then went pale. He clenched his fists so tightly that his knuckles hurt.</p><p data-reading-anchor="" id="ch3312-p030">Two days ago, when he still had both Heroic Spirits, he might have had a chance of reaching the elite class if he worked hard enough.</p><p data-reading-anchor="" id="ch3312-p031">But now?</p><p data-reading-anchor="" id="ch3312-p032">With one Heroic Spirit dead and his strength severely diminished, he'd be lucky to scrape through the assessment at all!</p><p data-reading-anchor="" id="ch3312-p033">The elite class? What a joke!</p><p data-reading-anchor="" id="ch3312-p034">And if he failed...</p><p data-reading-anchor="" id="ch3312-p035">What would happen to him?</p><p data-reading-anchor="" id="ch3312-p036">What would become of his family?</p><p data-reading-anchor="" id="ch3312-p037">How would he ever repay all those debts?</p><p data-reading-anchor="" id="ch3312-p038">Adam didn't know what was wrong with him. His emotions had been swinging violently over the last two days.</p><p data-reading-anchor="" id="ch3312-p039">No!</p><p data-reading-anchor="" id="ch3312-p040">He couldn't lose!</p><p data-reading-anchor="" id="ch3312-p041">Like a gambler desperate to recover his losses, Adam gritted his teeth and stopped Duke as he was about to leave.</p><p data-reading-anchor="" id="ch3312-p042">"Duke!"</p><p data-reading-anchor="" id="ch3312-p043">"Hm? What is it?"</p><p data-reading-anchor="" id="ch3312-p044">"I want to borrow another fifty thousand."</p><p data-reading-anchor="" id="ch3312-p045">"Oh?"</p><p data-reading-anchor="" id="ch3312-p046">Duke narrowed his eyes at Adam, as if trying to see straight through him.</p><p data-reading-anchor="" id="ch3312-p047">"Another fifty thousand. I can pay you back. I swear I will!"</p><p data-reading-anchor="" id="ch3312-p048">"Heh. Sorry, brother, but I'm running a business. Frankly, your family's already mortgaged its house. As for whatever you have left..."</p><p data-reading-anchor="" id="ch3312-p049">Duke resumed his smile and looked Adam up and down before shaking his head. "It's just not worth that much."</p><p data-reading-anchor="" id="ch3312-p050">Adam clenched his fists, humiliation burning in his chest.</p><p data-reading-anchor="" id="ch3312-p051">"Ha, ha! Only joking! See you around, brother."</p><p data-reading-anchor="" id="ch3312-p052">Damn it!</p><p data-reading-anchor="" id="ch3312-p053">Only after Duke and his followers had left the training grounds did Adam finally lose control. He punched the wall hard enough to produce a dull thud.</p><p data-reading-anchor="" id="ch3312-p054">Once his anger was spent, fear flooded back in.</p><p data-reading-anchor="" id="ch3312-p055">What was he going to do?</p><p data-reading-anchor="" id="ch3312-p056">What if something went wrong and he failed the final assessment...?</p><p data-reading-anchor="" id="ch3312-p057">"You can't accept it, can you?"</p><p data-reading-anchor="" id="ch3312-p058">Adam's face darkened. He whipped his head around.</p><p data-reading-anchor="" id="ch3312-p059">"Who?! Who said that?!"</p><p data-reading-anchor="" id="ch3312-p060">"I come from the shadows. You may call me the God of Shadows," Zane crooned seductively. "It seems the god you worship has abandoned you."</p><p data-reading-anchor="" id="ch3312-p061">Adam stared around in terror, his face turning pale.</p><p data-reading-anchor="" id="ch3312-p062">It was nearly lunchtime, and the empty training room held no one else.</p><p data-reading-anchor="" id="ch3312-p063">"What? Don't believe me? Try praying to your god, then. See whether he bothers to help you!"</p><p data-reading-anchor="" id="ch3312-p064">"Who are you?! Stop playing tricks! Show yourself if you dare!"</p><p data-reading-anchor="" id="ch3312-p065">"Show myself? No, no. I've been growing inside your heart all along. You are the one who awakened me."</p><p data-reading-anchor="" id="ch3312-p066">Adam was genuinely frightened now.</p><p data-reading-anchor="" id="ch3312-p067">Since childhood, he'd been taught to believe in the God Clan and support them without question.</p><p data-reading-anchor="" id="ch3312-p068">But this voice from within his own mind filled him with dread.</p><p data-reading-anchor="" id="ch3312-p069">"Thump!"</p><p data-reading-anchor="" id="ch3312-p070">A sound suddenly came from behind. Adam turned and saw a cloth bag lying on the floor.</p><p data-reading-anchor="" id="ch3312-p071">A bag?!</p><p data-reading-anchor="" id="ch3312-p072">Where had it come from?!</p><p data-reading-anchor="" id="ch3312-p073">"Take it, my believer. I'm always generous to my followers. What others refuse to lend you, I'll gladly provide."</p><p data-reading-anchor="" id="ch3312-p074">Adam's heart hammered uncontrollably as he hurried toward the bag.</p><p data-reading-anchor="" id="ch3312-p075">Inside that bag!</p><p data-reading-anchor="" id="ch3312-p076">Could it be...?</p><p data-reading-anchor="" id="ch3312-p077">He snatched it up, opened it, and stared in shock at the silver coins filling it.</p><p data-reading-anchor="" id="ch3312-p078">Money!</p><p data-reading-anchor="" id="ch3312-p079">He didn't dare count it. He hastily stuffed the bag into his pocket.</p><p data-reading-anchor="" id="ch3312-p080">By its weight, it held roughly a hundred thousand.</p><p data-reading-anchor="" id="ch3312-p081">Adam was trembling with nervous excitement.</p><p data-reading-anchor="" id="ch3312-p082">This money...</p><p data-reading-anchor="" id="ch3312-p083">It was his lifeline!</p><p data-reading-anchor="" id="ch3312-p084">With that amount, he could recruit another Battle Soul Heroic Spirit before the final assessment!</p><p data-reading-anchor="" id="ch3312-p085">Backed by two Heroic Spirits again, he could at least keep his place at the academy instead of being expelled.</p><p data-reading-anchor="" id="ch3312-p086">The price he'd have to pay?</p><p data-reading-anchor="" id="ch3312-p087">Adam didn't even consider it.</p><p data-reading-anchor="" id="ch3312-p088">In less than half a second, he took a deep breath, his eyes clearing of hesitation. Clutching the bag, he hurried out of the training room.</p><p data-reading-anchor="" id="ch3312-p089">Zane gave Fang Heng a knowing look. "Well? Think he's taken the bait?"</p><p data-reading-anchor="" id="ch3312-p090">"Not bad, I suppose."</p><p data-reading-anchor="" id="ch3312-p091">Fang Heng answered evenly.</p><p data-reading-anchor="" id="ch3312-p092">They'd spent most of the previous night getting that money together.</p><p data-reading-anchor="" id="ch3312-p093">After all, scraping together such a sum in the slums was no easy feat.</p><p data-reading-anchor="" id="ch3312-p094">Fang Heng still thought it would be simpler to produce a little *ding* in Adam's head and issue him a quest.</p><p data-reading-anchor="" id="ch3312-p095">Zane asked, "By the way, what does he need all that money for?"</p><p data-reading-anchor="" id="ch3312-p096">"Probably something to do with the psychic constructs we encountered. No rush. We'll see soon enough."</p></article>
+<p class="end" data-reading-anchor="" id="ch3312-end">— End of Chapter 3312 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3313: 信仰. English Chapter 3312: Faith. Narrative paragraphs: 96/96 (source/English).</li><li>Duke (杜克) is a moneylender and separate from Adam. Source Chinese 3313 once mistakenly assigns Adam's gambling-like desperation to Duke, and one self-addressed line reads 抱歉啊，杜克. Context requires the moneylender addressing Adam; repaired in English without creating a character.</li><li>The source bag contains silver coins; a later Chinese chapter calls it gold coins, an unreconciled source detail.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3311_Struggle.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3313_Student.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

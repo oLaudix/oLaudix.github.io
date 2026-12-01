@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3280 — New Quest | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3280" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3279_Information.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3280_New_Quest.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3280_New_Quest.html">3280 · New Quest</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3281_Civil_War.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3280">
+<div class="chapter-num">Chapter 3280</div><h2 class="chapter-title">New Quest</h2>
+<p class="source-identity">From Chinese Chapter 3281 · 新任务</p>
+<article class="prose"><p data-reading-anchor="" id="ch3280-p001">"You can't devour an ancestral cocoon fragment. Only after assembling all the fragments into a complete cocoon and performing the ritual can it be fully absorbed. Whoever absorbs it becomes the next Insect King."</p><p data-reading-anchor="" id="ch3280-p002">"Tantalus once gathered all sixteen fragments. That's why we honored him as the Insect King. But he never completed the final ritual."</p><p data-reading-anchor="" id="ch3280-p003">Fang Heng found that strange. "Why not?"</p><p data-reading-anchor="" id="ch3280-p004">"We heard that he hadn't completed the last stage of his fusion and that his body was still imperfect. So he postponed the ritual and sent us out across the stars to search for the remains of fallen God Clan members."</p><p data-reading-anchor="" id="ch3280-p005">So that was why Tantalus had recruited so many underlings—to hunt for God Clan remains.</p><p data-reading-anchor="" id="ch3280-p006">Now Fang Heng understood.</p><p data-reading-anchor="" id="ch3280-p007">After a moment's thought, he turned his hand over, revealing five ancestral Ouroboros Seed cocoons.</p><p data-reading-anchor="" id="ch3280-p008">Rustle, rustle...</p><p data-reading-anchor="" id="ch3280-p009">The five cocoons wriggled in his palm and quickly gathered together, merging into a single cocoon.</p><p data-reading-anchor="" id="ch3280-p010">Fang Heng studied the fused object.</p><p data-reading-anchor="" id="ch3280-p011">He could faintly sense that the power emanating from it shared an origin with the Ouroboros Seed power inside him.</p><p data-reading-anchor="" id="ch3280-p012">Crack...</p><p data-reading-anchor="" id="ch3280-p013">A slit opened across his right palm, slowly drawing the cocoon into his body.</p><p data-reading-anchor="" id="ch3280-p014">This was nothing like the way he had consumed ordinary Ouroboros Seed cocoons.</p><p data-reading-anchor="" id="ch3280-p015">In the past, swallowing one had meant digesting it completely.</p><p data-reading-anchor="" id="ch3280-p016">But the ancestral cocoon remained intact inside him.</p><p data-reading-anchor="" id="ch3280-p017">Fang Heng frowned.</p><p data-reading-anchor="" id="ch3280-p018">He could feel changes taking place in his body, but couldn't tell exactly what they were.</p><p data-reading-anchor="" id="ch3280-p019">Unfortunately, he was still in the real world, beyond the reach of the black mist. Without game notifications, he couldn't learn anything more.</p><p data-reading-anchor="" id="ch3280-p020">Wait a minute!</p><p data-reading-anchor="" id="ch3280-p021">An idea struck him. He opened his character panel and exchanged points for two Black Mist Game Pillars.</p><p data-reading-anchor="" id="ch3280-p022">Black Mist Game Pillars!</p><p data-reading-anchor="" id="ch3280-p023">Summon!</p><p data-reading-anchor="" id="ch3280-p024">Clack, clack...</p><p data-reading-anchor="" id="ch3280-p025">Two pillars rose from magic arrays that appeared on the ground, steadily releasing black mist into the surroundings.</p><p data-reading-anchor="" id="ch3280-p026">Only then did Zane arrive with several Ancient Fungus Clan elders.</p><p data-reading-anchor="" id="ch3280-p027">He'd overheard Fang Heng's conversation with the Insect Servants, and what he'd heard left him shaken.</p><p data-reading-anchor="" id="ch3280-p028">Only now did the truth sink in.</p><p data-reading-anchor="" id="ch3280-p029">Good grief. The thing that had possessed those remains was Insect King Tantalus?!</p><p data-reading-anchor="" id="ch3280-p030">Zane had plenty to worry about himself.</p><p data-reading-anchor="" id="ch3280-p031">He'd learned only part of what had happened during his imprisonment after returning to the Endless Void.</p><p data-reading-anchor="" id="ch3280-p032">Insect King Tantalus!</p><p data-reading-anchor="" id="ch3280-p033">That was a terrifying power in the vast star sea, one whose influence extended across enormous territories. Even in the Endless Void, people had heard of Tantalus.</p><p data-reading-anchor="" id="ch3280-p034">Seeing Fang Heng produce five ancestral cocoons, Camu and Karen knew their earlier suspicion was probably right: the Insect King had died at Fang Heng's hands.</p><p data-reading-anchor="" id="ch3280-p035">But what was Fang Heng doing now?</p><p data-reading-anchor="" id="ch3280-p036">As the black mist gathered, game notifications appeared on Fang Heng's retina.</p><p class="game" data-reading-anchor="" id="ch3280-p037">[Hint: You have obtained information regarding the advancement of the Ouroboros Seed Insect King.]</p><p class="game" data-reading-anchor="" id="ch3280-p038">[Hint: You have fused an ancestral Ouroboros Seed cocoon currently in the process of consolidation. It will automatically drop upon death.]</p><p class="game" data-reading-anchor="" id="ch3280-p039">Item: Ancestral Ouroboros Seed Cocoon (5/16).</p><p class="game" data-reading-anchor="" id="ch3280-p040">Description: Can only be used by an Ouroboros Seed fusion entity or someone possessing related skills. After fusion, the effects of your Ouroboros Seed skills increase by 50%, the cost of Ouroboros Seed modifications decreases by 30%, and your Ouroboros Seed fusion ability increases by 50%.</p><p data-reading-anchor="" id="ch3280-p041">Ouroboros Seed skill effects?</p><p data-reading-anchor="" id="ch3280-p042">Fang Heng's pupils contracted. He quickly pulled up his skill information.</p><p data-reading-anchor="" id="ch3280-p043">The most obvious beneficiaries should be his Undying Body and Everlasting Moon skills!</p><p data-reading-anchor="" id="ch3280-p044">Both had received a direct 50% increase!</p><p data-reading-anchor="" id="ch3280-p045">Undying Body's recovery rose from 12% of maximum HP per second to 18%, while the minimum HP threshold rose from 8% to 12%.</p><p data-reading-anchor="" id="ch3280-p046">Everlasting Moon's description didn't specify the improvement. But both skills had been inherited from Hela and clearly belonged to the Ouroboros Seed system. Their duration and effectiveness should both have increased...</p><p data-reading-anchor="" id="ch3280-p047">Huh?!</p><p data-reading-anchor="" id="ch3280-p048">Fang Heng suddenly noticed that Everlasting Moon's cooldown had shortened!</p><p data-reading-anchor="" id="ch3280-p049">From seven days to five and a half.</p><p data-reading-anchor="" id="ch3280-p050">That settled it! The ancestral cocoon really did affect Everlasting Moon!</p><p data-reading-anchor="" id="ch3280-p051">Fang Heng was thrilled.</p><p data-reading-anchor="" id="ch3280-p052">And that wasn't all!</p><p data-reading-anchor="" id="ch3280-p053">Collecting more ancestral cocoons would strengthen the effect further. If he completed the set, perhaps he could cut Everlasting Moon's cooldown in half!</p><p data-reading-anchor="" id="ch3280-p054">Everlasting Moon was his strongest ability. Reducing its cooldown would give him much more room for error.</p><p data-reading-anchor="" id="ch3280-p055">As he celebrated inwardly, another game notification appeared.</p><p class="game" data-reading-anchor="" id="ch3280-p056">[Hint: You have triggered the next-stage quest: Fuse the Ancestral Cocoon.]</p><p class="game" data-reading-anchor="" id="ch3280-p057">Quest: Fuse the Ancestral Cocoon.</p><p class="game" data-reading-anchor="" id="ch3280-p058">Description: You have proven your strength by killing every Ouroboros Seed of your own kind that might threaten you. By chance, you learned from an Insect Servant about the shattered ancestral cocoon. To become the next Ouroboros Seed Insect King, you must first gather and reassemble its fragments.</p><p class="game" data-reading-anchor="" id="ch3280-p059">Objective: Obtain and fuse the ancestral cocoon fragments (5/16).</p><p class="game" data-reading-anchor="" id="ch3280-p060">Reward: 5,000,000 Main God Points and Ultimate Dimensional Crystal Cores ×2.</p><p data-reading-anchor="" id="ch3280-p061">A quest too, huh.</p><p data-reading-anchor="" id="ch3280-p062">Fang Heng skimmed through its details.</p><p data-reading-anchor="" id="ch3280-p063">Compared with the ancestral cocoon itself, the reward was nothing special.</p><p data-reading-anchor="" id="ch3280-p064">Still, it was practically free.</p><p data-reading-anchor="" id="ch3280-p065">Might as well complete it along the way.</p><p data-reading-anchor="" id="ch3280-p066">He turned back toward the two Insect Servants. "How many ancestral cocoons have you found so far?"</p><p data-reading-anchor="" id="ch3280-p067">Karen considered the question. "We're not sure. The servants who came to support His Majesty split into smaller teams. As far as we know, Karu's group has located at least five fragments. Others may have found more without announcing it—or hidden them."</p><p data-reading-anchor="" id="ch3280-p068">"Is that so..." A dangerous glint appeared in Fang Heng's eyes. "Do you know where Karu is now?"</p><p data-reading-anchor="" id="ch3280-p069">A chill ran down Camu and Karen's spines.</p><p data-reading-anchor="" id="ch3280-p070">Oh, shit.</p><p data-reading-anchor="" id="ch3280-p071">It looked like Fang Heng had set his sights on Karu.</p><p data-reading-anchor="" id="ch3280-p072">"We don't know. We..."</p><p data-reading-anchor="" id="ch3280-p073">Karen hurriedly continued, "We usually gather near planet VI-182 to exchange information. You should be able to learn his location there."</p><p data-reading-anchor="" id="ch3280-p074">"Good. Get ready to lead the way."</p><p data-reading-anchor="" id="ch3280-p075">Fang Heng then glanced at Zane and the Ancient Fungus Clan. "Someone will come to collect the God Clan remains shortly. What about you, Zane? Heading back?"</p><p data-reading-anchor="" id="ch3280-p076">"Brother Fang, I'm not interested in your Ouroboros Seed business. The Kinsfolk, though? That's another matter. How about I stick around and come with you?"</p><p data-reading-anchor="" id="ch3280-p077">Zane had just learned from his Ancient Fungus Clan followers that the offerings they'd sacrificed to him had all come from the Kinsfolk.</p><p data-reading-anchor="" id="ch3280-p078">Perhaps the Kinsfolk still had plenty of sacrifices in reserve.</p><p data-reading-anchor="" id="ch3280-p079">If he could get hold of them, he might recover a great deal of strength.</p><p data-reading-anchor="" id="ch3280-p080">Besides, the Ancient Fungus Clan were among the few believers he had left in the world. He didn't want the Kinsfolk wiping them out for failing to protect those remains.</p><p data-reading-anchor="" id="ch3280-p081">"Fine."</p></article>
+<p class="end" data-reading-anchor="" id="ch3280-end">— End of Chapter 3280 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3281: 新任务. English Chapter 3280: New Quest. Narrative paragraphs: 81/81 (source/English).</li><li>The description says the fused 5/16 ancestral cocoon increases Ouroboros Seed skill effects by 50%, decreases modification costs by 30%, and boosts fusion ability by 50%. The source reports the Everlasting Moon cooldown changing from seven to five and a half days; retained as written.</li><li>The source phrase 技能效果体外提升50% contains an extraneous 体外; English reflects the intended skill-effect increase.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3279_Information.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3281_Civil_War.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

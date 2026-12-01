@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3307 — New Form | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3307" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3306_Return.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3307_New_Form.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3307_New_Form.html">3307 · New Form</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3308_Descent.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3307">
+<div class="chapter-num">Chapter 3307</div><h2 class="chapter-title">New Form</h2>
+<p class="source-identity">From Chinese Chapter 3308 · 新形态</p>
+<article class="prose"><p data-reading-anchor="" id="ch3307-p001">"You know the God Clan better than I do." Fang Heng shrugged. "Enough complaining. Notice anything useful?"</p><p data-reading-anchor="" id="ch3307-p002">Zane approached the sealed tablet and examined it from every angle. After a while, he nodded. "No doubt about it. The God Clan placed this seal. There are imprints on it too. If we break it by force, the God Clan might notice."</p><p data-reading-anchor="" id="ch3307-p003">"Not necessarily, though. I'd say it's several million years old at least. A seal this ancient could fail naturally from neglect."</p><p data-reading-anchor="" id="ch3307-p004">"So you want to gamble on that?" Fang Heng asked.</p><p data-reading-anchor="" id="ch3307-p005">"No, no. I mean use that technique of yours to absorb the sacred energy instead of directly destroying the seal."</p><p data-reading-anchor="" id="ch3307-p006">Zane thought it over. "If we're right and the God Clan is behind this, draining the seal until it fails will make the whole thing look more like an accident."</p><p data-reading-anchor="" id="ch3307-p007">Fang Heng understood immediately. "Then we hide nearby and watch whether the God Clan comes to repair it. That should confirm who's responsible."</p><p data-reading-anchor="" id="ch3307-p008">"If whoever arrives is too strong, we stay hidden. If they're relatively weak, we'll try to capture them alive and get some information."</p><p data-reading-anchor="" id="ch3307-p009">Zane gave him a thumbs-up. "Heh. Brother Fang Heng, you're sharp as ever."</p><p data-reading-anchor="" id="ch3307-p010">Listening to their conversation, the three teachers had the uncomfortable impression that two Evil Gods were conspiring to trick the God Clan.</p><p data-reading-anchor="" id="ch3307-p011">With the plan settled, Fang Heng turned to them. "Teachers, I'll need your help."</p><p data-reading-anchor="" id="ch3307-p012">Teacher Holland understood what Fang Heng intended and nodded. "Of course."</p><p data-reading-anchor="" id="ch3307-p013">The three surrounded Fang Heng and cast an isolation barrier together, enclosing him and the tablet at the center of the temple hall while blocking most of the dense death energy outside.</p><p data-reading-anchor="" id="ch3307-p014">Fang Heng switched immediately to his Sacred Studies form.</p><p data-reading-anchor="" id="ch3307-p015">In the Netherworld's environment, that form reacted like a piece of chicken tossed into boiling oil. Dense necromantic energy rushed toward him, hissing violently wherever it met his aura.</p><p data-reading-anchor="" id="ch3307-p016">Fortunately, the three teachers' barrier kept out most of the energy. Otherwise the disturbance would have been even greater.</p><p data-reading-anchor="" id="ch3307-p017">Fang Heng turned his wrist and summoned the Book of Oaths.</p><p data-reading-anchor="" id="ch3307-p018">"Whoosh! Whoosh, whoosh!"</p><p data-reading-anchor="" id="ch3307-p019">Its sacred fragments flew toward the tablet, steadily absorbing the sacred power within the outer seal.</p><p data-reading-anchor="" id="ch3307-p020">After countless years of corrosion by death energy, the seal had already lost much of its power. With Fang Heng draining the rest, the faint dark-gold glow in its chains quickly faded.</p><p data-reading-anchor="" id="ch3307-p021">In less than three minutes, every trace of sacred energy within the sealing chains was exhausted.</p><p data-reading-anchor="" id="ch3307-p022">Fang Heng returned to his Necromancy form.</p><p data-reading-anchor="" id="ch3307-p023">The three teachers lifted their isolation barrier.</p><p data-reading-anchor="" id="ch3307-p024">Everyone gathered around the tablet again.</p><p data-reading-anchor="" id="ch3307-p025">Surprise shone in the teachers' eyes.</p><p data-reading-anchor="" id="ch3307-p026">Remarkable!</p><p data-reading-anchor="" id="ch3307-p027">The seal was still physically present, but its sacred energy had been completely stripped away.</p><p data-reading-anchor="" id="ch3307-p028">They couldn't imagine how Fang Heng had done it. His talent for Sacred Studies seemed scarcely inferior to his talent for Necromancy.</p><p data-reading-anchor="" id="ch3307-p029">Fang Heng and Zane exchanged a glance.</p><p data-reading-anchor="" id="ch3307-p030">Done.</p><p data-reading-anchor="" id="ch3307-p031">Just one final step.</p><p data-reading-anchor="" id="ch3307-p032">If they were staging an accident, they had to make it convincing!</p><p data-reading-anchor="" id="ch3307-p033">Fang Heng raised his right hand, death energy gathering in his palm, and pressed it toward the sealing chains without touching them.</p><p data-reading-anchor="" id="ch3307-p034">"Hiss... hiss, hiss..."</p><p data-reading-anchor="" id="ch3307-p035">Under the corrosive pressure of the concentrated death energy, the iron chains hissed and crackled.</p><p data-reading-anchor="" id="ch3307-p036">"CRACK!"</p><p data-reading-anchor="" id="ch3307-p037">A few moments later, the chains snapped in the middle and clattered to the floor.</p><p data-reading-anchor="" id="ch3307-p038">Everyone turned toward the tablet.</p><p data-reading-anchor="" id="ch3307-p039">As the chains broke, black mist rose from below and spread along the stone, gradually filling the entire temple.</p><p data-reading-anchor="" id="ch3307-p040">The tablet at the hall's center emitted a faint light, and the temple began operating on its own again.</p><p data-reading-anchor="" id="ch3307-p041">Zane examined the tablet. "Fang Heng, nobody's bound this temple's faith yet. I'm not from your Netherworld, so I can't receive its faith. Why don't you try?"</p><p data-reading-anchor="" id="ch3307-p042">"All right."</p><p data-reading-anchor="" id="ch3307-p043">Fang Heng reached out and gently touched the stone.</p><p data-reading-anchor="" id="ch3307-p044">A trace of mental strength flowed from his palm into the tablet.</p><p data-reading-anchor="" id="ch3307-p045">He immediately felt a tiny point of light enter his vast sea of consciousness.</p><p class="game" data-reading-anchor="" id="ch3307-p046">[Hint: Player has bound the current temple.]</p><p class="game" data-reading-anchor="" id="ch3307-p047">[Hint: Current temple can transform Evil Spirit Skeletons (requires faith power).]</p><p class="game" data-reading-anchor="" id="ch3307-p048">[Hint: Current conversion rate: 11%.]</p><p data-reading-anchor="" id="ch3307-p049">"Faith power..."</p><p data-reading-anchor="" id="ch3307-p050">Fang Heng murmured as he studied the notifications.</p><p data-reading-anchor="" id="ch3307-p051">Examining his sea of consciousness, he found that the tiny point of light was continuously supplying him with a weak stream of energy.</p><p data-reading-anchor="" id="ch3307-p052">This energy could be compressed and stored at extremely high density within his consciousness and converted rapidly into Necromancy energy.</p><p data-reading-anchor="" id="ch3307-p053">It was very similar to the Holy Court's faith power.</p><p data-reading-anchor="" id="ch3307-p054">Apparently this temple specialized in modifying Evil Spirit Skeletons, and the process required considerable faith. It would take nearly half a day to accumulate enough for a single transformation.</p><p data-reading-anchor="" id="ch3307-p055">Ordinary Evil Spirit Skeletons were weak enough that upgrading them hardly seemed worthwhile.</p><p data-reading-anchor="" id="ch3307-p056">Still, if a temple existed for their modification, might other unexplored regions of the Netherworld contain temples capable of advancing Battle Soul Warriors or Death Knights?</p><p data-reading-anchor="" id="ch3307-p057">Very likely!</p><p data-reading-anchor="" id="ch3307-p058">If Death Knights could be upgraded too, he could expand the search for more temples and create more powerful combat units.</p><p data-reading-anchor="" id="ch3307-p059">As he considered this, another notification appeared.</p><p class="game" data-reading-anchor="" id="ch3307-p060">[Hint: Player has advanced to God-Level Necromancy.]</p><p class="game" data-reading-anchor="" id="ch3307-p061">[Hint: Your Zombie Clones have unlocked a new form: Undead. You may transform your clones into Undead form. Permanently fixing this form costs 5,000 Main God Points.]</p><p class="game" data-reading-anchor="" id="ch3307-p062">Form: Undead.</p><p class="game" data-reading-anchor="" id="ch3307-p063">Description: Undead-form clones can undergo Undead-branch modifications.</p><p class="game" data-reading-anchor="" id="ch3307-p064">Description: Undead clones inherit 80% of the original body's attributes. Certain discipline effects deal extra damage to them. They gain greatly increased resistance to Psionics and are immune to Psionics and mind-control skills below the demigod level. They cannot inherit the player's active skills, only certain passive skills.</p><p data-reading-anchor="" id="ch3307-p065">A new form! Time to test it!</p><p data-reading-anchor="" id="ch3307-p066">Fang Heng took a sealing rune from his backpack and tossed it into the air.</p><p data-reading-anchor="" id="ch3307-p067">"Whoosh!"</p><p data-reading-anchor="" id="ch3307-p068">A Licker emerged from a magic array and quickly enclosed itself in a cocoon of flesh.</p><p data-reading-anchor="" id="ch3307-p069">Its decayed zombie appearance faded as its crooked spine straightened into a human shape.</p><p data-reading-anchor="" id="ch3307-p070">Compared with the ordinary human form, the Undead form had gray-white skin and pale-blue flames flickering in its eyes.</p><p data-reading-anchor="" id="ch3307-p071">Checking its skills, Fang Heng found that once the clone was fixed in Undead form, the passive skill's form-selection field became unavailable.</p><p data-reading-anchor="" id="ch3307-p072">Undying Body still worked.</p><p data-reading-anchor="" id="ch3307-p073">And with 80% of his attributes, it would hardly be weak in a fight.</p><p data-reading-anchor="" id="ch3307-p074">Unfortunately, he didn't yet have enough faith power to try transforming the Undead Clone into an Evil Spirit Skeleton.</p><p data-reading-anchor="" id="ch3307-p075">Zane looked it over. "What's going on?"</p><p data-reading-anchor="" id="ch3307-p076">"Nothing much." Fang Heng shrugged and used the rune to recall the clone. "Let's leave the temple for now and come back after a while."</p><p data-reading-anchor="" id="ch3307-p077">"All right."</p></article>
+<p class="end" data-reading-anchor="" id="ch3307-end">— End of Chapter 3307 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3308: 新形态. English Chapter 3307: New Form. Narrative paragraphs: 77/77 (source/English).</li><li>Book of Oaths (誓言之书), World of Ten Thousand Forests, God-Level Necromancy, and Undying Body use the established English terms.</li><li>The source explicitly describes the original oil-and-frying-chicken simile; English retains the frying-in-oil imagery.</li><li>A faith temple's 11% conversion rate and the 5,000 Main God Points cost to fix an Undead Clone form are preserved.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3306_Return.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3308_Descent.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

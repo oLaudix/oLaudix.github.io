@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3287 — Interception | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3287" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3286_Insect_Planet.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3287_Interception.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3287_Interception.html">3287 · Interception</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3288_Parasitism.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3287">
+<div class="chapter-num">Chapter 3287</div><h2 class="chapter-title">Interception</h2>
+<p class="source-identity">From Chinese Chapter 3288 · 拦截</p>
+<article class="prose"><p data-reading-anchor="" id="ch3287-p001">It's here!</p><p data-reading-anchor="" id="ch3287-p002">In the distance, a huge dark-red planet came hurtling toward the fleet at an astonishing speed!</p><p class="sound" data-reading-anchor="" id="ch3287-p003">Whoosh!</p><p data-reading-anchor="" id="ch3287-p004">As the insect planet entered the high-density spatial zone, its speed dropped sharply, as though it had plunged into a swamp.</p><p data-reading-anchor="" id="ch3287-p005">Erwin's voice rang clearly through the alliance communications channel.</p><p data-reading-anchor="" id="ch3287-p006">"Target confirmed: insect planet. Open fire!"</p><p data-reading-anchor="" id="ch3287-p007">Whoosh, whoosh!</p><p data-reading-anchor="" id="ch3287-p008">Blinding beams erupted from the Kinsfolk warships, filling space with fire as they poured attacks onto the trapped blood-red world.</p><p data-reading-anchor="" id="ch3287-p009">BOOM! BOOM, BOOM!</p><p data-reading-anchor="" id="ch3287-p010">Long-range energy weapons exploded against its surface like brilliant fireworks, each impact shaking the void.</p><p data-reading-anchor="" id="ch3287-p011">The Kinsfolk operators stared anxiously at their monitoring screens.</p><p data-reading-anchor="" id="ch3287-p012">"Sir, the Ouroboros Seed contamination readings haven't decreased! The images show that a cloud-like barrier on the planet's surface is blocking our long-range main batteries. The primary parasite hasn't taken any meaningful damage."</p><p data-reading-anchor="" id="ch3287-p013">"Our weapons may not be powerful enough."</p><p data-reading-anchor="" id="ch3287-p014">Erwin's face darkened. He stared at the monitor and said through clenched teeth, "Increase firepower. Authorize annihilation-class weapons. Destroy it."</p><p data-reading-anchor="" id="ch3287-p015">"Yes, sir!"</p><p data-reading-anchor="" id="ch3287-p016">"Annihilation-class authorization confirmed. Charging energy. Acquiring target. First salvo estimated in three minutes. Beginning countdown..."</p><p data-reading-anchor="" id="ch3287-p017">The operator was halfway through the report when his expression changed.</p><p data-reading-anchor="" id="ch3287-p018">"Something's wrong! Abnormal Ouroboros Seed fluctuations detected!"</p><p data-reading-anchor="" id="ch3287-p019">Everyone on the capital ship looked through the windows toward the insect planet.</p><p data-reading-anchor="" id="ch3287-p020">Something had changed!</p><p data-reading-anchor="" id="ch3287-p021">Countless tiny red spores erupted from the planet's surface, spreading across vast stretches of space in an instant. They descended on the Kinsfolk fleet like a crimson rain!</p><p data-reading-anchor="" id="ch3287-p022">"Warning! Large numbers of unidentified organisms approaching!"</p><p data-reading-anchor="" id="ch3287-p023">Erwin's face changed. "Ouroboros Seed biological spores! Highly infectious! Suppress them immediately! Intercept the swarm!"</p><p data-reading-anchor="" id="ch3287-p024">"Raise shields! All ships, evade!"</p><p data-reading-anchor="" id="ch3287-p025">Whoosh, whoosh!</p><p data-reading-anchor="" id="ch3287-p026">More than three hundred ships fired every main and secondary weapon they possessed, sending a dense web of beams into the oncoming spore clouds.</p><p data-reading-anchor="" id="ch3287-p027">But the clouds were so thick and diffuse that most of the beams passed straight through, dealing very little damage.</p><p data-reading-anchor="" id="ch3287-p028">This wasn't working!</p><p data-reading-anchor="" id="ch3287-p029">Erwin frowned but continued giving orders calmly. "Capital ships, deploy concentrated-energy incendiary cannons! Burn them!"</p><p data-reading-anchor="" id="ch3287-p030">"Yes, sir!"</p><p data-reading-anchor="" id="ch3287-p031">Three enormous Kinsfolk capital ships switched weapon systems. More than a dozen concentrated-energy projectiles launched toward the spore clouds filling space.</p><p data-reading-anchor="" id="ch3287-p032">The shells vanished deep within the red haze.</p><p data-reading-anchor="" id="ch3287-p033">"Detonate!"</p><p data-reading-anchor="" id="ch3287-p034">Erwin gave the order.</p><p data-reading-anchor="" id="ch3287-p035">BOOM! BOOM, BOOM!</p><p data-reading-anchor="" id="ch3287-p036">The projectiles exploded, engulfing enormous swathes of the Ouroboros Seed spore swarm in a raging sea of fire.</p><p data-reading-anchor="" id="ch3287-p037">Spatial shock waves from the explosions rocked dozens of ships in the fleet's forward ranks.</p><p data-reading-anchor="" id="ch3287-p038">Had it worked?</p><p data-reading-anchor="" id="ch3287-p039">The allied crews watched the flames.</p><p data-reading-anchor="" id="ch3287-p040">What?!</p><p data-reading-anchor="" id="ch3287-p041">Erwin's eyes widened.</p><p data-reading-anchor="" id="ch3287-p042">It hadn't worked!</p><p data-reading-anchor="" id="ch3287-p043">Before the flames had even died down, red spore clouds surged out of the blazing inferno and continued drifting rapidly toward the fleet!</p><p data-reading-anchor="" id="ch3287-p044">On closer inspection, high-ranking Ouroboros Seed Insect Servants were hidden among the spores!</p><p data-reading-anchor="" id="ch3287-p045">They'd used protective skills and their own formidable bodies to shield the spores from the incendiary blasts!</p><p data-reading-anchor="" id="ch3287-p046">They were finished!</p><p data-reading-anchor="" id="ch3287-p047">The commanders of the leading ships felt their hearts sink.</p><p data-reading-anchor="" id="ch3287-p048">There was no time left to escape!</p><p data-reading-anchor="" id="ch3287-p049">In the next instant, the spore cloud engulfed most of the fleet's forward formation, with countless spores clinging to the ships' energy shields.</p><p data-reading-anchor="" id="ch3287-p050">"Aah! What the hell are those things?!"</p><p data-reading-anchor="" id="ch3287-p051">Ships caught in the spores immediately lost communication. With nothing visible outside but a solid mass of red organisms, panic broke out aboard them.</p><p data-reading-anchor="" id="ch3287-p052">An operator shouted from a control room, "The hull is corroding! Shield energy is dropping rapidly!"</p><p data-reading-anchor="" id="ch3287-p053">"Help! Something's getting inside!"</p><p data-reading-anchor="" id="ch3287-p054">Enhanced Lickers were mixed in with the spores and Insect Servants!</p><p data-reading-anchor="" id="ch3287-p055">Following Fang Heng's instructions, the Ouroboros Seed servants remained outside the ships, absorbing attacks and tearing open their shields so that the Lickers and spores could enter.</p><p data-reading-anchor="" id="ch3287-p056">The real boarding force was the Lickers and biological spores!</p><p data-reading-anchor="" id="ch3287-p057">One shield after another collapsed. Corrosion ate holes through the hulls, allowing hordes of Lickers and parasitic spores to invade the ships.</p><p data-reading-anchor="" id="ch3287-p058">Only three minutes had passed since the Kinsfolk interception began, yet the entire front line was already in chaos.</p><p data-reading-anchor="" id="ch3287-p059">And the chaos was spreading rapidly toward the rear!</p><p data-reading-anchor="" id="ch3287-p060">BANG! BANG, BANG!</p><p data-reading-anchor="" id="ch3287-p061">As explosions rang out, the ships farther back saw enormous Ouroboros Seed tentacles burst from inside their infected allies!</p><p data-reading-anchor="" id="ch3287-p062">Then clouds of red spores began pouring out of those same vessels.</p><p data-reading-anchor="" id="ch3287-p063">Entire warships were being turned into Ouroboros Seed hosts!</p><p data-reading-anchor="" id="ch3287-p064">Fuck! What the hell was happening?!</p><p data-reading-anchor="" id="ch3287-p065">The sight chilled the crews of the rear formation.</p><p data-reading-anchor="" id="ch3287-p066">Fang Heng hovered above the insect planet, watching the Kinsfolk fleet descend into chaos.</p><p data-reading-anchor="" id="ch3287-p067">Zane materialized from shadow beside him and grinned at the ships. "Heh. Brother Fang, I swear the Kinsfolk have gotten weaker. They thought this pitiful little fleet could stop us?"</p><p data-reading-anchor="" id="ch3287-p068">"It's probably just a preliminary scouting force, meant to test our strength. But you're right. Sending something this weak means they've badly underestimated us."</p><p data-reading-anchor="" id="ch3287-p069">Fang Heng barely seemed concerned. He raised his right hand, the Eye of God spinning rapidly in his pupil, and unleashed another surge of mental power.</p><p data-reading-anchor="" id="ch3287-p070">"Then destroy them all. Don't leave a single one!"</p><p data-reading-anchor="" id="ch3287-p071">More parasitic spores erupted from the planet's surface, rolling toward the entire fleet!</p><p data-reading-anchor="" id="ch3287-p072">"So those old Kinsfolk bastards finally get what's coming to them!" The Kinsfolk had imprisoned Zane and exploited him for hundreds of thousands of years. With old and new grievances weighing on him, he licked his lips eagerly. "Brother Fang, you handle the attack. Leave the rest to me. None of them are getting away!"</p><p data-reading-anchor="" id="ch3287-p073">As he spoke, Zane melted back into billowing shadow and vanished into space.</p><p data-reading-anchor="" id="ch3287-p074">The black mist swept toward the fleet.</p><p data-reading-anchor="" id="ch3287-p075">Intangible shadows passed through the warships' shields and slipped inside, one vessel after another.</p></article>
+<p class="end" data-reading-anchor="" id="ch3287-end">— End of Chapter 3287 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3288: 拦截. English Chapter 3287: Interception. Narrative paragraphs: 75/75 (source/English).</li><li>The description says three Kinsfolk capital ships activate concentrated-energy incendiary weapons despite twelve capital ships having been introduced earlier; three may be a participating subset, but the original does not say explicitly.</li><li>The Insect Servants defend spore clouds while Lickers and parasitic spores do the primary boarding.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3286_Insect_Planet.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3288_Parasitism.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

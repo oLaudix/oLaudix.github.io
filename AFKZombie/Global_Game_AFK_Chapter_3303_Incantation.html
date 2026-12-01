@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3303 — Incantation | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3303" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3302_Psychic_Jewel.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3303_Incantation.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3303_Incantation.html">3303 · Incantation</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3304_Advancement.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3303">
+<div class="chapter-num">Chapter 3303</div><h2 class="chapter-title">Incantation</h2>
+<p class="source-identity">From Chinese Chapter 3304 · 咒文</p>
+<article class="prose"><p class="game" data-reading-anchor="" id="ch3303-p001">[Hint: Psychic Jewel installed. Transforming the current world... Progress: 2.92%.]</p><p data-reading-anchor="" id="ch3303-p002">The Psychic Jewel would gradually transform the entire world. At the current rate, completion would take another three months.</p><p data-reading-anchor="" id="ch3303-p003">Finally free of the need to constantly expend mental strength controlling the jewel, Fang Heng rose, left the temple, and exited the game world.</p><p data-reading-anchor="" id="ch3303-p004">Outside, Camu and two high-level Insect Servants bowed respectfully. "Your Majesty, your cultivator has completed the preparations. You may begin fusing the ancestral Ouroboros Seed cocoon's power at any time."</p><p data-reading-anchor="" id="ch3303-p005">Xia Xi was ready?</p><p data-reading-anchor="" id="ch3303-p006">Fang Heng frowned inwardly and looked up toward the Insect Planet hovering above. "Lead the way."</p><p data-reading-anchor="" id="ch3303-p007">"Yes, Your Majesty."</p><p data-reading-anchor="" id="ch3303-p008">The servants guided Fang Heng toward the planet.</p><p data-reading-anchor="" id="ch3303-p009">"We greet the Insect King!"</p><p data-reading-anchor="" id="ch3303-p010">The Insect Planet's surface was carpeted in Ouroboros Seed parasites. Seen from above, an enormous dark mass of Insect Servants knelt on one knee.</p><p data-reading-anchor="" id="ch3303-p011">Ever since word of Fang Heng's victory over the God Clan had spread, more and more servants had come to swear fealty. Their numbers had grown almost a hundredfold in just two months.</p><p data-reading-anchor="" id="ch3303-p012">"That many?"</p><p data-reading-anchor="" id="ch3303-p013">Fang Heng looked across the gathering in surprise.</p><p data-reading-anchor="" id="ch3303-p014">The Insect Servants were no weaklings.</p><p data-reading-anchor="" id="ch3303-p015">Just how many cultivators had the Ouroboros Seed scattered among its generation?</p><p data-reading-anchor="" id="ch3303-p016">"Your Majesty."</p><p data-reading-anchor="" id="ch3303-p017">Camu thought this was merely the beginning and explained, "Ever since the planet stopped moving, servants have arrived every day to pledge loyalty. Many more should come soon. Under Tantalus, weaker servants were used as nourishment, but Xia Xi appears to have other plans for them."</p><p data-reading-anchor="" id="ch3303-p018">"Mm."</p><p data-reading-anchor="" id="ch3303-p019">Fang Heng gave a quiet acknowledgment.</p><p data-reading-anchor="" id="ch3303-p020">He'd been occupied with the Psychic Jewel lately, so he'd entrusted command of the Ouroboros Seed swarm to his cultivator, Xia Xi.</p><p data-reading-anchor="" id="ch3303-p021">The servants knelt silently in vast concentric circles around the center of the planet, where a towering Ouroboros Seed altar had been erected.</p><p data-reading-anchor="" id="ch3303-p022">The altar was entirely black, engraved with countless ancient runes. Tendrils extended from it, while terrifying waves of energy pulsed through the whole structure.</p><p data-reading-anchor="" id="ch3303-p023">Fang Heng narrowed his eyes.</p><p data-reading-anchor="" id="ch3303-p024">They hadn't met for little more than a month, yet nearly half the Insect Planet had already been transformed into a ceremonial ground.</p><p data-reading-anchor="" id="ch3303-p025">"Brother Fang Heng, what an impressive display you've put on."</p><p data-reading-anchor="" id="ch3303-p026">Zane materialized from the shadows beside him, looking envious. "I've lived far longer than you, and even my true body has never enjoyed treatment like this."</p><p data-reading-anchor="" id="ch3303-p027">"You'll get your chance."</p><p data-reading-anchor="" id="ch3303-p028">Fang Heng descended from the sky.</p><p data-reading-anchor="" id="ch3303-p029">Xia Xi stood at the center of the altar in a black robe, faint Ouroboros Seed energy radiating from her.</p><p data-reading-anchor="" id="ch3303-p030">Her gaze remained fixed on Fang Heng.</p><p data-reading-anchor="" id="ch3303-p031">Cultivating the next Insect King had begun at the very source: finding the original power of a Titan ancestor, selecting a suitable human to receive it, and then fusing it with the Ouroboros Seed.</p><p data-reading-anchor="" id="ch3303-p032">Fang Heng was the human she'd selected after an exhaustive search.</p><p data-reading-anchor="" id="ch3303-p033">Even after that fusion, Xia Xi had wanted more. Through Ymir's black-mist game, she had located the origin power of the Greed Demon Seed and implanted it in Fang Heng, forcing another complete fusion.</p><p data-reading-anchor="" id="ch3303-p034">Strictly speaking, three different powers were mixed within him.</p><p data-reading-anchor="" id="ch3303-p035">In Xia Xi's view, the Titan ancestor's origin, the Ouroboros Seed, and the Hell Demon Seed's origin would produce the finest possible Newborn—one capable of facing the God Clan without fear.</p><p data-reading-anchor="" id="ch3303-p036">But when the fusion was completed, unforeseen problems gradually emerged.</p><p data-reading-anchor="" id="ch3303-p037">All three powers primarily strengthened the body. Fang Heng's spirit and soul could scarcely withstand the influence of Greed, and symptoms of a split personality appeared. Worse, his original personality showed signs of being overwhelmed by the Greed Demon Seed's secondary personality, potentially turning him into a Fallen One.</p><p data-reading-anchor="" id="ch3303-p038">Unwilling to see her work ruined, Xia Xi studied ancient inscriptions and summoned a powerful soul from another world through an inscription technique originating in the Endless Void, implanting it into the body.</p><p data-reading-anchor="" id="ch3303-p039">Fortunately, she succeeded.</p><p data-reading-anchor="" id="ch3303-p040">But the newly implanted soul possessed memories that didn't belong to this world.</p><p data-reading-anchor="" id="ch3303-p041">Fearing that overstimulation would cause the incompatible body and soul to split again, Xia Xi decided to watch from the shadows. She guided Fang Heng into the initial game, helping him awaken the Ouroboros Seed's special abilities through the black-mist game.</p><p data-reading-anchor="" id="ch3303-p042">Then one day, she discovered that the rate at which Fang Heng's combat strength was growing had slipped completely beyond her control.</p><p data-reading-anchor="" id="ch3303-p043">It had been a little over a month ago.</p><p data-reading-anchor="" id="ch3303-p044">Xia Xi sensed a terrifying Ouroboros Seed aura descending.</p><p data-reading-anchor="" id="ch3303-p045">To her astonishment, Fang Heng's aura was mixed into it!</p><p data-reading-anchor="" id="ch3303-p046">She could hardly believe that the Ouroboros Seed Newborn she'd cultivated had taken control of the entire species without any further help from her.</p><p data-reading-anchor="" id="ch3303-p047">Had he even gathered all the ancestral cocoon fragments and the Curse of Ouroboros?!</p><p data-reading-anchor="" id="ch3303-p048">How on earth had he done it?!</p><p data-reading-anchor="" id="ch3303-p049">It no longer mattered.</p><p data-reading-anchor="" id="ch3303-p050">However Fang Heng had managed it...</p><p data-reading-anchor="" id="ch3303-p051">Xia Xi was grateful she'd chosen him.</p><p data-reading-anchor="" id="ch3303-p052">The glory of Ouroboros would rise again through her hands!</p><p data-reading-anchor="" id="ch3303-p053">So what if the God Clan stood in their way?!</p><p data-reading-anchor="" id="ch3303-p054">Fang Heng hadn't reached the Ouroboros Seed's final form. His Titan inheritance and Hell Demon Seed power had yet to reach their limits, and the Ouroboros Seed itself had not fully awakened.</p><p data-reading-anchor="" id="ch3303-p055">Even in this incomplete state, he'd managed to drive off the God Clan.</p><p data-reading-anchor="" id="ch3303-p056">Once all those powers reached their peak, even the God Clan would have to give him a wide berth!</p><p data-reading-anchor="" id="ch3303-p057">Xia Xi gazed at Fang Heng and said, "Let's begin the ceremony."</p><p data-reading-anchor="" id="ch3303-p058">"All right."</p><p data-reading-anchor="" id="ch3303-p059">Fang Heng stood at the altar's center and offered her the short dagger known as the Curse of Ouroboros.</p><p data-reading-anchor="" id="ch3303-p060">"Don't resist."</p><p data-reading-anchor="" id="ch3303-p061">Xia Xi took the dagger, flipped her wrist, and drove it straight into Fang Heng's heart.</p><p data-reading-anchor="" id="ch3303-p062">"Shhk!"</p><p data-reading-anchor="" id="ch3303-p063">The entire blade sank into his chest.</p><p data-reading-anchor="" id="ch3303-p064">The dagger gradually absorbed the blood seeping from Fang Heng's body.</p><p data-reading-anchor="" id="ch3303-p065">Layer after layer of rust vanished from its surface, and a faint glow emerged as though the weapon were coming back to life.</p><p data-reading-anchor="" id="ch3303-p066">At almost the same time, hundreds of thousands of Insect Servants and cultivators gathered across the planet began chanting together in low voices.</p><p data-reading-anchor="" id="ch3303-p067">The Ouroboros Seed power flowing from them combined into a terrifying wave of energy that converged on the altar.</p><p data-reading-anchor="" id="ch3303-p068">"Ouroboros..."</p><p data-reading-anchor="" id="ch3303-p069">Xia Xi closed her eyes and joined the chant.</p><p data-reading-anchor="" id="ch3303-p070">The altar seemed to come alive as insect parasites poured from it, writhing frantically.</p><p data-reading-anchor="" id="ch3303-p071">Fang Heng closed his eyes.</p><p data-reading-anchor="" id="ch3303-p072">The unfused ancestral cocoon within him began trembling in response.</p><p data-reading-anchor="" id="ch3303-p073">Under the stimulus of the Curse of Ouroboros lodged in his heart, the cocoon was forced to begin fusing with his body.</p></article>
+<p class="end" data-reading-anchor="" id="ch3303-end">— End of Chapter 3303 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3304: 咒文. English Chapter 3303: Incantation. Narrative paragraphs: 73/73 (source/English).</li><li>Xia Xi (夏曦), female, is confirmed as Fang Heng's Ouroboros Seed cultivator. Her backstory describes Titan ancestral origin power, Ouroboros Seed, and Greed Demon Seed as three sources fused into his body.</li><li>The narrator explicitly presents the new foreign soul's memories and Xia Xi's covert observation as Fang Heng's backstory; no extra identity is inferred.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3302_Psychic_Jewel.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3304_Advancement.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

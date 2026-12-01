@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3284 — Curse of Ouroboros | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3284" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3283_Elimination.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3284_Curse_of_Ouroboros.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3284_Curse_of_Ouroboros.html">3284 · Curse of Ouroboros</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3285_Leader.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3284">
+<div class="chapter-num">Chapter 3284</div><h2 class="chapter-title">Curse of Ouroboros</h2>
+<p class="source-identity">From Chinese Chapter 3285 · 乌洛波洛斯之咒</p>
+<article class="prose"><p data-reading-anchor="" id="ch3284-p001">Kaku watched Fang Heng for a moment, then smiled bitterly and opened his hand.</p><p data-reading-anchor="" id="ch3284-p002">Hiss, hiss...</p><p data-reading-anchor="" id="ch3284-p003">A fused ancestral cocoon slid from a black slit in his palm.</p><p class="sound" data-reading-anchor="" id="ch3284-p004">Whoosh!</p><p data-reading-anchor="" id="ch3284-p005">It immediately flew toward Fang Heng.</p><p data-reading-anchor="" id="ch3284-p006">Smack!</p><p data-reading-anchor="" id="ch3284-p007">Fang Heng caught the cocoon in his left hand.</p><p data-reading-anchor="" id="ch3284-p008">At the same time, a slit opened in his raised right palm, releasing the other fused portion of the ancestral cocoon.</p><p data-reading-anchor="" id="ch3284-p009">Under the astonished gazes of the assembled servants, the two portions quickly combined into one. The complete cocoon hung in midair, emitting faint pulses of dark light in time with a steady heartbeat.</p><p data-reading-anchor="" id="ch3284-p010">The ancestral cocoon!</p><p data-reading-anchor="" id="ch3284-p011">He'd actually reassembled the whole thing!</p><p data-reading-anchor="" id="ch3284-p012">Every Insect Servant stared, but not one dared take a step closer.</p><p data-reading-anchor="" id="ch3284-p013">Then Fang Heng absorbed the complete cocoon through the slit in his palm.</p><p data-reading-anchor="" id="ch3284-p014">He closed his eyes once more, feeling the changes it brought to his body.</p><p data-reading-anchor="" id="ch3284-p015">This was entirely different from before. The completed ancestral cocoon greatly increased the activity of the Ouroboros Seed power within him.</p><p data-reading-anchor="" id="ch3284-p016">He couldn't view the item's description right now, but he could tell that the effects of all his Ouroboros Seed-related skills had at least doubled!</p><p data-reading-anchor="" id="ch3284-p017">His physical attributes had improved further as well!</p><p class="game" data-reading-anchor="" id="ch3284-p018">[Hint: You have completed the quest: Ancestral Cocoon.]</p><p class="game" data-reading-anchor="" id="ch3284-p019">[Hint: You have obtained 5,000,000 Main God Points and Ultimate Dimensional Crystal Cores ×2.]</p><p class="game" data-reading-anchor="" id="ch3284-p020">[Hint: You have collected information and triggered the next-stage quest.]</p><p data-reading-anchor="" id="ch3284-p021">Fang Heng opened his eyes and looked coldly up at the servants hovering overhead. "And the rest of you? Submit—or die?"</p><p data-reading-anchor="" id="ch3284-p022">Their expressions changed.</p><p data-reading-anchor="" id="ch3284-p023">Even Karu, empowered by seven ancestral fragments, had been killed in one attack. Kaku had already surrendered without a fight.</p><p data-reading-anchor="" id="ch3284-p024">What chance did they have?</p><p data-reading-anchor="" id="ch3284-p025">And Fang Heng now possessed all sixteen ancestral cocoon fragments.</p><p data-reading-anchor="" id="ch3284-p026">In a sense, he was already the new Insect King.</p><p data-reading-anchor="" id="ch3284-p027">What was there left to debate?</p><p data-reading-anchor="" id="ch3284-p028">Camu was the first to descend into the canyon. He knelt on one knee before Fang Heng. "Greetings, Insect King! I swear to follow Your Majesty's will to the death!"</p><p data-reading-anchor="" id="ch3284-p029">The other servants landed around him and knelt as well.</p><p data-reading-anchor="" id="ch3284-p030">"We swear to follow Your Majesty's will to the death!"</p><p data-reading-anchor="" id="ch3284-p031">Fang Heng surveyed the kneeling servants, then turned toward the badly injured Kaku.</p><p data-reading-anchor="" id="ch3284-p032">"Kaku."</p><p data-reading-anchor="" id="ch3284-p033">"At your command, Your Majesty."</p><p data-reading-anchor="" id="ch3284-p034">Kaku immediately raised his head and answered respectfully.</p><p data-reading-anchor="" id="ch3284-p035">"The ancestral cocoon's power hasn't fully awakened. Do you know why?"</p><p data-reading-anchor="" id="ch3284-p036">"You're right, Your Majesty. Reassembling the complete cocoon is only the first step. To fuse with it completely and become the true leader of the Ouroboros Seed, we also need the Curse of Ouroboros. Your cultivator must perform the ritual with us."</p><p data-reading-anchor="" id="ch3284-p037">Fang Heng frowned.</p><p data-reading-anchor="" id="ch3284-p038">That complicated?</p><p data-reading-anchor="" id="ch3284-p039">His cultivator...</p><p data-reading-anchor="" id="ch3284-p040">Did Kaku mean Xia Xi?</p><p data-reading-anchor="" id="ch3284-p041">And what exactly was the Curse of Ouroboros?</p><p data-reading-anchor="" id="ch3284-p042">"The Curse of Ouroboros is a sacred ritual object left by our ancestors in ancient times. It awakens the true power sleeping within the ancestral cocoon and fuses it with the chosen heir of the Ouroboros Seed."</p><p data-reading-anchor="" id="ch3284-p043">Noticing Fang Heng's confusion, Kaku explained without being asked.</p><p data-reading-anchor="" id="ch3284-p044">"Tantalus found it somewhere in the vast star sea and kept it with him. He intended to use it in the ritual after completing his evolution."</p><p data-reading-anchor="" id="ch3284-p045">Kaku's expression darkened. "Unfortunately, during the battle in which Lord Tantalus disappeared, the Curse of Ouroboros was also lost on the battlefield. It fell into the hands of the Kinsfolk."</p><p data-reading-anchor="" id="ch3284-p046">"The Kinsfolk again..."</p><p data-reading-anchor="" id="ch3284-p047">Fang Heng muttered, thoroughly irritated.</p><p data-reading-anchor="" id="ch3284-p048">They certainly knew how to snatch the spoils!</p><p data-reading-anchor="" id="ch3284-p049">He'd fought Tantalus half to death, and those bastards had walked off with the rewards?</p><p data-reading-anchor="" id="ch3284-p050">"Can you sense where the Curse of Ouroboros is now?"</p><p data-reading-anchor="" id="ch3284-p051">"Yes. Several cultivators can roughly locate it using a secret technique. We've also been gathering clues. From their readings and what we've discovered, we believe the Kinsfolk have no idea what the object truly does."</p><p data-reading-anchor="" id="ch3284-p052">"They can detect its powerful energy fluctuations, so they treated it as a precious research material and shipped it to one of their headquarters for study."</p><p data-reading-anchor="" id="ch3284-p053">"Which headquarters? Where exactly?"</p><p data-reading-anchor="" id="ch3284-p054">"Planet UU-03, in a star region directly administered by the Kinsfolk," Kaku replied. "Security there is extremely tight. We considered sneaking in to retrieve the Curse, but we were afraid of provoking the God Clan. Then the unrest within our race forced us to put the plan aside."</p><p data-reading-anchor="" id="ch3284-p055">"The God Clan..."</p><p data-reading-anchor="" id="ch3284-p056">Fang Heng's gaze grew colder.</p><p data-reading-anchor="" id="ch3284-p057">If he wanted to deal with the Kinsfolk, he couldn't avoid the God Clan forever.</p><p data-reading-anchor="" id="ch3284-p058">As he considered this, another game notification appeared.</p><p class="game" data-reading-anchor="" id="ch3284-p059">[Hint: You have learned information about the Curse of Ouroboros.]</p><p class="game" data-reading-anchor="" id="ch3284-p060">[Hint: You have triggered the next-stage quest: Find the Curse of Ouroboros.]</p><p class="game" data-reading-anchor="" id="ch3284-p061">Description: Through tracking performed by Ouroboros Seed cultivators, you have confirmed that the Curse of Ouroboros is currently on planet UU-03. Travel there and recover it.</p><p data-reading-anchor="" id="ch3284-p062">Fang Heng skimmed the notification, then turned slowly to face the servants kneeling before him.</p><p data-reading-anchor="" id="ch3284-p063">In that case, he'd simply pay the Kinsfolk headquarters a visit.</p><p data-reading-anchor="" id="ch3284-p064">And take back the Curse of Ouroboros.</p><p data-reading-anchor="" id="ch3284-p065">Wu Yi had told him that the God Clan representative had left on a trip and was not at the Kinsfolk headquarters.</p><p data-reading-anchor="" id="ch3284-p066">This was a perfect opportunity.</p><p data-reading-anchor="" id="ch3284-p067">Of course, even if he ran into someone from the God Clan, he wasn't afraid.</p><p data-reading-anchor="" id="ch3284-p068">Worst came to worst, they'd have a fight!</p><p data-reading-anchor="" id="ch3284-p069">He wondered how his current strength compared with theirs.</p><p data-reading-anchor="" id="ch3284-p070">Fighting spirit burned in Fang Heng's eyes.</p><p data-reading-anchor="" id="ch3284-p071">"Everyone, follow me! Our destination is the Kinsfolk headquarters. Prepare to march!"</p><p data-reading-anchor="" id="ch3284-p072">The servants rose in unison, privately admiring their new king's courage.</p><p data-reading-anchor="" id="ch3284-p073">He knew full well that his predecessor, Tantalus, had died at the God Clan's hands, yet he dared march on the Kinsfolk headquarters?</p><p data-reading-anchor="" id="ch3284-p074">Their new king must have absolute confidence in his strength.</p><p data-reading-anchor="" id="ch3284-p075">"As you command, Insect King!"</p><p data-reading-anchor="" id="ch3284-p076">Despite their respectful replies, many servants remained uneasy.</p><p data-reading-anchor="" id="ch3284-p077">Fang Heng had appeared so suddenly that none of them truly knew him.</p><p data-reading-anchor="" id="ch3284-p078">If even Tantalus had died fighting the God Clan, could Fang Heng really be stronger?</p><p data-reading-anchor="" id="ch3284-p079">Kaku was just as surprised by Fang Heng's decision to attack the headquarters immediately.</p><p data-reading-anchor="" id="ch3284-p080">He'd expected Fang Heng to make a show of force after becoming king.</p><p data-reading-anchor="" id="ch3284-p081">If that show succeeded, the servants scattered through the universe would hear of it and race to pledge allegiance. He could assemble a terrifying army in a very short time.</p><p data-reading-anchor="" id="ch3284-p082">But Kaku had never imagined Fang Heng would choose the Kinsfolk and the God Clan as the targets of that display!</p></article>
+<p class="end" data-reading-anchor="" id="ch3284-end">— End of Chapter 3284 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3285: 乌洛波洛斯之咒. English Chapter 3284: Curse of Ouroboros. Narrative paragraphs: 82/82 (source/English).</li><li>The Curse of Ouroboros (乌洛波洛斯之咒) is a ritual object and subsequently revealed as a rusty dagger. It is not the ancestral cocoon itself.</li><li>The cultivator or breeder (培育者) is a participant in the succession ritual; Fang Heng wonders whether his is Xia Xi.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3283_Elimination.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3285_Leader.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

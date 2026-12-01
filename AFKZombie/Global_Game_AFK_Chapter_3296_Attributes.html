@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3296 — Attributes | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3296" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3295_Malfunction.html#start" title="Previous chapter">‹</a>
+<select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3296_Attributes.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3296_Attributes.html">3296 · Attributes</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3297_Souvenir.html#start" title="Next chapter">›</a>
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3296">
+<div class="chapter-num">Chapter 3296</div><h2 class="chapter-title">Attributes</h2>
+<p class="source-identity">From Chinese Chapter 3297 · 属性</p>
+<article class="prose"><p data-reading-anchor="" id="ch3296-p001">Xius stared back at Fang Heng and Zane through the projection.</p><p data-reading-anchor="" id="ch3296-p002">Although it was only an image, he still radiated terrifying pressure—dozens of times greater than that of the War God Puppets they'd encountered.</p><p data-reading-anchor="" id="ch3296-p003">"The God Clan!"</p><p data-reading-anchor="" id="ch3296-p004">Recognizing the man in the projection, Zane sucked in a breath and instinctively prepared to escape in shadow form.</p><p data-reading-anchor="" id="ch3296-p005">"Hmph!"</p><p data-reading-anchor="" id="ch3296-p006">Xius gave a cold snort and casually swept a hand aside. Runes throughout the circular hall surged with energy and blazed gold.</p><p data-reading-anchor="" id="ch3296-p007">Holy light spread rapidly across the chamber.</p><p data-reading-anchor="" id="ch3296-p008">In a single breath, a golden protective layer sealed the entire hall.</p><p data-reading-anchor="" id="ch3296-p009">Zane immediately felt most of his shadow abilities suppressed. His expression darkened. They were screwed!</p><p data-reading-anchor="" id="ch3296-p010">The God Clan had kept another trick up their sleeves!</p><p data-reading-anchor="" id="ch3296-p011">He'd only wanted to sneak in and steal something!</p><p data-reading-anchor="" id="ch3296-p012">And now he'd walked straight into a trap!</p><p data-reading-anchor="" id="ch3296-p013">"Foolish intruders."</p><p data-reading-anchor="" id="ch3296-p014">Xius was aboard a ship returning to the planet. He regarded the two through the projection, his voice full of cold contempt. "You dare touch the Psychic Mother Sphere? You're courting death."</p><p data-reading-anchor="" id="ch3296-p015">The Psychic Mother Sphere?</p><p data-reading-anchor="" id="ch3296-p016">Fang Heng's interest sharpened. He looked again at the silver orb hovering in the center.</p><p data-reading-anchor="" id="ch3296-p017">"Tell me how you found the Psychic Mother Sphere, and I'll grant you a swift death."</p><p data-reading-anchor="" id="ch3296-p018">Zane hunched his shoulders. Good grief. Was the God Clan already preparing to settle accounts with him?</p><p data-reading-anchor="" id="ch3296-p019">As for how he'd discovered the anomaly, that was simple enough.</p><p data-reading-anchor="" id="ch3296-p020">By spreading his Evil God's shadows across the planet, he could find almost any unusual place. The search had taken barely ten minutes, and he'd even snatched a few objects containing Evil God energy along the way, replenishing a good deal of his strength.</p><p data-reading-anchor="" id="ch3296-p021">Feeling nervous, Zane edged closer to Fang Heng. "Brother Fang, what do we do?"</p><p data-reading-anchor="" id="ch3296-p022">"It's only a projection. Ignore him."</p><p data-reading-anchor="" id="ch3296-p023">Fang Heng answered quietly, then looked up at Xius. "What's the Psychic Mother Sphere, anyway?"</p><p data-reading-anchor="" id="ch3296-p024">"Hmph! Don't play dumb!"</p><p data-reading-anchor="" id="ch3296-p025">Xius snorted, disgust growing in his gaze.</p><p data-reading-anchor="" id="ch3296-p026">If they hadn't come looking for the Psychic Mother Sphere, why would they have traveled all this way and headed straight here?</p><p data-reading-anchor="" id="ch3296-p027">Yet Xius was deeply puzzled. Only the God Clan and the Kinsfolk knew the sphere existed.</p><p data-reading-anchor="" id="ch3296-p028">Had the Kinsfolk accidentally leaked the secret?</p><p data-reading-anchor="" id="ch3296-p029">Or was it deliberate?</p><p data-reading-anchor="" id="ch3296-p030">Xius turned his cold gaze toward the Kinsfolk Grand Executive beside him.</p><p data-reading-anchor="" id="ch3296-p031">Cold sweat immediately gathered on the man's forehead. He lowered his head and said earnestly, "Lord Xius, the Kinsfolk swear on our lives that only our thirty-two highest-ranking executives know about this. The leak absolutely did not come from us."</p><p data-reading-anchor="" id="ch3296-p032">"It had better not."</p><p data-reading-anchor="" id="ch3296-p033">Xius turned back toward the two figures in the projection. "Still won't speak? That's fine. When I find you, I'll make you beg for mercy."</p><p data-reading-anchor="" id="ch3296-p034">Zane had no interest in trading threats. He turned into shadow and tried to breach the golden barrier around the hall, but the instant he touched it, he was burned by fierce holy energy.</p><p data-reading-anchor="" id="ch3296-p035">They were finished!</p><p data-reading-anchor="" id="ch3296-p036">Zane felt a headache coming on.</p><p data-reading-anchor="" id="ch3296-p037">It was just like the time he'd been trapped in the Sealing Bottle: those damned golden barriers everywhere, nowhere to run.</p><p data-reading-anchor="" id="ch3296-p038">Was history repeating itself?</p><p class="sound" data-reading-anchor="" id="ch3296-p039">Whoosh!</p><p data-reading-anchor="" id="ch3296-p040">Panicking, Zane retreated in shadow form to Fang Heng's side. "Brother Fang, they'll be back soon. Think of a way out, or they'll shut the door and beat us like trapped dogs!"</p><p data-reading-anchor="" id="ch3296-p041">"Relax."</p><p data-reading-anchor="" id="ch3296-p042">Fang Heng glanced at Xius's projection on the ceiling and privately scoffed.</p><p data-reading-anchor="" id="ch3296-p043">It was only the God Clan.</p><p data-reading-anchor="" id="ch3296-p044">What was there to fear?</p><p data-reading-anchor="" id="ch3296-p045">Especially when the man wasn't even here in person.</p><p data-reading-anchor="" id="ch3296-p046">"We've come a long way. We ought to take a souvenir before leaving, don't you think?"</p><p data-reading-anchor="" id="ch3296-p047">"Huh?"</p><p data-reading-anchor="" id="ch3296-p048">Fang Heng turned his attention to the Psychic Mother Sphere in the center of the hall.</p><p data-reading-anchor="" id="ch3296-p049">He flipped his wrist, producing a dark-gold metal mesh, and threw it toward the silver orb.</p><p class="sound" data-reading-anchor="" id="ch3296-p050">Whoosh!</p><p data-reading-anchor="" id="ch3296-p051">The mesh settled over the Psychic Mother Sphere almost instantly, as though custom-made for it.</p><p data-reading-anchor="" id="ch3296-p052">With the protective layer in place, the sphere's outward psychic fluctuations weakened dramatically.</p><p data-reading-anchor="" id="ch3296-p053">Huh?!</p><p data-reading-anchor="" id="ch3296-p054">Zane froze, then stared at the sight in astonishment.</p><p data-reading-anchor="" id="ch3296-p055">What was that thing?</p><p data-reading-anchor="" id="ch3296-p056">It could block the Mother Sphere's psychic waves?</p><p data-reading-anchor="" id="ch3296-p057">How did Boss Fang always have exactly the right treasure?!</p><p data-reading-anchor="" id="ch3296-p058">At that same moment, a voice rang out from the ceiling.</p><p data-reading-anchor="" id="ch3296-p059">"Impossible! How do you have that?!"</p><p data-reading-anchor="" id="ch3296-p060">Xius's expression changed sharply.</p><p data-reading-anchor="" id="ch3296-p061">He suddenly realized the situation might be slipping beyond his control.</p><p data-reading-anchor="" id="ch3296-p062">A protective mesh capable of sealing the Psychic Mother Sphere!</p><p data-reading-anchor="" id="ch3296-p063">Damn it!</p><p data-reading-anchor="" id="ch3296-p064">That damned human!</p><p data-reading-anchor="" id="ch3296-p065">This human had even brought a protective mesh for the jewel, yet claimed he hadn't come prepared?!</p><p data-reading-anchor="" id="ch3296-p066">Someone must have leaked the Psychic Mother Sphere's existence!</p><p data-reading-anchor="" id="ch3296-p067">But who?</p><p data-reading-anchor="" id="ch3296-p068">The information certainly hadn't escaped from within the Divine Kingdom.</p><p data-reading-anchor="" id="ch3296-p069">Which left only the lower realms!</p><p data-reading-anchor="" id="ch3296-p070">The Kinsfolk!</p><p data-reading-anchor="" id="ch3296-p071">The leak could only have come from them!</p><p data-reading-anchor="" id="ch3296-p072">Xius turned toward the Kinsfolk Grand Executive, murderous intent almost palpable in his eyes.</p><p data-reading-anchor="" id="ch3296-p073">The Grand Executive broke into a cold sweat and knelt with the other Kinsfolk. "Lord Xius, I swear on my life. We have not disclosed a single word about the Psychic Mother Sphere to any outsider."</p><p data-reading-anchor="" id="ch3296-p074">Xius stared at him silently for a moment, then looked back toward Fang Heng in the projection. For the first time, he felt nervous.</p><p data-reading-anchor="" id="ch3296-p075">With the sphere's psychic waves suppressed, Fang Heng and Zane advanced again, approaching to within fifty meters.</p><p data-reading-anchor="" id="ch3296-p076">Fang Heng studied the Psychic Mother Sphere.</p><p data-reading-anchor="" id="ch3296-p077">From his two previous encounters, he knew that using the appropriate academic discipline allowed him to manipulate the outer dark-gold metal mesh and, through it, control the jewel.</p><p data-reading-anchor="" id="ch3296-p078">So what attribute did this one possess...?</p><p data-reading-anchor="" id="ch3296-p079">Arcane studies? Or psychic studies?</p><p data-reading-anchor="" id="ch3296-p080">Or was it purely attribute-neutral?</p><p data-reading-anchor="" id="ch3296-p081">Might as well try!</p><p data-reading-anchor="" id="ch3296-p082">Fang Heng switched into his psychic-studies form and used his mental power to control the dark-gold covering from a distance.</p><p data-reading-anchor="" id="ch3296-p083">It worked!</p><p data-reading-anchor="" id="ch3296-p084">The Psychic Mother Sphere responded on his very first attempt!</p><p data-reading-anchor="" id="ch3296-p085">Under the pull of his mental power, the sphere and its mesh began floating slowly toward him.</p><p data-reading-anchor="" id="ch3296-p086">Zane's expression changed. He backed away step by step, staring at the silver orb.</p><p data-reading-anchor="" id="ch3296-p087">What the hell!</p><p data-reading-anchor="" id="ch3296-p088">Fang Heng had actually managed it!</p><p data-reading-anchor="" id="ch3296-p089">Fang Heng backed away too, controlling the Psychic Mother Sphere as he went.</p><p data-reading-anchor="" id="ch3296-p090">"Let's go."</p><p data-reading-anchor="" id="ch3296-p091">"Stop!" Xius's projection glared down from the ceiling. "Put the Psychic Mother Sphere down! You won't escape! You'll pay for what you've done today!"</p><p data-reading-anchor="" id="ch3296-p092">"Tch..."</p><p data-reading-anchor="" id="ch3296-p093">Fang Heng gave a cold laugh and walked toward the bronze-door exit. When he reached the golden barrier, he paused and looked up at the projection with open mockery.</p><p data-reading-anchor="" id="ch3296-p094">"That's it? Pathetic!"</p></article>
+<p class="end" data-reading-anchor="" id="ch3296-end">— End of Chapter 3296 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3297: 属性. English Chapter 3296: Attributes. Narrative paragraphs: 94/94 (source/English).</li><li>Chinese 关门打狗 retains the image of being shut in and beaten like trapped dogs; the source's boast-threat dialogue is kept forceful.</li><li>The Kinsfolk Grand Executive states exactly thirty-two high executives know the secret of the Psychic Mother Sphere; the leak theory is Xius's suspicion, not an established fact.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3295_Malfunction.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3297_Souvenir.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>
