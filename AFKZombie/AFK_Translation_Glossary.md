@@ -1455,3 +1455,38 @@ The entire V34 cumulative glossary above remains unchanged and authoritative. Ne
 **Chinese idiom and error audit:** Chinese 3327 扮猪吃老虎 retains its pig/tiger imagery. Chinese 3339 一朝被蛇咬 retains its bitten-snake metaphor. Chinese 3334 会生金蛋的公鸡 deliberately remains a *rooster* laying golden eggs, as written. Source alternates 奥莉薇 / 艾莉薇 for Olivia. Chinese 3335 calls the overperforming church **No. 128** although context says **No. 177**. Chinese 3337 changes 凯莱布 to 凯莱特 once and calls his church **No. 182** after prior **No. 181**. Chinese 3327 calls Adam’s duel spirit Tier Eight, later Tier Seven. Chinese 3340 says 圣庭神殿 after identifying the site as 圣灵神殿. These appear to be source-side slips; preserve printed plot values or normalize unmistakable identity errors while documenting them.
 
 **Release:** V65 includes **21 new HTML chapters 3319–3339**, patched English ch3318 Next, cumulative `index.html`, `chapters.js`, and `AFK_Translation_Glossary.md`; cumulative index English 2000–3339 (**1,340 chapters**). Source/English paragraph total **1,854/1,854**. Reader dark CSS and JavaScript are unchanged.
+
+
+## V66 — Chinese 3341–3360 / English 3340–3359 (2 December 2026)
+
+**Release:** 20 consecutive chapters after V65, with the original 1-chapter Chinese/English offset: Chinese 3341–3360 ↔ English 3340–3359. Source/English paragraph coverage: **1,714/1,714**. Reader dark CSS and JS copied unchanged from V65; Chapter 3339 Next patched and its mistaken storage key `chapter-3318` corrected to `chapter-3339`. Cumulative index English 2000–3359 (**1,360 chapters**).
+
+| Locked English | Chinese | Notes |
+|---|---|---|
+| **Zane / God of Shadows** | 赞恩 / 暗影之神 | Established Evil God allied with Fang Heng; **NOT** Zarn (扎恩). |
+| **Zarn** | 扎恩 | Male Oracle guarding the Thunder Basin under Bishop Dane. Distinct from Zane; is killed in English 3356. |
+| **Bishop Dane** | 戴恩主教 | Male Church bishop in charge of the Thunder Basin. |
+| **Malachi** | 玛拉基 | Male Oracle assigned to patrol Psychic Realm spatial rifts, captured and restrained by Adam. |
+| **Celia** | 希莉娅 / 西莉亚 | Female Tier Seven Oracle, elite academy student assigned to accompany Adam. The Chinese source slips from 希莉娅 to 西莉亚 once. |
+| **Bruno** | 布鲁诺 | Male gray-haired president of the Eastern Empire general Church; sponsors Adam's academy visit. |
+| **Naxi City** | 纳西城 | Eastern Empire capital and academy location. |
+| **Mayer Jekris** | 麦尔·杰克里斯 / 麦尔 | Male fourth-year alchemy club president and Jekris-family descendant; passionate, wealthy, easily provoked. |
+| **Vincent Jekris** | 文森特·杰克里斯 / 文森特 | Deceased ancestor, former imperial preceptor, early developer of Psychic Realm teleportation and Stellar Martial Souls. Source later refers to 森特 as shorthand. |
+| **Shen Qingqing** | 沈青青 | Female vice president of the Alchemy Club, cautious about admitting new members. |
+| **Potter** | 波特 | Male rival from the Elemental Studies Club. |
+| **Damon** | 达蒙 | Mayer's male older cousin-uncle, Alchemy Association connection who supplies restricted raw materials. |
+| **Rudo** | 鲁多 | Male academy instructor leading the Thunder Basin research expedition. |
+| **Chekhov** | 契科夫 | Male mercenary chief of the ore-mining team. |
+| **Danxi City** | 丹溪城 | Medium Eastern Kingdom city near the Thunder Basin, with three Holy Spirit Temples. |
+| **Thunder Basin** | 雷鸣盆地 / 雷鸣之地 | Dangerous lightning-and-spatial rift basin controlled by Church; origin of raw Psychic Crystal ore. |
+| **Psychic Realm** | 精神世界 / 精神之界 | Distinct from **Netherworld** (冥界) and **Death Realm** (死界). |
+| **Psychic Crystal ore** | 精神结晶原矿 / 精神空间原石 / 精神矿石 | Raw ore that precipitates at overlapping dimensional boundaries; not the quest reward Psychic Crystal (精神结晶). |
+| **Psychic runestone / Psychic imprint rune** | 精神符文石 / 精神烙印符文 / 精神结晶符文 | Refined magical coordinate marker connecting corresponding Psychic Realm and real-world teleportation arrays. |
+| **Stellar Martial Soul** | 星辰武魂 | Ancestral summoned psychic puppet technology, weaker than its God Clan-enhanced successor. |
+| **Martial Soul Gem** | 武魂宝石 | Ancestral storage gem; predecessor to **Holy Spirit Gem** (圣灵宝石). |
+| **Battle Soul Heroic Spirit** | 战魂英灵 | God Clan-enhanced spirit used to fight Netherworld creatures; different from Stellar Martial Souls. |
+| **Heroic Spirit Orb** | 英灵宝珠 | Captures psychic constructs; different from Holy Spirit Gems, which store formed combat spirits. |
+| **Alchemy scroll** | 炼金卷轴 / 炼金魔法阵卷轴 | Single-use alchemical parchment activating a spell with psychic power; first demonstrated with a pale-purple fire spell. |
+| **Death Domain** | 死亡领域 | Fang Heng's domain, wipes out the Church patrol. Keep distinct from descent of Death Realm or Netherworld itself. |
+
+**Chinese source corrections and preserved ambiguities:** Chinese 3348 writes 西莉亚 once for 希莉娅 (Celia). Chinese 3351 assigns the shocked reaction to 达蒙和亚当 even though Adam was the speaker and Damon/Mayer were listeners; the scene clarifies Damon and Mayer. It also says Damon obtained no information from 麦尔 despite questioning Adam; that is an attribution slip. Chinese 3350 sometimes conflates the ancestral Martial Soul and God Clan Battle Soul terminology in a discussion of what was restored; translations use the clarified technology in context. Chinese 3360 repeats 达蒙 ('Damon led Damon’s group') when describing the trip into the basement. Chinese 3344 names Fang Heng as the target of an onlooker's gaze despite Adam visibly speaking; retain the explicit source identity where reasonable. The source describes an extremely unstable boundary among Psychic Realm and two real worlds, not a single ordinary portal. Keep **Zarn** and **Zane** strictly distinct. No Chinese `W` numeric shorthand is carried into English.

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3354 — Spatial Node | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3354" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3353_A_Disturbance.html#start" title="Previous chapter">‹</a><select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3354_Spatial_Node.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3354_Spatial_Node.html">3354 · Spatial Node</option></select><a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3355_The_Patrolman.html#start" title="Next chapter">›</a>
+
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3354">
+<div class="chapter-num">Chapter 3354</div><h2 class="chapter-title">Spatial Node</h2>
+<p class="source-identity">From Chinese Chapter 3355 · 空间节点</p>
+<article class="prose"><p data-reading-anchor="" id="ch3354-p001">The Psychic Realm.</p><p data-reading-anchor="" id="ch3354-p002">As soon as Adam opened his eyes, a faint dark protective barrier formed automatically around him.</p><p data-reading-anchor="" id="ch3354-p003">Huh?</p><p data-reading-anchor="" id="ch3354-p004">This place...</p><p data-reading-anchor="" id="ch3354-p005">Unlike his previous arrivals in the Psychic Realm, the area around the teleportation point was crisscrossed with spatial fissures of different sizes.</p><p data-reading-anchor="" id="ch3354-p006">Dark-purple arcs of electricity poured from the black rifts, crackling without pause.</p><p data-reading-anchor="" id="ch3354-p007">Numerous high-ranking Psychic Constructs had gathered nearby, attracted by the spatial fluctuations. When they sensed Adam, they immediately lunged at him.</p><p data-reading-anchor="" id="ch3354-p008">"Hmph!"</p><p data-reading-anchor="" id="ch3354-p009">Fang Heng snorted. His concentrated psychic power erupted outward, forming a visible ripple that spread rapidly in a circle!</p><p class="sound" data-reading-anchor="" id="ch3354-p010">"Bang! Bang, bang!"</p><p data-reading-anchor="" id="ch3354-p011">In an instant, every approaching Psychic Construct shattered and disappeared upon touching the ripple.</p><p data-reading-anchor="" id="ch3354-p012">Fang Heng swiftly inspected the surroundings.</p><p data-reading-anchor="" id="ch3354-p013">The spatial fissures around the teleportation point were extremely unstable, continuously branching and contracting at a visible rate.</p><p data-reading-anchor="" id="ch3354-p014">The disturbance also threw the psychic, spatial, and lightning-element energies in the region into chaos, exerting tremendous pressure over a wide area.</p><p data-reading-anchor="" id="ch3354-p015">If Zane hadn't immediately raised a shadow barrier, Adam wouldn't have lasted even a second here with his own abilities.</p><p data-reading-anchor="" id="ch3354-p016">Looking behind him, Adam saw a faint crystallized teleportation point.</p><p data-reading-anchor="" id="ch3354-p017">He could return to his physical body in the real world through it.</p><p data-reading-anchor="" id="ch3354-p018">Zane had already surveyed the area and returned to his position attached to Adam. He communicated mentally, "Brother Fang Heng, this is troublesome. The Psychic Realm is enormous. We have no idea where we've been transported. Finding the Psychic Jewel's location won't be easy."</p><p data-reading-anchor="" id="ch3354-p019">"Mm."</p><p data-reading-anchor="" id="ch3354-p020">Fang Heng nodded, recognizing the problem.</p><p data-reading-anchor="" id="ch3354-p021">He'd intended to use the Psychic Realm as a transit point, transporting the raw Holy Spirit Gem ore through the realm's fusion passage and straight back to the game world.</p><p data-reading-anchor="" id="ch3354-p022">Apparently it wasn't that simple.</p><p data-reading-anchor="" id="ch3354-p023">Adam couldn't hear their conversation. As always, he obeyed the God of Shadows' instructions, took the heavy woven sack from his back, dumped all the ore onto the ground, and teleported back to the real world.</p><p class="sound" data-reading-anchor="" id="ch3354-p024">"Whoosh!"</p><p data-reading-anchor="" id="ch3354-p025">With a flash of light, Adam vanished.</p><p data-reading-anchor="" id="ch3354-p026">A moment later, he reappeared carrying another sack stuffed with ore.</p><p data-reading-anchor="" id="ch3354-p027">Back and forth he went, acting as a human pack animal and continually transporting material.</p><p data-reading-anchor="" id="ch3354-p028">During a lull, Fang Heng examined the spatial fissures around them and stopped before a smaller one.</p><p data-reading-anchor="" id="ch3354-p029">Zane extended his consciousness to join him.</p><p data-reading-anchor="" id="ch3354-p030">"Well, Brother Fang Heng? Found anything?"</p><p data-reading-anchor="" id="ch3354-p031">"This should be a naturally formed spatial-rift node."</p><p data-reading-anchor="" id="ch3354-p032">Fang Heng observed the fissure tearing open and healing before him, then explained thoughtfully, "The Psychic Realm, another world saturated with lightning elements, and the Holy Church world we're in have all twisted and compressed together at this particular spatial node."</p><p data-reading-anchor="" id="ch3354-p033">Zane nodded. "No wonder the energy currents are so chaotic."</p><p data-reading-anchor="" id="ch3354-p034">"Mm. Forces from three different dimensions intersect here, repelling and attracting one another to form this unstable region. The effects have also spread into the Holy Church world. By an extraordinary coincidence, prolonged psychic erosion of the Thunder Basin caused the raw materials for Holy Spirit Gems to condense and precipitate."</p><p data-reading-anchor="" id="ch3354-p035">As he spoke, Fang Heng's expression changed and he whipped his head around.</p><p data-reading-anchor="" id="ch3354-p036">Zane immediately became alert and turned to look behind them.</p><p data-reading-anchor="" id="ch3354-p037">A figure floated in the air not far away, studying the scene.</p><p data-reading-anchor="" id="ch3354-p038">Someone was here!</p><p data-reading-anchor="" id="ch3354-p039">"Who's there? Show yourself!"</p><p data-reading-anchor="" id="ch3354-p040">A fierce shout rang out from afar.</p><p data-reading-anchor="" id="ch3354-p041">A sharp-eyed man dressed as a Church Oracle stood near a group of spatial fissures, suspicion flashing across his face.</p><p data-reading-anchor="" id="ch3354-p042">Malachi was an Oracle assigned by the Church to patrol this region.</p><p data-reading-anchor="" id="ch3354-p043">To ensure the Thunder Basin's safety, the Church had stationed not only guards around its outer perimeter but also patrol teams around the corresponding spatial fissures in the Psychic Realm.</p><p data-reading-anchor="" id="ch3354-p044">The patrols made rounds at irregular times each day.</p><p data-reading-anchor="" id="ch3354-p045">Their chief purpose was to protect the fissures and prevent unforeseen accidents.</p><p data-reading-anchor="" id="ch3354-p046">Malachi had never expected to encounter an intruder here.</p><p data-reading-anchor="" id="ch3354-p047">The region was saturated with powerful chaotic psychic fluctuations and unstable spatial turbulence. The energy was so violent that people ordinarily wouldn't come near it.</p><p data-reading-anchor="" id="ch3354-p048">So who was this fellow?</p><p data-reading-anchor="" id="ch3354-p049">Malachi's eyes quickly fell on the small heap of ore on the ground. Then he noticed Adam, wrapped in a strange shadow power, emptying another sack of stones.</p><p data-reading-anchor="" id="ch3354-p050">"What are you doing!? Are you hiding something!?"</p><p data-reading-anchor="" id="ch3354-p051">Malachi demanded an answer again.</p><p data-reading-anchor="" id="ch3354-p052">Adam said nothing, merely standing still and looking up at him. Malachi snorted.</p><p data-reading-anchor="" id="ch3354-p053">"Hmph! Not talking? Then you can explain yourself back at the Church!"</p><p data-reading-anchor="" id="ch3354-p054">Malachi raised a hand toward Adam. Dense clusters of tiny dark-golden needles of light appeared around his palm.</p><p class="sound" data-reading-anchor="" id="ch3354-p055">"Whoosh! Whoosh, whoosh, whoosh!"</p><p data-reading-anchor="" id="ch3354-p056">The golden needles shot straight at Adam.</p><p data-reading-anchor="" id="ch3354-p057">The dense volley reached him in an instant, sealing off almost every escape route!</p><p data-reading-anchor="" id="ch3354-p058">"Huh!?"</p><p data-reading-anchor="" id="ch3354-p059">Malachi gave a startled exclamation.</p><p data-reading-anchor="" id="ch3354-p060">Adam hadn't moved at all, yet when the needles approached the shadow barrier around his body, they melted away like snow, leaving not the slightest ripple.</p><p data-reading-anchor="" id="ch3354-p061">How was that possible?</p><p class="sound" data-reading-anchor="" id="ch3354-p062">"Whoosh!"</p><p data-reading-anchor="" id="ch3354-p063">Before Malachi could react, Adam blurred into motion.</p><p data-reading-anchor="" id="ch3354-p064">What!?</p><p data-reading-anchor="" id="ch3354-p065">Malachi saw Adam suddenly raise his hand. A vast amount of psychic power compressed into an invisible point and shot toward him at incredible speed.</p><p data-reading-anchor="" id="ch3354-p066">He couldn't see it!</p><p data-reading-anchor="" id="ch3354-p067">But he could sense the terrifying force within that point!</p><p class="sound" data-reading-anchor="" id="ch3354-p068">"BOOM!"</p><p data-reading-anchor="" id="ch3354-p069">The next instant, the sacred barrier around Malachi exploded. An irresistible force penetrated all his defenses and struck his psychic body, sending him flying backward!</p><p data-reading-anchor="" id="ch3354-p070">His spectral form dimmed severalfold in an instant, growing so indistinct that it seemed ready to dissipate.</p><p data-reading-anchor="" id="ch3354-p071">Who was this kid, and why was he so terrifyingly strong?</p><p data-reading-anchor="" id="ch3354-p072">The thought flashed through Malachi's terrified mind. He turned to flee at once.</p><p data-reading-anchor="" id="ch3354-p073">But in the next instant, fine dark chains suddenly appeared around him, binding him from head to toe and leaving him unable to move at all.</p><p data-reading-anchor="" id="ch3354-p074">Adam flew forward to the psychic prisoner and stared coldly at him.</p><p data-reading-anchor="" id="ch3354-p075">"Who are you?"</p><p data-reading-anchor="" id="ch3354-p076">Malachi glared at Adam, forcing down his terror.</p><p data-reading-anchor="" id="ch3354-p077">"I'm Malachi, an Oracle of the regional Church, charged with guarding and patrolling dangerous areas of the Psychic Realm! Release me!"</p><p data-reading-anchor="" id="ch3354-p078">Seeing Adam's expression shift slightly, Malachi threatened him again. "You know what it means to attack an Oracle, don't you!? Come back with me now—this instant—and face judgment in the Divine Realm!"</p></article>
+<p class="end" data-reading-anchor="" id="ch3354-end">— End of Chapter 3354 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3355: 空间节点. English Chapter 3354: Spatial Node. Narrative paragraphs: 78/78 (source/English).</li><li>Malachi (玛拉基) is the male Church Oracle patrolling the Psychic Realm fissures, distinct from Zarn in the real-world basin.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3353_A_Disturbance.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3355_The_Patrolman.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

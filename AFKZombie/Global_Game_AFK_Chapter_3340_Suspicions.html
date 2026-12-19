@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3340 — Suspicion | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3340" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3339_Soldiers.html#start" title="Previous chapter">‹</a><select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3340_Suspicions.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3340_Suspicions.html">3340 · Suspicion</option></select><a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3341_Guardians.html#start" title="Next chapter">›</a>
+
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3340">
+<div class="chapter-num">Chapter 3340</div><h2 class="chapter-title">Suspicion</h2>
+<p class="source-identity">From Chinese Chapter 3341 · 怀疑</p>
+<article class="prose"><p data-reading-anchor="" id="ch3340-p001">The soldiers looked no different, but Augustine could sense that in the space of a few breaths, their strength had undergone a terrifying increase!</p><p data-reading-anchor="" id="ch3340-p002">Any one of them standing there exerted more pressure on him than even his uncle, the city lord!</p><p data-reading-anchor="" id="ch3340-p003">"Well? Would you like power like theirs?"</p><p data-reading-anchor="" id="ch3340-p004">Hearing the voice in his mind, Augustine swallowed nervously.</p><p data-reading-anchor="" id="ch3340-p005">Of course! He dreamed of it!</p><p data-reading-anchor="" id="ch3340-p006">"But power comes at a price. It would make the God Clan wary of you. For that reason, these men aren't ready to appear before the Church."</p><p data-reading-anchor="" id="ch3340-p007">"I understand."</p><p data-reading-anchor="" id="ch3340-p008">Augustine took a deep breath and suppressed his longing. "God of Shadows, I want this power, but not yet. I still have to deal with the Holy Church."</p><p data-reading-anchor="" id="ch3340-p009">"A wise choice. I promise you will receive power far greater than theirs."</p><p data-reading-anchor="" id="ch3340-p010">Fang Heng spoke calmly as he looked over the vampires he had just guided through their transformation.</p><p data-reading-anchor="" id="ch3340-p011">With the bonuses from the vampire bloodline and the terrifying enhancement of dimensional power, even hopelessly untalented idiots could be remade into once-in-ten-thousand geniuses. And these men had been selected as soldiers of the city lord's residence; their foundations weren't weak to begin with.</p><p data-reading-anchor="" id="ch3340-p012">Perhaps they weren't one in ten thousand, but one in a hundred was fair enough.</p><p data-reading-anchor="" id="ch3340-p013">It was worth mentioning that he had tried all sorts of methods to establish teleportation passages in this world. Each time, some mighty force interfered when a passage was only half complete.</p><p data-reading-anchor="" id="ch3340-p014">It wasn't that he couldn't force his way through.</p><p data-reading-anchor="" id="ch3340-p015">But doing so would inevitably alert the God Clan.</p><p data-reading-anchor="" id="ch3340-p016">With no other option, Fang Heng had resorted to recruiting believers here.</p><p data-reading-anchor="" id="ch3340-p017">Augustine knelt again and prayed. "Thank you for your gift, God of Shadows!"</p><p data-reading-anchor="" id="ch3340-p018">Zane had watched the whole process from the side.</p><p data-reading-anchor="" id="ch3340-p019">He understood Psychic Studies.</p><p data-reading-anchor="" id="ch3340-p020">But the greed now gleaming in the soldiers' eyes made even him a little uneasy.</p><p data-reading-anchor="" id="ch3340-p021">Come to think of it, after spending so long with Fang Heng, perhaps he himself had been influenced without realizing it.</p><p data-reading-anchor="" id="ch3340-p022">Still, could this really guarantee their faith?</p><p data-reading-anchor="" id="ch3340-p023">"Brother Fang Heng, that's it? Doesn't seem very reliable..."</p><p data-reading-anchor="" id="ch3340-p024">"That's it."</p><p data-reading-anchor="" id="ch3340-p025">Fang Heng waved a hand.</p><p data-reading-anchor="" id="ch3340-p026">The combined effect of Psychic Suggestion and the Greed Demon Seed's mental temptation was more than enough to deal with ordinary people.</p><p data-reading-anchor="" id="ch3340-p027">Besides, once they absorbed the blood, they had already been transformed into vampires.</p><p data-reading-anchor="" id="ch3340-p028">Their bloodline would subtly change them over time until they gradually became loyal to him.</p><p data-reading-anchor="" id="ch3340-p029">And as their sovereign, he held absolute control over his own kind.</p><p data-reading-anchor="" id="ch3340-p030">"Get up, Augustine. We're going to the Psychic Realm. We still have plenty to do."</p><p data-reading-anchor="" id="ch3340-p031">"Yes, revered God of Shadows."</p><p data-reading-anchor="" id="ch3340-p032">Augustine rose and nodded to the two Oracles from the city lord's residence beside him.</p><p data-reading-anchor="" id="ch3340-p033">The magic array beneath their feet slowly rotated, transporting everyone into the Psychic Realm.</p><p data-reading-anchor="" id="ch3340-p034">Augustine opened his eyes, then his pupils contracted sharply.</p><p data-reading-anchor="" id="ch3340-p035">What!?</p><p data-reading-anchor="" id="ch3340-p036">He knew the strength of his family's soldiers better than anyone. At most, they should have been capable of entering a second-floor teleportation array.</p><p data-reading-anchor="" id="ch3340-p037">Yet now their psychic forms were remarkably solid, a clear sign of intensely concentrated psychic power!</p><p class="sound" data-reading-anchor="" id="ch3340-p038">"Whoosh! Whoosh, whoosh!"</p><p data-reading-anchor="" id="ch3340-p039">The soldiers noticed the change too. With a thought, blood-red flames sprang up along the psychic swords in their hands.</p><p data-reading-anchor="" id="ch3340-p040">Such a powerful energy fluctuation!</p><p data-reading-anchor="" id="ch3340-p041">Augustine stared at the flames in astonishment.</p><p data-reading-anchor="" id="ch3340-p042">The soldiers turned to look at him.</p><p data-reading-anchor="" id="ch3340-p043">Augustine raised a hand.</p><p data-reading-anchor="" id="ch3340-p044">His two guards emptied all the Heroic Spirit Orbs they had brought. "Go. Your task is to capture spirit bodies—as many as you can. Seal them all in the Heroic Spirit Orbs! Come back here when you need more."</p><p data-reading-anchor="" id="ch3340-p045">"Yes, City Lord!"</p><p data-reading-anchor="" id="ch3340-p046">The soldiers nodded in unison and flew toward the surrounding Psychic Constructs without hesitation.</p><p data-reading-anchor="" id="ch3340-p047">Augustine watched his men.</p><p class="sound" data-reading-anchor="" id="ch3340-p048">"Boom!"</p><p data-reading-anchor="" id="ch3340-p049">A single strike sent a Tier Seven Psychic Construct flying, completely stripping it of its strength.</p><p data-reading-anchor="" id="ch3340-p050">Augustine kept his expression composed, but inside he was utterly shaken.</p><p data-reading-anchor="" id="ch3340-p051">At last he understood how Adam had acquired so many Battle Soul Heroic Spirits.</p><p data-reading-anchor="" id="ch3340-p052">If they maintained this efficiency, within days he could command an army of millions of Battle Soul Heroic Spirits.</p><p data-reading-anchor="" id="ch3340-p053">With such power in his hands, what would he have left to fear?</p><p data-reading-anchor="" id="ch3340-p054">As he pondered, Heroic Spirit Orbs filled with Psychic Constructs began dropping out of the air.</p><p data-reading-anchor="" id="ch3340-p055">Augustine assigned two soldiers to collect them. In minutes, they had filled an entire sack and began shuttling the orbs back to the real world.</p><p class="scene" data-reading-anchor="" id="ch3340-p056">...</p><p data-reading-anchor="" id="ch3340-p057">Half a month later.</p><p data-reading-anchor="" id="ch3340-p058">For the sixth time, Instructor Caleb personally visited the city Church. This time he finally obtained an audience with Hel and Bishop Maxim of the city Church.</p><p data-reading-anchor="" id="ch3340-p059">"Your Excellency, Bishop. Lord Oracle."</p><p data-reading-anchor="" id="ch3340-p060">Caleb bowed respectfully. "I've investigated. Arnos spends practically all his time shut away in his laboratory cultivating. He has handed every day-to-day matter over to a trainee Oracle named Adam."</p><p data-reading-anchor="" id="ch3340-p061">"Adam visited me several times asking to exchange territories. At first I found it suspicious and refused out of caution."</p><p data-reading-anchor="" id="ch3340-p062">"Then one strange thing after another began happening."</p><p data-reading-anchor="" id="ch3340-p063">Caleb reported every recent incident and suspicion, then handed over a joint letter signed by more than ten Church supervisors. "I'm not the only one. The other churches have experienced similar incidents. I beg you to investigate, Bishop."</p><p data-reading-anchor="" id="ch3340-p064">Bishop Maxim accepted the letter, examined it, and frowned.</p><p data-reading-anchor="" id="ch3340-p065">"You're saying there's something wrong with Adam?"</p><p data-reading-anchor="" id="ch3340-p066">"Yes. We suspect Adam—or perhaps his instructor Arnos is directing him from behind the scenes. Otherwise, these coincidences are too convenient."</p><p data-reading-anchor="" id="ch3340-p067">Caleb paused, then continued, "We also suspect the city lord's residence is involved. Every time we've tried to contact the central city Church, the city lord's men have obstructed us."</p><p data-reading-anchor="" id="ch3340-p068">Silence descended on the hall.</p><p data-reading-anchor="" id="ch3340-p069">Relations between the city lord's residence and the Church were complicated. Officially, neither interfered with the other, but in practice they had many disputes over the division of authority.</p><p data-reading-anchor="" id="ch3340-p070">Since Augustine assumed the city lord's duties, some of the residence's recent actions had been baffling.</p><p data-reading-anchor="" id="ch3340-p071">Bishop Maxim had learned that half a month ago the residence had taken control of the Holy Spirit Temple, supposedly for renovations. No one knew what they were plotting.</p><p data-reading-anchor="" id="ch3340-p072">Anything involving the city lord's residence demanded caution.</p><p data-reading-anchor="" id="ch3340-p073">"Indeed, Bishop. Our inspection team has also noticed unusual activity recently. The Netherworld territory managed by Arnos's branch church has expanded fiftyfold. It now covers two-thirds as much ground as the territory of our own branch Church."</p><p data-reading-anchor="" id="ch3340-p074">Hel broke the silence and brought the discussion back to the temple. "Furthermore, the concentration of Netherworld creatures around Arnos's territory has been fluctuating violently."</p></article>
+<p class="end" data-reading-anchor="" id="ch3340-end">— End of Chapter 3340 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3341: 怀疑. English Chapter 3340: Suspicion. Narrative paragraphs: 74/74 (source/English).</li><li>The Church guardian Zarn (扎恩) appears later in the batch; he is not Zane (赞恩), the Evil God travelling with Fang Heng.</li><li>The source sometimes calls Augustine city lord in dialogue before formally explaining the transfer of power.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3339_Soldiers.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3341_Guardians.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

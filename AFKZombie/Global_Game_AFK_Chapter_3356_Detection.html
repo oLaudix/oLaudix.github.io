@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3356 — Detection | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3356" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3355_The_Patrolman.html#start" title="Previous chapter">‹</a><select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3356_Detection.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3356_Detection.html">3356 · Detection</option></select><a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3357_Upheaval.html#start" title="Next chapter">›</a>
+
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3356">
+<div class="chapter-num">Chapter 3356</div><h2 class="chapter-title">Detection</h2>
+<p class="source-identity">From Chinese Chapter 3357 · 感应</p>
+<article class="prose"><p data-reading-anchor="" id="ch3356-p001">Dane frowned slightly and looked out the window.</p><p data-reading-anchor="" id="ch3356-p002">Dark clouds filled the sky and rain poured down.</p><p data-reading-anchor="" id="ch3356-p003">The senior Church officials also turned toward the windows.</p><p data-reading-anchor="" id="ch3356-p004">Thunder boomed repeatedly from the center of the Thunder Basin.</p><p data-reading-anchor="" id="ch3356-p005">"Today's storm isn't normal," Dane murmured. He nodded. "The spatial energy fluctuations are too irregular. Zarn, take your men back in to investigate, just to be safe."</p><p data-reading-anchor="" id="ch3356-p006">"Yes!"</p><p data-reading-anchor="" id="ch3356-p007">Zarn immediately signaled his subordinates and led his squad out of the Church camp to patrol the central Thunder Basin.</p><p data-reading-anchor="" id="ch3356-p008">The basin periodically experienced fluctuations, sometimes even spatial tears. To keep danger from spreading, the Church had built a defensive perimeter around its inner region.</p><p data-reading-anchor="" id="ch3356-p009">As soon as Zarn led his team into the center, he was overcome by a powerful sense of unease.</p><p data-reading-anchor="" id="ch3356-p010">Something was wrong!</p><p data-reading-anchor="" id="ch3356-p011">The psychic fluctuations were dozens of times stronger than they normally were at this time.</p><p data-reading-anchor="" id="ch3356-p012">It was outrageous!</p><p data-reading-anchor="" id="ch3356-p013">As the group ventured deeper, purple turbulence poured continuously from the spatial fissures coming into view.</p><p data-reading-anchor="" id="ch3356-p014">Psychic energy had taken physical form, tearing at the fissures and twisting them out of shape.</p><p data-reading-anchor="" id="ch3356-p015">What was happening?</p><p data-reading-anchor="" id="ch3356-p016">The Thunder Basin had suffered spatial disturbances before, but never anything like this.</p><p data-reading-anchor="" id="ch3356-p017">Zarn stopped, looked up into the air, and narrowed his eyes.</p><p data-reading-anchor="" id="ch3356-p018">Something was seriously wrong!</p><p data-reading-anchor="" id="ch3356-p019">Psychic energy had materialized.</p><p data-reading-anchor="" id="ch3356-p020">And why was it flowing toward the basin's depths?</p><p data-reading-anchor="" id="ch3356-p021">It felt as though something at its center was absorbing the psychic fluctuations.</p><p data-reading-anchor="" id="ch3356-p022">"Something isn't right. Be careful, all of you."</p><p data-reading-anchor="" id="ch3356-p023">Zarn warned them quietly and continued forward at a slower pace.</p><p data-reading-anchor="" id="ch3356-p024">Farther in, the spatial fluctuations grew terrifying. Violent psychic energy mixed with lightning elements to create thick, visible purple streams rushing toward the center of the Thunder Basin!</p><p data-reading-anchor="" id="ch3356-p025">Huh!?</p><p data-reading-anchor="" id="ch3356-p026">That was...</p><p data-reading-anchor="" id="ch3356-p027">Zarn looked into the distance.</p><p data-reading-anchor="" id="ch3356-p028">Large magic arrays floated in the air, and violent purple currents poured into them as though they were being absorbed.</p><p data-reading-anchor="" id="ch3356-p029">No!</p><p data-reading-anchor="" id="ch3356-p030">Something had happened!</p><p data-reading-anchor="" id="ch3356-p031">"Go report to the bishop! Everyone else, follow me!"</p><p data-reading-anchor="" id="ch3356-p032">Zarn shouted and was about to approach the arrays for a closer look when a figure suddenly rushed toward his squad.</p><p data-reading-anchor="" id="ch3356-p033">"Who's there!?"</p><p data-reading-anchor="" id="ch3356-p034">The Oracles immediately summoned Battle Soul Heroic Spirits to face the newcomer and assumed combat stances.</p><p data-reading-anchor="" id="ch3356-p035">Zarn stared at the approaching figure.</p><p data-reading-anchor="" id="ch3356-p036">So fast!</p><p data-reading-anchor="" id="ch3356-p037">Huh!?</p><p data-reading-anchor="" id="ch3356-p038">How was it him!?</p><p data-reading-anchor="" id="ch3356-p039">One of those students they'd encountered on the basin's perimeter!</p><p data-reading-anchor="" id="ch3356-p040">"Stop!"</p><p data-reading-anchor="" id="ch3356-p041">When Zarn saw the intruder accelerate instead of slowing, he shouted, "Intercept him!"</p><p data-reading-anchor="" id="ch3356-p042">More than twenty high-ranking Battle Soul Heroic Spirits in the front ranks burst into sacred light and charged Adam head-on.</p><p data-reading-anchor="" id="ch3356-p043">Over a dozen Oracles behind them simultaneously cast skills at him.</p><p data-reading-anchor="" id="ch3356-p044">"Sacred Binding!"</p><p data-reading-anchor="" id="ch3356-p045">Dense golden sacred arrows materialized across the sky and shot at Adam in a massive barrage!</p><p class="sound" data-reading-anchor="" id="ch3356-p046">Bang! Bang, bang!</p><p data-reading-anchor="" id="ch3356-p047">Many arrows exploded in midair, forming an immense dark-golden energy net that enveloped Adam completely.</p><p data-reading-anchor="" id="ch3356-p048">"Heh... So weak..."</p><p data-reading-anchor="" id="ch3356-p049">Fang Heng, attached to Adam, gave a disdainful sneer.</p><p data-reading-anchor="" id="ch3356-p050">The Oracles of this world only had slightly above-average psychic strength. Their Sacred Studies weren't particularly advanced, and they hadn't even comprehended domain power.</p><p data-reading-anchor="" id="ch3356-p051">In Fang Heng's eyes they were nothing but useless trash.</p><p data-reading-anchor="" id="ch3356-p052">Death Domain!</p><p data-reading-anchor="" id="ch3356-p053">Activate!</p><p class="sound" data-reading-anchor="" id="ch3356-p054">"BOOM!"</p><p data-reading-anchor="" id="ch3356-p055">Death energy erupted instantly!</p><p data-reading-anchor="" id="ch3356-p056">The Death Domain spread rapidly outward with Adam at its center. Every dark-golden light it enveloped lost its brilliance, as though all life had been drained from it and a thick layer of death-gray ash had settled over it.</p><p data-reading-anchor="" id="ch3356-p057">The sacred spikes and dark-golden energy net disintegrated into dust the instant they touched the Death Domain.</p><p data-reading-anchor="" id="ch3356-p058">The Oracles were horrified.</p><p data-reading-anchor="" id="ch3356-p059">How was that possible!?</p><p data-reading-anchor="" id="ch3356-p060">Their combined skill had been dismantled so effortlessly?</p><p data-reading-anchor="" id="ch3356-p061">And the enemy's power carried the aura of the Netherworld!?</p><p data-reading-anchor="" id="ch3356-p062">"Go! Alert the bishop! Quickly!"</p><p data-reading-anchor="" id="ch3356-p063">Zarn roared and raced toward Adam.</p><p class="sound" data-reading-anchor="" id="ch3356-p064">"Boom! Boom, boom, boom!"</p><p data-reading-anchor="" id="ch3356-p065">What!?</p><p data-reading-anchor="" id="ch3356-p066">Zarn's pupils contracted. Gray ash appeared over the sacred armor of the spirits approaching Adam, accompanied by violent hissing. In less than half a second, their entire bodies exploded!</p><p data-reading-anchor="" id="ch3356-p067">Zarn froze, his eyes filled with disbelief.</p><p data-reading-anchor="" id="ch3356-p068">Impossible!</p><p data-reading-anchor="" id="ch3356-p069">They were Tier Twelve Battle Soul Heroic Spirits!</p><p data-reading-anchor="" id="ch3356-p070">Even he couldn't have defeated them so quickly!</p><p data-reading-anchor="" id="ch3356-p071">During his brief moment of shock, the Death Domain swallowed Zarn.</p><p data-reading-anchor="" id="ch3356-p072">Immediately, a layer of death-gray appeared across his body.</p><p data-reading-anchor="" id="ch3356-p073">He felt an icy aura invade him from the outside, as though freezing his very soul. Simultaneously, the blood inside him boiled uncontrollably, surging wildly through his body!</p><p data-reading-anchor="" id="ch3356-p074">The two agonizing forces struck at once, draining the color from his face.</p><p class="sound" data-reading-anchor="" id="ch3356-p075">"BANG!"</p><p data-reading-anchor="" id="ch3356-p076">The sacred shield around Zarn abruptly shattered, and he coughed up a mouthful of blood.</p><p data-reading-anchor="" id="ch3356-p077">Looking down, he saw his blood stained with a dense black aura.</p><p class="sound" data-reading-anchor="" id="ch3356-p078">"Whoosh!"</p><p data-reading-anchor="" id="ch3356-p079">Before Zarn could react, Adam's figure flashed past him.</p><p data-reading-anchor="" id="ch3356-p080">The light in Zarn's eyes gradually faded into darkness.</p><p class="sound" data-reading-anchor="" id="ch3356-p081">"BOOM!"</p><p data-reading-anchor="" id="ch3356-p082">Zarn's body exploded, flesh and blood rapidly dissolving within the Death Domain until nothing remained but black ash.</p><p data-reading-anchor="" id="ch3356-p083">Adam didn't stop. He became a blur and pursued the Oracles who were trying to escape and report back.</p><p data-reading-anchor="" id="ch3356-p084">Having seen Zarn perish in a few breaths, the fleeing Oracles went pale when Adam charged after them.</p><p data-reading-anchor="" id="ch3356-p085">"Who the hell are you!?"</p><p class="sound" data-reading-anchor="" id="ch3356-p086">"Whoosh!"</p><p data-reading-anchor="" id="ch3356-p087">Adam didn't answer. His speed increased again!</p><p data-reading-anchor="" id="ch3356-p088">The Oracle at the back felt a bone-piercing chill envelop him. Before he could even raise a defense, his holy shield silently dissolved like foam.</p><p data-reading-anchor="" id="ch3356-p089">Death-gray spread across his skin, and his entire body rapidly melted away.</p><p data-reading-anchor="" id="ch3356-p090">"Split up!"</p><p data-reading-anchor="" id="ch3356-p091">Another Oracle shouted in terror and veered aside.</p><p data-reading-anchor="" id="ch3356-p092">But as soon as the words left his mouth, a blurry afterimage stuck to him like a maggot burrowing into bone.</p><p data-reading-anchor="" id="ch3356-p093">The Oracle convulsed. Dense black vapor erupted from within, and his flesh and bones dissolved instantly.</p><p data-reading-anchor="" id="ch3356-p094">Within seconds, every Oracle who had tried to flee was completely consumed by the Death Domain.</p><p data-reading-anchor="" id="ch3356-p095">Zane warned quietly, "Brother Fang Heng, we need to move quickly. With all these people dead, the Church will find out soon."</p><p data-reading-anchor="" id="ch3356-p096">"Mm. Almost done. Just a little finishing work."</p><p data-reading-anchor="" id="ch3356-p097">Fang Heng nodded and spoke inside Adam's mind. "Adam, fall back."</p><p data-reading-anchor="" id="ch3356-p098">"Yes!"</p><p data-reading-anchor="" id="ch3356-p099">Adam immediately retreated.</p><p data-reading-anchor="" id="ch3356-p100">Remaining in his soul form, Fang Heng slowly floated into the air and formed a hand seal before his chest.</p></article>
+<p class="end" data-reading-anchor="" id="ch3356-end">— End of Chapter 3356 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3357: 感应. English Chapter 3356: Detection. Narrative paragraphs: 100/100 (source/English).</li><li>Zarn is killed by Death Domain. The source has his sacred shield shatter and a physical body burst into ash; translated without making him the unrelated Evil God Zane.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3355_The_Patrolman.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3357_Upheaval.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

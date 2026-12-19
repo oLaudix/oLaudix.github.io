@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3350 — Self-Taught | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3350" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3349_Raw_Materials.html#start" title="Previous chapter">‹</a><select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3350_Self_Taught.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3350_Self_Taught.html">3350 · Self-Taught</option></select><a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3351_Hybrid_Energy.html#start" title="Next chapter">›</a>
+
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3350">
+<div class="chapter-num">Chapter 3350</div><h2 class="chapter-title">Self-Taught</h2>
+<p class="source-identity">From Chinese Chapter 3351 · 自学成才</p>
+<article class="prose"><p data-reading-anchor="" id="ch3350-p001">"It's only a guess. I read in the notes that the core runestone used in the Psychic Realm teleportation passage is refined from material found in the Thunder Basin. I suspect they're related."</p><p data-reading-anchor="" id="ch3350-p002">Adam offered the explanation casually, then asked, "Does the Church control the Thunder Basin now?"</p><p data-reading-anchor="" id="ch3350-p003">"Yes. The place is extremely dangerous, so the Church guards it closely. You need permission to enter or leave."</p><p data-reading-anchor="" id="ch3350-p004">Damon said, "Adam, the Church has always kept a tight grip on high-grade Heroic Spirit Gems. They won't give us the materials. Let's talk about those alchemy scrolls instead."</p><p data-reading-anchor="" id="ch3350-p005">"No."</p><p data-reading-anchor="" id="ch3350-p006">Adam shook his head and steered the conversation back.</p><p data-reading-anchor="" id="ch3350-p007">"To be frank, I've been researching Battle Soul Heroic Spirits recently. I want to develop a summoned creature that surpasses them, so the materials are very important to me."</p><p data-reading-anchor="" id="ch3350-p008">Damon and Mayer were dumbstruck.</p><p data-reading-anchor="" id="ch3350-p009">What the hell!</p><p data-reading-anchor="" id="ch3350-p010">Develop something stronger than Battle Soul Heroic Spirits?</p><p data-reading-anchor="" id="ch3350-p011">Was he joking?</p><p data-reading-anchor="" id="ch3350-p012">Yet the boy looked utterly serious, as though it were perfectly reasonable.</p><p data-reading-anchor="" id="ch3350-p013">But what about the raw materials?</p><p data-reading-anchor="" id="ch3350-p014">If they couldn't get them, they couldn't get them.</p><p data-reading-anchor="" id="ch3350-p015">Did he think explaining his ambitions to the Church would make it hand over restricted ingredients?</p><p data-reading-anchor="" id="ch3350-p016">Damon considered the alchemy scrolls a far more realistic prospect.</p><p data-reading-anchor="" id="ch3350-p017">Adam asked, "Is there a way for me to enter the Thunder Basin? I'd like to see it myself."</p><p data-reading-anchor="" id="ch3350-p018">"That part isn't difficult. As long as you don't venture deep into the basin, academy students can apply to explore the outer area for educational research."</p><p data-reading-anchor="" id="ch3350-p019">Damon glanced at Adam and added a warning. "Church personnel will accompany a research expedition. If you're hoping to take anything out with you, that won't be easy."</p><p data-reading-anchor="" id="ch3350-p020">Adam asked, "When could you take me there?"</p><p data-reading-anchor="" id="ch3350-p021">"That soon?"</p><p data-reading-anchor="" id="ch3350-p022">"There are a few things I want to verify." Adam opened the notes to a particular page. "For instance, how psychic runestones are made."</p><p data-reading-anchor="" id="ch3350-p023">Damon and Mayer's expressions changed abruptly.</p><p data-reading-anchor="" id="ch3350-p024">Psychic runestones!</p><p data-reading-anchor="" id="ch3350-p025">They were the core material used to build the Holy Spirit Temple's teleportation arrays, worth a fortune. The Church held the specific manufacturing process under strict control.</p><p data-reading-anchor="" id="ch3350-p026">Even with Vincent Jekris's notes as a reference, the entire Alchemy Association had spent centuries studying them without successfully reproducing one.</p><p data-reading-anchor="" id="ch3350-p027">Him?</p><p data-reading-anchor="" id="ch3350-p028">A student?</p><p data-reading-anchor="" id="ch3350-p029">Could he actually manage it?</p><p data-reading-anchor="" id="ch3350-p030">"All right, leave it to me! I'll make arrangements." Mayer was won over. Excited, he thumped his chest. "If everything goes well, we can set out tomorrow."</p><p data-reading-anchor="" id="ch3350-p031">"Thank you."</p><p data-reading-anchor="" id="ch3350-p032">Adam nodded to Mayer and cupped his hands in farewell. "Let's leave it there for today. I'm tired, so I'll go back and rest. I'll come find you tomorrow."</p><p data-reading-anchor="" id="ch3350-p033">"I'll see you out."</p><p data-reading-anchor="" id="ch3350-p034">"No need. You two carry on."</p><p data-reading-anchor="" id="ch3350-p035">Damon and Mayer watched Fang Heng leave the building.</p><p data-reading-anchor="" id="ch3350-p036">Damon asked, "Mayer, do you know exactly who he is?"</p><p data-reading-anchor="" id="ch3350-p037">"Of course. An exchange student from Holy Eagle City."</p><p data-reading-anchor="" id="ch3350-p038">"No, it isn't that simple. You saw what he can do. Could an ordinary exchange student possibly have abilities of that level?"</p><p data-reading-anchor="" id="ch3350-p039">"Besides, I've never heard of a high-ranking alchemy scholar in Holy Eagle City. Alchemy usually depends on traditions handed down through generations. Did he teach himself? Figure it all out alone?"</p><p data-reading-anchor="" id="ch3350-p040">Mayer hadn't thought that far and was momentarily speechless.</p><p data-reading-anchor="" id="ch3350-p041">"Never mind. Keep in touch with Adam. I'll investigate this myself. Remember, don't spread it around."</p><p data-reading-anchor="" id="ch3350-p042">The more Damon considered it, the more suspicious he became. After instructing Mayer, he pondered for a moment, then hurried out of the building after Adam.</p><p data-reading-anchor="" id="ch3350-p043">Outside the teaching building.</p><p data-reading-anchor="" id="ch3350-p044">"Wait a moment."</p><p data-reading-anchor="" id="ch3350-p045">Seeing Adam hadn't gone far, Damon breathed easier and caught up, walking alongside him. "I'm heading back too. We're going the same way, so let's walk together."</p><p data-reading-anchor="" id="ch3350-p046">"All right."</p><p data-reading-anchor="" id="ch3350-p047">Adam shrugged and kept walking.</p><p data-reading-anchor="" id="ch3350-p048">Damon probed, "Your Alchemy is extraordinary, even better than mine. At your age, that makes you a genius. You must have started learning as a child. Who was your instructor? Perhaps I know them."</p><p data-reading-anchor="" id="ch3350-p049">"Sorry. I can't reveal that."</p><p data-reading-anchor="" id="ch3350-p050">Adam brushed the question aside and kept going.</p><p data-reading-anchor="" id="ch3350-p051">All the way to the academy gates Damon tried one probing question after another, but he couldn't get anything useful out of Adam. Finally, he said outright, "The Church will never give you the materials needed to refine Holy Spirit Gems."</p><p data-reading-anchor="" id="ch3350-p052">"Mm."</p><p data-reading-anchor="" id="ch3350-p053">"I can supply a small amount through my own channels, but only privately."</p><p data-reading-anchor="" id="ch3350-p054">At last Adam stopped and turned to Damon. "When?"</p><p data-reading-anchor="" id="ch3350-p055">"Don't be so hasty. I have conditions."</p><p data-reading-anchor="" id="ch3350-p056">Damon stared at him. "I know you've developed alchemy scrolls. Give me the research diagrams, and in exchange I'll take you into the depths of the Thunder Basin and help you acquire some of the raw materials."</p><p data-reading-anchor="" id="ch3350-p057">Adam considered the offer and followed the God of Shadows' instructions. He nodded. "Agreed."</p><p class="scene" data-reading-anchor="" id="ch3350-p058">...</p><p data-reading-anchor="" id="ch3350-p059">The Thunder Basin lay outside a major city of the Eastern Empire.</p><p data-reading-anchor="" id="ch3350-p060">After a full day's journey, Adam and a student group of more than ten people finally entered the basin's outer region the following day.</p><p data-reading-anchor="" id="ch3350-p061">"The Thunder Basin is covered in storm clouds all year round. Aside from powerful spatial and psychic fluctuations, abnormal Psychic Constructs occasionally appear, making it extremely dangerous."</p><p data-reading-anchor="" id="ch3350-p062">Instructor Rudo, who led the group, explained, "For safety, the Church has completely sealed off the basin and a large surrounding area, strictly controlling all entry and exit."</p><p data-reading-anchor="" id="ch3350-p063">"Our field expedition is restricted to the outer basin. Under no circumstances may you approach the interior. Is that understood?"</p><p data-reading-anchor="" id="ch3350-p064">"Yes, Instructor!"</p><p data-reading-anchor="" id="ch3350-p065">Mayer had applied to the academy for permission to enter the Thunder Basin under the pretext of alchemical field research, sweetening the request with money. Both the academy and the Church soon approved it.</p><p data-reading-anchor="" id="ch3350-p066">But that also meant the expedition had grown into a party of more than ten students.</p><p data-reading-anchor="" id="ch3350-p067">Celia was among them.</p><p data-reading-anchor="" id="ch3350-p068">She felt distinctly uncomfortable.</p><p data-reading-anchor="" id="ch3350-p069">There was less than a month until her Tier Eight assessment, and here she was wasting time.</p><p data-reading-anchor="" id="ch3350-p070">Wasn't this ridiculous?</p><p data-reading-anchor="" id="ch3350-p071">She genuinely couldn't understand Adam.</p><p data-reading-anchor="" id="ch3350-p072">What was so interesting about the Thunder Basin that they'd traveled all this way, disrupting her carefully planned training schedule?</p><p data-reading-anchor="" id="ch3350-p073">Mayer, meanwhile, was beside himself with nerves.</p><p data-reading-anchor="" id="ch3350-p074">He had witnessed Adam's abilities firsthand. Not only had Adam developed alchemy scrolls, he'd perfectly recreated a Martial Soul.</p><p data-reading-anchor="" id="ch3350-p075">Every part of it had left Mayer in awe.</p><p data-reading-anchor="" id="ch3350-p076">And when he'd learned Fang Heng might be able to reproduce the psychic runestone imprint refining array, Mayer had gathered every scrap of relevant research he could find and handed it over for Adam to consult.</p><p data-reading-anchor="" id="ch3350-p077">If the attempt succeeded, it would be a tremendous breakthrough for the entire academic field of Alchemy!</p><p data-reading-anchor="" id="ch3350-p078">And the Jekris family's glory could be revived!</p></article>
+<p class="end" data-reading-anchor="" id="ch3350-end">— End of Chapter 3350 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3351: 自学成才. English Chapter 3350: Self-Taught. Narrative paragraphs: 78/78 (source/English).</li><li>The source says 达蒙和亚当 reacted to mention of the psychic runestone, though the scene has Damon and Mayer reacting to Adam; translated to the contextually intended two observers.</li><li>The source later says Damon learned nothing from 麦尔 (Mayer), while Damon is actually questioning Adam; translated to the scene’s intended interlocutor.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3349_Raw_Materials.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3351_Hybrid_Energy.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

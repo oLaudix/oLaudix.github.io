@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3357 — Upheaval | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3357" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3356_Detection.html#start" title="Previous chapter">‹</a><select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3357_Upheaval.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3357_Upheaval.html">3357 · Upheaval</option></select><a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3358_Evacuation.html#start" title="Next chapter">›</a>
+
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3357">
+<div class="chapter-num">Chapter 3357</div><h2 class="chapter-title">Upheaval</h2>
+<p class="source-identity">From Chinese Chapter 3358 · 暴动</p>
+<article class="prose"><p class="sound" data-reading-anchor="" id="ch3357-p001">"Hiss, hiss..."</p><p data-reading-anchor="" id="ch3357-p002">Intricate lines appeared over the muddy ground once more.</p><p data-reading-anchor="" id="ch3357-p003">A huge magic array took shape in an instant.</p><p data-reading-anchor="" id="ch3357-p004">As psychic power poured in, the earth churned violently. Veins of raw Psychic Crystal ore were forcibly drawn out from deep underground and floated into the air.</p><p class="sound" data-reading-anchor="" id="ch3357-p005">"Bang! Bang, bang!"</p><p data-reading-anchor="" id="ch3357-p006">The smaller pieces of raw ore shattered under the array's stimulation, leaving only larger, higher-grade chunks.</p><p data-reading-anchor="" id="ch3357-p007">Adam hurried over and collected the ore emerging from the ground, packed it into sacks, and continued shuttling between the real world and the Psychic Realm.</p><p data-reading-anchor="" id="ch3357-p008">Meanwhile, at the Church camp.</p><p data-reading-anchor="" id="ch3357-p009">Bishop Dane stood by a window.</p><p data-reading-anchor="" id="ch3357-p010">Something was wrong!</p><p data-reading-anchor="" id="ch3357-p011">Within a few breaths, spatial energy throughout the Thunder Basin had begun fluctuating in an utterly unnatural way.</p><p data-reading-anchor="" id="ch3357-p012">Even the psychic energy scattered across the basin's perimeter changed direction all at once, surging madly toward a single point at its center.</p><p data-reading-anchor="" id="ch3357-p013">Something had happened!</p><p data-reading-anchor="" id="ch3357-p014">"Someone! Report this to Church headquarters immediately! An anomaly in the Thunder Basin!"</p><p data-reading-anchor="" id="ch3357-p015">Dane waved his hand. "Everyone in camp, assemble! Follow me into the basin!"</p><p data-reading-anchor="" id="ch3357-p016">"Yes!"</p><p class="scene" data-reading-anchor="" id="ch3357-p017">...</p><p data-reading-anchor="" id="ch3357-p018">By the time Dane assembled his party and entered the central basin, more than ten minutes had passed.</p><p data-reading-anchor="" id="ch3357-p019">Everyone was stunned by the sight before them.</p><p data-reading-anchor="" id="ch3357-p020">"What's that?"</p><p data-reading-anchor="" id="ch3357-p021">An Oracle raised his head toward the sky, his voice trembling.</p><p data-reading-anchor="" id="ch3357-p022">A huge dark vortex had somehow formed above the center of the Thunder Basin.</p><p data-reading-anchor="" id="ch3357-p023">All the converging clouds, lightning, spatial turbulence, and psychic energy were being dragged into it and swallowed.</p><p data-reading-anchor="" id="ch3357-p024">Bishop Dane stared at the vortex, his face grave.</p><p data-reading-anchor="" id="ch3357-p025">How could this be happening?</p><p data-reading-anchor="" id="ch3357-p026">The power of the vortex was terrifying, covering the sky above the basin's center.</p><p data-reading-anchor="" id="ch3357-p027">He didn't know what was happening in the central area, and couldn't judge what had caused it.</p><p data-reading-anchor="" id="ch3357-p028">If he charged in recklessly, even he might lose his life.</p><p data-reading-anchor="" id="ch3357-p029">But if he didn't, and that power went out of control and erupted...</p><p data-reading-anchor="" id="ch3357-p030">And Zarn.</p><p data-reading-anchor="" id="ch3357-p031">Zarn had entered the central basin to investigate, but hadn't returned.</p><p data-reading-anchor="" id="ch3357-p032">Knowing Zarn, he would definitely have rushed back to camp immediately to report an emergency like this.</p><p data-reading-anchor="" id="ch3357-p033">Had he encountered some danger?</p><p data-reading-anchor="" id="ch3357-p034">Dane looked up at the churning clouds.</p><p data-reading-anchor="" id="ch3357-p035">No!</p><p data-reading-anchor="" id="ch3357-p036">His expression changed abruptly.</p><p data-reading-anchor="" id="ch3357-p037">The black vortex in the sky suddenly began collapsing rapidly inward, emitting a low, heart-stopping rumble.</p><p data-reading-anchor="" id="ch3357-p038">Fine, twisted spatial fissures and pale electric arcs raced frantically across its surface.</p><p data-reading-anchor="" id="ch3357-p039">This was no normal energy flow!</p><p data-reading-anchor="" id="ch3357-p040">It was the prelude to a loss of control!</p><p data-reading-anchor="" id="ch3357-p041">It was going to explode!</p><p data-reading-anchor="" id="ch3357-p042">Dane's heart jolted and he roared, "Move! Everyone! Clear the area! Activate the defensive barriers! Evacuate the Thunder Basin immediately!"</p><p class="scene" data-reading-anchor="" id="ch3357-p043">...</p><p data-reading-anchor="" id="ch3357-p044">The Psychic Realm.</p><p data-reading-anchor="" id="ch3357-p045">Malachi had finally calmed down and was quietly watching Adam's every movement.</p><p data-reading-anchor="" id="ch3357-p046">The surrounding spatial fissures had mutated drastically, black cracks twisting and contracting violently while emitting crackling purple arcs.</p><p data-reading-anchor="" id="ch3357-p047">What was that fellow trying to accomplish?</p><p data-reading-anchor="" id="ch3357-p048">By now, according to Church patrol regulations, his colleagues should have sent people to check on him.</p><p data-reading-anchor="" id="ch3357-p049">They ought to arrive soon!</p><p data-reading-anchor="" id="ch3357-p050">Malachi stared at Adam, who was still transporting ore through the passage, killing intent appearing in his eyes.</p><p data-reading-anchor="" id="ch3357-p051">The Psychic Crystal ore he was collecting was getting higher and higher in quality!</p><p data-reading-anchor="" id="ch3357-p052">Hmm?</p><p data-reading-anchor="" id="ch3357-p053">What's this? He was stopping?</p><p data-reading-anchor="" id="ch3357-p054">Adam stood before the pile of ore.</p><p data-reading-anchor="" id="ch3357-p055">A shadowy force gathered the psychic runestones and raw Psychic Crystal ore spread across the ground, lifting them into the air.</p><p data-reading-anchor="" id="ch3357-p056">A dark net formed around the material, binding it together into one enormous sphere.</p><p class="sound" data-reading-anchor="" id="ch3357-p057">Whoosh!</p><p data-reading-anchor="" id="ch3357-p058">The sphere of ore flew away rapidly with Adam.</p><p data-reading-anchor="" id="ch3357-p059">Malachi frowned deeply.</p><p data-reading-anchor="" id="ch3357-p060">He'd taken the ore and left?</p><p data-reading-anchor="" id="ch3357-p061">Was there another teleportation node nearby?</p><p data-reading-anchor="" id="ch3357-p062">A few minutes later, Malachi saw Adam fly back alone.</p><p data-reading-anchor="" id="ch3357-p063">The ore pile was gone.</p><p data-reading-anchor="" id="ch3357-p064">"Release me now!" Malachi shouted. "The patrol squad is already on its way. This is your last chance!"</p><p data-reading-anchor="" id="ch3357-p065">Adam glanced at Malachi coldly, as though looking at a dead man, then extended his hand and pressed downward against empty air.</p><p data-reading-anchor="" id="ch3357-p066">A small magic array rapidly condensed in midair.</p><p data-reading-anchor="" id="ch3357-p067">Creating a magic array from the void!?</p><p data-reading-anchor="" id="ch3357-p068">Malachi's pupils contracted sharply again.</p><p data-reading-anchor="" id="ch3357-p069">The opponent's abilities had once more exceeded anything he could understand.</p><p data-reading-anchor="" id="ch3357-p070">"Who are you!? What the hell do you want!?"</p><p data-reading-anchor="" id="ch3357-p071">Adam didn't answer. He waited for the alchemy array to finish, turned away, walked toward the spatial node, and disappeared inside it.</p><p data-reading-anchor="" id="ch3357-p072">Huh!?</p><p data-reading-anchor="" id="ch3357-p073">An awful feeling rose in Malachi's heart. He stared fixedly at the formation ahead.</p><p data-reading-anchor="" id="ch3357-p074">As the array slowly rotated, the spatial fissures contracted in an extremely strange manner. Psychic power surged rapidly, and the fissures themselves were gradually drawn toward the magic array!</p><p data-reading-anchor="" id="ch3357-p075">A miniature spatial vortex?</p><p data-reading-anchor="" id="ch3357-p076">Could it be...</p><p data-reading-anchor="" id="ch3357-p077">Cold sweat beaded across Malachi's forehead.</p><p data-reading-anchor="" id="ch3357-p078">Was that man deliberately triggering the spatial energy to destroy this entire area!?</p><p data-reading-anchor="" id="ch3357-p079">No!</p><p data-reading-anchor="" id="ch3357-p080">Malachi struggled with all his might to escape.</p><p data-reading-anchor="" id="ch3357-p081">But it was already too late!</p><p data-reading-anchor="" id="ch3357-p082">The shadow bindings around him showed no sign of loosening!</p><p data-reading-anchor="" id="ch3357-p083">Huh!?</p><p data-reading-anchor="" id="ch3357-p084">Suddenly, Malachi sensed several sacred presences approaching from above!</p><p data-reading-anchor="" id="ch3357-p085">They were here!</p><p data-reading-anchor="" id="ch3357-p086">The Church patrol!</p><p data-reading-anchor="" id="ch3357-p087">Because Malachi had failed to return, the Church activated its emergency protocol and sent a team of more than twenty people to investigate.</p><p data-reading-anchor="" id="ch3357-p088">Unfortunately, Malachi was still sealed by power and trapped at the very center of the psychic-spatial disturbance, so the patrol did not immediately detect his aura.</p><p data-reading-anchor="" id="ch3357-p089">When the Church team entered the perimeter, they sensed the terrifying fluctuations coming from the central rift region and frowned deeply.</p><p data-reading-anchor="" id="ch3357-p090">What was happening?</p><p data-reading-anchor="" id="ch3357-p091">Before the Church party could move closer to investigate, their expressions changed drastically.</p><p data-reading-anchor="" id="ch3357-p092">No!</p><p class="sound" data-reading-anchor="" id="ch3357-p093">"Hummm...!"</p><p data-reading-anchor="" id="ch3357-p094">"Watch out!"</p><p data-reading-anchor="" id="ch3357-p095">Terrifying energy erupted from the vortex at the center of space and radiated violently outward. A visible ripple of distorted space formed in the distance and surged straight toward them!</p><p data-reading-anchor="" id="ch3357-p096">"Barrier!"</p><p data-reading-anchor="" id="ch3357-p097">The Church team combined their strength to raise a psychic barrier. Dozens of Battle Soul Heroic Spirits accompanying them even threw their bodies in front of it to withstand the first shock wave!</p><p class="sound" data-reading-anchor="" id="ch3357-p098">"Boom! Boom, boom, boom!"</p><p data-reading-anchor="" id="ch3357-p099">Spatial power erupted completely!</p><p data-reading-anchor="" id="ch3357-p100">The first wave of Battle Soul Heroic Spirits forming the outer defense shattered instantly!</p><p data-reading-anchor="" id="ch3357-p101">The sacred barrier jointly raised by the high-ranking Oracles shook violently under the psychic-spatial shock wave, seemingly on the verge of breaking apart!</p><p data-reading-anchor="" id="ch3357-p102">The Oracles' psychic bodies rapidly grew translucent as their psychic power was consumed!</p><p data-reading-anchor="" id="ch3357-p103">The assault lasted for more than ten seconds.</p><p class="sound" data-reading-anchor="" id="ch3357-p104">BOOM!</p><p data-reading-anchor="" id="ch3357-p105">Just as the ripple finally subsided, the Oracles' strained wills reached their limit and the psychic barrier shattered completely.</p><p data-reading-anchor="" id="ch3357-p106">At least they'd survived!</p><p data-reading-anchor="" id="ch3357-p107">The dozen or so Oracles released a collective sigh of relief, but their figures had become almost transparent. Several even collapsed backward unconscious, their spectral forms so faint that they were close to vanishing.</p><p data-reading-anchor="" id="ch3357-p108">Someone looked uneasily toward the central fissures where the explosion had occurred.</p><p data-reading-anchor="" id="ch3357-p109">The blast had already dispersed most of the spatial cracks, and what remained was still dangerously unstable. A second explosion could occur at any moment.</p><p data-reading-anchor="" id="ch3357-p110">This was no situation in which to continue investigating.</p><p data-reading-anchor="" id="ch3357-p111">"Quickly! Rescue the injured! Return to the passage immediately!"</p><p data-reading-anchor="" id="ch3357-p112">"Yes!"</p></article>
+<p class="end" data-reading-anchor="" id="ch3357-end">— End of Chapter 3357 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3358: 暴动. English Chapter 3357: Upheaval. Narrative paragraphs: 112/112 (source/English).</li><li>The explosion happens in the Psychic Realm and also affects the real-world Thunder Basin. The Church’s own protective barriers prevent a wider disaster.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3356_Detection.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3358_Evacuation.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

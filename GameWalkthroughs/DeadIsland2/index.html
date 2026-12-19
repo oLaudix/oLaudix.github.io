@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14171a">
+<title>Dead Island 2 — Chapter index</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#14171a;color:#e2e6ea;font:15px/1.45 Arial,sans-serif}main{max-width:850px;margin:auto;padding:20px 16px}h1{font-size:26px;margin:4px 0}p{color:#a5afb9;margin:5px 0 16px}.meta{font-size:12px;letter-spacing:.07em;color:#a5afb9}.chapter{display:block;text-decoration:none;color:inherit;background:#20262c;border:1px solid #424a52;border-radius:8px;padding:15px;margin:12px 0}.chapter:hover,.chapter:focus-visible{border-color:#a9c8e0}.heading{display:flex;align-items:center;gap:12px}.number{font-size:22px;color:#a9c8e0;font-weight:bold}.name{font-size:18px;font-weight:bold;flex:1}.arrow{color:#a9c8e0}.desc{color:#a5afb9;font-size:13px;margin:5px 0 12px}.status{display:flex;justify-content:space-between;font-size:12px;color:#a5afb9;margin-bottom:5px}progress{width:100%;height:9px;accent-color:#829fb6;display:block}.foot{font-size:12px;margin-top:22px;color:#a5afb9}.complete .number,.complete .status{color:#a4d6b1}
+</style>
+</head>
+<body><main>
+<div class="meta">STEAM · 59/59 ACHIEVEMENT RUN</div>
+<h1>Dead Island 2</h1>
+<p>Completionist walkthrough · Chapter index</p>
+<section id="chapters" aria-label="Available chapters">
+<a class="chapter" href="DI2_01_Bel_Air.html"><div class="heading"><span class="number">01</span><span class="name">Bel-Air</span><span class="arrow">›</span></div><div class="desc">Plane crash · Emma's mansion · Curtis Sinclair · Halperin Hotel</div><div class="status"><span>37 checklist items</span></div></a>
+</section>
+<p class="foot">Progress counts checked chapter tasks, including optional items, not achievements unlocked. Keep the chapter files and index together in one folder. Progress is saved in this browser; the index can read it when the two pages share browser storage.</p>
+</main>
+<script>
+const chapters=[
+  {n:'01',file:'DI2_01_Bel_Air.html',title:'Bel-Air',desc:"Plane crash · Emma's mansion · Curtis Sinclair · Halperin Hotel",keys:[...Array.from({length:32},(_,i)=>'di2-ch01-'+String(i+1).padStart(2,'0')),...Array.from({length:5},(_,i)=>'di2-ch01-a'+String(i+1).padStart(2,'0'))]}
+];
+function render(){
+  const root=document.getElementById('chapters');
+  root.replaceChildren();
+  for(const c of chapters){
+    let count=0,available=true;
+    try{count=c.keys.filter(k=>localStorage.getItem(k)==='1').length}catch(e){available=false}
+    const a=document.createElement('a');
+    a.className='chapter'+(count===c.keys.length?' complete':'');
+    a.href=c.file;
+    a.innerHTML=`<div class="heading"><span class="number">${c.n}</span><span class="name">${c.title}</span><span class="arrow">›</span></div><div class="desc">${c.desc}</div><div class="status"><span>${available?count+' / '+c.keys.length+' checked':'Progress unavailable'}</span><span>${available?Math.round(count/c.keys.length*100)+'%':''}</span></div><progress max="${c.keys.length}" value="${count}" aria-label="Chapter ${c.n} checklist progress"></progress>`;
+    root.append(a);
+  }
+}
+render();
+window.addEventListener('pageshow',render);
+window.addEventListener('storage',render);
+</script>
+</body></html>

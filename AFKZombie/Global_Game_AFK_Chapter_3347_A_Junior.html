@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3347 — A Junior | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3347" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3346_Interest.html#start" title="Previous chapter">‹</a><select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3347_A_Junior.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3347_A_Junior.html">3347 · A Junior</option></select><a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3348_Scrolls.html#start" title="Next chapter">›</a>
+
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3347">
+<div class="chapter-num">Chapter 3347</div><h2 class="chapter-title">A Junior</h2>
+<p class="source-identity">From Chinese Chapter 3348 · 后辈</p>
+<article class="prose"><p class="sound" data-reading-anchor="" id="ch3347-p001">"Hummm..."</p><p data-reading-anchor="" id="ch3347-p002">Huh!?</p><p data-reading-anchor="" id="ch3347-p003">Everyone turned toward the wall.</p><p data-reading-anchor="" id="ch3347-p004">A faint glow spread over the engraved array, and the missing magical runes actually began extending and rapidly filling in the gaps.</p><p data-reading-anchor="" id="ch3347-p005">He could complete the array's inscription directly with psychic power!?</p><p data-reading-anchor="" id="ch3347-p006">The students of the research club stared at Adam as though they'd seen a ghost.</p><p data-reading-anchor="" id="ch3347-p007">Was that even possible?</p><p data-reading-anchor="" id="ch3347-p008">Celia was surprised too.</p><p data-reading-anchor="" id="ch3347-p009">She didn't understand magic arrays, but she could read the expressions on everyone else's faces.</p><p data-reading-anchor="" id="ch3347-p010">"Incredible!"</p><p data-reading-anchor="" id="ch3347-p011">Mayer's eyes shone with excitement. "Brother, interested in joining our club? We don't impose many requirements. It's just a place for academic exchanges, and there's a monthly academy-point allowance too."</p><p data-reading-anchor="" id="ch3347-p012">"I might not be staying at the academy very long..."</p><p data-reading-anchor="" id="ch3347-p013">"Doesn't matter, doesn't matter! Come on! We don't care about that. Just put your name down. Academic discussions are always welcome, and if you need anything, tell me."</p><p data-reading-anchor="" id="ch3347-p014">Mayer enthusiastically interrupted and clapped a hand on Fang Heng's shoulder. "You brought your student card, right? I'll register you. After that, all your expenses at the academy can go on the club's account. Very convenient."</p><p data-reading-anchor="" id="ch3347-p015">Adam had never encountered such warmth. A student standing nearby had already taken his student card.</p><p data-reading-anchor="" id="ch3347-p016">"Right, what were you saying just now? What was it you were interested in...?"</p><p data-reading-anchor="" id="ch3347-p017">"Battle Soul Heroic Spirits."</p><p data-reading-anchor="" id="ch3347-p018">"Ah! Alchemical puppets! Interested in those too?" Mayer grew even more excited. "Fantastic! I've researched that area myself. I bet we'll have lots to talk about. Come on, come on! First I'll show you my latest discovery..."</p><p data-reading-anchor="" id="ch3347-p019">"Ahem."</p><p data-reading-anchor="" id="ch3347-p020">Vice President Shen Qingqing cleared her throat again. "President, you've forgotten. You arranged an exchange duel with Potter shortly."</p><p data-reading-anchor="" id="ch3347-p021">Just then, the main doors were shoved open.</p><p data-reading-anchor="" id="ch3347-p022">A dozen or more people stormed inside.</p><p data-reading-anchor="" id="ch3347-p023">At their head was a handsome young student. The moment he entered, he noticed Celia standing aside. He frowned, then looked at Mayer. "What, you called for backup?"</p><p data-reading-anchor="" id="ch3347-p024">"Bullshit! Why would I need that?"</p><p data-reading-anchor="" id="ch3347-p025">Mayer grew furious at the sight of him. "Let's fight fair and square! You think I'm afraid of you? I've just developed a brand-new alchemy system. There's still time for you to beg for mercy!"</p><p data-reading-anchor="" id="ch3347-p026">Adam turned to Celia. "Who are they?"</p><p data-reading-anchor="" id="ch3347-p027">"Potter from the Elemental Studies Club. Probably here for that arranged duel." Celia shook her head. "Those people have always looked down on the Alchemy Club. They think it's full of rich bumpkins hogging the best facilities on campus, so they often come looking for trouble."</p><p data-reading-anchor="" id="ch3347-p028">Fang Heng found the whole affair troublesome. He spoke directly into Adam's mind. "We have other business. You handle this, quickly."</p><p data-reading-anchor="" id="ch3347-p029">"Yes."</p><p data-reading-anchor="" id="ch3347-p030">Adam answered softly, stepped beside Mayer, and said, "Mayer, how about letting me fight this duel?"</p><p data-reading-anchor="" id="ch3347-p031">Mayer blinked at him. "You?"</p><p data-reading-anchor="" id="ch3347-p032">"May I?"</p><p data-reading-anchor="" id="ch3347-p033">Mayer wasn't worried about losing—he'd probably lose himself. Still, he warned quietly, "Brother, that guy has a secondary specialization in Elemental Studies. He's strong and difficult to fight."</p><p data-reading-anchor="" id="ch3347-p034">"It's fine."</p><p data-reading-anchor="" id="ch3347-p035">Adam stepped forward and looked at Potter. "I'll fight this match. Let's get started."</p><p data-reading-anchor="" id="ch3347-p036">Potter didn't recognize Adam at all and frowned. "And who the hell are you? Are you even a member of the Alchemy Club?"</p><p data-reading-anchor="" id="ch3347-p037">"Adam. A newly arrived exchange student. I just joined the club. Can we begin?"</p><p data-reading-anchor="" id="ch3347-p038">Potter studied Adam, feeling a little jolt of unease.</p><p data-reading-anchor="" id="ch3347-p039">An exchange student?</p><p data-reading-anchor="" id="ch3347-p040">Students admitted to the academy through exchanges were generally quite strong.</p><p data-reading-anchor="" id="ch3347-p041">That Mayer!</p><p data-reading-anchor="" id="ch3347-p042">Had he suddenly grown a brain and learned to call for help?</p><p data-reading-anchor="" id="ch3347-p043">"Tch! I don't care who you are. Remember the rules: you use only Alchemy, and I'll use only Elemental Studies. That's the match."</p><p data-reading-anchor="" id="ch3347-p044">"Fine. Let's start."</p><p data-reading-anchor="" id="ch3347-p045">"Hmph!"</p><p data-reading-anchor="" id="ch3347-p046">Potter snorted, flicked his wrists, and swiftly formed a hand seal before his chest.</p><p data-reading-anchor="" id="ch3347-p047">Seven balls of lightning coalesced in front of him.</p><p data-reading-anchor="" id="ch3347-p048">Adam sensed the psychic power within them, but before he could react, his right hand rose beyond his control, an alchemy array suddenly appearing across his palm.</p><p class="sound" data-reading-anchor="" id="ch3347-p049">"Bang!"</p><p data-reading-anchor="" id="ch3347-p050">The array spun, launching a highly compressed air cannon at tremendous speed!</p><p class="sound" data-reading-anchor="" id="ch3347-p051">"BOOM!"</p><p data-reading-anchor="" id="ch3347-p052">Before the lightning balls could finish forming, the air blast smashed them apart. Potter grunted as it struck his right shoulder head-on and hurled him backward more than two meters.</p><p class="sound" data-reading-anchor="" id="ch3347-p053">"THUD!"</p><p data-reading-anchor="" id="ch3347-p054">Potter crashed heavily to the ground. For a moment his mind went blank.</p><p data-reading-anchor="" id="ch3347-p055">What the hell?</p><p data-reading-anchor="" id="ch3347-p056">He'd lost already?</p><p data-reading-anchor="" id="ch3347-p057">Two companions helped Potter to his feet. He stared at Adam, his eyes full of confusion.</p><p data-reading-anchor="" id="ch3347-p058">How had he lost so fast?</p><p data-reading-anchor="" id="ch3347-p059">The students of the Alchemy Club were stunned, staring fixedly at Adam.</p><p data-reading-anchor="" id="ch3347-p060">What was that move just now?</p><p data-reading-anchor="" id="ch3347-p061">It had to be related to the alchemy array on his hand!</p><p data-reading-anchor="" id="ch3347-p062">But how had he done it?</p><p data-reading-anchor="" id="ch3347-p063">Alchemy could be used to attack like that?</p><p data-reading-anchor="" id="ch3347-p064">They'd never heard of such a thing!</p><p data-reading-anchor="" id="ch3347-p065">Celia also stared at Adam, surprised.</p><p data-reading-anchor="" id="ch3347-p066">She had noticed quite a few things in that exchange.</p><p data-reading-anchor="" id="ch3347-p067">An attack without an elemental attribute.</p><p data-reading-anchor="" id="ch3347-p068">Extremely fast to form, and powerful enough to be practical in combat.</p><p data-reading-anchor="" id="ch3347-p069">If she fought Adam and he suddenly used that move without warning, even she could easily be caught off guard and lose.</p><p data-reading-anchor="" id="ch3347-p070">Adam looked at Potter and said calmly, "You lost."</p><p data-reading-anchor="" id="ch3347-p071">"Tch. So you won once. Big deal! Just wait. I'll be back next time!"</p><p data-reading-anchor="" id="ch3347-p072">Potter blamed his defeat on his lack of experience against that attack. He swallowed his pride and hurried off with the other students.</p><p data-reading-anchor="" id="ch3347-p073">"Hahaha! Adam, did you invent that move yourself? Amazing! Those Elemental Studies people have looked down on us forever. Finally we got to show them what we can do!"</p><p data-reading-anchor="" id="ch3347-p074">Mayer laughed delightedly and came over, throwing an arm around Adam's shoulders. "Say, that was a spatial-alchemy hybrid array, wasn't it? Could you teach me sometime?"</p><p data-reading-anchor="" id="ch3347-p075">"Of course."</p><p data-reading-anchor="" id="ch3347-p076">"Fantastic! Come on, brother. Let me take you to the alchemy rune room. I've got something to show you. You're going to love it!"</p><p data-reading-anchor="" id="ch3347-p077">"All right."</p><p data-reading-anchor="" id="ch3347-p078">Celia watched the two head inside with their arms around each other, speechless.</p><p data-reading-anchor="" id="ch3347-p079">How had they become such good friends all of a sudden?</p><p data-reading-anchor="" id="ch3347-p080">Maybe Adam and Mayer were the same kind of person after all.</p><p data-reading-anchor="" id="ch3347-p081">One buried himself in the library, the other in the laboratory.</p><p data-reading-anchor="" id="ch3347-p082">"Celia, would you like to rest?" Shen Qingqing glanced at Celia beside her and said from experience, "They won't come out for hours once they get like this."</p></article>
+<p class="end" data-reading-anchor="" id="ch3347-end">— End of Chapter 3347 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3348: 后辈. English Chapter 3347: A Junior. Narrative paragraphs: 82/82 (source/English).</li><li>Near the end, the source writes 西莉亚 for established 希莉娅 (Celia); treated as a spelling slip.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3346_Interest.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3348_Scrolls.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

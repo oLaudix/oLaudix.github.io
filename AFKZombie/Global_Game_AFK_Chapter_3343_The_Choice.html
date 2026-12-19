@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3343 — The Choice | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3343" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3342_Killing_Intent.html#start" title="Previous chapter">‹</a><select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3343_The_Choice.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3343_The_Choice.html">3343 · The Choice</option></select><a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3344_Reading.html#start" title="Next chapter">›</a>
+
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3343">
+<div class="chapter-num">Chapter 3343</div><h2 class="chapter-title">The Choice</h2>
+<p class="source-identity">From Chinese Chapter 3344 · 选择</p>
+<article class="prose"><p data-reading-anchor="" id="ch3343-p001">"Lord Hel! Hurry!"</p><p data-reading-anchor="" id="ch3343-p002">Hel's pupils contracted. Seeing the protective barrier almost within reach, he used every ounce of strength to detonate his own nearly shattered sacred shield!</p><p data-reading-anchor="" id="ch3343-p003">"Break!"</p><p class="sound" data-reading-anchor="" id="ch3343-p004">"BOOM!"</p><p data-reading-anchor="" id="ch3343-p005">A sudden burst of sacred light illuminated five meters around him. Two Nether Hunters concealed in the shadows were revealed and immediately driven back by concentrated attacks from Oracles inside the barrier.</p><p data-reading-anchor="" id="ch3343-p006">But Hel, deprived of his protection, was exposed to the Netherworld's concentrated death energy. He stumbled desperately toward the sacred barrier as the surrounding death energy forced its way into his body.</p><p class="sound" data-reading-anchor="" id="ch3343-p007">Thud!</p><p data-reading-anchor="" id="ch3343-p008">Hel fell inside the barrier.</p><p data-reading-anchor="" id="ch3343-p009">"Quick! Heal him!" Bishop Maxim shouted. "Activate the descent passage! Get us back immediately!"</p><p data-reading-anchor="" id="ch3343-p010">Caleb was thoroughly terrified.</p><p data-reading-anchor="" id="ch3343-p011">Hel's face was deathly pale, death energy seeping from his body. Several Oracles gathered around him, casting Sacred Studies spells to relieve his injuries.</p><p data-reading-anchor="" id="ch3343-p012">Even Hel, a Tier Ten Oracle, had been reduced to this?</p><p data-reading-anchor="" id="ch3343-p013">Caleb had thought that reporting Adam's activities to the kingdom would finally clear the skies over Holy Eagle City. How had everything suddenly become darker instead?</p><p class="sound" data-reading-anchor="" id="ch3343-p014">"Bang! Bang, bang, bang!"</p><p data-reading-anchor="" id="ch3343-p015">What!?</p><p data-reading-anchor="" id="ch3343-p016">Caleb was lost in thought when the violent impacts made him shudder. He looked up, his eyes filling with horror.</p><p data-reading-anchor="" id="ch3343-p017">Nether Hunters kept emerging from the shadows around the sacred barrier and launching Reverse Cross Slash attacks at it.</p><p data-reading-anchor="" id="ch3343-p018">Each strike shook the holy shield violently.</p><p data-reading-anchor="" id="ch3343-p019">Inside, the Oracles of the city Church already had their backs soaked with cold sweat.</p><p data-reading-anchor="" id="ch3343-p020">At this rate of attack, there had to be one or two hundred Nether Hunters waiting in the shadows outside!</p><p data-reading-anchor="" id="ch3343-p021">Nobody spoke. The barrier was eerily silent except for heavy breathing and the priests' synchronized chanting.</p><p data-reading-anchor="" id="ch3343-p022">Caleb sensed something wrong. "It's been three minutes. Why hasn't the reverse descent finished yet?"</p><p data-reading-anchor="" id="ch3343-p023">"The barrier passage doesn't have enough energy."</p><p data-reading-anchor="" id="ch3343-p024">In the silence, a priest answered, "At this rate, another two minutes at most."</p><p data-reading-anchor="" id="ch3343-p025">Caleb breathed a little easier. If they could survive another five minutes, they could escape this damned place.</p><p data-reading-anchor="" id="ch3343-p026">"In two minutes, the sacred barrier will collapse completely."</p><p data-reading-anchor="" id="ch3343-p027">"Huh!?"</p><p data-reading-anchor="" id="ch3343-p028">Caleb's face drained of color.</p><p data-reading-anchor="" id="ch3343-p029">What did that mean?</p><p data-reading-anchor="" id="ch3343-p030">They were all going to die here!?</p><p data-reading-anchor="" id="ch3343-p031">"Pointless resistance."</p><p data-reading-anchor="" id="ch3343-p032">Caleb looked up and noticed Adam slowly approaching the far side of the barrier.</p><p data-reading-anchor="" id="ch3343-p033">Adam swept his gaze across the bishop's party. There was a hint of pity in his voice. "The God of Shadows is willing to give you a chance to pledge your loyalty. Will you accept?"</p><p data-reading-anchor="" id="ch3343-p034">"Idiot! What God of Shadows!? Adam! You've been corrupted by the power of the Netherworld!"</p><p data-reading-anchor="" id="ch3343-p035">An Oracle shouted furiously, "Come to your senses!"</p><p data-reading-anchor="" id="ch3343-p036">"Corrupted? Hah. You're the ones corrupted by your so-called god." Adam regarded them coldly. "I'll count to three. Anyone who wants to live must accept the God of Shadows' blessing and step outside the barrier."</p><p data-reading-anchor="" id="ch3343-p037">Was he insane?</p><p data-reading-anchor="" id="ch3343-p038">Step outside the barrier? Expose themselves to death energy?</p><p data-reading-anchor="" id="ch3343-p039">Even if the Nether Hunters didn't tear them apart, the violent Netherworld aura would surely kill them.</p><p data-reading-anchor="" id="ch3343-p040">The Church members looked at Fang Heng, their faces turning paler still.</p><p data-reading-anchor="" id="ch3343-p041">"Adam, stop. Even if you kill us all, what good will it do? If the bishop of the city Church dies, the regional Church will investigate thoroughly. Can you kill their people too? Can you kill the God Clan?"</p><p data-reading-anchor="" id="ch3343-p042">"One."</p><p data-reading-anchor="" id="ch3343-p043">Adam stared at them coldly and began counting anyway.</p><p data-reading-anchor="" id="ch3343-p044">"Crack!"</p><p data-reading-anchor="" id="ch3343-p045">As he counted, the surrounding darkness surged toward the sacred barrier. Cracks appeared across its surface with faint snapping noises.</p><p data-reading-anchor="" id="ch3343-p046">Faces changed in horror.</p><p data-reading-anchor="" id="ch3343-p047">No!</p><p data-reading-anchor="" id="ch3343-p048">Adam could actually control the Netherworld's death energy!</p><p data-reading-anchor="" id="ch3343-p049">"Two..."</p><p data-reading-anchor="" id="ch3343-p050">Cracks spread rapidly, almost covering the entire outer barrier. It looked ready to burst at any moment.</p><p data-reading-anchor="" id="ch3343-p051">Everyone stared at Adam.</p><p data-reading-anchor="" id="ch3343-p052">No one could tell how much of what he said was true.</p><p data-reading-anchor="" id="ch3343-p053">But they were certain of one thing.</p><p data-reading-anchor="" id="ch3343-p054">Adam really could kill every one of them here!</p><p data-reading-anchor="" id="ch3343-p055">"No! I don't want to die!"</p><p data-reading-anchor="" id="ch3343-p056">Unable to bear the terrifying pressure, one Oracle clenched his teeth and shouted as he stepped outside the sacred barrier.</p><p data-reading-anchor="" id="ch3343-p057">Hmm!?</p><p data-reading-anchor="" id="ch3343-p058">Caleb's pupils contracted. Astonishingly, the Oracle who had left the barrier was perfectly fine in the Netherworld environment.</p><p data-reading-anchor="" id="ch3343-p059">The dense death energy was being held away from his body?</p><p data-reading-anchor="" id="ch3343-p060">He hadn't died!?</p><p data-reading-anchor="" id="ch3343-p061">Hope flared in Caleb's heart. He immediately sprinted outside, followed by more than ten Oracles unable to withstand the fear of death.</p><p data-reading-anchor="" id="ch3343-p062">"Three."</p><p class="sound" data-reading-anchor="" id="ch3343-p063">"CRASH!"</p><p data-reading-anchor="" id="ch3343-p064">Caleb heard the protective barrier shatter behind him.</p><p data-reading-anchor="" id="ch3343-p065">He turned to see violent death energy crush the sacred barrier and sweep over the remaining Church members. Dense swarms of Nether Hunters surged out of the death aura, attacking and devouring the trapped believers.</p><p data-reading-anchor="" id="ch3343-p066">Within half a minute, all sound behind him had ceased.</p><p data-reading-anchor="" id="ch3343-p067">Caleb felt his heart hammering. He forced himself to turn away, unable to bear the horrific sight.</p><p data-reading-anchor="" id="ch3343-p068">"Good. You've made the right choice. Whatever happened before, from now on I expect you to be the God of Shadows' most faithful followers."</p><p data-reading-anchor="" id="ch3343-p069">"Don't even think of betraying him. Otherwise you'll suffer a fate worse than death." Adam spoke evenly. "Now I need a letter of recommendation handwritten by the bishop."</p><p class="scene" data-reading-anchor="" id="ch3343-p070">...</p><p data-reading-anchor="" id="ch3343-p071">Three days later.</p><p data-reading-anchor="" id="ch3343-p072">Ever since the city lord of Holy Eagle City had fallen seriously ill, Bishop Maxim of the city Church had also publicly announced he was entering seclusion, leaving Church affairs to one of his subordinate priests.</p><p data-reading-anchor="" id="ch3343-p073">Rumors briefly spread through the city that something had gone wrong inside the Church.</p><p data-reading-anchor="" id="ch3343-p074">But by the following night, the rumors had vanished without a trace.</p><p data-reading-anchor="" id="ch3343-p075">Meanwhile, carrying Bishop Maxim's letter of recommendation, Adam had arrived in Naxi City, the imperial capital.</p><p data-reading-anchor="" id="ch3343-p076">The largest capital city in the Eastern Empire.</p><p data-reading-anchor="" id="ch3343-p077">Fang Heng and Zane remained attached to Adam.</p><p data-reading-anchor="" id="ch3343-p078">Development in the Netherworld had temporarily hit a bottleneck.</p><p data-reading-anchor="" id="ch3343-p079">Even with overwhelming numbers, Tier Eight and Nine Battle Soul Heroic Spirits struggled to kill the endless high-level Netherworld creatures. Expansion of the Death Realm fusion passage was therefore constrained.</p><p data-reading-anchor="" id="ch3343-p080">Moreover, a few Oracles had recently appeared in the Psychic Realm to investigate.</p><p data-reading-anchor="" id="ch3343-p081">Fang Heng's vampire subordinates had swiftly annihilated their psychic forms with thunderous force, but he had already sensed danger.</p><p data-reading-anchor="" id="ch3343-p082">The risk of the Psychic Realm operation being exposed was growing by the day.</p><p data-reading-anchor="" id="ch3343-p083">He had to move faster.</p><p data-reading-anchor="" id="ch3343-p084">So, after taking control of all of Holy Eagle City, Fang Heng immediately sent Adam to Naxi City, hoping to find a way to break the deadlock there.</p></article>
+<p class="end" data-reading-anchor="" id="ch3343-end">— End of Chapter 3343 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3344: 选择. English Chapter 3343: The Choice. Narrative paragraphs: 84/84 (source/English).</li><li>One source line says the Church members look toward 方恒 (Fang Heng), even though Adam is the visible spokesperson. Kept the named viewpoint rather than silently replacing him.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3342_Killing_Intent.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3344_Reading.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

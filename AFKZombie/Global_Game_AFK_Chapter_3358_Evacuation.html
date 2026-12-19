@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html data-theme="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#171719" name="theme-color"/><title>Chapter 3358 — Evacuation | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-chapter-key="chapter-3358" data-series-key="afk">
+<header class="topbar" role="banner"><div class="toolbar">
+
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3357_Upheaval.html#start" title="Previous chapter">‹</a><select aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3358_Evacuation.html" id="chapter-picker"><option selected="" value="Global_Game_AFK_Chapter_3358_Evacuation.html">3358 · Evacuation</option></select><a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3359_Transport.html#start" title="Next chapter">›</a>
+
+<button aria-label="Decrease font size" class="toolbtn" id="smaller" title="Smaller text">A−</button>
+<button aria-label="Increase font size" class="toolbtn" id="larger" title="Larger text">A+</button>
+<button aria-label="Toggle dark/light mode" class="toolbtn" id="theme" title="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span aria-hidden="true" id="start"></span><section class="chapter-section" data-reading-anchor="" id="chapter-3358">
+<div class="chapter-num">Chapter 3358</div><h2 class="chapter-title">Evacuation</h2>
+<p class="source-identity">From Chinese Chapter 3359 · 撤离</p>
+<article class="prose"><p class="sound" data-reading-anchor="" id="ch3358-p001">"BOOM! BOOM, BOOM, BOOM!"</p><p data-reading-anchor="" id="ch3358-p002">A violent explosion also erupted in the real world's Thunder Basin.</p><p data-reading-anchor="" id="ch3358-p003">A dark-golden sacred shield rose around the perimeter of the basin's center, forcibly containing the blast within the central region.</p><p data-reading-anchor="" id="ch3358-p004">Outside the basin, Chekhov's mining crew had just received the warning and evacuated with the Church. They turned to look, utterly shaken by the sight.</p><p data-reading-anchor="" id="ch3358-p005">The ground trembled violently beneath their feet, making their legs shake as well.</p><p data-reading-anchor="" id="ch3358-p006">The sacred barrier enveloping the people gradually dissipated.</p><p data-reading-anchor="" id="ch3358-p007">Bishop Dane watched the blast zone gravely.</p><p data-reading-anchor="" id="ch3358-p008">Fortunately, the Church had prepared in advance and installed a sacred defensive barrier around the basin's center. Otherwise the explosion would have spread outward and perhaps severely injured them too.</p><p data-reading-anchor="" id="ch3358-p009">"Bishop, we've asked around. Nobody's seen Zarn's team. They probably didn't make it out."</p><p data-reading-anchor="" id="ch3358-p010">The Oracle looked worriedly into the basin's depths as he spoke.</p><p data-reading-anchor="" id="ch3358-p011">An explosion on that scale, with people still inside...</p><p data-reading-anchor="" id="ch3358-p012">Could they possibly survive?</p><p data-reading-anchor="" id="ch3358-p013">Someone else was still in there?</p><p data-reading-anchor="" id="ch3358-p014">The miners in Chekhov's crew overheard the conversation and suddenly remembered Adam, who had entered the basin's center with them earlier. Their hearts tightened.</p><p data-reading-anchor="" id="ch3358-p015">Naturally, they had no idea the kid was responsible for a disaster big enough to blow up the entire Thunder Basin.</p><p data-reading-anchor="" id="ch3358-p016">Chekhov immediately signaled his men with his eyes.</p><p data-reading-anchor="" id="ch3358-p017">The Church would probably investigate an explosion like this thoroughly. Under no circumstances could they mention that boy!</p><p data-reading-anchor="" id="ch3358-p018">If he was dead, so much the better.</p><p data-reading-anchor="" id="ch3358-p019">They'd act as though he'd never existed!</p><p data-reading-anchor="" id="ch3358-p020">"Seal the perimeter of the Thunder Basin. Restrict all entry and exit."</p><p data-reading-anchor="" id="ch3358-p021">Dane stared at the blast zone and said solemnly, "The Eastern District Church's people should already be on their way. When the spatial turbulence settles, we'll accompany them inside to inspect it immediately."</p><p data-reading-anchor="" id="ch3358-p022">"Yes!"</p><p data-reading-anchor="" id="ch3358-p023">The outer Thunder Basin.</p><p data-reading-anchor="" id="ch3358-p024">Deep underground, beneath thick layers of rock and soil.</p><p data-reading-anchor="" id="ch3358-p025">Adam was enveloped in a dark sphere of light that completely shut out external damage.</p><p data-reading-anchor="" id="ch3358-p026">Under a corrosive force, the surrounding rock and earth were softened like tofu and sliced through with ease. Assisted by the Lickers' concealment ability, they rapidly excavated an underground cavern.</p><p data-reading-anchor="" id="ch3358-p027">Adam walked to its center.</p><p data-reading-anchor="" id="ch3358-p028">A Psychic Realm teleportation array quickly took shape on the muddy rock floor in front of him.</p><p data-reading-anchor="" id="ch3358-p029">Zane said, "Brother Fang Heng, we're still inside the basin's outer region. Isn't setting up an array right here a little risky?"</p><p data-reading-anchor="" id="ch3358-p030">"A little. But the spatial turbulence will remain disordered for a while after the explosion, masking some of the aura here. Besides, the Church's attention is focused on the central blast. The chances they'll notice this spot are very small."</p><p data-reading-anchor="" id="ch3358-p031">Fang Heng continued, "And we can't afford to waste time."</p><p class="sound" data-reading-anchor="" id="ch3358-p032">Whoosh!</p><p data-reading-anchor="" id="ch3358-p033">As soon as the psychic teleportation array was complete, Adam entered and transported himself.</p><p data-reading-anchor="" id="ch3358-p034">He opened his eyes again, his psychic body now in the Psychic Realm.</p><p data-reading-anchor="" id="ch3358-p035">Not far away lay the Psychic Realm region corresponding to the Thunder Basin's explosion.</p><p data-reading-anchor="" id="ch3358-p036">Clearly, that area had experienced a violent explosion as well.</p><p data-reading-anchor="" id="ch3358-p037">Most of the spatial fissures had disappeared in the blast. A few small cracks and chaotic currents remained, still releasing electrical arcs and spatial fluctuations that damaged the surrounding space.</p><p data-reading-anchor="" id="ch3358-p038">Following Fang Heng's instructions, Adam rose into the air in his psychic form and concealed his aura as best he could.</p><p data-reading-anchor="" id="ch3358-p039">Before long, several figures appeared.</p><p data-reading-anchor="" id="ch3358-p040">People from the Church.</p><p data-reading-anchor="" id="ch3358-p041">Following the explosion, the Church had immediately dispatched more Oracles to investigate.</p><p data-reading-anchor="" id="ch3358-p042">Fang Heng remained hidden and cast a vampire mark onto one of them from a distance.</p><p data-reading-anchor="" id="ch3358-p043">"Done. Let's go."</p><p data-reading-anchor="" id="ch3358-p044">"Yes!"</p><p class="scene" data-reading-anchor="" id="ch3358-p045">...</p><p data-reading-anchor="" id="ch3358-p046">The inn.</p><p data-reading-anchor="" id="ch3358-p047">Damon was a bundle of nerves.</p><p data-reading-anchor="" id="ch3358-p048">What terrible timing!</p><p data-reading-anchor="" id="ch3358-p049">He'd just slipped an extra man into the mining crew, and immediately something had happened in the Thunder Basin?</p><p data-reading-anchor="" id="ch3358-p050">The town wasn't far from the basin. When the explosion occurred, the whole town felt the violent shaking, and people even saw the spatial energy erupting over the basin in the distance.</p><p data-reading-anchor="" id="ch3358-p051">Could Adam be involved?</p><p data-reading-anchor="" id="ch3358-p052">"Mr. Damon, have you seen Adam?"</p><p data-reading-anchor="" id="ch3358-p053">"Huh? What?"</p><p data-reading-anchor="" id="ch3358-p054">Damon was busy suspecting the worst when the Church Oracle's question made his heart leap. He hid his unease. "Hmm? Isn't he back in his room? Why? Are you looking for him?"</p><p data-reading-anchor="" id="ch3358-p055">"Nothing serious. The academy students entered the Thunder Basin earlier. We're just asking some routine questions."</p><p data-reading-anchor="" id="ch3358-p056">Everyone looked toward Damon.</p><p data-reading-anchor="" id="ch3358-p057">An hour after the explosion, the Church had immediately sent people to the inn to question the students.</p><p data-reading-anchor="" id="ch3358-p058">Mayer was starting to panic too.</p><p data-reading-anchor="" id="ch3358-p059">Everyone was present except Adam.</p><p data-reading-anchor="" id="ch3358-p060">Where had he gone?</p><p data-reading-anchor="" id="ch3358-p061">"Looking for me?"</p><p data-reading-anchor="" id="ch3358-p062">They followed the voice and saw Adam walking down the stairs from the inn's second floor. Damon's eyelid twitched as though he'd seen a ghost.</p><p data-reading-anchor="" id="ch3358-p063">Hadn't he gone to the Thunder Basin? When had he come back?</p><p data-reading-anchor="" id="ch3358-p064">"I went out for a stroll earlier, then came back. The Thunder Basin? No, I don't know anything about that. I didn't notice anything unusual."</p><p data-reading-anchor="" id="ch3358-p065">With a few sentences, Adam dealt with the Church's preliminary questions.</p><p data-reading-anchor="" id="ch3358-p066">The Church was still collecting leads and hadn't even established whether the incident was sabotage. But it had reacted quickly, identifying all the academy students who had entered the basin that day as soon as possible.</p><p data-reading-anchor="" id="ch3358-p067">Once the investigators left, Instructor Rudo consulted the students. They agreed the Thunder Basin was no place to linger. Their research was effectively finished, so it would be best to leave immediately.</p><p data-reading-anchor="" id="ch3358-p068">What if they were detained later?</p><p data-reading-anchor="" id="ch3358-p069">"I still have a few things to do, so I won't travel back with you."</p><p data-reading-anchor="" id="ch3358-p070">After they decided, Adam looked around, produced a map, and said, "I'd like to conduct research in these other areas along the way and visit a few Alchemy Associations."</p><p data-reading-anchor="" id="ch3358-p071">The students looked at each other in silence.</p><p data-reading-anchor="" id="ch3358-p072">They'd just been caught up in something like this, and he was still in the mood for sightseeing?</p><p data-reading-anchor="" id="ch3358-p073">Celia stared at Adam, feeling more than ever that she couldn't understand him.</p><p data-reading-anchor="" id="ch3358-p074">A very strange suspicion suddenly occurred to her.</p><p data-reading-anchor="" id="ch3358-p075">Adam was connected to the Thunder Basin explosion!</p><p data-reading-anchor="" id="ch3358-p076">But...</p><p data-reading-anchor="" id="ch3358-p077">On reflection, even she found the thought laughable.</p><p data-reading-anchor="" id="ch3358-p078">The explosion had been so terrifying that even the Holy Church's defensive network around the basin had nearly failed.</p><p data-reading-anchor="" id="ch3358-p079">Could someone Adam's age possibly have caused it?</p><p data-reading-anchor="" id="ch3358-p080">Rudo said gravely, "Adam, it may be dangerous for you to travel alone."</p><p data-reading-anchor="" id="ch3358-p081">"It's fine. Mr. Damon has already agreed to accompany me."</p><p data-reading-anchor="" id="ch3358-p082">Adam turned to Damon. "Right?"</p><p data-reading-anchor="" id="ch3358-p083">Damon's eyelid twitched. Instinctively, he wanted to refuse.</p><p data-reading-anchor="" id="ch3358-p084">An unknown disaster had struck the Thunder Basin, and it seemed possible Adam had something to do with it...</p><p data-reading-anchor="" id="ch3358-p085">At the very least, Adam hadn't told the truth. He was hiding something, and associating with him was far too risky.</p><p data-reading-anchor="" id="ch3358-p086">But just as the refusal reached Damon's lips, looking into Adam's eyes stirred a surge of greed in his heart.</p><p data-reading-anchor="" id="ch3358-p087">Alchemy scrolls!</p><p data-reading-anchor="" id="ch3358-p088">The fellow possessed even higher-level alchemy scrolls!</p><p data-reading-anchor="" id="ch3358-p089">Adam had clearly been at the inn all along. So what if he was hiding something?</p><p data-reading-anchor="" id="ch3358-p090">Besides, Damon was already involved with him!</p><p data-reading-anchor="" id="ch3358-p091">Damon swallowed. "Mm, that's right. I was planning to visit some nearby Alchemy Associations myself. I'll travel with Adam, and there are also a few alchemical questions I'd like to ask him."</p><p data-reading-anchor="" id="ch3358-p092">"I'm going too!" The moment Mayer heard it concerned Alchemy, he raised his hand. "I want to come!"</p><p data-reading-anchor="" id="ch3358-p093">"No!"</p><p data-reading-anchor="" id="ch3358-p094">Rudo rebuked him flatly. "You're a full-time academy student. You're coming back with me first. Whatever you do after you return and leave the academy is no concern of mine."</p></article>
+<p class="end" data-reading-anchor="" id="ch3358-end">— End of Chapter 3358 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3359: 撤离. English Chapter 3358: Evacuation. Narrative paragraphs: 94/94 (source/English).</li><li>Damon’s sudden greed is presented as an influence on his decision; the source does not explicitly identify who causes the influence.</li></ul></details>
+<nav aria-label="Chapter navigation" class="chapter-nav"><a href="Global_Game_AFK_Chapter_3357_Upheaval.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3359_Transport.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>
