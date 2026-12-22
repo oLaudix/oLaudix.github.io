@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3052 — Obstruction | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3052">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3051_Anomaly.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3052_Obstruction.html"><option value="Global_Game_AFK_Chapter_3052_Obstruction.html" selected>3052 · Obstruction</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3053_Promotion.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3052" data-reading-anchor>
+<div class="chapter-num">Chapter 3052</div><h2 class="chapter-title">Obstruction</h2>
+<p class="source-identity">From Chinese Chapter 3053 · 阻拦</p>
+<article class="prose">
+<p data-reading-anchor id="ch3052-p001">The elven elders' faces changed drastically.</p>
+<p data-reading-anchor id="ch3052-p002">They had thought that with the Tree of Life's power, even if they couldn't defeat the insects, they could at least hold out until their Kinsfolk allies sent reinforcements.</p>
+<p data-reading-anchor id="ch3052-p003">And now they were already at their limit?</p>
+<p data-reading-anchor id="ch3052-p004">The elders exchanged glances.</p>
+<p data-reading-anchor id="ch3052-p005">Something was wrong.</p>
+<p data-reading-anchor id="ch3052-p006">The ancient Tree of Life could not possibly be declining this quickly from the swarm's attacks alone.</p>
+<p data-reading-anchor id="ch3052-p007">"What is Deborah doing? Send someone to ask her immediately!"</p>
+<p data-reading-anchor id="ch3052-p008">The Elven King had barely given the order when two guards hurried over and summarized what had just happened in the Temple of Blessings.</p>
+<p data-reading-anchor id="ch3052-p009">The senior elves' expressions changed.</p>
+<p data-reading-anchor id="ch3052-p010">The prophecy on the wall?</p>
+<p data-reading-anchor id="ch3052-p011">A seed? Replacing the old tree with a new one?</p>
+<p data-reading-anchor id="ch3052-p012">Was the third prince responsible for the ancient tree's sudden decline?</p>
+<p data-reading-anchor id="ch3052-p013">The Elven King frowned deeply, his face changing several times.</p>
+<p data-reading-anchor id="ch3052-p014">Just as he was about to issue orders, another disturbance arose behind them.</p>
+<p data-reading-anchor id="ch3052-p015">Everyone turned to look.</p>
+<p data-reading-anchor id="ch3052-p016">Wh-what was that?</p>
+<p data-reading-anchor id="ch3052-p017">Dark-red vines were erupting through cracks in the earth.</p>
+<p data-reading-anchor id="ch3052-p018">They spilled out from behind the army, rapidly spreading toward the front lines!</p>
+<p data-reading-anchor id="ch3052-p019">The elves stared in astonishment.</p>
+<p data-reading-anchor id="ch3052-p020">It wasn't only their color. Their aura was different too!</p>
+<p data-reading-anchor id="ch3052-p021">These vines radiated an entirely different presence from those that had protected generations of elves!</p>
+<p data-reading-anchor id="ch3052-p022">They were definitely not the same species!</p>
+<p data-reading-anchor id="ch3052-p023">Could this be the so-called newborn Tree of Life?</p>
+<p data-reading-anchor id="ch3052-p024" class="scene">...</p>
+<p data-reading-anchor id="ch3052-p025">The Temple of Blessings.</p>
+<p data-reading-anchor id="ch3052-p026">The second prince, Lucien, and Elder Deborah arrived with their party in an imposing rush.</p>
+<p data-reading-anchor id="ch3052-p027">But the moment they reached the temple and saw the scene before them, they stopped short, their expressions varied.</p>
+<p data-reading-anchor id="ch3052-p028">Fresh leaves and branches were sprouting continuously around a pale-green seedling in the middle of the array. Points of dark-red light had formed a protective barrier enveloping the entire temple.</p>
+<p data-reading-anchor id="ch3052-p029">Countless dark-red vines extended from the growing seedling, spreading outside the hall and boring into the ground.</p>
+<p data-reading-anchor id="ch3052-p030">"That is..."</p>
+<p data-reading-anchor id="ch3052-p031">Lucien watched suspiciously.</p>
+<p data-reading-anchor id="ch3052-p032">Elder Deborah's expression grew grave.</p>
+<p data-reading-anchor id="ch3052-p033">Was this the new Tree of Life mentioned in the prophecy?</p>
+<p data-reading-anchor id="ch3052-p034">The roots growing from the array were dark red and covered in fine barbs. At first glance, their aura seemed extremely similar to that of the elves' own Tree of Life.</p>
+<p data-reading-anchor id="ch3052-p035">But on closer inspection, one could sense something agitated and forcibly suppressed deep within their power.</p>
+<p data-reading-anchor id="ch3052-p036">The aura was filled with various negative energies.</p>
+<p data-reading-anchor id="ch3052-p037">If this really was the prophesied new Tree of Life, why did its power feel so disturbing?</p>
+<p data-reading-anchor id="ch3052-p038">Deborah nodded to the others and led them into the hall.</p>
+<p data-reading-anchor id="ch3052-p039">"Your Highness, Second Prince."</p>
+<p data-reading-anchor id="ch3052-p040">The priests inside bowed respectfully.</p>
+<p data-reading-anchor id="ch3052-p041">"Second Brother."</p>
+<p data-reading-anchor id="ch3052-p042">Seeing Lucien arrive with so many people, Neo nodded as well, unmistakable pride in his eyes. "You've come at the right time, Brother. We've already cultivated the new Tree of Life in accordance with the prophecy."</p>
+<p data-reading-anchor id="ch3052-p043">Lucien studied the seedling with a frown, then glanced at Deborah.</p>
+<p data-reading-anchor id="ch3052-p044">Deborah said gravely, "Your Highness, Third Prince, please suspend the new seed's absorption of the Tree of Life's power for now."</p>
+<p data-reading-anchor id="ch3052-p045">Neo's expression turned cold. "Why?"</p>
+<p data-reading-anchor id="ch3052-p046">"Your Highness, the new seed is absorbing energy far too quickly. The effect on the Tree of Life is enormous. Our clan is battling the insects right now, and the defensive barrier outside has already been affected. If this continues, the insects could break through the tree's protection."</p>
+<p data-reading-anchor id="ch3052-p047">Deborah tried to reason with him. "Moreover, the seed's power has an unsettling, restrained agitation about it. We must be cautious and inspect it thoroughly before proceeding..."</p>
+<p data-reading-anchor id="ch3052-p048">"Elder Deborah, I understand. But I don't think there's any need for an inspection."</p>
+<p data-reading-anchor id="ch3052-p049">Neo glanced at the second prince and mentally placed Deborah among his brother's supporters. He assumed they were trying to sabotage his rescue of the Elven Clan because of the competition for the throne.</p>
+<p data-reading-anchor id="ch3052-p050">"Father himself ordered me to find the Divine Maiden and save our clan in accordance with the prophecy. I've now completed its final step and am saving our future. If you have objections, take them to Father."</p>
+<p data-reading-anchor id="ch3052-p051">While they argued, the small tree in the array grew a little taller. More vines and roots emerged, spreading along the hall.</p>
+<p data-reading-anchor id="ch3052-p052">An increasing number of roots pierced the ground.</p>
+<p data-reading-anchor id="ch3052-p053">"Third Brother, listen to reason. We have an enemy at our gates. Don't let your emotions get the better of you."</p>
+<p data-reading-anchor id="ch3052-p054">As Lucien spoke, he subtly signaled his personal guards.</p>
+<p data-reading-anchor id="ch3052-p055">Noticing his glance, they quietly approached Neo from behind, intending to seize him.</p>
+<p data-reading-anchor id="ch3052-p056">"What are you doing?!" Neo whirled toward the approaching elves. "I dare any of you to take another step!"</p>
+<p data-reading-anchor id="ch3052-p057">"Your Highness, the crisis has clouded your judgment." Deborah shook her head and motioned for the guards to lower their weapons. "Suspend the array until we've examined it and can make an informed decision."</p>
+<p data-reading-anchor id="ch3052-p058">Deborah had enormous seniority and had long overseen care of the Tree of Life. She was highly respected throughout the clan. The guards and priests exchanged looks, then mostly sided with the second prince and Supreme Elder.</p>
+<p data-reading-anchor id="ch3052-p059">"Hahahaha! Good! Very good!"</p>
+<p data-reading-anchor id="ch3052-p060">Neo believed he'd fulfilled the prophecy and was about to save his people, only for his second brother to ruin everything. Furious beyond restraint, he laughed wildly and glared at them. "Remember this! If you disrupt the prophecy and delay cultivation of the new Tree of Life, the entire Elven Clan will perish because of you! Every last one of you will deserve death! I swear by the Elven King's bloodline, I won't spare a single one!"</p>
+<p data-reading-anchor id="ch3052-p061">The guards about to stop the array froze at his words, suddenly afraid to act.</p>
+<p data-reading-anchor id="ch3052-p062">That was far too great a responsibility for them to shoulder.</p>
+<p data-reading-anchor id="ch3052-p063">"Hmph! I'll do it myself!"</p>
+<p data-reading-anchor id="ch3052-p064">Lucien snorted and stepped forward to stop the magic array.</p>
+<p data-reading-anchor id="ch3052-p065">"Hiss! Hiss, hiss, hiss!"</p>
+<p data-reading-anchor id="ch3052-p066">Suddenly, the brownish vines within the array struck first, lashing toward the second prince!</p>
+<p data-reading-anchor id="ch3052-p067">What?!</p>
+<p data-reading-anchor id="ch3052-p068">Lucien's pupils contracted. He was already badly injured, and although he saw the attack coming, he could not dodge in time.</p>
+<p data-reading-anchor id="ch3052-p069" class="sound">"Thud!"</p>
+<p data-reading-anchor id="ch3052-p070">A vine cracked through the air with a sonic boom and slammed into Lucien's shoulder, hurling him backward!</p>
+<p data-reading-anchor id="ch3052-p071">Abe Akaya revealed its savage side. Vines rising from the array writhed through the air, radiating a bloodthirsty aura as if delivering a warning.</p>
+<p data-reading-anchor id="ch3052-p072">"Hahaha! Excellent! Well done, Tree of Life!"</p>
+<p data-reading-anchor id="ch3052-p073">Neo's eyes lit up. "Don't let them approach you! Don't let them threaten the Elven Clan's future!"</p>
+</article>
+<p class="end" data-reading-anchor id="ch3052-end">— End of Chapter 3052 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3053: 阻拦. English Chapter 3052: Obstruction. Narrative paragraphs: 73/73.</li><li>Elder Tatia (塔蒂亚) brings the news that new dark-red vines are killing the insects. Because Fang Heng controls both sides, this appearance reinforces his deception.</li><li>The second prince’s damaged shoulder continues bleeding black blood; do not imply that he recovered.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3051_Anomaly.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3053_Promotion.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>

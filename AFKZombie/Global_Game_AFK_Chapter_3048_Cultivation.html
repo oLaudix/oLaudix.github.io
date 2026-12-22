@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#171719"><title>Chapter 3048 — Cultivation | Global Game: AFK in the Zombie Apocalypse</title><style>
+:root{
+  --bg:#171719; --fg:#c5c5c9; --muted:#929297; --line:#343438; --panel:#1e1e21;
+  --btn:#242428; --font-size:14px; --bar-height:54px;
+}
+:root[data-theme="light"]{
+  --bg:#fafafa; --fg:#303036; --muted:#66676b; --line:#d5d5da; --panel:#f1f1f3; --btn:#f2f2f4;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:auto;scroll-padding-top:calc(var(--bar-height) + 12px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Roboto,"Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.toolbar{min-height:var(--bar-height);max-width:780px;margin:auto;padding:8px 15px;display:flex;align-items:center;gap:7px}
+#chapter-picker{flex:1;min-width:0;max-width:365px;background:var(--panel);border:1px solid var(--line);border-radius:7px;font:500 13px/1.35 Roboto,Arial,sans-serif;padding:8px 7px;height:37px}
+.toolbtn{flex:0 0 auto;min-width:34px;height:37px;border:1px solid var(--line);background:var(--btn);border-radius:7px;padding:0 7px;font:600 14px/1 system-ui,sans-serif}
+.toolbtn:active{background:var(--line)}
+#progress-track{height:2px;width:100%;background:transparent}
+#progress{height:100%;width:0;background:var(--muted);transition:width .12s}
+main{max-width:730px;padding:0 19px 62px;margin:0 auto}
+.chapter-section{padding-top:38px;scroll-margin-top:calc(var(--bar-height) + 18px)}
+.chapter-section+.chapter-section{border-top:1px solid var(--line);margin-top:52px;padding-top:45px}
+.chapter-num{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--muted)}
+.chapter-title{font:600 clamp(24px,5vw,29px)/1.22 Roboto,Arial,sans-serif;text-align:center;margin:9px 0 5px;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-caption{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 37px}
+.prose{font-size:var(--font-size);line-height:1.48;font-weight:400;overflow-wrap:break-word}
+.prose p{margin:0 0 1.28em}
+.prose p.sound{font-size:.94em;font-style:italic;text-align:center;color:var(--muted);letter-spacing:.02em;margin:1.5em 0}
+.prose p.scene{color:var(--muted);text-align:center;letter-spacing:.17em;margin:2em 0}
+.prose [data-reading-anchor]{scroll-margin-top:calc(var(--bar-height) + 8px)}
+.source-gap{margin:26px 0;padding:13px 13px 14px;background:var(--panel);border-left:3px solid var(--muted);font-size:.93em;line-height:1.58}
+.source-gap strong{display:block;font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.source-gap p{margin:0}
+.end{text-align:center;font:12px/1.5 system-ui,sans-serif;color:var(--muted);padding-top:26px;margin:0 0 26px}
+.editor-notes{border-top:1px solid var(--line);padding:14px 0 0;font:13px/1.65 system-ui,sans-serif;color:var(--muted)}
+.editor-notes summary{color:var(--fg);font-weight:600;cursor:pointer;list-style:revert;font-size:13px;padding:8px 0}
+.editor-notes ul{padding-left:20px;margin:10px 0 18px}.editor-notes li{margin:0 0 11px}
+.editor-notes strong{color:var(--fg)}
+.chapter-nav{display:flex;gap:12px;margin:32px 0 0;align-items:center;justify-content:space-between}
+.chapter-nav a{display:block;border:1px solid var(--line);border-radius:8px;padding:12px 15px;color:var(--fg);background:var(--panel);text-decoration:none;font:600 13px/1.35 system-ui,sans-serif;scroll-margin-top:calc(var(--bar-height) + 15px)}
+.chapter-nav a:hover{border-color:var(--muted)}
+.chapter-nav .next{margin-left:auto}
+.footer{border-top:1px solid var(--line);margin-top:52px;padding:25px 0 0;font:12px/1.65 system-ui,sans-serif;color:var(--muted)}
+.footer p{margin:0 0 8px}
+#save-status{font-weight:600}
+#reading-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;max-width:calc(100vw - 34px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 14px;font:12px/1.4 system-ui,sans-serif;z-index:30;display:none;box-shadow:0 7px 28px rgba(0,0,0,.16)}
+@media(max-width:460px){.toolbar{padding:7px 10px;gap:5px}.toolbtn{min-width:33px;padding:0 5px}#chapter-picker{font-size:12px}main{padding:0 18px 50px}.chapter-section{padding-top:30px}.chapter-section+.chapter-section{padding-top:39px}}
+@media print{.topbar,#reading-toast{display:none}body{background:#fff;color:#111}main{max-width:none;padding:0}.prose{font-size:12pt;line-height:1.4}.chapter-section{break-before:page}.chapter-section:first-child{break-before:auto}.editor-notes{break-inside:avoid}}
+
+.prose p.game{margin:0;padding:6px 11px 6px 12px;background:var(--panel);border-left:2px solid var(--line);font-size:.94em;line-height:1.48}
+.prose p.game + p.game{padding-top:3px}
+.prose p.game:last-of-type{margin-bottom:1.3em}
+.chapter-section .source-identity{text-align:center;color:var(--muted);font:11px/1.45 system-ui,sans-serif;margin:0 0 34px}
+
+.prose p.system{color:var(--fg);border-left:2px solid var(--line);padding:0 0 0 10px;font-size:.95em}
+.source-identity{text-align:center;font:11px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 34px}
+
+.chapter-section{padding-top:28px}
+.chapter-nav{display:flex;align-items:stretch;gap:8px;margin-top:34px}
+.chapter-nav a{flex:1;text-align:center;display:block}
+.chapter-nav a.next{margin-left:0}
+.toolbar .jump-link{display:flex;align-items:center;justify-content:center;padding:0;text-decoration:none;font-size:18px;min-width:31px}
+.toolbar .jump-link.disabled{opacity:.25;pointer-events:none}
+.footer{margin-top:44px}
+@media(max-width:430px){.toolbar{gap:4px;padding:7px 8px}.toolbar .jump-link{min-width:29px}.toolbar .toolbtn{min-width:30px}.toolbar #chapter-picker{font-size:11px;padding:6px 3px}}
+
+.editor-notes .expr-heading{font:600 13px/1.5 system-ui,sans-serif;color:var(--fg);margin:16px 0 3px}
+</style></head>
+<body data-series-key="afk" data-chapter-key="chapter-3048">
+<header class="topbar" role="banner"><div class="toolbar">
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3047_Divine_Maiden.html#start" title="Previous chapter">‹</a>
+<select id="chapter-picker" aria-label="Choose a chapter" data-chapter-file="Global_Game_AFK_Chapter_3048_Cultivation.html"><option value="Global_Game_AFK_Chapter_3048_Cultivation.html" selected>3048 · Cultivation</option></select>
+<a class="toolbtn jump-link" href="Global_Game_AFK_Chapter_3049_Proof.html#start" title="Next chapter">›</a>
+<button class="toolbtn" id="smaller" title="Smaller text" aria-label="Decrease font size">A−</button>
+<button class="toolbtn" id="larger" title="Larger text" aria-label="Increase font size">A+</button>
+<button class="toolbtn" id="theme" title="Toggle dark/light mode" aria-label="Toggle dark/light mode">◐</button>
+</div><div id="progress-track"><div id="progress"></div></div></header>
+<main><span id="start" aria-hidden="true"></span><section class="chapter-section" id="chapter-3048" data-reading-anchor>
+<div class="chapter-num">Chapter 3048</div><h2 class="chapter-title">Cultivation</h2>
+<p class="source-identity">From Chinese Chapter 3049 · 培育</p>
+<article class="prose">
+<p data-reading-anchor id="ch3048-p001">"Oh?"</p>
+<p data-reading-anchor id="ch3048-p002">The third prince immediately turned to the three women. "Which of you knows how to cultivate an ancient Tree of Life?"</p>
+<p data-reading-anchor id="ch3048-p003">Klevi and the others exchanged uneasy glances, none daring to speak.</p>
+<p data-reading-anchor id="ch3048-p004">"Hmph!"</p>
+<p data-reading-anchor id="ch3048-p005">Brand had been watching Klevi from the start. He snorted. "Klevi, if I recall correctly, you were cultivating a Divine Tree until recently, weren't you? And that tree possessed power from the same source as our ancient Tree of Life."</p>
+<p data-reading-anchor id="ch3048-p006">The third prince knew little about Klevi, but his eyes lit up at the revelation, and he stared intently at her.</p>
+<p data-reading-anchor id="ch3048-p007">There was something here!</p>
+<p data-reading-anchor id="ch3048-p008">Could just anyone cultivate a Divine Tree with power from the same source?</p>
+<p data-reading-anchor id="ch3048-p009">There had to be something unusual about Klevi!</p>
+<p data-reading-anchor id="ch3048-p010">An elven guard struck Klevi hard across the back. "Klevi! The elder is asking you a question! Answer him!"</p>
+<p data-reading-anchor id="ch3048-p011">Klevi knelt with her head lowered and denied it. "Your Highness, Klevi has cultivated a Divine Tree belonging to humanity, but I know nothing about raising the Tree of Life, much less nurturing a seed for a new generation. I truly don't know."</p>
+<p data-reading-anchor id="ch3048-p012">The third prince turned toward Kappa again.</p>
+<p data-reading-anchor id="ch3048-p013">"Kappa, can you confirm her identity?"</p>
+<p data-reading-anchor id="ch3048-p014">Kappa lowered his head and repeated Fang Heng's words. "Your Highness, we found several related magic arrays in the cave. We could try reproducing one of them. If one of these women is the Divine Maiden, she should be able to activate it."</p>
+<p data-reading-anchor id="ch3048-p015">A magic array?</p>
+<p data-reading-anchor id="ch3048-p016">This was the first Brand had heard of it, and he turned to Doris, who was overseeing the stone-wall translation.</p>
+<p data-reading-anchor id="ch3048-p017">Elder Doris frowned slightly.</p>
+<p data-reading-anchor id="ch3048-p018">Several ancient magic arrays did indeed exist on the walls, but every one was badly damaged and practically beyond repair.</p>
+<p data-reading-anchor id="ch3048-p019">However, as far as she knew, the large-scale arrays currently used by the Elven Clan to control the Tree of Life had been modeled on those very arrays. Kappa's claim wasn't necessarily a fabrication.</p>
+<p data-reading-anchor id="ch3048-p020">Doris asked, "Kappa, do you mean those ancient magic arrays? They're already in ruins. How could they be used?"</p>
+<p data-reading-anchor id="ch3048-p021">"The wall includes explanations of some of the patterns, and combined with the arrays' basic structures, we can reconstruct most of them." Kappa gritted his teeth and followed Fang Heng's instructions. "I've studied some alchemy, so I understand how."</p>
+<p data-reading-anchor id="ch3048-p022">Doris found the whole series of coincidences suspicious. "Kappa, you seem to know an awful lot."</p>
+<p data-reading-anchor id="ch3048-p023">"Uh..." Kappa muttered, "The Flying Squirrel Clan is a very learned race..."</p>
+<p data-reading-anchor id="ch3048-p024">"Then what are we waiting for? Kappa, build the array at once! Once it's finished, have all three women try it. We'll know the answer then!"</p>
+<p data-reading-anchor id="ch3048-p025">The third prince was desperate to win merit. Unlike the two elders, he gave the matter little thought, believing everyone else foolish for failing to see such a simple solution.</p>
+<p data-reading-anchor id="ch3048-p026">Kappa lowered his head obediently. "My lord, what we need to construct is a super-large magic array. It takes a long time to build. We'll require the Elven Clan's assistance."</p>
+<p data-reading-anchor id="ch3048-p027">"How many people? How long?"</p>
+<p data-reading-anchor id="ch3048-p028">"At least twenty scholars proficient in alchemy. As for the time... I think we could finish in a week."</p>
+<p data-reading-anchor id="ch3048-p029">A week?</p>
+<p data-reading-anchor id="ch3048-p030">What a joke!</p>
+<p data-reading-anchor id="ch3048-p031">He couldn't possibly wait that long.</p>
+<p data-reading-anchor id="ch3048-p032">The calamity might wipe out the Elven Clan before then!</p>
+<p data-reading-anchor id="ch3048-p033">The prince said grimly, "No. You don't have that much time. You have eight hours at most. If you fail, you'll be buried alongside us. Understood?"</p>
+<p data-reading-anchor id="ch3048-p034">Kappa opened his mouth, his face draining of color as though he'd been struck.</p>
+<p data-reading-anchor id="ch3048-p035">Buried alongside them?</p>
+<p data-reading-anchor id="ch3048-p036">He was finished!</p>
+<p data-reading-anchor id="ch3048-p037">Boss Fang! What's going on? Boss Fang, say something!</p>
+<p data-reading-anchor id="ch3048-p038">With no response from Fang Heng, Kappa was certain his life was in danger. He kowtowed desperately. "Your Highness, it's impossible! Eight hours is far too little. No one could construct such a massive magic array in that time. Please spare my life!"</p>
+<p data-reading-anchor id="ch3048-p039">The two elders frowned as they watched him plead.</p>
+<p data-reading-anchor id="ch3048-p040">Kappa didn't appear to be lying.</p>
+<p data-reading-anchor id="ch3048-p041">The third prince's face remained cold, showing no pity.</p>
+<p data-reading-anchor id="ch3048-p042">Seven days was unquestionably too long.</p>
+<p data-reading-anchor id="ch3048-p043">If the entire Elven Clan was facing extinction anyway, he saw no reason not to take Kappa down with them.</p>
+<p data-reading-anchor id="ch3048-p044">Just then, a guard hurried over and reported quietly, "Your Highness, the pressure on the battlefield is immense. The Elven King sent me to ask about your progress."</p>
+<p data-reading-anchor id="ch3048-p045">The third prince clenched his fists so tightly that his knuckles cracked, staring at Kappa with murderous eyes.</p>
+<p data-reading-anchor id="ch3048-p046">Brand spoke. "Your Highness, the Elven Clan already possesses several large magic arrays. I've examined those on the cave wall, and their basic structures are largely identical. Perhaps we can modify an existing array and save a great deal of time."</p>
+<p data-reading-anchor id="ch3048-p047">"Modify an array?"</p>
+<p data-reading-anchor id="ch3048-p048">The prince turned to Kappa. "This is your final chance. Can you do it?"</p>
+<p data-reading-anchor id="ch3048-p049">Kappa froze for a moment, then finally heard Fang Heng's voice. He nodded furiously. "Yes! Modification will work! I can modify it! That will save us considerable time. I'll do everything I can to finish the changes as quickly as possible..."</p>
+<p data-reading-anchor id="ch3048-p050">The third prince couldn't be bothered to look at Kappa again. He clasped his hands toward the elders. "Elders, the Elven Clan faces an unprecedented crisis. I ask you both to assist us."</p>
+<p data-reading-anchor id="ch3048-p051">"Very well."</p>
+<p data-reading-anchor id="ch3048-p052">Relieved, the prince told the guard, "Report everything to Father. We've identified a candidate for the Divine Maiden and are preparing to arrange the magic array in accordance with the cave's prophecy. Give us a little more time and we will resolve the crisis facing the Elven Clan!"</p>
+<p data-reading-anchor id="ch3048-p053">"Yes!"</p>
+<p data-reading-anchor id="ch3048-p054" class="scene">...</p>
+<p data-reading-anchor id="ch3048-p055">With the entire Elven Clan facing a life-or-death crisis, Brand and Doris remained deeply skeptical of Kappa's claims, but decided they might as well treat a dead horse as though it could still be saved.</p>
+<p data-reading-anchor id="ch3048-p056">Give it a try!</p>
+<p data-reading-anchor id="ch3048-p057">Reports from the soldiers said the front line was under tremendous pressure.</p>
+<p data-reading-anchor id="ch3048-p058">The elves still had no effective way to eliminate the insects, while the ancient Tree of Life was steadily losing strength.</p>
+<p data-reading-anchor id="ch3048-p059">The tree had begun withering further, and the territory under its protection was slowly shrinking again.</p>
+<p data-reading-anchor id="ch3048-p060">Nobody had expected the situation to deteriorate so drastically in a few short hours. Just as the prophecy had said, the Elven Clan stood on the brink of destruction.</p>
+<p data-reading-anchor id="ch3048-p061">They no longer had much choice.</p>
+<p data-reading-anchor id="ch3048-p062">Things had already gotten this bad. How much worse could they become?</p>
+<p data-reading-anchor id="ch3048-p063">Take the gamble.</p>
+<p data-reading-anchor id="ch3048-p064">At least try!</p>
+<p data-reading-anchor id="ch3048-p065">Perhaps there was still a chance to turn things around.</p>
+<p data-reading-anchor id="ch3048-p066">Kappa, Klevi, and the others were brought to a great temple of blessings in the center of the elven capital.</p>
+<p data-reading-anchor id="ch3048-p067">The temple was inside the gigantic ancient Tree of Life, more like a wooden structure hollowed out of the tree's trunk.</p>
+<p data-reading-anchor id="ch3048-p068">As they entered the hall, the elven priests stepped aside and bowed respectfully.</p>
+<p data-reading-anchor id="ch3048-p069">"Greetings, Your Highness."</p>
+<p data-reading-anchor id="ch3048-p070">A large magic array occupied the center of the hall.</p>
+<p data-reading-anchor id="ch3048-p071">It rotated slowly, radiating emerald-green light.</p>
+</article>
+<p class="end" data-reading-anchor id="ch3048-end">— End of Chapter 3048 —</p>
+<details class="editor-notes"><summary>Editing and Source Notes</summary><ul><li>Chinese Chapter 3049: 培育. English Chapter 3048: Cultivation. Narrative paragraphs: 71/71.</li><li>The source’s new magic array is based on the elves’ original great Tree of Life energy-supply array; the Flying Squirrel Captain Kappa merely claims to be an alchemical expert.</li><li>Kappa is made unconscious by Fang Heng’s psychic illusion and experiences an extended dream of worthless mining.</li></ul></details>
+<nav class="chapter-nav" aria-label="Chapter navigation"><a href="Global_Game_AFK_Chapter_3047_Divine_Maiden.html#start">← Previous</a><a class="next" href="Global_Game_AFK_Chapter_3049_Proof.html#start">Next →</a></nav></section>
+<footer class="footer"><p id="save-status">Reading position: preparing automatic save…</p><p>GitHub Pages saves your reading position, font size, and theme in this browser when site storage is available.</p><p><a href="index.html" style="color:inherit">All chapters / Chapter index</a></p></footer>
+</main><div id="reading-toast"></div><script src="chapters.js"></script><script>
+(()=>{
+'use strict';
+const seriesKey=(document.body.dataset.seriesKey||'my-novel');
+const chapterKey=(document.body.dataset.chapterKey||'chapter-1');
+const currentFile=decodeURIComponent(location.pathname.split('/').pop()||'index.html');
+const storeKey=seriesKey+'-reader-position:'+chapterKey+':v2';
+const sizeKey=seriesKey+'-reader-font-size:compact-v3';
+const themeKey=seriesKey+'-reader-theme:compact-v3';
+const root=document.documentElement;
+const picker=document.getElementById('chapter-picker');
+// Hydrate site-wide chapter navigation from chapters.js. Keep the one-option
+// HTML fallback if the shared file is missing or has no valid current entry.
+function populateChapterPicker(){
+ const entries=window.AFK_CHAPTERS || window.NOVEL_CHAPTERS;
+ if(!Array.isArray(entries) || !entries.length)return;
+ const fragment=document.createDocumentFragment();
+ let foundCurrent=false;
+ for(const chapter of entries){
+  if(!chapter || !Number.isInteger(chapter.number) ||
+     typeof chapter.title!=='string' ||
+     typeof chapter.file!=='string' ||
+     !/^[A-Za-z0-9._-]+\.html$/.test(chapter.file))continue;
+  const option=document.createElement('option');
+  option.value=chapter.file;
+  option.textContent=chapter.number+' · '+chapter.title;
+  if(chapter.file===currentFile){option.selected=true;foundCurrent=true}
+  fragment.appendChild(option);
+ }
+ if(foundCurrent)picker.replaceChildren(fragment);
+}
+populateChapterPicker();
+const bar=document.querySelector('.topbar');
+const progress=document.getElementById('progress');
+const status=document.getElementById('save-status');
+const toast=document.getElementById('reading-toast');
+const anchors=Array.from(document.querySelectorAll('[data-reading-anchor]'));
+let size=14, theme='dark', ready=false, debounce, lastPersist=0, storageOK=false;
+function getStored(k){try{return localStorage.getItem(k)}catch(_){return null}}
+function setStored(k,v){try{localStorage.setItem(k,v);return true}catch(_){return false}}
+try{localStorage.setItem(seriesKey+'-reader-test','ok');localStorage.removeItem(seriesKey+'-reader-test');storageOK=true}catch(_){}
+const sz=Number(getStored(sizeKey));
+if(Number.isFinite(sz) && sz>=13 && sz<=24)size=sz;
+const th=getStored(themeKey);if(th==='light'||th==='dark')theme=th;
+function applyAppearance(){root.style.setProperty('--font-size',size+'px');root.setAttribute('data-theme',theme)}
+applyAppearance();
+function offset(){return Math.ceil(bar.getBoundingClientRect().height)+13}
+function closest(){
+ const lim=offset();let chosen=anchors[0];
+ for(const a of anchors){if(a.getBoundingClientRect().top<=lim+2)chosen=a;else break}
+ return chosen?{id:chosen.id,offset:Math.max(0,Math.round(lim-chosen.getBoundingClientRect().top))}:null;
+}
+function restore(pos){
+ if(!pos||!pos.id)return false;
+ const a=document.getElementById(pos.id);if(!a)return false;
+ const distance=Math.max(0,Math.min(a.offsetHeight+12,Number(pos.offset)||0));
+ window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.scrollY-offset()+distance),behavior:'instant'});
+ return true;
+}
+function hashPos(){const m=/^#read=([a-z0-9-]+)~(\d+)$/.exec(location.hash);return m?{id:m[1],offset:Number(m[2])}:null}
+function storeHash(pos){
+ const h='#read='+pos.id+'~'+Math.floor(pos.offset);
+ if(location.hash===h)return true;
+ try{history.replaceState(history.state,'',location.href.split('#')[0]+h);return true}catch(_){return false}
+}
+function progressBar(){
+ const max=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+ progress.style.width=(max?Math.max(0,Math.min(100,window.scrollY/max*100)):0).toFixed(1)+'%';
+}
+function persist(){
+ setStored(seriesKey+'-last-chapter', currentFile);
+ if(!ready)return;
+ const pos=closest();if(!pos)return;
+ const local=storageOK&&setStored(storeKey,JSON.stringify(pos));
+ const hash=storeHash(pos);
+ status.textContent=local?'Reading position: saved automatically':hash?'Reading position: saved in the tab URL':'Reading position: browser-dependent';
+ lastPersist=Date.now();
+}
+function onScroll(){progressBar();if(!ready)return;
+ if(Date.now()-lastPersist>1200)persist();
+ clearTimeout(debounce);debounce=setTimeout(persist,380);
+}
+function toastMessage(msg){toast.textContent=msg;toast.style.display='block';clearTimeout(toastMessage.timer);toastMessage.timer=setTimeout(()=>toast.style.display='none',1800)}
+function adjust(d){let pos=closest();size=Math.max(13,Math.min(24,size+d));applyAppearance();setStored(sizeKey,String(size));requestAnimationFrame(()=>{restore(pos);progressBar();persist()});toastMessage('Font size: '+size+'px')}
+document.getElementById('smaller').addEventListener('click',()=>adjust(-1));
+document.getElementById('larger').addEventListener('click',()=>adjust(1));
+document.getElementById('theme').addEventListener('click',()=>{theme=theme==='dark'?'light':'dark';applyAppearance();setStored(themeKey,theme);toastMessage(theme==='dark'?'Dark theme':'Light theme')});
+picker.addEventListener('change',()=>{persist();window.location.href=picker.value});
+window.addEventListener('scroll',onScroll,{passive:true});
+window.addEventListener('resize',progressBar,{passive:true});
+window.addEventListener('pagehide',persist);
+window.addEventListener('beforeunload',persist);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
+try{history.scrollRestoration='manual'}catch(_){}
+window.addEventListener('load',()=>{
+ let pos=hashPos();
+ if(!pos&&location.hash!=='#start'){try{pos=JSON.parse(getStored(storeKey)||'null')}catch(_){}}
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(location.hash==='#start')window.scrollTo(0,0);
+  else if(pos)restore(pos);
+  progressBar();ready=true;
+  if(pos)toastMessage('Resumed where you left off');
+  status.textContent=storageOK?'Reading position: saved automatically':'Reading position: saved in tab URL when possible';
+ }));
+});
+})();
+</script></body></html>
