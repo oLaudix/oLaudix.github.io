@@ -1,0 +1,819 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Rogue Trader – All-Female Squad Build 1.7.2</title><style>
+  :root {
+    --bg: #0f1115;
+    --card: #171a21;
+    --border: #2a2f3d;
+    --gold: #d4af37;
+    --crimson: #c93b4b;
+    --blue: #4ea8de;
+    --green: #4cc98a;
+    --text: #e6e8ee;
+    --muted: #9aa3b2;
+    --accent-bg: #1e222d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  header {
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+  }
+  h1 {
+    margin: 0 0 6px 0;
+    color: var(--gold);
+    font-size: 1.85rem;
+    letter-spacing: 0.4px;
+  }
+  .subtitle {
+    color: var(--muted);
+    margin: 0;
+    font-size: 0.96rem;
+  }
+  .cc-hero {
+    background: linear-gradient(135deg, #181c24 0%, #231b18 100%);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .cc-hero h2 {
+    margin: 0 0 12px 0;
+    color: var(--gold);
+    font-size: 1.3rem;
+  }
+  .cc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .cc-item {
+    background: rgba(0, 0, 0, 0.38);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    padding: 10px 14px;
+  }
+  .cc-item-title {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+  .cc-item-val {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .cc-item-note {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .loop-box {
+    background: linear-gradient(135deg, #1b1e26 0%, #241920 100%);
+    border: 1px solid var(--crimson);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+  }
+  .loop-box h2 {
+    margin: 0 0 12px 0;
+    color: #ff6b7b;
+    font-size: 1.2rem;
+  }
+  .loop-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .loop-step {
+    background: rgba(0, 0, 0, 0.35);
+    border-left: 3px solid var(--crimson);
+    padding: 12px 14px;
+    border-radius: 5px;
+    font-size: 0.92rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(520px, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 22px;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .char-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .char-role {
+    font-size: 0.84rem;
+    background: var(--accent-bg);
+    color: #ff8c98;
+    padding: 3px 9px;
+    border-radius: 4px;
+    border: 1px solid #3a262c;
+    font-weight: 600;
+  }
+  .section-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--gold);
+    margin: 14px 0 5px 0;
+    font-weight: 700;
+  }
+  ul {
+    margin: 4px 0 10px 0;
+    padding-left: 18px;
+    font-size: 0.92rem;
+  }
+  li { margin-bottom: 6px; }
+  strong { color: #ffffff; }
+  .recruit-box {
+    background: var(--accent-bg);
+    border-left: 3px solid var(--blue);
+    padding: 10px 13px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+  }
+  .playstyle-box {
+    background: rgba(76, 201, 138, 0.07);
+    border-left: 3px solid var(--green);
+    padding: 9px 13px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+  .gear-box {
+    background: rgba(212, 175, 55, 0.08);
+    border-left: 3px solid var(--gold);
+    padding: 10px 13px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+  .checklist {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 22px;
+  }
+  .checklist h2 {
+    margin: 0 0 12px 0;
+    color: var(--gold);
+    font-size: 1.2rem;
+  }
+
+a{color:var(--blue)} a:hover{color:var(--gold)}
+h2,h3{color:var(--gold)} p{margin:8px 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+nav a{background:var(--card);border:1px solid var(--border);border-radius:5px;padding:7px 12px;text-decoration:none}
+section{scroll-margin-top:12px;margin-bottom:20px}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+.card{min-width:0}
+.sheet{margin-bottom:20px}
+.sheet .grid{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:10px 0}
+th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--gold);background:var(--accent-bg)}
+tr:nth-child(even){background:rgba(255,255,255,.025)}
+.lvl{width:48px;color:var(--gold);font-variant-numeric:tabular-nums}
+.locked td{color:var(--muted)}
+.status{font-size:.77rem;display:inline-block;color:var(--muted);border:1px solid var(--border);padding:2px 6px;border-radius:4px}
+.caution{border-left:3px solid var(--crimson);padding:10px 13px;background:#221a22;margin:12px 0}
+.ok{color:var(--green)} .muted{color:var(--muted)}
+details{margin:12px 0;border:1px solid var(--border);border-radius:6px;padding:10px 12px}
+summary{cursor:pointer;color:var(--gold);font-weight:700}
+.gear-table td:first-child{width:95px;color:var(--gold)}
+@media(max-width:600px){body{padding:10px}.card{padding:13px}.cc-hero{padding:14px}.grid{grid-template-columns:1fr}th,td{padding:5px;font-size:.83rem}}
+@media print{body{background:white;color:black;padding:0}.card,.cc-hero,.loop-box,.checklist{background:white;color:black;border:1px solid #aaa}h1,h2,h3,.char-name,.section-label,th,.lvl,strong{color:black}nav{display:none}td,th{border-color:#ccc}a{color:black}.status,.muted,.locked td{color:#555}details{break-inside:avoid-page}}
+</style></head><body><main class="container">
+<header><h1>WH40K: Rogue Trader — All-Female War Crime Squad</h1><p class="subtitle">Patch 1.7.2 • 23 December 2026 • Base game + Void Shadows + Lex Imperialis • Rebuilt v8</p></header>
+<nav><a href="#creation">Character creation</a><a href="#combat">Combat</a><a href="#campaign">Campaign / achievements</a><a href="#rt">Your Rogue Trader</a><a href="#cassia">Cassia Orsellio</a><a href="#kibellah">Kibellah</a><a href="#argenta">Sister Argenta</a><a href="#jae">Jae Heydari</a><a href="#yrliet">Yrliet Lanaevyss</a><a href="#idira">Idira Tlass</a><a href="#sources">Sources</a></nav>
+<section class="checklist"><h2>Read this first</h2><p><strong class="ok">Latest PC patch confirmed:</strong> 1.7.2, 17 December 2026. All six requested archetype paths remain intact. This is a strong, offensive composition; Kibellah is the nearest thing to a tank, so it relies on initiative, position, disabling enemies and selective extra turns rather than durability alone.</p>
+<p><strong>Evidence status:</strong> patch notes were checked in Owlcat’s Steam announcement; individual mechanics were compared with current wiki data and public build references. The 1–55 lists are <strong>recommended rank-by-rank plans, not a live game-validated or guaranteed legal export</strong>. Several available reference builds are from 1.5 or 1.6; even current guides may contain mistakes. A small number of names/slots, companion presets, prerequisite order and DLC-gated items remain uncertain. The installed game’s offered options take precedence. No measured Unfair run or guaranteed damage numbers are claimed.</p>
+<p>No equipment from Infinite Museion or Processional of the Damned is required. No CE changes or mods are assumed. If you already created the Lord Captain with a different characteristic split, you do not need to restart: adapt later advances.</p>
+<p><strong>How to read:</strong> each row lists all intended selections for that rank; “+1 AP” and archetype keystones are automatic. Grey rows are locked recruitment history, which may vary slightly by version. For every non-automatic entry, if the game rejects it, do not purchase a random item to chase an intended interaction: choose a legal alternative of the same slot type and check the rest of that character's sheet for duplicates. In particular, never spend a common talent slot on an archetype talent just because both are named on the same row.</p></section>
+<section id="creation" class="cc-hero"><h2>Step 0 — Character creation</h2><div class="cc-grid">
+<div class="cc-item"><div class="cc-item-title">1. Appearance</div><div class="cc-item-val">Female custom character</div><div class="cc-item-note">Use your own portrait folder and preferred voice.</div></div>
+<div class="cc-item"><div class="cc-item-title">2. Homeworld</div><div class="cc-item-val">Voidborn</div><div class="cc-item-note">FORTUNE innate; take Be Smart as a level-up talent. INT +5, WP +5, STR −5 <a href="#src-M8">[M8]</a>.</div></div>
+<div class="cc-item"><div class="cc-item-title">3. Origin</div><div class="cc-item-val">Noble</div><div class="cc-item-note">INT +5, FEL +5; Persuasion and Coercion +5 <a href="#src-M2">[M2]</a>. Your servant can gain characteristics when you buff them, and You. Do Something. supports their next turn.</div></div>
+<div class="cc-item"><div class="cc-item-title">4. Triumph</div><div class="cc-item-val">Apex of Brilliance</div><div class="cc-item-note">Noble version gives +5 Persuasion <a href="#src-M9">[M9]</a>.</div></div>
+<div class="cc-item"><div class="cc-item-title">5. Darkest Hour</div><div class="cc-item-val">Shadow of Torment</div><div class="cc-item-note">Noble version gives −5 Carouse <a href="#src-M10">[M10]</a>. No verified free Through the Pain ability is assumed.</div></div>
+<div class="cc-item"><div class="cc-item-title">6. Archetype</div><div class="cc-item-val">Officer</div><div class="cc-item-note">Grand Strategist at 16; Exemplar at 36. Initiative-first play begins at 16, not the prologue.</div></div>
+<div class="cc-item"><div class="cc-item-title">7. Spend +30 points</div><div class="cc-item-val">INT +10 • FEL +10 • PER +10</div><div class="cc-item-note">Support-first allocation instead of the original BS allocation. Confirm final sheet below before finishing.</div></div>
+</div><table><thead><tr><th>WS</th><th>BS</th><th>STR</th><th>TGH</th><th>AGI</th><th>INT</th><th>PER</th><th>WP</th><th>FEL</th></tr></thead><tbody><tr><td>30</td><td>30</td><td>25</td><td>30</td><td>30</td><td>50</td><td>40</td><td>35</td><td>45</td></tr></tbody></table><p class="muted">Expected base totals with standard 30 start, documented modifiers and allocation; any UI difference takes precedence. Intelligence replaces Fellowship bonus for applicable talents/abilities once Be Smart is bought. It is not safe to assume universal replacement in social tests or every two-stat formula. <a href="#src-M1">[M1]</a> <a href="#src-M2">[M2]</a> <a href="#src-M8">[M8]</a> <a href="#src-M9">[M9]</a> <a href="#src-M10">[M10]</a></p></section>
+<section id="combat" class="loop-box"><h2>Combat loop — three Officers, three separate recipients</h2><div class="loop-steps">
+<div class="loop-step"><strong>Captain first (level 16+)</strong><p>Lay zones, mark servant for 0 AP, Voice of Command 1 AP → Bring It Down! 2 AP. Use one more buff or stratagem if the remaining AP permits. This is an ordinary first initiative turn, not an extra pre-round turn.</p></div>
+<div class="loop-step"><strong>Offensive follow-up</strong><p>Choose Argenta if she can fire, Kibellah if she can reach targets, or Cassia if a cone or grouping is valuable. Standard granted turn has 2 AP and zero MP. Medal of Alacrity can provide 3 AP on its first qualifying use.</p></div>
+<div class="loop-step"><strong>Cassia and Jae</strong><p>Each can support a different eligible recipient on normal turns. No same-target repeated Bring It Down! or nested grants. Cassia spends her own normal turn grouping and attacking when useful. Jae stacks Linchpin / Inspire buffs.</p></div>
+<div class="loop-step"><strong>First enemy turn still matters</strong><p>End with allies in cover, Kibellah positioned to survive, and control on threats. If the opening fails, do not waste attacks chasing a planned kill; preserve the party and build momentum over rounds.</p></div>
+</div><p>Bring It Down! restriction and cost: <a href="#src-M4">[M4]</a>. Cash in Finest Hour when the momentum meter allows it, not automatically on turn one. Normal AP progression includes +1 AP at 20, 45, 55; equipment, upgrades and conditions can change the actual AP budget. Extra-turn actions and staff traits must be checked in the action bar. Press the Advantage spends Tactical Advantage; Inspire and Linchpin compete for that same resource.</p></section>
+<section class="checklist"><h2>Squad by campaign stage</h2><table><thead><tr><th>Stage</th><th>Active women</th><th>Plan</th></tr></thead><tbody>
+<tr><td>Prologue</td><td>Captain, Idira, Argenta as recruited</td><td>Story guests can be mandatory. If “female only” means active chosen party, remove men at first permitted roster screen.</td></tr>
+<tr><td>Act 1</td><td>Captain, Idira, Argenta, Cassia, Kibellah</td><td>Five permanent/temporary women; use empty sixth slot if possible, otherwise hire a female mercenary. No Jae or Yrliet yet.</td></tr>
+<tr><td>Act 2</td><td>Add Jae; then swap Idira for Yrliet</td><td>Keep Idira in reserve for quests or temporary loss. Target 3 Officers + melee + gunner + marksman.</td></tr>
+<tr><td>Acts 3–5</td><td>Same six after reunion</td><td>Re-acquire companions / equipment, then restore planned roles; remain flexible on scripted deployments.</td></tr>
+</tbody></table>
+<h3>Best skill assignments</h3><table><tr><th>Character</th><th>Primary</th><th>Secondary</th></tr><tr><td>Captain</td><td>Persuasion, Logic, Tech-Use</td><td>Lore (Imperium)</td></tr><tr><td>Cassia</td><td>Lore (Warp)</td><td>Awareness, Persuasion</td></tr><tr><td>Kibellah</td><td>Medicae</td><td>Athletics, Demolition</td></tr><tr><td>Argenta</td><td>Demolition</td><td>Awareness, Lore (Imperium)</td></tr><tr><td>Jae</td><td>Commerce, Coercion (gear)</td><td>Tech-Use, Lore (Imperium)</td></tr><tr><td>Yrliet</td><td>Lore (Xenos), Awareness</td><td>Demolition</td></tr><tr><td>Idira (reserve)</td><td>Lore (Warp)</td><td>Awareness, Lore (Xenos)</td></tr></table><p>Carouse and Athletics are comparatively weak; equip check-specific items and keep Jae’s skills available. Some checks are restricted to the Captain, so her skill investment is not wasted.</p></section>
+<section class="card sheet" id="rt"><div class="card-header"><span class="char-name">Your Rogue Trader</span><span class="char-role">Officer → Grand Strategist → Exemplar</span></div>
+<p>Turn-order commander; single designated servant; repositioning, resolve and AP support. No second Season Pass equipment required.</p><div class="recruit-box"><strong>Recruitment:</strong> Custom female Rogue Trader. Level 1 is your chosen base archetype; subsequent choices are yours.</div><div class="grid"><div><div class="section-label">Characteristics</div><p>INT &gt; FEL &gt; PER / WP. Unlike the original guide, this is a support-first, not a gunner-first allocation. Raise Fellowship independently because Be Smart does not explicitly promise substitution for every check, resolve or dual-stat zone formula.</p></div><div><div class="section-label">Skills</div><p>Persuasion / Tech-Use / Logic; Lore (Imperium) and secondary Xenos when permitted. Let Jae cover Commerce and Coercion. At rank 5, select Be Smart before INT if the level-up UI requires it; if INT is still locked, take FEL at 5 and move the second INT increase to the next eligible characteristic slot. Do not exceed the offered characteristic cap.</p></div></div><div class="playstyle-box"><strong>AP-aware rotation:</strong> On first normal turn after rank 16: deploy Frontline on the intended target cluster and Backline under Argenta or Yrliet. Mark Kibellah or Argenta with You. Serve Me. (0 AP). Voice of Command (1 AP) → Bring It Down! (2 AP). With the remaining AP choose Air of Authority or Combat Locus (1 AP) if available; at rank 20 the extra AP permits one more 1-AP support action. Blitz costs 1 AP and enables movement to a zone, not an unrestricted melee attack. Fire at Will lowers the first attack cost of allies standing in an enemy-free Backline by 1 AP, which helps Argenta fire a heavy burst in a two-AP turn. For emergency status removal use Get Back in the Fight! when acquired.</div><div class="caution"><strong>Verification / fallback:</strong> The baseline published Noble path also invests heavily in BS, but here the extra characteristic slots are redirected to support. Improvised Strategy is present in the wiki, but an older player report says it was not offered: choose a legal alternative Grand Strategist talent such as Personal Combat Zone if missing, then use an unused zone talent at rank 25. Check all uncommon talents against the installed game.</div>
+<div class="section-label">Level-by-level progression</div><p class="muted">Proposed picks. Match the displayed selection type and check prerequisites; automatic features are included for context. Rank 1 is your chosen Officer start.</p>
+<details open><summary>1–15 · Base archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">1</td><td>Voice of Command</td></tr>
+<tr><td class="lvl">2</td><td>Persuasion</td></tr>
+<tr><td class="lvl">3</td><td>Bring It Down!</td></tr>
+<tr><td class="lvl">4</td><td>Finest Hour! + Lasting Impression</td></tr>
+<tr><td class="lvl">5</td><td>Intelligence + Be Smart</td></tr>
+<tr><td class="lvl">6</td><td>Focus! + Intelligence</td></tr>
+<tr><td class="lvl">7</td><td>Move, Move, Move! + You. Do Something.</td></tr>
+<tr><td class="lvl">8</td><td>No Respite + Persuasion</td></tr>
+<tr><td class="lvl">9</td><td>Finest Hour IV</td></tr>
+<tr><td class="lvl">10</td><td>Lore (Imperium) + Fellowship</td></tr>
+<tr><td class="lvl">11</td><td>Steel Resolve + Fellowship</td></tr>
+<tr><td class="lvl">12</td><td>Air of Authority + Base Skill: Tech-Use</td></tr>
+<tr><td class="lvl">13</td><td>Inspiring Speech + Lore (Imperium)</td></tr>
+<tr><td class="lvl">14</td><td>Willpower + Base Skill: Logic</td></tr>
+<tr><td class="lvl">15</td><td>Finest Hour I</td></tr>
+</tbody></table></details>
+<details><summary>16–35 · Advanced archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">16</td><td>Combat Tactics</td></tr>
+<tr><td class="lvl">17</td><td>Combat Locus Stratagem</td></tr>
+<tr><td class="lvl">18</td><td>Improvised Strategy</td></tr>
+<tr><td class="lvl">19</td><td>Take and Hold</td></tr>
+<tr><td class="lvl">20</td><td>+1 AP + Intelligence</td></tr>
+<tr><td class="lvl">21</td><td>Blurred Locus + Intelligence</td></tr>
+<tr><td class="lvl">22</td><td>Blitz Stratagem</td></tr>
+<tr><td class="lvl">23</td><td>Persuasion + Fire at Will</td></tr>
+<tr><td class="lvl">24</td><td>Fellowship + Advanced Skill: Tech-Use</td></tr>
+<tr><td class="lvl">25</td><td>Personal Combat Zone</td></tr>
+<tr><td class="lvl">26</td><td>Fellowship + Persuasion</td></tr>
+<tr><td class="lvl">27</td><td>Take and Hold IV</td></tr>
+<tr><td class="lvl">28</td><td>Opening Strategy + Perception</td></tr>
+<tr><td class="lvl">29</td><td>Perception + Tech-Use</td></tr>
+<tr><td class="lvl">30</td><td>Overwhelming Stratagem</td></tr>
+<tr><td class="lvl">31</td><td>Daunting Zone + Advanced Skill: Logic</td></tr>
+<tr><td class="lvl">32</td><td>Logic + Perception</td></tr>
+<tr><td class="lvl">33</td><td>Perception + Critical Zone</td></tr>
+<tr><td class="lvl">34</td><td>Base Skill: Lore (Xenos)</td></tr>
+<tr><td class="lvl">35</td><td>Take and Hold II</td></tr>
+</tbody></table></details>
+<details><summary>36–55 · Exemplar</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">36</td><td>Firebrand + Seize the Initiative</td></tr>
+<tr><td class="lvl">37</td><td>Tech-Use + Personal Zone</td></tr>
+<tr><td class="lvl">38</td><td>Intelligence + You. Go on.</td></tr>
+<tr><td class="lvl">39</td><td>Get Back in the Fight! + Logic</td></tr>
+<tr><td class="lvl">40</td><td>Eager Subordinates + Adjusting Frontline</td></tr>
+<tr><td class="lvl">41</td><td>Intelligence + Be Vigilant!</td></tr>
+<tr><td class="lvl">42</td><td>Killzone Stratagem + Fellowship</td></tr>
+<tr><td class="lvl">43</td><td>Inescapable Zone + Contagious Luck</td></tr>
+<tr><td class="lvl">44</td><td>Logic + Eager for Battle</td></tr>
+<tr><td class="lvl">45</td><td>+1 AP <span class="status">automatic</span></td></tr>
+<tr><td class="lvl">46</td><td>Prepare for an Assault! + Lore (Imperium)</td></tr>
+<tr><td class="lvl">47</td><td>Decisive Response + Tech-Use</td></tr>
+<tr><td class="lvl">48</td><td>Strategic Offence + Fellowship</td></tr>
+<tr><td class="lvl">49</td><td>Willpower + Logic</td></tr>
+<tr><td class="lvl">50</td><td>Degraded Defence + Personal Oversight</td></tr>
+<tr><td class="lvl">51</td><td>Sniping Zone + Lore (Xenos)</td></tr>
+<tr><td class="lvl">52</td><td>Disputed Zone + You. Protect Me.</td></tr>
+<tr><td class="lvl">53</td><td>Break Their Ranks! + Willpower</td></tr>
+<tr><td class="lvl">54</td><td>Attention! + Steady!</td></tr>
+<tr><td class="lvl">55</td><td>+1 AP <span class="status">automatic</span></td></tr>
+</tbody></table></details>
+<div class="gear-box"><strong>Gear and acquisition by act</strong><table class="gear-table"><thead><tr><th>When</th><th>Acquire / use</th></tr></thead><tbody>
+<tr><td>Act 1</td><td>Cover-friendly armour, longlas or solid ranged weapon from loot; Combi-Tool for Tech-Use if available. Medal of Alacrity (Fellowship of the Void, rep 3 / PF 20; Act 1-only listing <a href="#src-G1">[G1]</a>) is best here, unless Cassia needs it more.</td></tr>
+<tr><td>Act 2</td><td>Purchase skill and protective gear from traders. Do not waste the initiative item on a Grand Strategist; the archetype already grants first initiative.</td></tr>
+<tr><td>Act 3</td><td>Commander’s Notes (Commissar in the Pit, if available <a href="#src-G2">[G2]</a>) is a high-priority Combat Locus accessory. Recover lost equipment before leaving.</td></tr>
+<tr><td>Acts 4–5</td><td>Keep Commander’s Notes and defensive/INT or FEL pieces you can actually equip. The Commander’s Chrono is a late Drusians item (Act 4, rep 25 / PF 91 <a href="#src-G3">[G3]</a>); prefer Cassia or Jae rather than the Lord Captain.</td></tr>
+</tbody></table></div><p class="muted">Reference material: <a href="#src-B1">[B1]</a> <a href="#src-M1">[M1]</a> <a href="#src-M2">[M2]</a> <a href="#src-M3">[M3]</a> <a href="#src-G1">[G1]</a> <a href="#src-G2">[G2]</a> <a href="#src-G3">[G3]</a></p></section>
+<section class="card sheet" id="cassia"><div class="card-header"><span class="char-name">Cassia Orsellio</span><span class="char-role">Officer → Master Tactician → Exemplar</span></div>
+<p>Offensive Navigator and backup Officer; control groups, buff allies and build Tactical Advantage with party momentum.</p><div class="recruit-box"><strong>Recruitment:</strong> Act 1: visit Eurac V early, complete the station conflict, invite Cassia rather than abandoning her. Keep her in the active party whenever possible. Her Navigator origin already grants Lidless Stare. The wiki also lists Get Back in the Fight! in her preset, so keep it if present.</div><div class="grid"><div><div class="section-label">Characteristics</div><p>Willpower and Perception for Navigator effects, then Fellowship for officer/MT support; prioritise Lore (Warp) / Awareness, secondary Persuasion.</p></div><div><div class="section-label">Skills</div><p>Lore (Warp) specialist and secondary Awareness. Initial officer package is already selected through recruitment; do not overwrite fixed abilities.</p></div></div><div class="playstyle-box"><strong>AP-aware rotation:</strong> On a normal 4-AP turn, Point of Curiosity (2 AP) then Lidless Stare (2 AP) if legal and in range. Point of Curiosity requires Notch of Purpose or Zone of Fear first; this plan takes Notch at 7. On a standard 2-AP Bring It Down! turn, choose ONE: Stare, grouping, or a buff/utility action. Press the Advantage only when UI permits and meaningful stacks exist; use Inspire on the carry instead when support has more value. Stun is conditional, not guaranteed. Avoid lining the cone through allies.</div><div class="caution"><strong>Verification / fallback:</strong> This variant rearranges the 1.5 MT plan to secure both movement powers in tier one. If a level slot rejects Notch or Point, choose Notch first at the next Navigator-compatible ability slot; delay Point until available. Held in My Gaze is an alternative if you prefer boss control, not an additional free selection.</div>
+<div class="section-label">Level-by-level progression</div><p class="muted">Proposed picks. Match the displayed selection type and check prerequisites; automatic features are included for context. Grey = preset; not freely selectable.</p>
+<details open><summary>1–15 · Base archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr class="locked"><td class="lvl">1</td><td>Voice of Command <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">2</td><td>Persuasion <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">3</td><td>Bring It Down! <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">4</td><td>Finest Hour! + Lasting Impression <span class="status">preset / check</span></td></tr>
+<tr><td class="lvl">5</td><td>Willpower + Mastery of Time</td></tr>
+<tr><td class="lvl">6</td><td>Decisive Response + Willpower</td></tr>
+<tr><td class="lvl">7</td><td>Notch of Purpose + Eye of Oblivion</td></tr>
+<tr><td class="lvl">8</td><td>Pass Unscathed + Lore (Warp)</td></tr>
+<tr><td class="lvl">9</td><td>Finest Hour IV</td></tr>
+<tr><td class="lvl">10</td><td>Lore (Warp) + Perception</td></tr>
+<tr><td class="lvl">11</td><td>Steel Resolve + Perception</td></tr>
+<tr><td class="lvl">12</td><td>Point of Curiosity + Blood Augury</td></tr>
+<tr><td class="lvl">13</td><td>Inspiring Speech + Awareness</td></tr>
+<tr><td class="lvl">14</td><td>Fellowship + Ebb and Flow</td></tr>
+<tr><td class="lvl">15</td><td>Finest Hour I</td></tr>
+</tbody></table></details>
+<details><summary>16–35 · Advanced archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">16</td><td>Tactical Advantage + Press the Advantage</td></tr>
+<tr><td class="lvl">17</td><td>Linchpin</td></tr>
+<tr><td class="lvl">18</td><td>Reliance</td></tr>
+<tr><td class="lvl">19</td><td>Orchestrated Firestorm</td></tr>
+<tr><td class="lvl">20</td><td>+1 AP + Willpower</td></tr>
+<tr><td class="lvl">21</td><td>Willpower + Personal Involvement</td></tr>
+<tr><td class="lvl">22</td><td>Inspire</td></tr>
+<tr><td class="lvl">23</td><td>Unwavering Motivation + Lore (Warp)</td></tr>
+<tr><td class="lvl">24</td><td>Perception + Strange Vitality</td></tr>
+<tr><td class="lvl">25</td><td>Hidden Advantage</td></tr>
+<tr><td class="lvl">26</td><td>Perception + Lore (Warp)</td></tr>
+<tr><td class="lvl">27</td><td>Orchestrated Firestorm II</td></tr>
+<tr><td class="lvl">28</td><td>Against All Odds</td></tr>
+<tr><td class="lvl">29</td><td>Awareness + Fellowship</td></tr>
+<tr><td class="lvl">30</td><td>Mind over Matter + Fervour</td></tr>
+<tr><td class="lvl">31</td><td>Brink of Death</td></tr>
+<tr><td class="lvl">32</td><td>Fellowship + Awareness</td></tr>
+<tr><td class="lvl">33</td><td>In the Hero&#x27;s Footsteps</td></tr>
+<tr><td class="lvl">34</td><td>Fellowship + Unnatural Allure</td></tr>
+<tr><td class="lvl">35</td><td>Orchestrated Firestorm III</td></tr>
+</tbody></table></details>
+<details><summary>36–55 · Exemplar</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">36</td><td>Eager for Battle + Focus!</td></tr>
+<tr><td class="lvl">37</td><td>Awareness + Tonicity</td></tr>
+<tr><td class="lvl">38</td><td>Willpower + Open to the Warp</td></tr>
+<tr><td class="lvl">39</td><td>Reveal the Light + Lore (Warp)</td></tr>
+<tr><td class="lvl">40</td><td>Firebrand + Veil of Protection</td></tr>
+<tr><td class="lvl">41</td><td>Willpower + Be Vigilant!</td></tr>
+<tr><td class="lvl">42</td><td>Mend Reality + Perception</td></tr>
+<tr><td class="lvl">43</td><td>Guide of Souls + Characteristic Training: Willpower</td></tr>
+<tr><td class="lvl">44</td><td>Persuasion + Degraded Defence</td></tr>
+<tr><td class="lvl">45</td><td>+1 AP <span class="status">automatic</span></td></tr>
+<tr><td class="lvl">46</td><td>Leader&#x27;s Assault + Persuasion</td></tr>
+<tr><td class="lvl">47</td><td>Seize the Initiative + Awareness</td></tr>
+<tr><td class="lvl">48</td><td>Comfort in Conformity + Perception</td></tr>
+<tr><td class="lvl">49</td><td>Fellowship + Commerce</td></tr>
+<tr><td class="lvl">50</td><td>Eager Subordinates + Armour of Contempt</td></tr>
+<tr><td class="lvl">51</td><td>Stand Resolute + Commerce</td></tr>
+<tr><td class="lvl">52</td><td>Personal Oversight + Stable Routes</td></tr>
+<tr><td class="lvl">53</td><td>Air of Authority + Fellowship</td></tr>
+<tr><td class="lvl">54</td><td>Combat Meditation + Inspire Courage</td></tr>
+<tr><td class="lvl">55</td><td>+1 AP <span class="status">automatic</span></td></tr>
+</tbody></table></details>
+<div class="gear-box"><strong>Gear and acquisition by act</strong><table class="gear-table"><thead><tr><th>When</th><th>Acquire / use</th></tr></thead><tbody>
+<tr><td>Act 1</td><td>Staff of House Orsellio (recruitment); optionally use Medal of Alacrity if the Captain is not wearing it.</td></tr>
+<tr><td>Act 2</td><td>Bloodhound Staff — Drusians, PF 15 at entry reputation <a href="#src-G4">[G4]</a>. Its Devastating (6) trait can enable repeat attacks, not waive AP costs or extra-turn restrictions. Use strongest legal infusing staff in swap slot.</td></tr>
+<tr><td>Act 3</td><td>Keep Bloodhound Staff; recover it as soon as possible. Avoid assuming you will have it at the start of Commorragh.</td></tr>
+<tr><td>Acts 4–5</td><td>Staff of Orsellio Novator from the hidden chest beside the crystal on the Crone World during The Price of Power <a href="#src-G5">[G5]</a>; take Awareness specialist. It brings AP savings for first uses; re-check current trait. Commander’s Chrono optional for earlier initiative; no need to give it to the Captain.</td></tr>
+</tbody></table></div><p class="muted">Reference material: <a href="#src-B2">[B2]</a> <a href="#src-M4">[M4]</a> <a href="#src-M5">[M5]</a> <a href="#src-M6">[M6]</a> <a href="#src-G1">[G1]</a> <a href="#src-G4">[G4]</a> <a href="#src-G5">[G5]</a></p></section>
+<section class="card sheet" id="kibellah"><div class="card-header"><span class="char-name">Kibellah</span><span class="char-role">Bladedancer → Executioner → Exemplar</span></div>
+<p>Primary mobile melee carry and closest thing to a frontline; bleed engine, not an augments/trauma exploit.</p><div class="recruit-box"><strong>Recruitment:</strong> Act 1 with Void Shadows enabled: respond to the early Bloodspun Web / bridge introduction, accept her as bodyguard, then follow the Freight Line and cult quest. Do not dismiss her; recruitment is a permanent choice. Earliest reported level is 4.</div><div class="grid"><div><div class="section-label">Characteristics</div><p>Weapon Skill and Agility first; Perception after training. Medicae is essential to this Executioner version, then Awareness, Demolition and Athletics.</p></div><div><div class="section-label">Skills</div><p>Train Medicae whenever eligible; keep it as high as possible for Anatomy Expert. Demolition/Awareness second; Athletics is especially valuable because this squad has no Warrior.</p></div></div><div class="playstyle-box"><strong>AP-aware rotation:</strong> Use Death From Above to reach a cluster when its charges allow; apply Captive Audience (1 AP) for bleed/immobilisation, then Blade Dance on an appropriate group if AP and action restrictions allow. Use Blood Oath on a realistically killable target only if healing covers the cost. During a short bonus turn take the strongest legal leap or attack; do not budget future kill refunds in advance. On longer turns apply bleed, use Where It Hurts (0 AP) or Scourging Strike when available. Where It Hurts triggers damage-over-time early on a failed resistance and removes the affected DoT, so reapply afterward rather than assuming permanent stacks. Spend Carnival of Misery only when momentum permits.</div><div class="caution"><strong>Verification / fallback:</strong> 1.7.2 fixes double healing, extra Bloodstained stacks and Anticipation behaviour. Later-DLC toxin/trauma augment builds cannot be reproduced here. No Xenos or Drukhari proficiency is assumed, so the old guide’s unsupported Act 2 venom-blade dependency is removed. Dogmatic rank 2 is an optional source of burning.</div>
+<div class="section-label">Level-by-level progression</div><p class="muted">Proposed picks. Match the displayed selection type and check prerequisites; automatic features are included for context. Grey = preset; not freely selectable.</p>
+<details open><summary>1–15 · Base archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr class="locked"><td class="lvl">1</td><td>Blade Dance <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">2</td><td>Medicae <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">3</td><td>Death From Above <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">4</td><td>Death Waltz + Death Warden <span class="status">preset / check</span></td></tr>
+<tr><td class="lvl">5</td><td>Duelling Mastery + Weapon Skill</td></tr>
+<tr><td class="lvl">6</td><td>Blood Oath + Medicae</td></tr>
+<tr><td class="lvl">7</td><td>Weapon Skill + Blood Rush</td></tr>
+<tr><td class="lvl">8</td><td>Awareness + Jinx</td></tr>
+<tr><td class="lvl">9</td><td>Death Waltz II</td></tr>
+<tr><td class="lvl">10</td><td>Dance Partners + Agility</td></tr>
+<tr><td class="lvl">11</td><td>Captive Audience + Facing the End</td></tr>
+<tr><td class="lvl">12</td><td>Agility + Awareness</td></tr>
+<tr><td class="lvl">13</td><td>Characteristic Training: Perception + Demolition</td></tr>
+<tr><td class="lvl">14</td><td>Perception + Rising Tempo</td></tr>
+<tr><td class="lvl">15</td><td>Death Waltz III</td></tr>
+</tbody></table></details>
+<details><summary>16–35 · Advanced archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">16</td><td>Forced Repentance + Scourging Strike + Where It Hurts</td></tr>
+<tr><td class="lvl">17</td><td>Pain Resonance</td></tr>
+<tr><td class="lvl">18</td><td>Anatomy Expert</td></tr>
+<tr><td class="lvl">19</td><td>Carnival of Misery</td></tr>
+<tr><td class="lvl">20</td><td>+1 AP + Weapon Skill</td></tr>
+<tr><td class="lvl">21</td><td>Weapon Skill + Invigorating Screams</td></tr>
+<tr><td class="lvl">22</td><td>Reckless Abandon</td></tr>
+<tr><td class="lvl">23</td><td>Does It Hurt? + Medicae</td></tr>
+<tr><td class="lvl">24</td><td>Agility + Bloody Mess</td></tr>
+<tr><td class="lvl">25</td><td>Fragile Playthings</td></tr>
+<tr><td class="lvl">26</td><td>Agility + Medicae</td></tr>
+<tr><td class="lvl">27</td><td>Carnival of Misery III</td></tr>
+<tr><td class="lvl">28</td><td>Perfect Anatomy</td></tr>
+<tr><td class="lvl">29</td><td>Perception + Demolition</td></tr>
+<tr><td class="lvl">30</td><td>Exsanguination + Finesse</td></tr>
+<tr><td class="lvl">31</td><td>Master of Torture</td></tr>
+<tr><td class="lvl">32</td><td>Perception + Awareness</td></tr>
+<tr><td class="lvl">33</td><td>Racking Weakness</td></tr>
+<tr><td class="lvl">34</td><td>Perception + Open the Veins</td></tr>
+<tr><td class="lvl">35</td><td>Carnival of Misery IV</td></tr>
+</tbody></table></details>
+<details><summary>36–55 · Exemplar</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">36</td><td>Peak Condition + Duellist</td></tr>
+<tr><td class="lvl">37</td><td>Medicae + All-Encompassing Agony</td></tr>
+<tr><td class="lvl">38</td><td>Weapon Skill + Wounds Streaming Blood</td></tr>
+<tr><td class="lvl">39</td><td>Acrobatic Artistry + Medicae</td></tr>
+<tr><td class="lvl">40</td><td>Destroyer + Deep Laceration</td></tr>
+<tr><td class="lvl">41</td><td>Weapon Skill + Grand Performance</td></tr>
+<tr><td class="lvl">42</td><td>Terrifying Strike + Agility</td></tr>
+<tr><td class="lvl">43</td><td>Unbearable Presence + Base Skill: Medicae</td></tr>
+<tr><td class="lvl">44</td><td>Awareness + Degraded Defence</td></tr>
+<tr><td class="lvl">45</td><td>+1 AP <span class="status">automatic</span></td></tr>
+<tr><td class="lvl">46</td><td>Sweeping Motions + Awareness</td></tr>
+<tr><td class="lvl">47</td><td>Guillotine + Demolition</td></tr>
+<tr><td class="lvl">48</td><td>Sickening Pain + Agility</td></tr>
+<tr><td class="lvl">49</td><td>Perception + Demolition</td></tr>
+<tr><td class="lvl">50</td><td>Extermination + Race Against Death</td></tr>
+<tr><td class="lvl">51</td><td>Acute Pain + Athletics</td></tr>
+<tr><td class="lvl">52</td><td>Bloody Requiem + Dance of Thorns</td></tr>
+<tr><td class="lvl">53</td><td>Gift of Torment + Perception</td></tr>
+<tr><td class="lvl">54</td><td>Cataclysm + Blade in His Hand</td></tr>
+<tr><td class="lvl">55</td><td>+1 AP <span class="status">automatic</span></td></tr>
+</tbody></table></details>
+<div class="gear-box"><strong>Gear and acquisition by act</strong><table class="gear-table"><thead><tr><th>When</th><th>Acquire / use</th></tr></thead><tbody>
+<tr><td>Act 1</td><td>Use her starting swords, upgrade to looted chain or power swords with parry and damage. Light armour and a Medicae kit. No need for Drukhari proficiency in this plan.</td></tr>
+<tr><td>Act 2</td><td>Foulstone colony: Malpian Shroud is obtainable through applicable colony chronicle outcomes <a href="#src-G6">[G6]</a>; only pursue if compatible with quest/achievement goals. Keep dual swords and light armour. Check Bloodspun Web rewards and inventory for Medicae accessories such as Diagnostor.</td></tr>
+<tr><td>Act 3</td><td>Keep two true sword-class weapons; some formerly popular Drukhari bleeding blades were reclassified as daggers in recent patches. Do not replace a sword solely because the new weapon inflicts toxin.</td></tr>
+<tr><td>Acts 4–5</td><td>Improved Heavy Rock Saw (Drusians Act 4, rep 23 / PF 84, Void Shadows <a href="#src-G3">[G3]</a>) is an optional swap weapon for high armour targets, not a replacement for sword-based Blade Dance. Upgrade armour and Medicae gear from cult quests; preferred names to inspect: High Spinner Armour, Anatomist’s Amulet, Bladedancer’s Mantle (exact vendors unverified).</td></tr>
+</tbody></table></div><p class="muted">Reference material: <a href="#src-B3">[B3]</a> <a href="#src-M7">[M7]</a> <a href="#src-M14">[M14]</a> <a href="#src-G3">[G3]</a> <a href="#src-G6">[G6]</a> <a href="#src-P1">[P1]</a></p></section>
+<section class="card sheet" id="argenta"><div class="card-header"><span class="char-name">Sister Argenta</span><span class="char-role">Soldier → Arch-Militant → Exemplar</span></div>
+<p>Ranged damage carry. Alternate burst / single / area attack types to build Versatility; strong without DLC 3/4.</p><div class="recruit-box"><strong>Recruitment:</strong> Prologue: meet Argenta on the ship and bring her with you; she joins as part of the story. Recruitment begins with Soldier already selected and Demolition already trained.</div><div class="grid"><div><div class="section-label">Characteristics</div><p>BS &gt; AGI / PER; take Strength at 12 and Heavy Weapon Proficiency at 14. Basic Heavy Bolter requires 60 STR normally; proficiency reduces the requirement by 25, so 35 is sufficient. The Improved variant lists 75 STR before the reduction, so 50 STR is required. The plan raises Strength again at 29, 32 and 33 to reach this without gear. If your preset differs, check your final Strength and train it if needed.</p></div><div><div class="section-label">Skills</div><p>Demolition primary, Awareness secondary, Lore (Imperium) for faith gear; spare Medicae later.</p></div></div><div class="playstyle-box"><strong>AP-aware rotation:</strong> With a 3-AP baseline Heavy Bolter burst, a normal 2-AP bonus turn cannot fire one unmodified. Use a single shot (2 AP), a compatible reduction or the Medal’s extra AP; do not assume Wildfire is free early: its base cost is 3 AP and falls by 1 per four Versatility stacks to a minimum of 1 before other modifiers. On normal 4-AP turns, Rapid Fire (1) + heavy burst (3) fits. On 5-AP turns, a 2-AP single shot plus Wildfire at base 3 AP can fund a legal zero-cost second attack, if the action is available. Run and Gun costs 1 AP and reduces the next attack cost by 1; it grants an attack-limit exception, but not automatic AP profit. Rapid Fire doubles base rate of fire, with reduced damage per shot. Controlled Shot is a safety pick; keep Kibellah out of burst paths even when buffs are active. Revel in Slaughter is now 0 AP when available and resets Winded. With Swift Slaughter it unlocks after two kills; otherwise three. Confident Approach is optional at Exemplar, not a guaranteed auto-crit loop.</div><div class="caution"><strong>Verification / fallback:</strong> Tenets of Retribution now favours percentage bolter scaling. Litany of Hatred is capped and no longer stacks across multiple copies on a character. Rack and Ruin requires distinct enemies; don’t calculate repeated bullets against one target as three separate enemies.</div>
+<div class="section-label">Level-by-level progression</div><p class="muted">Proposed picks. Match the displayed selection type and check prerequisites; automatic features are included for context. Grey = preset; not freely selectable.</p>
+<details open><summary>1–15 · Base archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr class="locked"><td class="lvl">1</td><td>Run and Gun <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">2</td><td>Demolition <span class="status">preset / check</span></td></tr>
+<tr><td class="lvl">3</td><td>Revel in Slaughter</td></tr>
+<tr><td class="lvl">4</td><td>Firearm Mastery + Muzzle Velocity</td></tr>
+<tr><td class="lvl">5</td><td>Ballistic Skill + Rapid Reload</td></tr>
+<tr><td class="lvl">6</td><td>Ballistic Skill + Rapid Fire</td></tr>
+<tr><td class="lvl">7</td><td>Agility + Litany of Hatred</td></tr>
+<tr><td class="lvl">8</td><td>Unfaltering Fire + Demolition</td></tr>
+<tr><td class="lvl">9</td><td>Firearm Mastery II</td></tr>
+<tr><td class="lvl">10</td><td>Fired Up + Agility</td></tr>
+<tr><td class="lvl">11</td><td>Controlled Shot + Awareness</td></tr>
+<tr><td class="lvl">12</td><td>Strength + Tenets of Retribution</td></tr>
+<tr><td class="lvl">13</td><td>Swift Slaughter + Bolt Weapon Expert</td></tr>
+<tr><td class="lvl">14</td><td>Heavy Weapon Proficiency + Awareness</td></tr>
+<tr><td class="lvl">15</td><td>Firearm Mastery III</td></tr>
+</tbody></table></details>
+<details><summary>16–35 · Advanced archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">16</td><td>Versatility</td></tr>
+<tr><td class="lvl">17</td><td>Wildfire</td></tr>
+<tr><td class="lvl">18</td><td>Always Ready</td></tr>
+<tr><td class="lvl">19</td><td>Steady Superiority</td></tr>
+<tr><td class="lvl">20</td><td>+1 AP + Ballistic Skill</td></tr>
+<tr><td class="lvl">21</td><td>Heavy Gunner + Ballistic Skill</td></tr>
+<tr><td class="lvl">22</td><td>Reckless Rush + Breaking Point</td></tr>
+<tr><td class="lvl">23</td><td>Demolition + All Out</td></tr>
+<tr><td class="lvl">24</td><td>Agility + Overpower</td></tr>
+<tr><td class="lvl">25</td><td>Flashfire</td></tr>
+<tr><td class="lvl">26</td><td>Demolition + Agility</td></tr>
+<tr><td class="lvl">27</td><td>Steady Superiority IV</td></tr>
+<tr><td class="lvl">28</td><td>Lore (Imperium) + Adaptability</td></tr>
+<tr><td class="lvl">29</td><td>Strength + Grenadier</td></tr>
+<tr><td class="lvl">30</td><td>Devastating Attack</td></tr>
+<tr><td class="lvl">31</td><td>Breaking Attack</td></tr>
+<tr><td class="lvl">32</td><td>Strength + Lore (Imperium)</td></tr>
+<tr><td class="lvl">33</td><td>Critical Versatility + Strength</td></tr>
+<tr><td class="lvl">34</td><td>Perception + Litany of Purification</td></tr>
+<tr><td class="lvl">35</td><td>Steady Superiority II</td></tr>
+</tbody></table></details>
+<details><summary>36–55 · Exemplar</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">36</td><td>Eager for Battle + Rack and Ruin</td></tr>
+<tr><td class="lvl">37</td><td>Demolition + Distract</td></tr>
+<tr><td class="lvl">38</td><td>Ballistic Skill + Flame Weapon Expert</td></tr>
+<tr><td class="lvl">39</td><td>Concentrated Fire + Demolition</td></tr>
+<tr><td class="lvl">40</td><td>Degraded Defence + Preferred Targets</td></tr>
+<tr><td class="lvl">41</td><td>Ballistic Skill + Enough Bullets for Everyone</td></tr>
+<tr><td class="lvl">42</td><td>Confident Approach + Perception</td></tr>
+<tr><td class="lvl">43</td><td>Calm and Steady + Know No Heresy</td></tr>
+<tr><td class="lvl">44</td><td>Awareness + Deadly Aim</td></tr>
+<tr><td class="lvl">45</td><td>+1 AP <span class="status">automatic</span></td></tr>
+<tr><td class="lvl">46</td><td>Demolition Engineer + Awareness</td></tr>
+<tr><td class="lvl">47</td><td>Point-Blank + Lore (Imperium)</td></tr>
+<tr><td class="lvl">48</td><td>Exploit Weakness + Perception</td></tr>
+<tr><td class="lvl">49</td><td>Agility + Lore (Imperium)</td></tr>
+<tr><td class="lvl">50</td><td>Extermination + Tenderise</td></tr>
+<tr><td class="lvl">51</td><td>Contempt for the Weak + Medicae</td></tr>
+<tr><td class="lvl">52</td><td>Dismantle + Stronger Together</td></tr>
+<tr><td class="lvl">53</td><td>Entrench + Agility</td></tr>
+<tr><td class="lvl">54</td><td>Vital Points + Accustomed to Glory</td></tr>
+<tr><td class="lvl">55</td><td>+1 AP <span class="status">automatic</span></td></tr>
+</tbody></table></details>
+<div class="gear-box"><strong>Gear and acquisition by act</strong><table class="gear-table"><thead><tr><th>When</th><th>Acquire / use</th></tr></thead><tbody>
+<tr><td>Prologue / Act 1</td><td>Replace high-recoil starter bolter with captured burst rifle or lasgun if accuracy is poor; check Explorators for a better bolt rifle. Keep shotgun/flamer as alternate attack type.</td></tr>
+<tr><td>Act 2</td><td>Heavy Bolter — Drusians rep 3, PF 25 <a href="#src-G7">[G7]</a>, only equip after requirement is met. Prioritise recoil reduction; a reliable light bolter is better than an inaccurate heavy one. Reserve Compensator Gloves for late trader reputation.</td></tr>
+<tr><td>Act 3</td><td>Recoil Warboots in the Ravaging Tempest Spire <a href="#src-G8">[G8]</a> if found and eligible. Keep the spare weapon ready for the first fight without recovered gear.</td></tr>
+<tr><td>Acts 4–5</td><td>Improved Heavy Bolter: current-era weapon guide and Fellowship vendor list indicate Fellowship of the Void high reputation, while older Gamer Guides says Drusians; check both menus, especially Fellowship first. Another reported source is the Act 5 copies encounter <a href="#src-G9">[G9]</a>. Compensator Gloves from Fellowship <a href="#src-G9">[G9]</a>; the improved weapon requires 50 STR after proficiency; ranks 12, 29, 32 and 33 target this threshold. If your preset differs, continue basic heavy bolter until eligible. Power armour from personal quest only if the outcome permits; no conviction-dependent piece is mandatory.</td></tr>
+</tbody></table></div><p class="muted">Reference material: <a href="#src-B4">[B4]</a> <a href="#src-P1">[P1]</a> <a href="#src-M15">[M15]</a> <a href="#src-M16">[M16]</a> <a href="#src-G7">[G7]</a> <a href="#src-G8">[G8]</a> <a href="#src-G9">[G9]</a> <a href="#src-G14">[G14]</a> <a href="#src-G15">[G15]</a> <a href="#src-G16">[G16]</a></p></section>
+<section class="card sheet" id="jae"><div class="card-header"><span class="char-name">Jae Heydari</span><span class="char-role">Officer → Master Tactician → Exemplar</span></div>
+<p>Third Officer, party skill coverage and secondary dual-pistol damage. Inspire is a stacking percentage buff (not guaranteed flat damage per bullet).</p><div class="recruit-box"><strong>Recruitment:</strong> Act 2 Footfall: meet Jae during Persona Non Grata, then talk in the Martyr’s Endurance bar. Agree to retrieve cargo and complete Wanted on Footfall at the Shadow Quarters warehouse. Invite her into retinue after the fight. Don’t delay to the act transition.</div><div class="grid"><div><div class="section-label">Characteristics</div><p>Fellowship and Ballistic Skill; Perception after training. Her origin and gear are great for skill checks, but test actual values before assuming all checks use FEL.</p></div><div><div class="section-label">Skills</div><p>Commerce and Lore (Imperium) first, Tech-Use later. Prioritise Coercion gear when the Captain covers technical checks. Levels 1–15 come preselected; listed for reference, not instructions to respec them.</p></div></div><div class="playstyle-box"><strong>AP-aware rotation:</strong> At rank 16+ use Linchpin on a high-resolve ally (1 AP), Inspire once sufficient stacks build (1 AP), and Bring It Down! (2 AP) on a DIFFERENT unused ally from the Captain/Cassia. If 5 AP available, Voice of Command (1 AP) fits too. Use pistol attacks only if AP/targeting permits. Pair Holster can change cost; it does not create unlimited legal attacks.</div><div class="caution"><strong>Verification / fallback:</strong> Jae’s base rank selections are locked. The two published sources disagree over heroic upgrades; keep what your game shows. Do not take a duplicate talent at later ranks. She is useful as a support even without optimal pistol gear.</div>
+<div class="section-label">Level-by-level progression</div><p class="muted">Proposed picks. Match the displayed selection type and check prerequisites; automatic features are included for context. Grey = preset; not freely selectable.</p>
+<details open><summary>1–15 · Base archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr class="locked"><td class="lvl">1</td><td>Voice of Command <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">2</td><td>Commerce <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">3</td><td>Bring It Down! <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">4</td><td>Finest Hour! + Commanding Voice <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">5</td><td>Fellowship + Nimble <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">6</td><td>Lasting Impression + Fellowship <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">7</td><td>Move, Move, Move! + Swift Movements <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">8</td><td>March + Commerce <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">9</td><td>Finest Hour I <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">10</td><td>Lore (Imperium) + Ballistic Skill <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">11</td><td>Leader&#x27;s Assault + Ballistic Skill <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">12</td><td>Take Aim! + Characteristic Training: Ballistic Skill <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">13</td><td>Heroism + Lore (Imperium) <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">14</td><td>Willpower + Characteristic Training: Fellowship <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">15</td><td>Finest Hour III / IV (preset; keep) <span class="status">preset / check</span></td></tr>
+</tbody></table></details>
+<details><summary>16–35 · Advanced archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">16</td><td>Tactical Advantage + Press the Advantage</td></tr>
+<tr><td class="lvl">17</td><td>Linchpin</td></tr>
+<tr><td class="lvl">18</td><td>Reliance</td></tr>
+<tr><td class="lvl">19</td><td>Orchestrated Firestorm</td></tr>
+<tr><td class="lvl">20</td><td>+1 AP + Fellowship</td></tr>
+<tr><td class="lvl">21</td><td>Fellowship + Joint Offensive</td></tr>
+<tr><td class="lvl">22</td><td>Inspire</td></tr>
+<tr><td class="lvl">23</td><td>Unwavering Motivation + Lore (Imperium)</td></tr>
+<tr><td class="lvl">24</td><td>Ballistic Skill + Characteristic Training: Perception</td></tr>
+<tr><td class="lvl">25</td><td>Hidden Advantage</td></tr>
+<tr><td class="lvl">26</td><td>Lore (Imperium) + Ballistic Skill</td></tr>
+<tr><td class="lvl">27</td><td>Orchestrated Firestorm II</td></tr>
+<tr><td class="lvl">28</td><td>Against All Odds</td></tr>
+<tr><td class="lvl">29</td><td>Commerce + Perception</td></tr>
+<tr><td class="lvl">30</td><td>Deadly Accuracy + Fervour</td></tr>
+<tr><td class="lvl">31</td><td>Dawn of Victory</td></tr>
+<tr><td class="lvl">32</td><td>Perception + Commerce</td></tr>
+<tr><td class="lvl">33</td><td>Stacking the Deck</td></tr>
+<tr><td class="lvl">34</td><td>Perception + Grenadier</td></tr>
+<tr><td class="lvl">35</td><td>Orchestrated Firestorm III</td></tr>
+</tbody></table></details>
+<details><summary>36–55 · Exemplar</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">36</td><td>Eager for Battle + Decisive Response</td></tr>
+<tr><td class="lvl">37</td><td>Lore (Imperium) + Logistical Superiority</td></tr>
+<tr><td class="lvl">38</td><td>Fellowship + Ready to Serve</td></tr>
+<tr><td class="lvl">39</td><td>Air of Authority + Lore (Imperium)</td></tr>
+<tr><td class="lvl">40</td><td>Firebrand + Undisputed Advantage</td></tr>
+<tr><td class="lvl">41</td><td>Fellowship + Inspiring Speech</td></tr>
+<tr><td class="lvl">42</td><td>Assign Objective + Ballistic Skill</td></tr>
+<tr><td class="lvl">43</td><td>Primary Objective + Poetry of Pain</td></tr>
+<tr><td class="lvl">44</td><td>Commerce + Eager Subordinates</td></tr>
+<tr><td class="lvl">45</td><td>+1 AP <span class="status">automatic</span></td></tr>
+<tr><td class="lvl">46</td><td>Focus! + Commerce</td></tr>
+<tr><td class="lvl">47</td><td>Steel Resolve + Tech-Use</td></tr>
+<tr><td class="lvl">48</td><td>In the Hero&#x27;s Footsteps + Ballistic Skill</td></tr>
+<tr><td class="lvl">49</td><td>Perception + Tech-Use</td></tr>
+<tr><td class="lvl">50</td><td>Degraded Defence + Steady!</td></tr>
+<tr><td class="lvl">51</td><td>Support the Advance + Tech-Use</td></tr>
+<tr><td class="lvl">52</td><td>Be Vigilant! + Stronger Together</td></tr>
+<tr><td class="lvl">53</td><td>Strongpoint + Perception</td></tr>
+<tr><td class="lvl">54</td><td>Attention! + Stronghold</td></tr>
+<tr><td class="lvl">55</td><td>+1 AP <span class="status">automatic</span></td></tr>
+</tbody></table></details>
+<div class="gear-box"><strong>Gear and acquisition by act</strong><table class="gear-table"><thead><tr><th>When</th><th>Acquire / use</th></tr></thead><tbody>
+<tr><td>Act 1</td><td>Not yet recruited.</td></tr>
+<tr><td>Act 2</td><td>Pair Holster from Footfall Shadow Quarters warehouse <a href="#src-G10">[G10]</a>; Jae starts with xenos-compatible weapons. Give Wanderer’s Portent, her gift after recruitment, to Yrliet <a href="#src-G11">[G11]</a>. Equip the best two pistols she can use; no further xenos unlock assumed.</td></tr>
+<tr><td>Act 3</td><td>Recover existing pistols. Check Recoil Warboots if not reserved for Argenta; prioritize cover and accuracy.</td></tr>
+<tr><td>Acts 4–5</td><td>Upgraded Shuriken Pistol / Desolation Blast Pistol are candidate names from the build reference; exact location not independently confirmed. Otherwise use best available pistols, Pair Holster and Fellowship/skill gear. Commander’s Chrono if not assigned to Cassia.</td></tr>
+</tbody></table></div><p class="muted">Reference material: <a href="#src-B5">[B5]</a> <a href="#src-M6">[M6]</a> <a href="#src-G10">[G10]</a> <a href="#src-G11">[G11]</a> <a href="#src-R1">[R1]</a></p></section>
+<section class="card sheet" id="yrliet"><div class="card-header"><span class="char-name">Yrliet Lanaevyss</span><span class="char-role">Operative → Assassin → Exemplar</span></div>
+<p>Long-range priority target specialist — not the strongest general-purpose damage build, but complements mass-clear carries.</p><div class="recruit-box"><strong>Recruitment:</strong> Act 2 Janus: talk to Yrliet during the governor investigation, pursue the Aeldari/rebel plot, keep her alive and invite her onto the ship. Do not surrender her to the Inquisition or dismiss her after Act 3. Preserve companion quests and save before confrontational conversations.</div><div class="grid"><div><div class="section-label">Characteristics</div><p>BS / PER &gt; INT for Operative mechanics; Agility useful but this route emphasizes steady-position sniper damage. Awareness and Lore (Xenos), secondary Demolition or Medicae.</p></div><div><div class="section-label">Skills</div><p>Awareness, Lore (Xenos), Demolition; keep preset level 1–15 choices. Check whether Uncanny Sight, Insightful Precision or Comprehensive Analysis are already learned, because source versions disagree.</p></div></div><div class="playstyle-box"><strong>AP-aware rotation:</strong> Choose a firing position with cover and a clear opening. Use Analyse Enemies and Expose Weakness when they offer a meaningful team benefit; pick a legal Death Whisper (1 AP, reduced damage, does not count toward ordinary attack limit) or Killing Edge (1 AP, harder to land because it grants the target additional dodge). If both actions are enabled and both target conditions hold, Death Whisper + Killing Edge fits two AP; do not assume the former automatically bypasses every additional-turn restriction. A bonus turn enables core Operative/Assassin mechanics since 1.6, not an unlimited set of attacks. From rank 4 Sharpshooter rewards staying still: 1.7.2 fixed the bonus after moving and its range increments. Exploits spent by one ability are not also available for another.</div><div class="caution"><strong>Verification / fallback:</strong> Bounty Hunter is common in current 1.7 guides, and may give better overall action economy. Assassin remains your chosen single-target role. Drukhari Weapon Proficiency and Equipment are optional, only take if the prerequisites appear (Lore Xenos is trained already); otherwise choose an offered common talent appropriate for a sniper. No old multi-hit Killing Edge exploits are assumed.</div>
+<div class="section-label">Level-by-level progression</div><p class="muted">Proposed picks. Match the displayed selection type and check prerequisites; automatic features are included for context. Grey = preset; not freely selectable.</p>
+<details open><summary>1–15 · Base archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr class="locked"><td class="lvl">1</td><td>Analyse Enemies <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">2</td><td>Awareness <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">3</td><td>Expose Weakness <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">4</td><td>Dismantling Attack + Sharpshooter <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">5</td><td>Perception + Nimble <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">6</td><td>Ballistics Calculation + Perception <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">7</td><td>Precise Attack + Awareness <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">8</td><td>Fresh Target + Swift Movements <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">9</td><td>Dismantling Attack III + Lore (Xenos) <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">10</td><td>Lore (Xenos) + Ballistic Skill <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">11</td><td>Uncanny Sight + Medicae (check preset) <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">12</td><td>Perfect Spot + Las Weapon Expert <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">13</td><td>Insightful Precision + Ballistic Skill (check preset) <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">14</td><td>Intelligence + Swift Sight <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">15</td><td>Dismantling Attack IV <span class="status">preset / check</span></td></tr>
+</tbody></table></details>
+<details><summary>16–35 · Advanced archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">16</td><td>Seek the Opening</td></tr>
+<tr><td class="lvl">17</td><td>Death Whisper</td></tr>
+<tr><td class="lvl">18</td><td>Deadly Calculation</td></tr>
+<tr><td class="lvl">19</td><td>Dispatch</td></tr>
+<tr><td class="lvl">20</td><td>+1 AP + Ballistic Skill</td></tr>
+<tr><td class="lvl">21</td><td>Imminent Demise + Ballistic Skill</td></tr>
+<tr><td class="lvl">22</td><td>Lore (Xenos) + Killing Edge</td></tr>
+<tr><td class="lvl">23</td><td>Lethality Heightens</td></tr>
+<tr><td class="lvl">24</td><td>Intelligence + Path of the Outcast</td></tr>
+<tr><td class="lvl">25</td><td>Perfect Opening</td></tr>
+<tr><td class="lvl">26</td><td>Intelligence + Lore (Xenos)</td></tr>
+<tr><td class="lvl">27</td><td>Dispatch II</td></tr>
+<tr><td class="lvl">28</td><td>Deadly Accuracy + Killing Spree</td></tr>
+<tr><td class="lvl">29</td><td>Perception + Awareness</td></tr>
+<tr><td class="lvl">30</td><td>Elusive Shadow</td></tr>
+<tr><td class="lvl">31</td><td>Drukhari Weapon Proficiency + Seize the Advantage</td></tr>
+<tr><td class="lvl">32</td><td>Awareness</td></tr>
+<tr><td class="lvl">33</td><td>Disarray + Perception</td></tr>
+<tr><td class="lvl">34</td><td>Drukhari Equipment</td></tr>
+<tr><td class="lvl">35</td><td>Dispatch I</td></tr>
+</tbody></table></details>
+<details><summary>36–55 · Exemplar</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">36</td><td>Eager for Battle + Tide of Excellence</td></tr>
+<tr><td class="lvl">37</td><td>Medicae + Lethal Concentration</td></tr>
+<tr><td class="lvl">38</td><td>Ballistic Skill + Grenadier</td></tr>
+<tr><td class="lvl">39</td><td>Tactical Knowledge + Medicae</td></tr>
+<tr><td class="lvl">40</td><td>Degraded Defence + Lone Killer</td></tr>
+<tr><td class="lvl">41</td><td>Ballistic Skill + Improved Tactics</td></tr>
+<tr><td class="lvl">42</td><td>Poised to Strike + Intelligence</td></tr>
+<tr><td class="lvl">43</td><td>An Eye for the Unscathed + Characteristic Training: Perception</td></tr>
+<tr><td class="lvl">44</td><td>Lore (Xenos) + Deadly Aim</td></tr>
+<tr><td class="lvl">45</td><td>+1 AP <span class="status">automatic</span></td></tr>
+<tr><td class="lvl">46</td><td>Continuous Analysis + Lore (Xenos)</td></tr>
+<tr><td class="lvl">47</td><td>Comprehensive Analysis + Demolition</td></tr>
+<tr><td class="lvl">48</td><td>Outsmart + Intelligence</td></tr>
+<tr><td class="lvl">49</td><td>Perception + Demolition</td></tr>
+<tr><td class="lvl">50</td><td>Deathdealer + Sniper Expertise</td></tr>
+<tr><td class="lvl">51</td><td>Bringer of Doom + Demolition</td></tr>
+<tr><td class="lvl">52</td><td>Weak Body, Weak Soul + Characteristic Training: Intelligence</td></tr>
+<tr><td class="lvl">53</td><td>Joint Analysis + Perception</td></tr>
+<tr><td class="lvl">54</td><td>Vital Points + Combat Insight</td></tr>
+<tr><td class="lvl">55</td><td>+1 AP <span class="status">automatic</span></td></tr>
+</tbody></table></details>
+<div class="gear-box"><strong>Gear and acquisition by act</strong><table class="gear-table"><thead><tr><th>When</th><th>Acquire / use</th></tr></thead><tbody>
+<tr><td>Act 1</td><td>Not recruited.</td></tr>
+<tr><td>Act 2</td><td>Aeldari Long Rifle from her equipment or other compatible sniper; Wanderer’s Portent (Jae gift <a href="#src-G11">[G11]</a>) is the preferred accessible upgrade if usable; keep a single-shot fallback.</td></tr>
+<tr><td>Act 3</td><td>Sharpshooter Boots — Shrieker’s Arsenal after the second arena fight <a href="#src-G8">[G8]</a>; recover rifle and familiar armor. Keep this slot separate from Argenta’s recoil boots.</td></tr>
+<tr><td>Acts 4–5</td><td>Eye of Hecaton is an optional Calligos Winterscale route item per published build, not mandatory and not worth sacrificing an achievement. Use Wanderer’s Portent or best legal Aeldari sniper. Hunter-Father’s Armour, Wraithbone Necklace and Target Designator are candidate items; exact acquisition not verified.</td></tr>
+</tbody></table></div><p class="muted">Reference material: <a href="#src-B6">[B6]</a> <a href="#src-P1">[P1]</a> <a href="#src-P2">[P2]</a> <a href="#src-M17">[M17]</a> <a href="#src-G8">[G8]</a> <a href="#src-G11">[G11]</a></p></section>
+<section class="card sheet" id="idira"><div class="card-header"><span class="char-name">Idira Tlass — reserve</span><span class="char-role">Operative → Overseer → Exemplar</span></div>
+<p>Temporary early game Operative / unsanctioned psyker; reserve roster later if desired. Overseer alternative is included only for keeping her beyond Act 1.</p><div class="recruit-box"><strong>Recruitment:</strong> Prologue: meet and keep Idira. Do not permanently dismiss or hand her over simply because Yrliet replaces her on active duty. Up to the full Act 1 group you may have only five women including your Lord Captain; leave a slot empty if the UI allows. Otherwise consider a female mercenary or tolerate forced male tutorial guest only.</div><div class="grid"><div><div class="section-label">Characteristics</div><p>Early Ballistic Skill / Perception keeps her safe with a sniper. Later Willpower / Perception for psychic abilities. Do not spam psychic powers without considering warp risk.</p></div><div><div class="section-label">Skills</div><p>Lore (Warp), Awareness, Lore (Xenos), then Medicae. Prescience and Forewarning available through Divination; use those if already learned. This is a conservative reserve plan with optional utility powers.</p></div></div><div class="playstyle-box"><strong>AP-aware rotation:</strong> On most fights, shoot from cover or Analyse Enemies / Expose Weakness. Use beneficial psychic abilities when the expected upside is worth the risk; unsanctioned psychic use may trigger Perils even if veil degradation is low. If kept as Overseer from 16, Psyber-Raven supports ranged psychic buffs; Warp Buffer does not eliminate Idira’s own special daemon-summon risk.</div><div class="caution"><strong>Verification / fallback:</strong> Ranks 16–55 are an optional, lower-confidence reserve route adapted from a 1.5 build. If you replace her in Act 2, stop at your last current level. Enhanced Augmetics is an Overseer familiar talent candidate, not required; select a legal Overseer talent if blocked by DLC rules.</div>
+<div class="section-label">Level-by-level progression</div><p class="muted">Proposed picks. Match the displayed selection type and check prerequisites; automatic features are included for context. Grey = preset; not freely selectable.</p>
+<details open><summary>1–15 · Base archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr class="locked"><td class="lvl">1</td><td>Analyse Enemies <span class="status">preset / check</span></td></tr>
+<tr class="locked"><td class="lvl">2</td><td>Awareness <span class="status">preset / check</span></td></tr>
+<tr><td class="lvl">3</td><td>Expose Weakness</td></tr>
+<tr><td class="lvl">4</td><td>Dismantling Attack + Uncanny Sight</td></tr>
+<tr><td class="lvl">5</td><td>Ballistic Skill + Subtle Manipulation</td></tr>
+<tr><td class="lvl">6</td><td>Weak Body, Weak Soul + Ballistic Skill</td></tr>
+<tr><td class="lvl">7</td><td>Biomancy + Awareness</td></tr>
+<tr><td class="lvl">8</td><td>Passive Learning + Pain Channelling</td></tr>
+<tr><td class="lvl">9</td><td>Dismantling Attack III + Lore (Warp)</td></tr>
+<tr><td class="lvl">10</td><td>Lore (Xenos) + Perception</td></tr>
+<tr><td class="lvl">11</td><td>Psyker Minoris + Lore (Xenos)</td></tr>
+<tr><td class="lvl">12</td><td>Invigorate + Confer Immunity</td></tr>
+<tr><td class="lvl">13</td><td>Fresh Target + Perception</td></tr>
+<tr><td class="lvl">14</td><td>Intelligence + Psychic Barrage</td></tr>
+<tr><td class="lvl">15</td><td>Dismantling Attack IV</td></tr>
+</tbody></table></details>
+<details><summary>16–35 · Advanced archetype</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">16</td><td>Psyber-Raven Proficiency</td></tr>
+<tr><td class="lvl">17</td><td>Strategic Adaptation</td></tr>
+<tr><td class="lvl">18</td><td>Warp Buffer</td></tr>
+<tr><td class="lvl">19</td><td>Overcharge</td></tr>
+<tr><td class="lvl">20</td><td>+1 AP + Willpower</td></tr>
+<tr><td class="lvl">21</td><td>Psyker Majoris + Willpower</td></tr>
+<tr><td class="lvl">22</td><td>Sanctic Powers + Lore (Warp)</td></tr>
+<tr><td class="lvl">23</td><td>Sacrificial Penance</td></tr>
+<tr><td class="lvl">24</td><td>Perception + Grenadier</td></tr>
+<tr><td class="lvl">25</td><td>Rite of Calibration</td></tr>
+<tr><td class="lvl">26</td><td>Perception + Awareness</td></tr>
+<tr><td class="lvl">27</td><td>Overcharge II</td></tr>
+<tr><td class="lvl">28</td><td>Psy-Resonator + Power Conduit</td></tr>
+<tr><td class="lvl">29</td><td>Intelligence + Lore (Xenos)</td></tr>
+<tr><td class="lvl">30</td><td>Psychic Assault</td></tr>
+<tr><td class="lvl">31</td><td>Castigating Echoes + Psyker Terminus</td></tr>
+<tr><td class="lvl">32</td><td>Intelligence + Lore (Xenos)</td></tr>
+<tr><td class="lvl">33</td><td>Enhanced Augmetics</td></tr>
+<tr><td class="lvl">34</td><td>Weak Hearts</td></tr>
+<tr><td class="lvl">35</td><td>Overcharge I</td></tr>
+</tbody></table></details>
+<details><summary>36–55 · Exemplar</summary><table><thead><tr><th class="lvl">Lvl</th><th>Choose / automatic feature</th></tr></thead><tbody>
+<tr><td class="lvl">36</td><td>Eager for Battle + Tide of Excellence</td></tr>
+<tr><td class="lvl">37</td><td>Lore (Warp) + Impure Force</td></tr>
+<tr><td class="lvl">38</td><td>Willpower + It Will Not Die</td></tr>
+<tr><td class="lvl">39</td><td>Mind Rupture + Awareness</td></tr>
+<tr><td class="lvl">40</td><td>Degraded Defence + Psyker Extremis</td></tr>
+<tr><td class="lvl">41</td><td>Willpower + Continuous Analysis</td></tr>
+<tr><td class="lvl">42</td><td>Prescience + Perception</td></tr>
+<tr><td class="lvl">43</td><td>Fatebringer + Stronger Together</td></tr>
+<tr><td class="lvl">44</td><td>Lore (Xenos) + Combat Meditation</td></tr>
+<tr><td class="lvl">45</td><td>+1 AP <span class="status">automatic</span></td></tr>
+<tr><td class="lvl">46</td><td>Ballistics Calculation + Lore (Xenos)</td></tr>
+<tr><td class="lvl">47</td><td>Comprehensive Analysis + Medicae</td></tr>
+<tr><td class="lvl">48</td><td>Psalms of Heroes + Perception</td></tr>
+<tr><td class="lvl">49</td><td>Intelligence + Medicae</td></tr>
+<tr><td class="lvl">50</td><td>Malign Influence + Edge of Dawn</td></tr>
+<tr><td class="lvl">51</td><td>Brother-in-Arms + Medicae</td></tr>
+<tr><td class="lvl">52</td><td>Mind Siege + Characteristic Training: Intelligence</td></tr>
+<tr><td class="lvl">53</td><td>Complete the Cycle + Intelligence</td></tr>
+<tr><td class="lvl">54</td><td>Cataclysm + Eternal Glory</td></tr>
+<tr><td class="lvl">55</td><td>+1 AP <span class="status">automatic</span></td></tr>
+</tbody></table></details>
+<div class="gear-box"><strong>Gear and acquisition by act</strong><table class="gear-table"><thead><tr><th>When</th><th>Acquire / use</th></tr></thead><tbody>
+<tr><td>Act 1</td><td>Captured rifle or longlas, her starting psychic staff; use safe ranged attacks in easy encounters.</td></tr>
+<tr><td>Act 2</td><td>Warp Conductor Gloves from Macro-Cannon Chamber voidship fight before Janus <a href="#src-G12">[G12]</a> are optional for reserve psyker. Do not deliberately trigger Perils on a fragile squad.</td></tr>
+<tr><td>Act 3</td><td>Reserve unless a party member is unavailable. No special gear required.</td></tr>
+<tr><td>Acts 4–5</td><td>If keeping her permanently, use accessible psychic staves, Psyker gear and Psyber-Raven from Lex Imperialis. No cybernetic augment slots or Season Pass 2 equipment assumed.</td></tr>
+</tbody></table></div><p class="muted">Reference material: <a href="#src-B7">[B7]</a> <a href="#src-P2">[P2]</a> <a href="#src-G12">[G12]</a></p></section>
+<section id="campaign" class="checklist"><h2>Campaign, conviction and achievement safeguards</h2>
+<ul>
+<li><strong>Conviction:</strong> Dogmatic rank 2’s Purging by Fire adds burning to critical hits in round one, not every attack. It improves Executioner synergy but is not essential. Choose it only if your achievement route can spare the conviction points. The rank 3+ conviction track is mutually exclusive; do not spread your main conviction too thin. Pursue rank 5 of your primary path if its achievement is a goal. A Heretical route can cause permanent departures; keep a separate save.</li>
+<li><strong>Recruitment vs. active roster:</strong> “female only” does not need to mean rejecting male companions. Recruit story companions and leave them on the ship for companion quest and recruitment achievements; a strict recruitment-only-women challenge is incompatible with collecting every companion and some personal quest achievements in one run.</li>
+<li><strong>Act 1:</strong> recruit Cassia from Eurac V early, accept Kibellah when offered, check all companion scenes and finish pending objectives before the act finale.</li>
+<li><strong>Act 2:</strong> do Jae’s quest on Footfall and recruit Yrliet on Janus. Complete colony chains and companion quests before advancing. Keep a separate save before major Janus decisions. Maintain trader reputation and PF for gear; don’t sell critical quest/unique gear as cargo.</li>
+<li><strong>Act 3:</strong> save before entering the act. The party is separated, equipment unavailable initially, and recovery is part of the campaign. Find every companion, recover gear, check optional caches and shops in each arena phase. Do not assume the Act 2 loadout is immediately accessible; do not leave until all desired companions are reunited.</li>
+<li><strong>Act 4:</strong> inspect companion final quests and equipment outcomes independently. Complete achievements requiring particular boss conditions before an irreversible act transition. Do not choose an outcome solely for a listed gear item.</li>
+<li><strong>Act 5:</strong> finish outstanding available quests before final travel; keep an earlier save for conviction and finale branches. Different endings and secret recruitments cannot all be obtained simultaneously.</li>
+<li><strong>Difficulty:</strong> stay on the required named difficulty for achievements tied to whole runs. Avoid changing slider presets or using mods/debug tools to assume a qualifying unlock. The patch also tightened the Lex Imperialis “Release the Hound!” achievement to seven distinct enemy victims; if pursuing that achievement you must temporarily use the appropriate companion/familiar, which violates a strict always-female active squad.</li>
+<li><strong>Respec:</strong> Janris Danrok on the ship offers training. Free uses are limited and later ones cost PF; fixed recruitment levels and creation options do not reset. Save before spending PF. Jae and Yrliet cannot have their fixed base archetype freely rebuilt in an unmodded game.</li>
+</ul><p>Sources: <a href="#src-M12">[M12]</a> <a href="#src-M13">[M13]</a> <a href="#src-R1">[R1]</a> <a href="#src-R2">[R2]</a> <a href="#src-R3">[R3]</a> <a href="#src-R4">[R4]</a> <a href="#src-R5">[R5]</a> <a href="#src-R6">[R6]</a> <a href="#src-R7">[R7]</a> <a href="#src-P1">[P1]</a></p><p class="muted">This is a build guide with achievement compatibility warnings, not a 100% achievement walkthrough. Use your separate achievement guide for specific choices, difficulty and mutually exclusive branches.</p></section>
+<section class="checklist"><h2>Patch 1.7.2 audit — what changed from your original</h2><table><tr><th>Claim</th><th>Correction</th></tr>
+<tr><td>Guaranteed first turn before level 16</td><td>Grand Strategist grants first initiative at 16. Prior to that use normal initiative and Officer abilities.</td></tr>
+<tr><td>All Fellowship skills converted to Intelligence</td><td>Be Smart specifically describes the use of INT bonus for ability / talent FEL bonus calculations; broader interactions are not confirmed.</td></tr>
+<tr><td>Cassia grouping and two stares on 2 AP</td><td>Both Point and Stare ordinarily cost 2 AP; use a normal turn, a specific discount or a greater legal AP budget. Point requires an earlier movement power.</td></tr>
+<tr><td>Infinite carry turns</td><td>Bring It Down! is limited per target per round and disallowed in additional turns. Finest Hour has separate costs and constraints.</td></tr>
+<tr><td>Kibellah all enemies die from heroics</td><td>Executioner remains playable, but several self-harm / stack interactions were fixed. Damage depends on DoTs, gear, target and action availability.</td></tr>
+<tr><td>Argenta guaranteed crits and free burst attacks</td><td>Attack mode, Versatility, AP, recoil, and enemy defenses matter. Tenets of Retribution reworked; Litany of Hatred was capped. Rack and Ruin and Fired Up fixed.</td></tr>
+<tr><td>Yrliet can move and retain sniper damage</td><td>Sharpshooter movement bug fixed, and distance scaling corrected.</td></tr>
+<tr><td>Air of Authority + Focus are permanent/unlimited</td><td>Resolve refresh corrected; Focus decreases properly and Inspiring Speech now takes target’s resolve. No Respite behavior corrected.</td></tr>
+<tr><td>All gear in Acts 1–2</td><td>Commander’s Chrono is listed Act 4; Commander’s Notes reported in Act 3. Improved Heavy Bolter is late and vendor information differs by version.</td></tr>
+<tr><td>Unlimited free respecs</td><td>Only initial uses free; fixed companion ranks persist.</td></tr></table>
+<p>Sources: <a href="#src-P1">[P1]</a> <a href="#src-P2">[P2]</a> <a href="#src-M1">[M1]</a> <a href="#src-M3">[M3]</a> <a href="#src-M4">[M4]</a> <a href="#src-M5">[M5]</a> <a href="#src-G2">[G2]</a> <a href="#src-G3">[G3]</a> <a href="#src-G7">[G7]</a> <a href="#src-R4">[R4]</a></p>
+<h3>Open verification items</h3><ul><li>Exact legal talent slot / prerequisite validation in the running 1.7.2 game for all 385 rows (especially adapted RT and Cassia, and optional post-Act 1 Idira). Reference guides do not prove every row’s current eligibility; a rejected row should be treated as an unresolved discrepancy, not a reason to cheat.</li><li>Whether Be Smart also changes specific live skill checks and Grand Strategist's mixed-stat zone calculations; compare tooltips with/without talent.</li><li>Exact current heroic-upgrade names and effects, item restrictions and availability where marked as unverified, plus rare companion preset differences. Some source lists are archival and some later 1.7 plans presume DLC 3/4.</li><li>Real AP/attack results including any item-granted exceptions in a particular extra turn, and difficulty-specific output. The rotations intentionally do not rely on every possible exception.</li></ul></section>
+<section id="sources" class="checklist"><h2>Sources and verification notes</h2><p>Accessed 23 December 2026. Official patch notes take precedence over older community builds. Refer to linked item and archetype pages for current details; the guide remains self-contained offline. Named items and choices are game terminology; prose and route decisions are newly assembled.</p><ul>
+<li id="src-P1"><strong>P1</strong> — <a href="https://steamcommunity.com/app/2186680?l=dutch" target="_blank" rel="noopener">Owlcat / Steam, Update 1.7.2 (17 December 2026), inspected in browser</a></li>
+<li id="src-P2"><strong>P2</strong> — <a href="https://origin.roguetrader.owlcat.games/news/en/61" target="_blank" rel="noopener">Owlcat, major patch 1.6 (Operative / Assassin additional turns)</a></li>
+<li id="src-P3"><strong>P3</strong> — <a href="https://cixgaming.com/articles/rogue-trader-companion-builds/" target="_blank" rel="noopener">Current 1.7 companion build overview, comparison only</a></li>
+<li id="src-B1"><strong>B1</strong> — <a href="https://www.neoseeker.com/warhammer-40000-rogue-trader/builds/Noble_Officer_Grand_Strategist_Revan619" target="_blank" rel="noopener">Revan619 Noble Officer Grand Strategist (v1.5; rank-slot and build reference)</a></li>
+<li id="src-B2"><strong>B2</strong> — <a href="https://www.neoseeker.com/warhammer-40000-rogue-trader/builds/Cassia_Revan619" target="_blank" rel="noopener">Revan619 Cassia (v1.5; alternate Master Tactician variant)</a></li>
+<li id="src-B3"><strong>B3</strong> — <a href="https://www.neoseeker.com/warhammer-40000-rogue-trader/builds/Kibellah_Revan619" target="_blank" rel="noopener">Revan619 Kibellah (v1.7; Executioner reference, not its later-DLC augments)</a></li>
+<li id="src-B4"><strong>B4</strong> — <a href="https://www.neoseeker.com/warhammer-40000-rogue-trader/builds/Argenta_Revan619" target="_blank" rel="noopener">Revan619 Argenta (v1.5; heavy gunner leveling reference)</a></li>
+<li id="src-B5"><strong>B5</strong> — <a href="https://www.neoseeker.com/warhammer-40000-rogue-trader/builds/Jae_Revan619" target="_blank" rel="noopener">Revan619 Jae (v1.5; Master Tactician, preset ranks)</a></li>
+<li id="src-B6"><strong>B6</strong> — <a href="https://www.neoseeker.com/warhammer-40000-rogue-trader/builds/Yrliet_Revan619" target="_blank" rel="noopener">Revan619 Yrliet (v1.6; Assassin and Bounty Hunter alternatives)</a></li>
+<li id="src-B7"><strong>B7</strong> — <a href="https://www.neoseeker.com/warhammer-40000-rogue-trader/builds/Idira_Revan619" target="_blank" rel="noopener">Revan619 Idira (v1.5; early Operative and Psyber-Raven builds)</a></li>
+<li id="src-B8"><strong>B8</strong> — <a href="https://gamefaqs.gamespot.com/pc/473432-warhammer-40k-rogue-trader-void-shadows/faqs/82192/advanced-archetypes" target="_blank" rel="noopener">GameFAQs advanced archetypes and Exemplar rank progression</a></li>
+<li id="src-M1"><strong>M1</strong> — <a href="https://roguetrader.wh40k.wiki/Homeworld_Talents" target="_blank" rel="noopener">Voidborn talent list; Be Smart scope</a></li>
+<li id="src-M2"><strong>M2</strong> — <a href="https://roguetrader.wh40k.wiki/Noble" target="_blank" rel="noopener">Noble origin and servant mechanics</a></li>
+<li id="src-M3"><strong>M3</strong> — <a href="https://roguetrader.wh40k.wiki/Grand_Strategist" target="_blank" rel="noopener">Grand Strategist mechanics and list of zone powers</a></li>
+<li id="src-M4"><strong>M4</strong> — <a href="https://roguetrader.wh40k.wiki/Bring_It_Down%21" target="_blank" rel="noopener">Bring It Down! action economy</a></li>
+<li id="src-M5"><strong>M5</strong> — <a href="https://roguetrader.wh40k.wiki/Point_of_Curiosity" target="_blank" rel="noopener">Point of Curiosity prerequisite and action cost</a></li>
+<li id="src-M6"><strong>M6</strong> — <a href="https://roguetrader.wh40k.wiki/Master_Tactician" target="_blank" rel="noopener">Master Tactician: Linchpin, Inspire and Tactical Advantage</a></li>
+<li id="src-M7"><strong>M7</strong> — <a href="https://roguetrader.wh40k.wiki/Archetype_Abilities" target="_blank" rel="noopener">Archetype ability descriptions (including Captive Audience)</a></li>
+<li id="src-M8"><strong>M8</strong> — <a href="https://gamefaqs.gamespot.com/ps5/369358-warhammer-40000-rogue-trader/faqs/82192/character-creation" target="_blank" rel="noopener">Character creation, starting modifiers</a></li>
+<li id="src-M9"><strong>M9</strong> — <a href="https://roguetrader.wh40k.wiki/Apex_of_Brilliance_%28Noble%29" target="_blank" rel="noopener">Noble Apex of Brilliance bonus</a></li>
+<li id="src-M10"><strong>M10</strong> — <a href="https://roguetrader.wh40k.wiki/Shadow_of_Torment_%28Noble%29" target="_blank" rel="noopener">Noble Shadow of Torment penalty</a></li>
+<li id="src-M11"><strong>M11</strong> — <a href="https://roguetrader.wh40k.wiki/Navigator" target="_blank" rel="noopener">Cassia Navigator origin / Lidless Stare</a></li>
+<li id="src-M12"><strong>M12</strong> — <a href="https://roguetrader.wh40k.wiki/Convictions" target="_blank" rel="noopener">Conviction mechanics and limits</a></li>
+<li id="src-M14"><strong>M14</strong> — <a href="https://roguetrader.wh40k.wiki/index.php/Executioner" target="_blank" rel="noopener">Executioner abilities and Where It Hurts</a></li>
+<li id="src-M15"><strong>M15</strong> — <a href="https://roguetrader.wh40k.wiki/Arch-Militant" target="_blank" rel="noopener">Arch-Militant mechanics and Wildfire cost</a></li>
+<li id="src-M16"><strong>M16</strong> — <a href="https://roguetrader.wh40k.wiki/Soldier" target="_blank" rel="noopener">Soldier abilities and Rapid Fire</a></li>
+<li id="src-M17"><strong>M17</strong> — <a href="https://roguetrader.wh40k.wiki/Assassin" target="_blank" rel="noopener">Assassin abilities, costs and limitations</a></li>
+<li id="src-M13"><strong>M13</strong> — <a href="https://roguetrader.wh40k.wiki/Dogmatic" target="_blank" rel="noopener">Dogmatic Purging by Fire</a></li>
+<li id="src-G1"><strong>G1</strong> — <a href="https://roguetrader.wh40k.wiki/Medal_of_Alacrity" target="_blank" rel="noopener">Medal of Alacrity — early vendor and AP effect</a></li>
+<li id="src-G2"><strong>G2</strong> — <a href="https://www.gamerguides.com/warhammer-40k-rogue-trader/database/accessories/misc/commanders-notes2" target="_blank" rel="noopener">Commander’s Notes location (Commorragh)</a></li>
+<li id="src-G3"><strong>G3</strong> — <a href="https://roguetrader.wh40k.wiki/Drusians" target="_blank" rel="noopener">Drusians vendor, act and reputation availability</a></li>
+<li id="src-G4"><strong>G4</strong> — <a href="https://roguetrader.wh40k.wiki/Drusians" target="_blank" rel="noopener">Bloodhound Staff (Drusians catalogue)</a></li>
+<li id="src-G5"><strong>G5</strong> — <a href="https://www.gamerguides.com/warhammer-40k-rogue-trader/database/weapons/melee-two-handed/staff-of-orsellio-novator" target="_blank" rel="noopener">Staff of Orsellio Novator acquisition</a></li>
+<li id="src-G6"><strong>G6</strong> — <a href="https://roguetrader.wh40k.wiki/Foulstone_%28Colony%29" target="_blank" rel="noopener">Foulstone colony chronicles / Malpian Shroud</a></li>
+<li id="src-G7"><strong>G7</strong> — <a href="https://roguetrader.wh40k.wiki/Heavy_Bolter" target="_blank" rel="noopener">Heavy Bolter requirements, vendor and AP</a></li>
+<li id="src-G8"><strong>G8</strong> — <a href="https://www.gamerguides.com/warhammer-40k-rogue-trader/database/accessories/boots" target="_blank" rel="noopener">Act 3 boots locations</a></li>
+<li id="src-G9"><strong>G9</strong> — <a href="https://origin.ludo.guide/guide/warhammer-40000-rogue-trader/fellowship-of-the-void" target="_blank" rel="noopener">Fellowship vendor list; Improved Heavy Bolter (compare older source G13)</a></li>
+<li id="src-G10"><strong>G10</strong> — <a href="https://www.gamerguides.com/warhammer-40k-rogue-trader/database/accessories/misc/pair-holster" target="_blank" rel="noopener">Pair Holster warehouse</a></li>
+<li id="src-G11"><strong>G11</strong> — <a href="https://www.gamerguides.com/warhammer-40k-rogue-trader/database/weapons/sniper-rifles/wanderers-portent" target="_blank" rel="noopener">Wanderer’s Portent — Jae gift</a></li>
+<li id="src-G12"><strong>G12</strong> — <a href="https://www.gamerguides.com/warhammer-40k-rogue-trader/database/accessories/gloves/warp-conductor-gloves" target="_blank" rel="noopener">Warp Conductor Gloves location</a></li>
+<li id="src-G13"><strong>G13</strong> — <a href="https://www.gamerguides.com/warhammer-40k-rogue-trader/database/weapons/bolt/improved-heavy-bolter" target="_blank" rel="noopener">Older Improved Heavy Bolter entry — conflicting vendor information</a></li>
+<li id="src-G15"><strong>G15</strong> — <a href="https://roguetrader.wh40k.wiki/Heavy_Weapons" target="_blank" rel="noopener">Current heavy weapons list; Improved Heavy Bolter 75 STR</a></li>
+<li id="src-G16"><strong>G16</strong> — <a href="https://roguetrader.wh40k.wiki/Common_Talents" target="_blank" rel="noopener">Heavy Weapon Proficiency reduces the Strength requirement</a></li>
+<li id="src-G14"><strong>G14</strong> — <a href="https://gamefaqs.gamespot.com/ps5/369358-warhammer-40000-rogue-trader/faqs/82192/weapons" target="_blank" rel="noopener">Weapon guide, strength requirement and alternate vendor</a></li>
+<li id="src-R1"><strong>R1</strong> — <a href="https://www.neoseeker.com/warhammer-40000-rogue-trader/walkthrough/Wanted_on_Footfall" target="_blank" rel="noopener">Wanted on Footfall quest walkthrough</a></li>
+<li id="src-R2"><strong>R2</strong> — <a href="https://roguetrader.wh40k.wiki/Kibellah" target="_blank" rel="noopener">Kibellah recruitment information</a></li>
+<li id="src-R3"><strong>R3</strong> — <a href="https://gamefaqs.gamespot.com/ps5/369358-warhammer-40000-rogue-trader/faqs/82192/chapter-2-reclaiming-what-was-lost" target="_blank" rel="noopener">Act 2 walkthrough, Jae and Janus</a></li>
+<li id="src-R4"><strong>R4</strong> — <a href="https://primagames.com/tips/warhammer-40k-rogue-trader/how-to-respec-your-characters" target="_blank" rel="noopener">Respec via High Factotum; increasing cost</a></li>
+<li id="src-R5"><strong>R5</strong> — <a href="https://gamefaqs.gamespot.com/ps5/369358-warhammer-40000-rogue-trader/faqs/82192/companions" target="_blank" rel="noopener">Companion roles and availability</a></li>
+<li id="src-R6"><strong>R6</strong> — <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3108925734" target="_blank" rel="noopener">Achievement reference (older; not exhaustive for current DLC)</a></li>
+<li id="src-R7"><strong>R7</strong> — <a href="https://gamefaqs.gamespot.com/ps5/473433-warhammer-40k-rogue-trader-void-shadows/faqs/82192/appendix-conviction-choices" target="_blank" rel="noopener">Conviction choice walkthrough</a></li>
+</ul><p><a href="#creation">Back to character creation</a></p></section></main></body></html>
